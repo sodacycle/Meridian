@@ -155,6 +155,7 @@ set_source_files_properties("${CMAKE_SOURCE_DIR}/qml/Theme.qml" PROPERTIES QT_QM
 qt_add_qml_module(tst_welcome
     URI Meridian
     VERSION 1.0
+    NO_CACHEGEN
     QML_FILES ${MERIDIAN_WELCOME_QML}
 )
 target_link_libraries(tst_welcome PRIVATE Qt6::Quick Qt6::QuickControls2)
