@@ -64,7 +64,7 @@ chmod +x Meridian-x86_64.AppImage
 ./Meridian-x86_64.AppImage
 ```
 
-[Which AppImage to use](https://github.com/sodacycle/Meridian/wiki/Installation#which-appimage-to-use) has the details. Meridian is also written for Windows and macOS, but has not been tried on either yet. To use it there, build it as shown below.
+[Which AppImage to use](https://github.com/sodacycle/Meridian/wiki/Installation#which-appimage-to-use) has the details. Meridian is also written for Windows and macOS, but it still needs testing and some fixes there, which are planned for a future release. Until then there is no download for them. If you want to try it anyway, build it as shown below.
 
 ## Build
 
