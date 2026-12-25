@@ -11,6 +11,7 @@
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
+#include <QScopeGuard>
 #include <QDirIterator>
 #include <QFutureWatcher>
 #include <QImageReader>
@@ -302,12 +303,14 @@ void ObjectPictures::index()
 {
     if (m_indexing) return;
     m_indexing = true;
+    emit readingChanged();
     m_again = false;
     const auto stop = m_stop;
     auto *watcher = new QFutureWatcher<QHash<QString, Stack>>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop] {
         watcher->deleteLater();
         m_indexing = false;
+        const auto told = qScopeGuard([this] { emit readingChanged(); });
         if (stop->loadRelaxed()) return;
         m_stacks = watcher->result();
         m_unusable.clear();
@@ -325,11 +328,13 @@ void ObjectPictures::render(const QString &name, const Stack &stack)
     const QString file = m_home + QStringLiteral("/mine-") + nameFor(stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
     if (m_mineFrom.value(name) == file || m_rendering.contains(name)) return;
     m_rendering.insert(name);
+    emit readingChanged();
     const auto stop = m_stop;
     auto *watcher = new QFutureWatcher<QString>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop, name, file, path = stack.path] {
         watcher->deleteLater();
         m_rendering.remove(name);
+        const auto told = qScopeGuard([this] { emit readingChanged(); });
         if (const QString source = watcher->result(); !source.isEmpty()) {
             m_mine[name] = source;
             m_mineFrom[name] = file;

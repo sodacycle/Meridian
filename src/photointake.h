@@ -16,6 +16,7 @@ class PhotoIntake : public QObject
     Q_PROPERTY(bool    looking READ looking NOTIFY stateChanged)
     Q_PROPERTY(bool    working READ working NOTIFY stateChanged)
     Q_PROPERTY(bool    settling READ settling NOTIFY stateChanged)
+    Q_PROPERTY(bool    checking READ checking NOTIFY checkingChanged)
     Q_PROPERTY(QString phase   READ phase   NOTIFY progressChanged)
     Q_PROPERTY(QString current READ current NOTIFY progressChanged)
     Q_PROPERTY(int     done    READ done    NOTIFY progressChanged)
@@ -28,6 +29,7 @@ public:
     ~PhotoIntake() override;
 
     bool looking() const { return m_looking; }
+    bool checking() const { return m_checking; }
     bool working() const { return m_working; }
     bool settling() const { return m_settling; }
     QString phase() const { return m_phase; }
@@ -73,6 +75,7 @@ public:
 
 signals:
     void stateChanged();
+    void checkingChanged();
     void progressChanged();
     void finished(const QVariantMap &result);
     void copiesSettled(bool worked, bool trash, const QString &folder, bool stopped);

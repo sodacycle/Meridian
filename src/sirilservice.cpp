@@ -628,7 +628,11 @@ void SirilService::clean(std::unique_ptr<QTemporaryDir> work, const QString &fol
         watcher->deleteLater();
         leaveNoFolders();
         tellOnce();
+        --m_cleaning;
+        emit cleaningChanged();
     });
+    ++m_cleaning;
+    emit cleaningChanged();
     QTimer::singleShot(400, this, tellOnce);
     watcher->setFuture(QtConcurrent::run(&Workers::jobs(), [work = std::shared_ptr<QTemporaryDir>(std::move(work)), folder]() mutable {
         work.reset();

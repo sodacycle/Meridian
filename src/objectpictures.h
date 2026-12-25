@@ -17,6 +17,7 @@ class ObjectPictures : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QVariantMap pictures READ pictures NOTIFY picturesChanged)
+    Q_PROPERTY(bool reading READ reading NOTIFY readingChanged)
     Q_PROPERTY(QString choice READ choice WRITE setChoice NOTIFY choiceChanged)
 
 public:
@@ -36,6 +37,7 @@ public:
     void setChoice(const QString &choice);
     void setFolders(const QStringList &folders);
     bool busy() const;
+    bool reading() const { return m_indexing || !m_rendering.isEmpty(); }
 
     Q_INVOKABLE void want(const QStringList &names);
     Q_INVOKABLE void stop();
@@ -53,6 +55,7 @@ public slots:
 signals:
     void picturesChanged();
     void choiceChanged();
+    void readingChanged();
 
 private:
     static void weigh(Stack &stack);

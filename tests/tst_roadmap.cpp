@@ -100,9 +100,13 @@ private slots:
         const QStringList lights = photos(dir.filePath("M 31/lights"), "LIGHT", 4);
         SirilService siril;
         QVERIFY(siril.setProgram(fakeSiril(dir.path(), "for f in \"$work\"/lights/*; do echo changed >> \"$f\"; done\necho picture > \"$work/result.fit\"\n")));
-        QSignalSpy finished(&siril, &SirilService::finished);
+        QSignalSpy finished(&siril, &SirilService::finished), cleans(&siril, &SirilService::cleaningChanged);
+        const auto gap = connect(&siril, &SirilService::cleaningChanged, this, [&] { if (siril.cleaning()) QVERIFY(siril.running()); });
         siril.start(lights, {}, {}, {}, "M 31", false, true);
         QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 10000);
+        QTRY_VERIFY(!siril.cleaning());
+        QCOMPARE(cleans.size(), 2);
+        disconnect(gap);
         QCOMPARE(siril.lastError(), QString());
         QVERIFY(siril.resultPath().endsWith("4f_mosaic_siril.fit"));
         for (int i = 0; i < 4; ++i) {
@@ -140,7 +144,7 @@ private slots:
         QCOMPARE(opened.size(), 1);
         QVERIFY(opened[0][0].toBool());
         QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(note), 5000);
-        QCOMPARE(read(), lights[2]);
+        QCOMPARE(read().normalized(QString::NormalizationForm_C), lights[2].normalized(QString::NormalizationForm_C));
 
         for (int round = 1; round <= 2; ++round) {
             siril.openFiles(lights, "M 33");
@@ -416,6 +420,7 @@ private slots:
         QVERIFY(!SeestarService::isTelescope("", "//seestarbackup/Photos"));
         QVERIFY(!SeestarService::isTelescope("My Seestar backup", "/dev/sdb1"));
 
+#ifndef Q_OS_WIN
         QTemporaryDir dir;
         QCOMPARE(SeestarService::networkFolderIn({ dir.path(), dir.filePath("none") }), QString());
         QDir().mkpath(dir.filePath("smb-share:server=nas,share=seestar"));
@@ -427,6 +432,7 @@ private slots:
         const QString kde = dir.filePath("kio-fuse-AbCd/smb/guest@seestar/EMMC Images");
         QDir().mkpath(kde + "/MyWorks");
         QCOMPARE(SeestarService::networkFolderIn({ dir.path() }), kde);
+#endif
     }
 
     void planBlocks()

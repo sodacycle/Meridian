@@ -727,13 +727,20 @@ void TestIntake::aStopCountsForOneJobOnly()
     QFile later(m_scope + "/M 42_sub/later.fit");
     QVERIFY(later.open(QIODevice::ReadWrite) && later.setFileTime(QDateTime::currentDateTime().addSecs(-600), QFileDevice::FileModificationTime));
     later.close();
+    QSignalSpy checks(&intake, &PhotoIntake::checkingChanged);
     intake.keepUp(m_scope, m_photos, false);
+    QVERIFY(intake.checking());
+    QCOMPARE(checks.size(), 1);
     intake.cancel();
     QTest::qWait(300);
+    QVERIFY(!intake.checking());
+    QCOMPARE(checks.size(), 2);
     QCOMPARE(done.size(), 2);
     QVERIFY(!intake.working());
+    const auto gap = connect(&intake, &PhotoIntake::checkingChanged, this, [&] { QVERIFY(intake.checking() || intake.working()); });
     intake.keepUp(m_scope, m_photos, false);
     QTRY_COMPARE(done.size(), 3);
+    disconnect(gap);
     QCOMPARE(intake.result()["copied"].toInt(), 1);
 }
 

@@ -145,15 +145,24 @@ private slots:
 
     void showsOwnStackFirst()
     {
+#ifdef Q_OS_WIN
+        QSKIP("Needs the pretend network");
+#endif
         put("own/a/Stacked_10_M 42_10.0s_IRCUT_20250101-010203.jpg", Qt::green);
         put("own/b/Stacked_90_M 42_10.0s_IRCUT_20240101-010203.jpg", Qt::blue);
         answerFor("Messier 42", "Orion.jpg");
         WebStore store;
         ObjectPictures pictures(&m_catalog);
         pictures.setFolders({ m_dir.filePath("own") });
+        QSignalSpy reads(&pictures, &ObjectPictures::readingChanged);
+        QVERIFY(!pictures.reading());
         pictures.want({ "NGC1976" });
+        QVERIFY(pictures.reading());
+        QCOMPARE(reads.size(), 1);
         QTRY_VERIFY(shown(pictures, "NGC1976").value("mine").toBool());
         QTRY_VERIFY(!pictures.busy());
+        QVERIFY(!pictures.reading());
+        QCOMPARE(reads.size(), 4);
         const QString file = QUrl(shown(pictures, "NGC1976").value("source").toString()).toLocalFile();
         const QImage image(file);
         QVERIFY(image.width() > 0 && image.width() <= 720);
@@ -174,6 +183,9 @@ private slots:
 
     void remembersWebPictures()
     {
+#ifdef Q_OS_WIN
+        QSKIP("Needs the pretend network");
+#endif
         answerFor("NGC 7000", "NGC_7000_+_IC_5070.jpg");
         WebStore store;
         {
@@ -200,6 +212,9 @@ private slots:
 
     void worksWithoutSavedData()
     {
+#ifdef Q_OS_WIN
+        QSKIP("Needs the pretend network");
+#endif
         put("own2/Stacked_10_M 31_10.0s_IRCUT_20250101-010203.jpg");
         answerFor("NGC 7000", "One.jpg");
         WebStore store;
@@ -215,6 +230,9 @@ private slots:
 
     void neverShowsWithoutCredit()
     {
+#ifdef Q_OS_WIN
+        QSKIP("Needs the pretend network");
+#endif
         WebStore store;
         answerFor("NGC 7000", "One.jpg", "");
         ObjectPictures pictures(&m_catalog);
@@ -227,6 +245,9 @@ private slots:
 
     void survivesNonsense()
     {
+#ifdef Q_OS_WIN
+        QSKIP("Needs the pretend network");
+#endif
         WebStore store;
         for (const QByteArray &nonsense : { QByteArray(), QByteArray("<html>"), QByteArray("{}"), QByteArray("[1,2"), QByteArray("{\"query\":{\"pages\":[{}]}}") }) {
             for (const char *question : { "pageimages", "imageinfo", "upload.wikimedia.org" }) {

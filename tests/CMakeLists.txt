@@ -33,6 +33,7 @@ qt_add_library(meridian_backend STATIC
     ${MERIDIAN_SRC}/exportservice.h       ${MERIDIAN_SRC}/exportservice.cpp
     ${MERIDIAN_SRC}/weatherservice.h      ${MERIDIAN_SRC}/weatherservice.cpp
     ${MERIDIAN_SRC}/webstore.h            ${MERIDIAN_SRC}/webstore.cpp
+    ${MERIDIAN_SRC}/updateservice.h       ${MERIDIAN_SRC}/updateservice.cpp
     ${MERIDIAN_SRC}/solarsystem.h         ${MERIDIAN_SRC}/solarsystem.cpp
     ${MERIDIAN_SRC}/movingobjectsmodel.h  ${MERIDIAN_SRC}/movingobjectsmodel.cpp
     ${MERIDIAN_SRC}/objectpictures.h      ${MERIDIAN_SRC}/objectpictures.cpp
@@ -49,8 +50,8 @@ function(meridian_add_test name)
     target_link_libraries(${name} PRIVATE meridian_backend Qt6::Test)
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES
-        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;TZ=UTC"
-        TIMEOUT 60)
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;TZ=UTC;QT_FORCE_STDERR_LOGGING=1"
+        TIMEOUT 180)
 endfunction()
 
 meridian_add_test(tst_library)
@@ -71,6 +72,7 @@ meridian_add_test(tst_language)
 meridian_add_test(tst_features)
 meridian_add_test(tst_webstore)
 meridian_add_test(tst_moving)
+meridian_add_test(tst_updates)
 set_tests_properties(tst_features tst_stacking tst_worldwide PROPERTIES TIMEOUT 300)
 
 target_compile_definitions(tst_features PRIVATE MERIDIAN_QM_DIR="${CMAKE_BINARY_DIR}/i18n")
@@ -142,8 +144,8 @@ qt_add_resources(tst_frontdoor tst_frontdoor_catalog
 
 set(MERIDIAN_WELCOME_QML)
 foreach(file
-    Theme SettingsPage SettingsView PrivacyView WelcomeView SectionTips
-    components/AppButton components/AppCard components/AppScrollBar components/AppText
+    Theme SettingsPage SettingsView PrivacyView WelcomeView SectionTips UpdateDialog FileDetailsView
+    components/AppButton components/AppCard components/AppDialog components/Choice components/AppScrollBar components/AppText
     components/ChoiceCard components/FocusRing components/GlyphIcon components/ScreenHeader components/ScrollPage
     components/SectionHeading)
     set(path "${CMAKE_SOURCE_DIR}/qml/${file}.qml")

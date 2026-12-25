@@ -33,6 +33,38 @@
 #include "bundlepaths.h"
 #include "worldclock.h"
 #include "language.h"
+#include "updateservice.h"
+
+#include <QTimer>
+#include <QQmlComponent>
+#include <cstdio>
+#include <cstring>
+
+static QUrl mainPage()
+{
+    QDirIterator it(QStringLiteral(":/"), QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+        const QString path = it.next();
+        if (path.endsWith(QStringLiteral("/qml/main.qml"))) return QUrl(QStringLiteral("qrc") + path);
+    }
+    return {};
+}
+
+static int checkItself(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+    Appearance::apply(false);
+    QQmlEngine engine;
+    engine.addImportPath(QStringLiteral(":/"));
+    engine.addImportPath(QStringLiteral(":/qt/qml"));
+    const QQmlComponent page(&engine, mainPage());
+    if (!page.isReady()) {
+        qCritical("%s", qPrintable(page.errorString()));
+        return 1;
+    }
+    std::puts("Meridian " MERIDIAN_VERSION);
+    return 0;
+}
 
 int main(int argc, char *argv[])
 {
@@ -40,7 +72,14 @@ int main(int argc, char *argv[])
     mallopt(M_ARENA_MAX, 2);
 #endif
 
+    if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
+        std::puts("Meridian " MERIDIAN_VERSION);
+        return 0;
+    }
+    if (argc == 2 && std::strcmp(argv[1], "--check") == 0) return checkItself(argc, argv);
+
     QApplication app(argc, argv);
+    UpdateService::Relauncher relauncher;
     app.setApplicationName("Meridian");
     app.setApplicationVersion(MERIDIAN_VERSION);
     app.setOrganizationName("Meridian");
@@ -78,6 +117,7 @@ int main(int argc, char *argv[])
     ExportService           exportService;
     SessionStore            sessionStore;
     WorldClock              worldClock;
+    UpdateService           updateService;
 
     Appearance::apply(appSettings.desktopThemeActive());
     Appearance::chooseRenderer();
@@ -144,6 +184,8 @@ int main(int argc, char *argv[])
     ctx->setContextProperty("appSettings",             &appSettings);
     ctx->setContextProperty("worldClock",              &worldClock);
     ctx->setContextProperty("language",                &language);
+    updateService.setRelauncher(&relauncher);
+    ctx->setContextProperty("updateService",           &updateService);
 
     static const QStringList columns = {
         "Frame Type", "File", "Target", "Start Time UTC", "End Time UTC",
@@ -188,18 +230,7 @@ int main(int argc, char *argv[])
     QObject::connect(&scanner, &FitsScanner::scanCompleted, &app, []() { malloc_trim(0); });
 #endif
 
-    QUrl mainQml;
-    {
-        QDirIterator it(QStringLiteral(":/"), QDirIterator::Subdirectories);
-        while (it.hasNext()) {
-            const QString path = it.next();
-            if (path.endsWith(QStringLiteral("/qml/main.qml"))) {
-                mainQml = QUrl(QStringLiteral("qrc") + path);
-                break;
-            }
-        }
-    }
-
+    const QUrl mainQml = mainPage();
     if (mainQml.isEmpty()) {
         qCritical("Could not locate qml/main.qml in the Qt resource system.");
         return -1;
@@ -218,5 +249,6 @@ int main(int argc, char *argv[])
     engine.addImportPath(QStringLiteral(":/qt/qml"));
     engine.load(mainQml);
     BundlePaths::hideFromOtherPrograms();
+    QTimer::singleShot(20000, &updateService, &UpdateService::settle);
     return app.exec();
 }

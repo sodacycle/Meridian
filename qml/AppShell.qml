@@ -20,6 +20,7 @@ Item {
     property alias gallery:       gallery
     property alias viewerManager: viewerManager
     property alias aboutDialog:   aboutDialog
+    property alias updateDialog:  updateDialog
     property alias readyPage:     readyPage
     property alias filesPage:     filesPage
     property alias calendar:      calendar
@@ -240,10 +241,39 @@ Item {
             shell.setLocation(appSettings.pinnedLatitude, appSettings.pinnedLongitude)
         else
             locationService.requestLocation()
-        if (sessionStore.hasSession)
-            resumeDialog.open()
-        else
-            shell.noticeSeestar()
+        var carryOn = updateService.takeResume()
+        if (!sessionStore.hasSession) shell.noticeSeestar()
+        else if (carryOn) shell.resume()
+        else resumeDialog.open()
+        updateService.lookAtLaunch()
+    }
+
+    function resume() {
+        viewerManager.resetViewer()
+        scanner.loadSession()
+        shell.noticeSeestar()
+    }
+
+    property bool updateWaiting: false
+    readonly property bool mayOfferUpdate: updateWaiting && !jobRunning && window.page === "" && !resumeDialog.visible && !copiesDialog.visible
+                                           && !locationDialog.visible && !deleteJpgDialog.visible && !aboutDialog.visible
+    Timer {
+        interval: 1000
+        running: shell.mayOfferUpdate
+        onTriggered: {
+            shell.updateWaiting = false
+            updateDialog.open()
+        }
+    }
+
+    Connections {
+        target: updateService
+        function onOffered() { if (!updateDialog.visible) shell.updateWaiting = true }
+        function onStateChanged() {
+            if (updateService.state === "failed" && !updateDialog.visible) shell.say(updateService.error)
+            else if (updateService.state === "replaced" && !updateDialog.visible) shell.say(qsTr("Meridian has already been updated. The new version opens the next time you start Meridian."))
+            else if (updateService.state === "ready" && !updateDialog.visible) shell.updateWaiting = true
+        }
     }
 
     SkyPlan { id: plan }
@@ -261,7 +291,7 @@ Item {
         triggeredOnStart: true
         running: appSettings.seestarKeepUp && appSettings.astroFolder !== "" && seestarService.hasMyWorks && !shell.keepUpPaused
         onTriggered: {
-            if (!shell.busy && !stackingService.stacking && !sirilService.running)
+            if (!shell.busy && !stackingService.stacking && !sirilService.running && (!updateService.busy || updateService.state === "waiting"))
                 photoIntake.keepUp(seestarService.mountPath + "/MyWorks", appSettings.astroFolder, appSettings.sortWhileCopying)
         }
     }
@@ -583,7 +613,7 @@ Item {
         PageSlot { owner: shell; page: "filetools"; FileToolsPage { anchors.fill: parent; shell: shell } }
         PageSlot { owner: shell; page: "activity";  ActivityPage  { anchors.fill: parent; shell: shell } }
 
-        PageSlot { owner: shell; page: "settings"; SettingsPage { anchors.fill: parent; onClosed: shell.back() } }
+        PageSlot { owner: shell; page: "settings"; SettingsPage { anchors.fill: parent; onClosed: shell.back(); onUpdatesWanted: updateDialog.lookNow() } }
         PageSlot {
             owner: shell
             page: "help"
@@ -663,11 +693,20 @@ Item {
             qsTr("Checking your photos… %1 of %2").arg(many(cullingService.batchDone)).arg(many(cullingService.batchTotal)),
             "check", function() { cullingService.cancel() })
         add(pictureService.saving, "save", qsTr("Saving the picture…"), "", function() { pictureService.cancel() })
+        add(updateService.busy && !updateDialog.visible, "update", updateService.state === "waiting" ? qsTr("The update waits until everything is finished")
+            : updateService.state === "testing" ? qsTr("Checking the new version…")
+            : qsTr("Getting Meridian %1… %2%").arg(updateService.version).arg(Math.floor(100 * updateService.received / Math.max(1, updateService.bytes))),
+            "", function() { updateService.stop() })
         return list
     }
     readonly property bool working: busy || photoIntake.looking || photoIntake.settling || stackingService.stacking || sirilService.running
                                     || sirilService.opening || cullingService.recommending || cullingService.batchAnalyzing
-                                    || cullingService.analyzing || pictureService.saving
+                                    || cullingService.analyzing || pictureService.saving || updateService.busy
+    readonly property bool jobRunning: busy || photoIntake.looking || photoIntake.checking || photoIntake.settling || stackingService.stacking || stackingService.searching
+                                       || sirilService.running || sirilService.opening || cullingService.recommending
+                                       || cullingService.batchAnalyzing || cullingService.analyzing || pictureService.saving
+                                       || sirilService.cleaning || objectPictures.reading
+    Binding { target: updateService; property: "hold"; value: shell.jobRunning }
 
     function stopEverything() {
         photoIntake.cancel()
@@ -679,6 +718,7 @@ Item {
         cullingService.cancel()
         pictureService.cancel()
         objectPictures.stop()
+        updateService.stop()
     }
 
     Rectangle {
@@ -773,6 +813,7 @@ Item {
     }
 
     AboutDialog { id: aboutDialog }
+    UpdateDialog { id: updateDialog; othersWorking: shell.jobRunning }
 
     AppDialog {
         id: deleteJpgDialog
@@ -883,9 +924,7 @@ Item {
                     primary: true
                     focus: true
                     onClicked: {
-                        viewerManager.resetViewer()
-                        scanner.loadSession()
-                        shell.noticeSeestar()
+                        shell.resume()
                         resumeDialog.close()
                     }
                 }

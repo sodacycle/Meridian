@@ -118,6 +118,7 @@ Basic.MenuBar {
         Action { text: qsTr("Welcome Choices…"); onTriggered: window.openWelcome() }
         Action { text: qsTr("Access && Privacy…"); onTriggered: window.openPrivacy() }
         AppMenuSeparator {}
+        Action { text: qsTr("Check for Updates…"); onTriggered: mainMenu.shell.updateDialog.lookNow() }
         Action { text: qsTr("About Meridian…"); onTriggered: mainMenu.shell.aboutDialog.open() }
     }
 }

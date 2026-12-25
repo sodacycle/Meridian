@@ -488,6 +488,8 @@ fi
 
 # ── Produce AppImage ──────────────────────────────────────────────────────────
 info "Producing AppImage..."
+mkdir -p "$APPDIR/usr/share/meridian"
+echo "Meridian${MERIDIAN_LABEL:+-$MERIDIAN_LABEL}-${ARCH}.AppImage" > "$APPDIR/usr/share/meridian/release-file"
 install -Dm644 "$SCRIPT_DIR/resources/meridian.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/meridian.png"
 rm -f "$APPDIR/.DirIcon"
 cp "$SCRIPT_DIR/resources/meridian.png" "$APPDIR/meridian.png"

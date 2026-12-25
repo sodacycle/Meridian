@@ -218,81 +218,92 @@ Rectangle {
                     }
                 }
 
-                ListView {
-                    id: detailsList
+                component RowSlot: Loader {
+                    required property var rows
+                    property bool reuse: false
                     anchors { left: parent.left; right: parent.right
                               top: parent.top; topMargin: 32; bottom: parent.bottom }
-                    clip: true
-                    model: root.jpgMode ? root.jpgRows : metadataModel
-                    reuseItems: true
-                    cacheBuffer: 240
-                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                }
+                RowSlot { visible: !root.jpgMode; rows: metadataModel; reuse: true; sourceComponent: rowList }
+                RowSlot { visible: root.jpgMode; rows: root.jpgRows; sourceComponent: rowList }
 
-                    Keys.onReturnPressed: {
-                        if (currentIndex >= 0 && currentItem) {
-                            var p = currentItem.rowObj["Path"] || ""
-                            var n = currentItem.rowObj["File"] || ""
-                            root.selectedFilePath = p
-                            root.selectedFileName  = n
-                            if (p !== "") root.fileOpenRequested(p, n)
-                        }
-                    }
-                    Keys.onEnterPressed: Keys.returnPressed(event)
+                Component {
+                    id: rowList
 
-                    delegate: Item {
-                        id: rowItem
-                        required property var modelData
-                        required property int index
-                        readonly property var rowObj: modelData
-                        width: detailsList.width; height: 30
+                    ListView {
+                        id: detailsList
+                        clip: true
+                        model: parent.rows
+                        reuseItems: parent.reuse
+                        cacheBuffer: 240
+                        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
-                        readonly property bool isSelected: (rowObj["Path"] || "") === root.selectedFilePath
-                        readonly property bool isCurrent:  ListView.isCurrentItem
-
-                        Rectangle {
-                            x: -pane.hOffset; width: root.totalW; height: parent.height
-                            color: (rowItem.isSelected || rowItem.isCurrent)
-                                   ? window.sysPal.highlight
-                                   : (rowMouse.containsMouse ? window.sysPal.highlight
-                                                             : (rowItem.index % 2 === 0 ? window.sysPal.alternateBase : "transparent"))
-                            radius: 2
-                        }
-                        Row {
-                            x: -pane.hOffset; y: 0; spacing: 0; height: parent.height
-                            Repeater {
-                                model: root.allColumns.length
-                                Item {
-                                    required property int index
-                                    property string colKey: root.allColumns[index]
-                                    width: root.colW[index]; height: 30
-                                    Text {
-                                        anchors.fill: parent; anchors.leftMargin: 6; anchors.rightMargin: 4
-                                        text: { var v = rowItem.rowObj[colKey]; return v !== undefined && v !== null ? v : "" }
-                                        color: (rowMouse.containsMouse || rowItem.isSelected || rowItem.isCurrent)
-                                               ? window.sysPal.highlightedText
-                                               : window.sysPal.windowText
-                                        font.pixelSize: 13
-                                        verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
-                                    }
-                                }
-                            }
-                        }
-                        MouseArea {
-                            id: rowMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            ToolTip.visible: containsMouse
-                            ToolTip.delay: 600
-                            ToolTip.text: qsTr("Click to select and open '%1' in the Image Viewer").arg(rowItem.rowObj["File"] || "")
-                            onClicked: {
-                                detailsList.currentIndex = rowItem.index
-                                detailsList.forceActiveFocus()
-                                var p = rowItem.rowObj["Path"] || ""
-                                var n = rowItem.rowObj["File"] || ""
+                        Keys.onReturnPressed: {
+                            if (currentIndex >= 0 && currentItem) {
+                                var p = currentItem.rowObj["Path"] || ""
+                                var n = currentItem.rowObj["File"] || ""
                                 root.selectedFilePath = p
                                 root.selectedFileName  = n
                                 if (p !== "") root.fileOpenRequested(p, n)
+                            }
+                        }
+                        Keys.onEnterPressed: Keys.returnPressed(event)
+
+                        delegate: Item {
+                            id: rowItem
+                            required property var modelData
+                            required property int index
+                            readonly property var rowObj: modelData
+                            width: detailsList.width; height: 30
+
+                            readonly property bool isSelected: (rowObj["Path"] || "") === root.selectedFilePath
+                            readonly property bool isCurrent:  ListView.isCurrentItem
+
+                            Rectangle {
+                                x: -pane.hOffset; width: root.totalW; height: parent.height
+                                color: (rowItem.isSelected || rowItem.isCurrent)
+                                       ? window.sysPal.highlight
+                                       : (rowMouse.containsMouse ? window.sysPal.highlight
+                                                                 : (rowItem.index % 2 === 0 ? window.sysPal.alternateBase : "transparent"))
+                                radius: 2
+                            }
+                            Row {
+                                x: -pane.hOffset; y: 0; spacing: 0; height: parent.height
+                                Repeater {
+                                    model: root.allColumns.length
+                                    Item {
+                                        required property int index
+                                        property string colKey: root.allColumns[index]
+                                        width: root.colW[index]; height: 30
+                                        Text {
+                                            anchors.fill: parent; anchors.leftMargin: 6; anchors.rightMargin: 4
+                                            text: { var v = rowItem.rowObj[colKey]; return v !== undefined && v !== null ? v : "" }
+                                            color: (rowMouse.containsMouse || rowItem.isSelected || rowItem.isCurrent)
+                                                   ? window.sysPal.highlightedText
+                                                   : window.sysPal.windowText
+                                            font.pixelSize: 13
+                                            verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
+                                        }
+                                    }
+                                }
+                            }
+                            MouseArea {
+                                id: rowMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                ToolTip.visible: containsMouse
+                                ToolTip.delay: 600
+                                ToolTip.text: qsTr("Click to select and open '%1' in the Image Viewer").arg(rowItem.rowObj["File"] || "")
+                                onClicked: {
+                                    detailsList.currentIndex = rowItem.index
+                                    detailsList.forceActiveFocus()
+                                    var p = rowItem.rowObj["Path"] || ""
+                                    var n = rowItem.rowObj["File"] || ""
+                                    root.selectedFilePath = p
+                                    root.selectedFileName  = n
+                                    if (p !== "") root.fileOpenRequested(p, n)
+                                }
                             }
                         }
                     }

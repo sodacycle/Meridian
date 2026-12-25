@@ -118,7 +118,7 @@ class TestFeatures : public QObject
     static QString text(const QString &path)
     {
         QFile file(path);
-        return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+        return file.open(QIODevice::ReadOnly | QIODevice::Text) ? QString::fromUtf8(file.readAll()) : QString();
     }
 
     static void put(const QString &path, const QByteArray &data)

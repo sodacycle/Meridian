@@ -6,7 +6,11 @@ Meridian is a free desktop app for astrophotography. It takes the photos off a S
 
 ![Meridian's photo viewer showing the North America Nebula](docs/images/photo-viewer.webp)
 
-[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.0) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.1) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+
+## New in 1.1.1
+
+Meridian can keep itself up to date. When it opens, it looks for a new version and asks whether you want it. You choose whether to hear about all updates, only the big ones, or none. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.1)
 
 ## New in 1.1.0
 
@@ -48,12 +52,12 @@ Works anywhere in the world, in English, Spanish, French, German, Brazilian Port
 
 ## Download
 
-The current release is **1.1.0**. There are two files for Linux. They look and work the same:
+The current release is **1.1.1**. There are two files for Linux. They look and work the same:
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 
@@ -63,6 +67,8 @@ No installation is needed. Make the file executable and start it:
 chmod +x Meridian-x86_64.AppImage
 ./Meridian-x86_64.AppImage
 ```
+
+After that, Meridian can [update itself](https://github.com/sodacycle/Meridian/wiki/Installation#updating-and-removing), and always asks first.
 
 [Which AppImage to use](https://github.com/sodacycle/Meridian/wiki/Installation#which-appimage-to-use) has the details. Meridian is also written for Windows and macOS, but it still needs testing and some fixes there, which are planned for a future release. Until then there is no download for them. If you want to try it anyway, build it as shown below.
 
@@ -96,7 +102,7 @@ The tests use made-up star fields, so you do not need any photos of your own.
 
 ## Privacy
 
-Your photos stay on your computer. Meridian goes online only for the weather, your location, comet orbits, and descriptions and pictures from Wikipedia, and rounds your location first. It asks before the first use. What it looked up is kept on your computer, and you can clear it or turn that off in Settings. [Privacy and Data](https://github.com/sodacycle/Meridian/wiki/Privacy-and-Data) lists what is sent, and where your settings are kept.
+Your photos stay on your computer. Meridian goes online only for the weather, your location, comet orbits, descriptions and pictures from Wikipedia, and new versions on GitHub, and rounds your location first. It asks before the first use. What it looked up is kept on your computer, and you can clear it or turn that off in Settings. [Privacy and Data](https://github.com/sodacycle/Meridian/wiki/Privacy-and-Data) lists what is sent, and where your settings are kept.
 
 ## Contributing
 

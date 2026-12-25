@@ -295,10 +295,16 @@ QVariantMap SchedulerService::read(const QString &dateStr, const QString &text, 
     qint64 best = 0, after = 0;
     double bestScore = 0.0;
     int smallest = 2 * 1440;
+    constexpr qint64 kQuarter = 15 * kMinute;
+    qint64 quarter = -1, shift = 0;
     for (qint64 ms = centre - 13 * kHour; ms <= centre + 13 * kHour; ms += kMinute) {
-        const QTime shown = QDateTime::fromMSecsSinceEpoch(ms, utc ? QTimeZone::utc() : WorldClock::zoneAt(ms)).time();
+        if (!utc && ms / kQuarter != quarter) {
+            quarter = ms / kQuarter;
+            shift = 1000LL * WorldClock::zoneAt(ms).offsetFromUtc(QDateTime::fromMSecsSinceEpoch(ms, QTimeZone::utc()));
+        }
+        const int shown = static_cast<int>((ms + shift) / kMinute % 1440);
         for (const int wanted : hours) {
-            const int gap = ((shown.hour() * 60 + shown.minute()) - (wanted * 60 + minute) + 1440) % 1440;
+            const int gap = (shown - (wanted * 60 + minute) + 1440) % 1440;
             if (gap < smallest) {
                 smallest = gap;
                 after = ms;

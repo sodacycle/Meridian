@@ -36,7 +36,10 @@ signals:
     void changed();
 
 private:
+    static QTimeZone chosenZone(const QString &choice);
+
     QString m_choice;
+    QTimeZone m_zone;
     bool    m_placed = false;
     double  m_longitude = 0.0;
     static QPointer<WorldClock> s_active;

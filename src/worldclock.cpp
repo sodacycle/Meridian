@@ -16,6 +16,7 @@ QHash<QString, QString> WorldClock::s_nights;
 WorldClock::WorldClock(QObject *parent)
     : QObject(parent)
     , m_choice(QSettings().value(QStringLiteral("app/timeZone")).toString())
+    , m_zone(chosenZone(m_choice))
 {
     s_active = this;
     s_nights.clear();
@@ -25,6 +26,7 @@ void WorldClock::setChoice(const QString &choice)
 {
     if (m_choice == choice) return;
     m_choice = choice;
+    m_zone = chosenZone(choice);
     s_nights.clear();
     QSettings().setValue(QStringLiteral("app/timeZone"), choice);
     emit changed();
@@ -54,13 +56,15 @@ QStringList WorldClock::zones() const
     return names;
 }
 
+QTimeZone WorldClock::chosenZone(const QString &choice)
+{
+    return choice.isEmpty() || choice == kComputer ? QTimeZone() : QTimeZone(choice.toLatin1());
+}
+
 QTimeZone WorldClock::zoneFor(const QString &choice, bool placed, double longitude,
                               const QTimeZone &computer, qint64 ms)
 {
-    if (!choice.isEmpty() && choice != kComputer) {
-        const QTimeZone chosen(choice.toLatin1());
-        if (chosen.isValid()) return chosen;
-    }
+    if (const QTimeZone chosen = chosenZone(choice); chosen.isValid()) return chosen;
     if (choice == kComputer || !placed) return computer;
     const double here = computer.standardTimeOffset(QDateTime::fromMSecsSinceEpoch(ms)) / 3600.0;
     double apart = std::fmod(longitude / 15.0 - here + 36.0, 24.0) - 12.0;
@@ -70,6 +74,7 @@ QTimeZone WorldClock::zoneFor(const QString &choice, bool placed, double longitu
 
 QTimeZone WorldClock::zoneAt(qint64 ms)
 {
+    if (s_active && s_active->m_zone.isValid()) return s_active->m_zone;
     const QTimeZone computer = QTimeZone::systemTimeZone();
     return s_active ? zoneFor(s_active->m_choice, s_active->m_placed, s_active->m_longitude, computer, ms) : computer;
 }

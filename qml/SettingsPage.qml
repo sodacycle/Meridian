@@ -6,6 +6,7 @@ import Meridian
 Rectangle {
     id: prefs
     signal closed()
+    signal updatesWanted()
 
     color: Theme.background
 
@@ -58,6 +59,7 @@ Rectangle {
         property string clock:                ""
         property bool keepWeb:                true
         property string pickPictures:         "mine"
+        property string updates:              "all"
 
         // SettingsView calls this for its own reset; here it mirrors the Defaults
         // button's viewer-related portion so the shared component still works.
@@ -99,6 +101,7 @@ Rectangle {
         draft.clock                  = worldClock.choice
         draft.keepWeb                = webStore.enabled
         draft.pickPictures           = objectPictures.choice
+        draft.updates                = updateService.mode
     }
 
     function commitDraft() {
@@ -126,6 +129,7 @@ Rectangle {
         worldClock.choice                  = draft.clock
         webStore.enabled                   = draft.keepWeb
         objectPictures.choice              = draft.pickPictures
+        updateService.mode                 = draft.updates
         language.current                   = draft.language
     }
 
@@ -423,6 +427,47 @@ Rectangle {
                                 { code: "none", name: qsTr("Drawings only") }]
                         chosen: draft.pickPictures
                         onPicked: function(value) { draft.pickPictures = value }
+                    }
+                }
+            }
+
+            Rectangle {
+                width: parent.width - 48
+                height: updateCol.height + 32
+                color: prefs.card; border.color: prefs.divider; border.width: 1; radius: 6
+
+                Column {
+                    id: updateCol
+                    anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
+                    anchors.margins: 16
+                    spacing: 10
+
+                    Text { text: qsTr("Updates"); font.pixelSize: Theme.textL; font.bold: true; color: prefs.primary }
+                    Text {
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: qsTr("Meridian can look on GitHub for a new version each time it opens. It always asks before it changes anything.")
+                        color: prefs.muted; font.pixelSize: Theme.textS
+                    }
+                    Picker {
+                        objectName: "updatesPicker"
+                        Accessible.name: qsTr("Updates")
+                        model: [{ code: "all", name: qsTr("All updates") },
+                                { code: "big", name: qsTr("Only big updates") },
+                                { code: "off", name: qsTr("Don't check") }]
+                        chosen: draft.updates
+                        onPicked: function(value) { draft.updates = value }
+                    }
+                    Text {
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: draft.updates === "big" ? qsTr("Big updates bring new features, such as 1.2 or 2.0. Small ones, such as 1.1.2, are left out.")
+                            : draft.updates === "off" ? qsTr("Meridian does not contact GitHub by itself. You can still check here.")
+                            : qsTr("Big updates with new features, such as 1.2, and small ones that mostly fix problems, such as 1.1.2.")
+                        color: prefs.muted; font.pixelSize: Theme.textS
+                    }
+                    AppButton {
+                        objectName: "checkUpdates"
+                        text: qsTr("Check now")
+                        onClicked: prefs.updatesWanted()
                     }
                 }
             }

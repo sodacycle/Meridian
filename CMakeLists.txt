@@ -8,7 +8,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
         "Or use the provided build.sh script.")
 endif()
 
-project(Meridian VERSION 1.1.0 LANGUAGES CXX)
+project(Meridian VERSION 1.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -73,6 +73,7 @@ qt_add_executable(Meridian WIN32
     src/workers.h
     src/objectpictures.h          src/objectpictures.cpp
     src/webstore.h                src/webstore.cpp
+    src/updateservice.h           src/updateservice.cpp
     src/solarsystem.h             src/solarsystem.cpp
     src/movingobjectsmodel.h      src/movingobjectsmodel.cpp
     src/phototime.h
@@ -159,6 +160,7 @@ qt_add_qml_module(Meridian
         qml/Theme.qml
         qml/TonightScreen.qml
         qml/SectionTips.qml
+        qml/UpdateDialog.qml
         qml/WelcomeView.qml
         qml/components/AdvancedSwitch.qml
         qml/components/AppButton.qml

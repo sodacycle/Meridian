@@ -826,6 +826,7 @@ void PhotoIntake::keepUp(const QString &source, const QString &photosFolder, boo
 {
     if (m_working || m_looking || m_checking || m_settling || source.isEmpty() || photosFolder.isEmpty()) return;
     m_checking = true;
+    emit checkingChanged();
     m_stopCheck = newStop();
     const Stop stop = m_stopCheck;
     auto *watcher = new QFutureWatcher<QVariantMap>(this);
@@ -834,6 +835,7 @@ void PhotoIntake::keepUp(const QString &source, const QString &photosFolder, boo
         m_checking = false;
         if (!stop->loadRelaxed() && !m_working && !m_looking && !m_settling && watcher->result().value("newFiles").toInt() > 0)
             begin(source, photosFolder, QStringLiteral("separate"), true, sortWhileCopying, kRestSeconds);
+        emit checkingChanged();
     });
     const auto job = QtConcurrent::run(&Workers::jobs(), [source, photosFolder, stop] { return survey(source, photosFolder, *stop, kRestSeconds); });
     m_jobs << Job { stop, QFuture<void>(job) };

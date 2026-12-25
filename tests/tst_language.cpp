@@ -160,6 +160,7 @@ void TestLanguage::countryIsKept()
 
 void TestLanguage::followsTheComputerByDefault()
 {
+    if (QLocale::system().name() != QLatin1String("de_AT")) QSKIP("This system does not take its language from the environment");
     AppSettings settings;
     QCOMPARE(settings.language(), QString());
     Language language(&settings, FOLDER);
@@ -182,6 +183,7 @@ void TestLanguage::savedChoiceIsUsed()
 
 void TestLanguage::unknownSavedChoiceFollowsTheComputer()
 {
+    if (QLocale::system().name() != QLatin1String("de_AT")) QSKIP("This system does not take its language from the environment");
     QSettings().setValue("app/language", "xx");
     AppSettings settings;
     Language language(&settings, FOLDER);

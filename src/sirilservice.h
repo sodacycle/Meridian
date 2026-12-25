@@ -23,6 +23,7 @@ class SirilService : public QObject
     Q_PROPERTY(int     steps      READ steps      NOTIFY progressChanged)
     Q_PROPERTY(QString resultPath READ resultPath NOTIFY resultChanged)
     Q_PROPERTY(QString lastError  READ lastError  NOTIFY resultChanged)
+    Q_PROPERTY(bool    cleaning   READ cleaning   NOTIFY cleaningChanged)
     Q_PROPERTY(bool    opening    READ opening    NOTIFY openingChanged)
     Q_PROPERTY(int     openDone   READ openDone   NOTIFY openingChanged)
     Q_PROPERTY(int     openTotal  READ openTotal  NOTIFY openingChanged)
@@ -45,6 +46,7 @@ public:
     QString resultPath() const { return m_resultPath; }
     QString lastError() const  { return m_lastError; }
     int     framesUsed() const { return m_framesUsed; }
+    bool    cleaning() const   { return m_cleaning > 0; }
     bool    opening() const    { return m_opening; }
     int     openDone() const   { return m_openDone; }
     int     openTotal() const  { return m_openTotal; }
@@ -74,6 +76,7 @@ signals:
     void progressChanged();
     void resultChanged();
     void openingChanged();
+    void cleaningChanged();
     void opened(bool ok);
     void finished(bool ok, const QString &path, const QString &error);
 
@@ -96,6 +99,7 @@ private:
     QList<qint64> m_family;
     qint64   m_group = 0;
     bool     m_ending = false;
+    int      m_cleaning = 0;
     QString  m_wanted;
     QString  m_said;
     QByteArray m_buffer;

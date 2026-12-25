@@ -20,7 +20,7 @@ Rectangle {
         {
             section: qsTr("Start here"),
             title: qsTr("What Meridian does"),
-            body: qsTr("<p>Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.</p><ul><li><b>Get Ready</b>: copy your photos and sort them.</li><li><b>My Photos</b>: everything you have photographed, by object.</li><li><b>Create</b>: combine many photos into one picture.</li><li><b>Tonight</b>: what is up in the sky.</li><li><b>Tools</b>: reports, and more in Advanced.</li></ul><p>Your photos stay on your computer. The internet is only used for weather, your location, comet orbits, and descriptions and pictures from Wikipedia.</p>")
+            body: qsTr("<p>Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.</p><ul><li><b>Get Ready</b>: copy your photos and sort them.</li><li><b>My Photos</b>: everything you have photographed, by object.</li><li><b>Create</b>: combine many photos into one picture.</li><li><b>Tonight</b>: what is up in the sky.</li><li><b>Tools</b>: reports, and more in Advanced.</li></ul><p>Your photos stay on your computer. The internet is only used for weather, your location, comet orbits, descriptions and pictures from Wikipedia, and looking for new versions.</p>")
         },
         {
             section: qsTr("Start here"),
@@ -61,6 +61,11 @@ Rectangle {
             section: qsTr("Start here"),
             title: qsTr("Settings"),
             body: qsTr("<p><b>Settings</b> is at the bottom of the menu. Changes are kept when you press Save.</p><ul><li>The language, and which clock times are shown in. Pick a time zone if you plan for a place far away.</li><li>Show advanced tools, or use your desktop's own colours.</li><li>Open photos inside Meridian or each in its own window.</li><li>Ask before rejecting or deleting a photo.</li><li>The photos folder, and whether to open Copy and sort when a Seestar is connected.</li><li>Sort photos while they are copied from a Seestar.</li><li>What was looked up on the internet: how much space it takes, a button to clear it, and a switch to keep nothing.</li><li>Which pictures Best picks shows.</li><li>How far the brightness controls go, and how strict the photo check is.</li></ul>")
+        },
+        {
+            section: qsTr("Start here"),
+            title: qsTr("Updates"),
+            body: qsTr("<p>Each time it opens, Meridian looks on GitHub for a new version. It always asks before it changes anything.</p><ul><li><b>Update now</b> gets the new version, checks that it starts on your computer, and then puts it in place of the old one. Your settings and photos stay as they are.</li><li><b>Later</b> asks again the next time you open Meridian. <b>Skip this version</b> waits for the one after it.</li><li>Meridian is never updated while it is busy with your photos. The update waits until everything is finished.</li><li><b>Settings ▸ Updates</b> lets you hear only about big updates, or turns this off. <b>Check now</b> always works.</li></ul><p>If this copy of Meridian cannot replace itself, the download page opens instead.</p><p>Until the new version has started, the old one is kept in the same folder, with <b>.previous</b> at the end of its name. If the new version does not open, delete it and take that ending off the old one.</p>")
         },
         {
             section: qsTr("My Photos"),

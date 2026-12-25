@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Templates as T
 import Meridian
 
@@ -8,13 +9,15 @@ FocusScope {
     property bool review: false
     property bool changed: false
     property bool showEverything: false
+    property string updates: "all"
+    readonly property bool tight: !showEverything && !review && page.height < 620
 
     signal accepted()
     signal declined()
     signal closed()
 
     readonly property string fullText:
-        qsTr("Meridian is a local astrophotography session manager. It runs on your computer and keeps your image data on your machine. Please review how it uses your internet connection and your files before continuing.<br><br><b>Internet access</b><br>Meridian connects to the internet only to enrich your sessions, and only over secure (HTTPS) connections. No account, sign-in, analytics, advertising, or usage tracking is involved, and your image files are never uploaded. It contacts these services:<br>&nbsp;&nbsp;•&nbsp; <b>Location</b> — your device's position service, with a fallback to an IP-based lookup (ipinfo.io), to determine your observing location for weather and planning.<br>&nbsp;&nbsp;•&nbsp; <b>Weather</b> — Open-Meteo, to fetch past and forecast sky conditions for your location and imaging dates.<br>&nbsp;&nbsp;•&nbsp; <b>Object info</b> — Wikipedia, for a summary when you open an object, and for pictures of the objects on Best picks and Planets and comets. The pictures come from Wikimedia, and their makers are named.<br>&nbsp;&nbsp;•&nbsp; <b>Comets</b> — the Minor Planet Center, for the current list of comet orbits. The whole list is fetched, and nothing about you is sent.<br>Only your coordinates, rounded to about a kilometre, the dates of your photos (for weather) and the object names (for Wikipedia) are sent — never your files or personal information. If you stay offline, Meridian still works; these features show what was looked up before, or nothing.<br>The answers are kept on your computer, so they need not be asked for again. In <b>Settings</b> you can see how much space they use, clear them, or turn this off. Choosing <b>Drawings only</b> there means no pictures are fetched.<br><br><b>Files and folders</b><br>Meridian only touches folders you add to the scan list and a Seestar telescope when you connect one, plus a small settings/database area in your user profile:<br>&nbsp;&nbsp;•&nbsp; <b>Reads</b> the FITS (.fit/.fits) and JPG files in the folders you add, to extract their headers and show previews. Scanning never changes your originals.<br>&nbsp;&nbsp;•&nbsp; <b>Writes</b> small rejection sidecar files (<i>.mrj</i>) next to frames you cull, and saves your scanned session to a local database and your preferences in your user application-data directory.<br>&nbsp;&nbsp;•&nbsp; <b>Organizes</b> files only when you ask — the Advanced Tools can move, rename, or send files to your system Trash. Deletions go to the Trash (recoverable), and every destructive action asks for confirmation first.<br><br>By choosing <b>Agree &amp; Continue</b> you consent to the internet and file access described above. You can revisit this summary any time on the project's documentation.")
+        qsTr("Meridian is a local astrophotography session manager. It runs on your computer and keeps your image data on your machine. Please review how it uses your internet connection and your files before continuing.<br><br><b>Internet access</b><br>Meridian connects to the internet only to enrich your sessions, and only over secure (HTTPS) connections. No account, sign-in, analytics, advertising, or usage tracking is involved, and your image files are never uploaded. It contacts these services:<br>&nbsp;&nbsp;•&nbsp; <b>Location</b> — your device's position service, with a fallback to an IP-based lookup (ipinfo.io), to determine your observing location for weather and planning.<br>&nbsp;&nbsp;•&nbsp; <b>Weather</b> — Open-Meteo, to fetch past and forecast sky conditions for your location and imaging dates.<br>&nbsp;&nbsp;•&nbsp; <b>Object info</b> — Wikipedia, for a summary when you open an object, and for pictures of the objects on Best picks and Planets and comets. The pictures come from Wikimedia, and their makers are named.<br>&nbsp;&nbsp;•&nbsp; <b>Comets</b> — the Minor Planet Center, for the current list of comet orbits. The whole list is fetched, and nothing about you is sent.<br>&nbsp;&nbsp;•&nbsp; <b>Updates</b> — GitHub, to see whether there is a new version of Meridian, and to download it when you choose to. GitHub sees your internet address and the version you have. You can turn this off on this page or in <b>Settings</b>.<br>Only your coordinates, rounded to about a kilometre, the dates of your photos (for weather) and the object names (for Wikipedia) are sent — never your files or personal information. If you stay offline, Meridian still works; these features show what was looked up before, or nothing.<br>The answers are kept on your computer, so they need not be asked for again. In <b>Settings</b> you can see how much space they use, clear them, or turn this off. Choosing <b>Drawings only</b> there means no pictures are fetched.<br><br><b>Files and folders</b><br>Meridian only touches folders you add to the scan list and a Seestar telescope when you connect one, plus a small settings/database area in your user profile:<br>&nbsp;&nbsp;•&nbsp; <b>Reads</b> the FITS (.fit/.fits) and JPG files in the folders you add, to extract their headers and show previews. Scanning never changes your originals.<br>&nbsp;&nbsp;•&nbsp; <b>Writes</b> small rejection sidecar files (<i>.mrj</i>) next to frames you cull, and saves your scanned session to a local database and your preferences in your user application-data directory.<br>&nbsp;&nbsp;•&nbsp; <b>Organizes</b> files only when you ask — the Advanced Tools can move, rename, or send files to your system Trash. Deletions go to the Trash (recoverable), and every destructive action asks for confirmation first.<br><br>By choosing <b>Agree &amp; Continue</b> you consent to the internet and file access described above. You can revisit this summary any time on the project's documentation.")
 
     component Point: Row {
         id: point
@@ -76,15 +79,16 @@ FocusScope {
         anchors.right: parent.right
         anchors.bottom: footer.top
         activeFocusOnTab: privacy.showEverything
-        contentHeight: Math.max(height, column.height + 2 * Theme.spaceL)
+        contentHeight: Math.max(height, column.height + 2 * column.edge)
         T.ScrollBar.vertical: AppScrollBar {}
 
         Column {
             id: column
-            y: privacy.showEverything ? Theme.spaceL : Math.max(Theme.spaceL, Math.round((page.height - height) / 2))
+            readonly property int edge: privacy.tight ? Theme.spaceS : Theme.spaceL
+            y: privacy.showEverything ? edge : Math.max(edge, Math.round((page.height - height) / 2))
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(680, page.width - 2 * Theme.spaceL)
-            spacing: Theme.spaceL
+            spacing: privacy.tight ? 10 : Theme.spaceL
 
             Column {
                 width: parent.width
@@ -98,9 +102,9 @@ FocusScope {
                 }
                 AppText {
                     width: parent.width
-                    visible: !privacy.showEverything
+                    visible: !privacy.showEverything && (!privacy.tight || privacy.changed)
                     text: privacy.changed
-                          ? qsTr("New: Best picks shows pictures from Wikipedia, and the paths of comets come from the Minor Planet Center. You are asked only this once.")
+                          ? qsTr("New: Meridian can look on GitHub for a new version of itself. You are asked only this once.")
                           : qsTr("What Meridian does with your photos and your internet connection.")
                     soft: true
                 }
@@ -123,6 +127,25 @@ FocusScope {
                 glyph: "folder"
                 title: qsTr("It uses the folders you choose")
                 body: qsTr("And a Seestar telescope, when you connect one. Looking through your photos never changes them. Files move only when you ask, and deleted ones go to the Trash.")
+            }
+
+            Column {
+                width: parent.width
+                spacing: Theme.spaceS
+                visible: !privacy.showEverything && !privacy.review
+                Point {
+                    glyph: "ready"
+                    title: qsTr("Keep Meridian up to date?")
+                    body: qsTr("Meridian can look on GitHub for a new version each time it opens. It always asks before it changes anything.")
+                }
+                RowLayout {
+                    x: 32 + Theme.spaceM
+                    width: parent.width - x
+                    spacing: Theme.spaceS
+                    Choice { objectName: "updatesAll"; text: qsTr("All updates"); checked: privacy.updates === "all"; onClicked: privacy.updates = "all" }
+                    Choice { objectName: "updatesBig"; text: qsTr("Only big updates"); checked: privacy.updates === "big"; onClicked: privacy.updates = "big" }
+                    Choice { objectName: "updatesOff"; text: qsTr("Don't check"); checked: privacy.updates === "off"; onClicked: privacy.updates = "off" }
+                }
             }
 
             Text {

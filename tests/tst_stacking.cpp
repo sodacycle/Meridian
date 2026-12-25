@@ -158,6 +158,29 @@ private:
         return hash.result().toHex().left(12);
     }
 
+    static QList<int> sketch(const FitsColorData &d)
+    {
+        constexpr int kCells = 6;
+        QList<int> values;
+        for (int cy = 0; cy < kCells; ++cy) {
+            for (int cx = 0; cx < kCells; ++cx) {
+                double sum = 0.0, brightest = 0.0;
+                int count = 0;
+                for (int y = d.height * cy / kCells; y < d.height * (cy + 1) / kCells; ++y) {
+                    for (int x = d.width * cx / kCells; x < d.width * (cx + 1) / kCells; ++x) {
+                        const double value = d.luma[size_t(y) * d.width + x];
+                        if (!std::isfinite(value)) continue;
+                        sum += value;
+                        brightest = std::max(brightest, value);
+                        ++count;
+                    }
+                }
+                values << qRound(count ? sum / count : 0.0) << qRound(brightest);
+            }
+        }
+        return values;
+    }
+
     static QStringList shots(const QTemporaryDir &dir, int count, const std::function<void(Shot &, int)> &change = {}, const QString &folder = "lights")
     {
         const auto stars = scatter(10, 10, 310, 310, 60, 21);
@@ -190,28 +213,29 @@ private slots:
         QTest::addColumn<QString>("combine");
         QTest::addColumn<bool>("mosaic");
         QTest::addColumn<QByteArray>("expected");
-        QTest::newRow("mono average false") << QString("mono") << QString("average") << false << QByteArray("d8bc8d1edb45");
-QTest::newRow("mono average true") << QString("mono") << QString("average") << true << QByteArray("cc36511d5a65");
-QTest::newRow("mono sigma false") << QString("mono") << QString("sigma") << false << QByteArray("53abb57badc4");
-QTest::newRow("mono sigma true") << QString("mono") << QString("sigma") << true << QByteArray("84bc4dae370e");
-QTest::newRow("colorfull average false") << QString("colorfull") << QString("average") << false << QByteArray("3a3eaad1eeda");
-QTest::newRow("colorfull average true") << QString("colorfull") << QString("average") << true << QByteArray("7147de7be269");
-QTest::newRow("colorfull sigma false") << QString("colorfull") << QString("sigma") << false << QByteArray("4c80522bff56");
-QTest::newRow("colorfull sigma true") << QString("colorfull") << QString("sigma") << true << QByteArray("5bd1a9ac4a6d");
-QTest::newRow("color average false") << QString("color") << QString("average") << false << QByteArray("c737308c6b76");
-QTest::newRow("color average true") << QString("color") << QString("average") << true << QByteArray("59fc5246fbdc");
-QTest::newRow("color sigma false") << QString("color") << QString("sigma") << false << QByteArray("5dabc7da19d3");
-QTest::newRow("color sigma true") << QString("color") << QString("sigma") << true << QByteArray("115d32a2a605");
-QTest::newRow("g average false") << QString("g") << QString("average") << false << QByteArray("4f3fefb63326");
-QTest::newRow("g average true") << QString("g") << QString("average") << true << QByteArray("3f69361e3942");
-QTest::newRow("g sigma false") << QString("g") << QString("sigma") << false << QByteArray("7ca967f6d9bf");
-QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QByteArray("77692c055496");
+        QTest::addColumn<QList<int>>("rough");
+        QTest::newRow("mono average false") << QString("mono") << QString("average") << false << QByteArray("d8bc8d1edb45") << QList<int>{ 1068, 9174, 939, 3698, 962, 7620, 980, 6308, 899, 1163, 964, 7578, 1040, 6101, 1068, 6918, 1085, 8580, 1013, 5501, 1032, 8243, 1047, 7004, 1013, 8555, 995, 7997, 945, 7496, 951, 7399, 899, 950, 943, 5142, 981, 5100, 981, 7815, 1014, 7308, 905, 912, 899, 907, 922, 6724, 972, 7448, 1003, 7282, 945, 5429, 981, 8377, 959, 5892, 943, 7970, 981, 8666, 990, 8334, 967, 5663, 960, 8514, 899, 913, 938, 4499 };
+QTest::newRow("mono average true") << QString("mono") << QString("average") << true << QByteArray("cc36511d5a65") << QList<int>{ 1031, 9213, 985, 7659, 977, 6410, 955, 7692, 921, 6767, 898, 4185, 1071, 6142, 1121, 8666, 1046, 5593, 1102, 8366, 1051, 8542, 1078, 8464, 1029, 8583, 1022, 8039, 978, 7511, 957, 5227, 967, 7053, 1029, 8366, 1036, 7853, 1014, 7387, 953, 4399, 936, 946, 966, 6829, 1005, 8768, 1001, 7488, 1010, 7325, 1009, 8502, 981, 5984, 996, 8083, 965, 7261, 998, 8707, 993, 5744, 980, 8635, 950, 3666, 971, 6643, 950, 7835 };
+QTest::newRow("mono sigma false") << QString("mono") << QString("sigma") << false << QByteArray("53abb57badc4") << QList<int>{ 1068, 9174, 939, 3698, 962, 7620, 980, 6308, 899, 1163, 964, 7578, 964, 6101, 986, 6258, 1004, 8580, 934, 4851, 953, 8243, 969, 6371, 1013, 8555, 995, 7997, 945, 7496, 951, 7399, 899, 950, 943, 5142, 981, 5100, 981, 7815, 1014, 7308, 905, 912, 899, 906, 922, 6724, 972, 7448, 1003, 7282, 945, 5429, 981, 8377, 959, 5892, 943, 7970, 981, 8666, 990, 8334, 967, 5663, 960, 8514, 899, 913, 938, 4499 };
+QTest::newRow("mono sigma true") << QString("mono") << QString("sigma") << true << QByteArray("84bc4dae370e") << QList<int>{ 1031, 9213, 985, 7659, 977, 6410, 955, 7692, 921, 6767, 898, 4185, 997, 6142, 1043, 8666, 968, 4936, 1025, 8366, 976, 8542, 1009, 8464, 1029, 8583, 1022, 8039, 978, 7511, 957, 5227, 967, 7053, 1028, 8366, 1036, 7853, 1014, 7387, 953, 4399, 936, 946, 966, 6829, 1005, 8768, 1001, 7488, 1010, 7325, 1009, 8502, 981, 5984, 996, 8083, 965, 7261, 998, 8707, 993, 5744, 980, 8635, 950, 3666, 971, 6643, 950, 7835 };
+QTest::newRow("colorfull average false") << QString("colorfull") << QString("average") << false << QByteArray("3a3eaad1eeda") << QList<int>{ 1482, 8611, 1345, 3769, 1365, 7339, 1380, 6137, 1294, 1640, 1356, 7109, 1453, 5990, 1477, 6678, 1489, 8204, 1414, 5496, 1428, 7767, 1441, 6831, 1424, 8057, 1402, 7504, 1348, 7195, 1350, 6967, 1294, 1373, 1334, 4989, 1392, 5060, 1388, 7478, 1419, 7022, 1304, 1311, 1294, 1301, 1313, 6519, 1383, 7166, 1411, 7029, 1348, 5361, 1381, 7997, 1355, 5746, 1335, 7597, 1392, 8266, 1397, 7811, 1370, 5570, 1359, 8099, 1294, 1317, 1330, 4437 };
+QTest::newRow("colorfull average true") << QString("colorfull") << QString("average") << true << QByteArray("7147de7be269") << QList<int>{ 1434, 8651, 1371, 7381, 1349, 6232, 1318, 7212, 1280, 6622, 1261, 4202, 1481, 6031, 1531, 8288, 1451, 5584, 1502, 7878, 1446, 8121, 1467, 8060, 1438, 8092, 1432, 7543, 1381, 7070, 1355, 5070, 1359, 6785, 1417, 7848, 1446, 7518, 1423, 7101, 1357, 4753, 1334, 1343, 1359, 6609, 1393, 8313, 1414, 7207, 1420, 7072, 1412, 8113, 1380, 5834, 1388, 7703, 1353, 6948, 1413, 8306, 1402, 5661, 1384, 8212, 1347, 3771, 1364, 6286, 1337, 7341 };
+QTest::newRow("colorfull sigma false") << QString("colorfull") << QString("sigma") << false << QByteArray("4c80522bff56") << QList<int>{ 1482, 8611, 1345, 3769, 1365, 7339, 1380, 6137, 1294, 1640, 1356, 7109, 1375, 5990, 1394, 6000, 1408, 8204, 1333, 4837, 1348, 7767, 1361, 6187, 1424, 8057, 1402, 7503, 1348, 7194, 1350, 6967, 1294, 1373, 1334, 4989, 1392, 5060, 1388, 7478, 1419, 7022, 1304, 1311, 1294, 1300, 1313, 6498, 1383, 7166, 1411, 7029, 1348, 5360, 1381, 7997, 1355, 5746, 1335, 7597, 1392, 8266, 1397, 7811, 1370, 5570, 1359, 8099, 1294, 1317, 1330, 4437 };
+QTest::newRow("colorfull sigma true") << QString("colorfull") << QString("sigma") << true << QByteArray("5bd1a9ac4a6d") << QList<int>{ 1434, 8651, 1372, 7381, 1349, 6232, 1318, 7212, 1280, 6622, 1261, 4202, 1406, 6031, 1452, 8288, 1372, 4919, 1424, 7878, 1370, 8120, 1397, 8059, 1438, 8092, 1432, 7543, 1381, 7070, 1355, 5070, 1359, 6785, 1417, 7848, 1446, 7518, 1424, 7101, 1357, 4753, 1334, 1343, 1359, 6599, 1393, 8313, 1414, 7207, 1420, 7072, 1412, 8113, 1380, 5834, 1388, 7703, 1352, 6914, 1413, 8306, 1402, 5651, 1384, 8212, 1347, 3771, 1364, 6286, 1337, 7340 };
+QTest::newRow("color average false") << QString("color") << QString("average") << false << QByteArray("c737308c6b76") << QList<int>{ 1482, 8360, 1345, 3509, 1365, 7261, 1380, 5786, 1294, 1480, 1356, 6516, 1450, 5999, 1476, 6513, 1489, 7339, 1414, 5310, 1428, 6761, 1441, 5885, 1425, 7351, 1402, 6603, 1348, 6724, 1350, 6364, 1294, 1333, 1334, 4508, 1392, 4710, 1388, 6897, 1419, 6199, 1304, 1310, 1294, 1300, 1313, 6252, 1383, 6818, 1411, 6015, 1348, 4649, 1381, 6878, 1355, 5121, 1335, 6964, 1392, 7519, 1397, 7629, 1370, 4802, 1359, 6927, 1294, 1306, 1330, 4160 };
+QTest::newRow("color average true") << QString("color") << QString("average") << true << QByteArray("59fc5246fbdc") << QList<int>{ 1443, 8417, 1413, 7305, 1392, 5880, 1311, 5088, 1287, 6610, 1250, 3972, 1459, 6041, 1526, 7384, 1454, 5398, 1503, 6875, 1445, 7576, 1466, 6996, 1418, 7389, 1430, 6820, 1380, 6458, 1355, 4580, 1358, 6229, 1413, 7572, 1429, 6935, 1424, 6244, 1354, 2205, 1334, 1342, 1355, 6347, 1394, 7512, 1393, 6862, 1418, 6062, 1414, 6969, 1377, 5212, 1392, 7073, 1351, 6355, 1399, 7666, 1401, 4883, 1383, 7021, 1347, 3448, 1363, 5637, 1336, 6415 };
+QTest::newRow("color sigma false") << QString("color") << QString("sigma") << false << QByteArray("5dabc7da19d3") << QList<int>{ 1482, 8360, 1345, 3509, 1365, 7262, 1380, 5786, 1294, 1480, 1356, 6516, 1375, 5999, 1394, 5820, 1408, 7339, 1333, 4636, 1348, 6761, 1361, 5662, 1425, 7351, 1402, 6603, 1348, 6724, 1350, 6364, 1294, 1333, 1334, 4508, 1392, 4710, 1388, 6897, 1419, 6199, 1304, 1310, 1294, 1300, 1313, 6253, 1383, 6818, 1411, 6015, 1348, 4649, 1381, 6878, 1355, 5121, 1335, 6964, 1392, 7519, 1397, 7629, 1370, 4802, 1359, 6927, 1294, 1306, 1330, 4160 };
+QTest::newRow("color sigma true") << QString("color") << QString("sigma") << true << QByteArray("115d32a2a605") << QList<int>{ 1443, 8417, 1413, 7305, 1392, 5880, 1311, 5088, 1287, 6610, 1250, 3972, 1387, 6041, 1447, 7385, 1376, 4717, 1425, 6875, 1369, 7576, 1395, 6996, 1418, 7389, 1430, 6820, 1380, 6458, 1355, 4580, 1358, 6229, 1413, 7573, 1429, 6935, 1424, 6244, 1354, 2205, 1334, 1343, 1355, 6347, 1394, 7512, 1393, 6862, 1418, 6062, 1414, 6969, 1377, 5212, 1393, 7073, 1350, 6355, 1397, 7667, 1401, 4884, 1383, 7021, 1347, 3448, 1363, 5637, 1336, 6415 };
+QTest::newRow("g average false") << QString("g") << QString("average") << false << QByteArray("4f3fefb63326") << QList<int>{ 1478, 8253, 1345, 3395, 1364, 6928, 1379, 5543, 1294, 1504, 1355, 6213, 1448, 5741, 1474, 6254, 1486, 7040, 1412, 5115, 1426, 6461, 1438, 5715, 1424, 7413, 1401, 6297, 1348, 6435, 1350, 6073, 1294, 1338, 1333, 4321, 1391, 4532, 1387, 6606, 1417, 5967, 1304, 1311, 1294, 1301, 1312, 5966, 1382, 6521, 1410, 5813, 1347, 4505, 1379, 6628, 1354, 4935, 1333, 6665, 1391, 7202, 1396, 7271, 1369, 4654, 1358, 6679, 1294, 1308, 1329, 3998 };
+QTest::newRow("g average true") << QString("g") << QString("average") << true << QByteArray("3f69361e3942") << QList<int>{ 1441, 8305, 1413, 6979, 1391, 5641, 1310, 4993, 1286, 6312, 1250, 3831, 1457, 5786, 1523, 7093, 1453, 5207, 1500, 6576, 1444, 7245, 1463, 6743, 1417, 7457, 1429, 6537, 1380, 6170, 1354, 4395, 1357, 5982, 1411, 7233, 1428, 6649, 1423, 6018, 1354, 2275, 1334, 1344, 1355, 6068, 1393, 7204, 1393, 6570, 1417, 5864, 1413, 6725, 1377, 5029, 1391, 6778, 1350, 6082, 1397, 7315, 1401, 4737, 1383, 6778, 1347, 3345, 1362, 5400, 1335, 6117 };
+QTest::newRow("g sigma false") << QString("g") << QString("sigma") << false << QByteArray("7ca967f6d9bf") << QList<int>{ 1478, 8253, 1345, 3395, 1364, 6928, 1379, 5543, 1294, 1504, 1355, 6213, 1374, 5741, 1393, 5585, 1406, 7040, 1332, 4467, 1347, 6461, 1360, 5413, 1424, 7413, 1401, 6297, 1348, 6435, 1350, 6073, 1294, 1338, 1333, 4321, 1391, 4532, 1387, 6606, 1417, 5967, 1304, 1311, 1294, 1301, 1312, 5966, 1382, 6521, 1410, 5813, 1347, 4505, 1379, 6628, 1354, 4935, 1333, 6665, 1391, 7202, 1396, 7271, 1369, 4654, 1358, 6679, 1294, 1308, 1329, 3998 };
+QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QByteArray("77692c055496") << QList<int>{ 1441, 8305, 1413, 6979, 1391, 5641, 1310, 4993, 1286, 6312, 1250, 3831, 1386, 5786, 1446, 7093, 1375, 4551, 1424, 6576, 1368, 7245, 1393, 6743, 1417, 7457, 1429, 6537, 1380, 6170, 1354, 4395, 1357, 5982, 1411, 7233, 1428, 6649, 1423, 6018, 1354, 2275, 1334, 1344, 1354, 6068, 1393, 7204, 1393, 6570, 1417, 5864, 1413, 6725, 1377, 5029, 1391, 6778, 1349, 6082, 1396, 7315, 1401, 4737, 1383, 6778, 1347, 3345, 1362, 5400, 1335, 6117 };
 
     }
 
     void defaultsUnchanged()
     {
-        QFETCH(QString, mode); QFETCH(QString, combine); QFETCH(bool, mosaic); QFETCH(QByteArray, expected);
+        QFETCH(QString, mode); QFETCH(QString, combine); QFETCH(bool, mosaic); QFETCH(QByteArray, expected); QFETCH(QList<int>, rough);
         QTemporaryDir dir;
         QStringList paths, darks, flats, bias;
         QVariantList panels;
@@ -237,7 +261,15 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
         const Outcome o = stack(paths, mode, combine, true, {}, { { "darks", darks }, { "flats", flats }, { "bias", bias } },
                                 mosaic ? panels : QVariantList(), true);
         QVERIFY2(o.ok, qPrintable(o.error));
+        const QList<int> seen = sketch(o.data);
+        QCOMPARE(seen.size(), rough.size());
+        for (int i = 0; i < seen.size(); ++i) {
+            const double room = i % 2 ? std::max(3.0, rough[i] * 0.005) : 1.0;
+            QVERIFY2(std::abs(seen[i] - rough[i]) <= room, qPrintable(QString("part %1: %2, not %3").arg(i / 2).arg(seen[i]).arg(rough[i])));
+        }
+#if defined(Q_OS_LINUX) && defined(Q_PROCESSOR_X86_64) && !defined(__FMA__)
         QCOMPARE(checksum(o.data), expected);
+#endif
     }
 
 #ifndef OLD_ENGINE

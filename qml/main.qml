@@ -27,7 +27,7 @@ ApplicationWindow {
     property bool   entered: false
     property string page:    ""
 
-    readonly property int  privacyVersion: 2
+    readonly property int  privacyVersion: 3
     readonly property bool agreed: consentSettings.consentAccepted && consentSettings.consentVersion >= privacyVersion
 
     function openWelcome() { appSettings.welcomePending = true }
@@ -131,7 +131,8 @@ ApplicationWindow {
         PrivacyView {
             review: window.agreed
             changed: consentSettings.consentAccepted && !window.agreed
-            onAccepted: window.agree()
+            updates: updateService.mode
+            onAccepted: { updateService.mode = updates; window.agree() }
             onDeclined: window.page = "declined"
             onClosed:   window.page = ""
         }
