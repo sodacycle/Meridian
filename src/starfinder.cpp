@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 namespace {
@@ -23,9 +24,11 @@ BackgroundStats estimateBackground(const std::vector<float> &pixels)
 
     const size_t sampleN = std::min<size_t>(n, 200000);
     const double step = (double)n / (double)sampleN;
-    std::vector<float> sample(sampleN);
+    std::vector<float> sample;
+    sample.reserve(sampleN);
     for (size_t i = 0; i < sampleN; ++i)
-        sample[i] = pixels[(size_t)(i * step)];
+        if (const float v = pixels[(size_t)(i * step)]; std::isfinite(v)) sample.push_back(v);
+    if (sample.empty()) return stats;
 
     for (int pass = 0; pass < 3; ++pass) {
         std::vector<float> work = sample;
@@ -89,7 +92,7 @@ std::vector<StarCandidate> findStarCandidates(const FitsPixelData &data,
     for (int y = 0; y < H && (int)stars.size() < kMaxStars; ++y) {
         for (int x = 0; x < W && (int)stars.size() < kMaxStars; ++x) {
             const int idx0 = y * W + x;
-            if (visited[idx0] || px[idx0] < threshold) continue;
+            if (visited[idx0] || !(px[idx0] >= threshold)) continue;
 
             stack.clear();
             blobPixels.clear();
@@ -116,7 +119,7 @@ std::vector<StarCandidate> findStarCandidates(const FitsPixelData &data,
                     const int nx = bx + ddx[k], ny = by + ddy[k];
                     if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
                     const int nIdx = ny * W + nx;
-                    if (visited[nIdx] || px[nIdx] < threshold) continue;
+                    if (visited[nIdx] || !(px[nIdx] >= threshold)) continue;
                     visited[nIdx] = 1;
                     stack.push_back(nIdx);
                 }
@@ -133,7 +136,7 @@ std::vector<StarCandidate> findStarCandidates(const FitsPixelData &data,
                 sumWX += w * bx;
                 sumWY += w * by;
             }
-            if (sumW <= 0.0) continue;
+            if (!(sumW > 0.0) || !std::isfinite(sumW)) continue;
 
             const double cx = sumWX / sumW;
             const double cy = sumWY / sumW;
@@ -187,6 +190,7 @@ double medianOf(std::vector<double> values)
 FrameQuality StarFinder::analyze(const FitsPixelData &data)
 {
     FrameQuality result;
+    result.readable = data.valid;
     if (!data.valid || data.width < 8 || data.height < 8 || data.pixels.empty())
         return result;
 
@@ -219,6 +223,15 @@ FrameQuality StarFinder::analyze(const FitsPixelData &data)
         fwhmList.push_back(stars[i].fwhm);
         eccList.push_back(stars[i].eccentricity);
     }
+
+    std::vector<double> bright;
+    bright.reserve(stars.size());
+    for (const StarCandidate &star : stars) bright.push_back(star.flux);
+    std::sort(bright.begin(), bright.end(), std::greater<double>());
+    const size_t from = bright.size() > 5 ? 2 : 0, until = std::min<size_t>(bright.size(), 14);
+    double logs = 0.0;
+    for (size_t i = from; i < until; ++i) logs += std::log(bright[i]);
+    if (until > from) result.brightStarFlux = std::exp(logs / double(until - from));
 
     result.usableStarCount    = (int)fluxList.size();
     result.medianStarFlux     = medianOf(fluxList);

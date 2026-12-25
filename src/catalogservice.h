@@ -1,5 +1,7 @@
 #pragma once
+#include <QHash>
 #include <QObject>
+#include <QStringList>
 #include <QList>
 #include <QString>
 #include <QVariantList>
@@ -38,6 +40,7 @@ public:
     const QList<CatalogEntry> &entries() const { return m_entries; }
 
     Q_INVOKABLE QVariantList brightStars();
+    Q_INVOKABLE QStringList otherNames(const QString &name) const { return m_otherNames.value(name); }
 
 signals:
     void catalogLoaded();
@@ -45,6 +48,7 @@ signals:
 private:
     QList<CatalogEntry> m_entries;
     QVariantList m_brightStars;
+    QHash<QString, QStringList> m_otherNames;
     bool m_ready = false;
 
     static double parseMag(const QVariantMap &obj);

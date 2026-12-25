@@ -1,6 +1,58 @@
 #include "fitspixelreader.h"
 #include <QFile>
+#include <QFileInfo>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <limits>
+
+#if defined(Q_OS_WIN)
+#include <windows.h>
+#elif defined(Q_OS_MACOS)
+#include <sys/sysctl.h>
+#endif
+
+namespace {
+
+constexpr qint64 kAlwaysFine = 512LL * 1024 * 1024;
+
+float usable(float value)
+{
+    return std::isfinite(value) ? value : std::numeric_limits<float>::quiet_NaN();
+}
+
+bool fits(qint64 dataBytes)
+{
+    return dataBytes <= kAlwaysFine || dataBytes * 3 < FitsPixelReader::freeMemory();
+}
+
+}
+
+qint64 FitsPixelReader::freeMemory()
+{
+#if defined(Q_OS_WIN)
+    MEMORYSTATUSEX status;
+    status.dwLength = sizeof(status);
+    if (GlobalMemoryStatusEx(&status)) return qint64(status.ullAvailPhys);
+#elif defined(Q_OS_MACOS)
+    qint64 whole = 0;
+    size_t size = sizeof(whole);
+    if (sysctlbyname("hw.memsize", &whole, &size, nullptr, 0) == 0) return whole / 2;
+#else
+    QFile info(QStringLiteral("/proc/meminfo"));
+    if (info.open(QIODevice::ReadOnly))
+        for (const QByteArray &line : info.readAll().split('\n'))
+            if (line.startsWith("MemAvailable:")) return line.mid(13).trimmed().split(' ').first().toLongLong() * 1024;
+#endif
+    return 4LL * 1024 * 1024 * 1024;
+}
+
+bool FitsPixelReader::tooBig(const QString &filePath)
+{
+    const qint64 size = QFileInfo(filePath).size();
+    return size > kAlwaysFine && !fits(size);
+}
 
 FitsPixelData FitsPixelReader::read(const QString &filePath)
 {
@@ -61,7 +113,7 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
     const qint64 dataBytes = ppPlane * planes * bpp;
 
-    if (dataBytes <= 0 || dataBytes > 512LL * 1024 * 1024)
+    if (dataBytes <= 0 || !fits(dataBytes))
         return result;
 
     const QByteArray raw = file.read(dataBytes);
@@ -104,7 +156,7 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
         default:
             return 0.0f;
         }
-        return static_cast<float>(bzero + bscale * v);
+        return usable(static_cast<float>(bzero + bscale * v));
     };
 
     const int W = naxis1, H = naxis2;
@@ -203,7 +255,7 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
     const qint64 dataBytes = ppPlane * planes * bpp;
 
-    if (dataBytes <= 0 || dataBytes > 512LL * 1024 * 1024)
+    if (dataBytes <= 0 || !fits(dataBytes))
         return result;
 
     const QByteArray raw = file.read(dataBytes);
@@ -224,7 +276,7 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
         case -64: { quint64 u = 0; for (int b = 0; b < 8; ++b) u = (u << 8) | p[b]; double f; std::memcpy(&f, &u, 8); v = f; break; }
         default: return 0.0f;
         }
-        return static_cast<float>(bzero + bscale * v);
+        return usable(static_cast<float>(bzero + bscale * v));
     };
 
     const int W = naxis1, H = naxis2;
@@ -242,6 +294,7 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
             result.width  = W;
             result.height = H;
             result.channels = 3;
+            result.bayerPattern = bayerPat;
             result.luma.resize((size_t)ppPlane);
             result.r.resize((size_t)ppPlane);
             result.g.resize((size_t)ppPlane);
@@ -290,6 +343,11 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
             result.luma.resize((size_t)W2 * H2);
             if (wantColor) {
                 result.channels = 3;
+                const int redAt = int(std::find(bayerTable[pat], bayerTable[pat] + 4, 0) - bayerTable[pat]);
+                result.redX = (redAt & 1) ? 0.25 : -0.25;
+                result.redY = (redAt >> 1) ? 0.25 : -0.25;
+                result.blueX = -result.redX;
+                result.blueY = -result.redY;
                 result.r.resize((size_t)W2 * H2);
                 result.g.resize((size_t)W2 * H2);
                 result.b.resize((size_t)W2 * H2);

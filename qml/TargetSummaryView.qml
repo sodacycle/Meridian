@@ -1,25 +1,28 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
 Rectangle {
     id: root
-    width:  colW[0] + colW[1] + colW[2] + 32
-    implicitHeight: 16 + titleText.implicitHeight + 10
+    width: 520
+    implicitHeight: 16
                     + (root.rowCount > 0 ? (32 + 10 + root.listContentH) : placeholder.implicitHeight)
                     + 16
     color:  window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
 
     property int    rowCount: 0
     property string sortCol:  ""
     property bool   sortAsc:  true
     signal targetSelected(string targetName)
 
-    property var colW: [220, 110, 200]
+    readonly property var colW: [0.5, 0.19, 0.31].map(function(part) { return Math.floor((width - 32) * part) })
     property var colL: ["Target","FITS Count","Total Integration Time"]
     readonly property int listContentH: root.rowCount > 0 ? Math.min(300, root.rowCount * 36 + 2) : 0
+
+    function columnLabel(key) {
+        return ({ "Target": qsTr("Object"), "FITS Count": qsTr("Photos"), "Total Integration Time": qsTr("Total time") })[key] || key
+    }
 
     function headerClicked(col) {
         if (sortCol === col) {
@@ -38,17 +41,9 @@ Rectangle {
         function onRowsRemoved()  { root.rowCount = targetSummaryModel.rowCount() }
     }
 
-    Text {
-        id: titleText
-        anchors { top: parent.top; left: parent.left; right: parent.right; margins: 16 }
-        text: "Target Summary" + (root.rowCount > 0 ? " - Observed Targets: " + root.rowCount + "  |" : "")
-        font.pixelSize: 20; font.bold: true
-        color: window.sysPal.windowText
-    }
-
     Row {
         id: headerRow
-        anchors { top: titleText.bottom; topMargin: 10; left: parent.left; leftMargin: 16 }
+        anchors { top: parent.top; topMargin: 16; left: parent.left; leftMargin: 16 }
         spacing: 0
         height: 32
         visible: root.rowCount > 0
@@ -66,7 +61,7 @@ Rectangle {
                     anchors { fill: parent; leftMargin: 8 }
                     spacing: 3
                     Text {
-                        text: modelData
+                        text: root.columnLabel(modelData)
                         color: root.sortCol === modelData
                                ? window.sysPal.highlight : window.sysPal.windowText
                         font.pixelSize: 13; font.bold: true
@@ -77,7 +72,7 @@ Rectangle {
                     Text {
                         text: root.sortAsc ? "▲" : "▼"
                         color: window.sysPal.highlight
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         verticalAlignment: Text.AlignVCenter
                         height: parent.height
                         visible: root.sortCol === modelData
@@ -176,7 +171,7 @@ Rectangle {
                     }
                     ToolTip.visible: containsMouse
                     ToolTip.delay: 500
-                    ToolTip.text: "Filter calendar and file list to show only '" + targetName + "'"
+                    ToolTip.text: qsTr("Filter calendar and file list to show only '%1'").arg(targetName)
                 }
             }
         }
@@ -184,8 +179,8 @@ Rectangle {
 
     Text {
         id: placeholder
-        anchors { top: titleText.bottom; topMargin: 10; left: parent.left; leftMargin: 16; right: parent.right; rightMargin: 16 }
-        text: "Scan FITS files to populate the target summary."
+        anchors { top: parent.top; topMargin: 16; left: parent.left; leftMargin: 16; right: parent.right; rightMargin: 16 }
+        text: qsTr("Scan your folders to fill the target summary.")
         color: window.sysPal.placeholderText; font.pixelSize: 13
         visible: root.rowCount === 0
     }

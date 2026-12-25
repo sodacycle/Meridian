@@ -1,16 +1,15 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
 Rectangle {
     id: root
     implicitHeight: col.height + 32
     height: implicitHeight
     color:        window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
 
-    property var  metadataList: []
+    readonly property int revision: metadataModel.revision
     property real latitude:  weatherService.latitude
     property real longitude: weatherService.longitude
     readonly property bool hasLocation: latitude !== 0.0 || longitude !== 0.0
@@ -54,24 +53,17 @@ Rectangle {
     }
 
     function localMidnightUTC() {
-        var lonOffMs = (longitude / 15.0) * 3600000
-        var localNow = Date.now() + lonOffMs
-        var dayMs    = 86400000
-        return new Date(Math.floor(localNow / dayMs) * dayMs - lonOffMs)
+        return new Date(plannerService.nightFor(latitude, longitude, 0).midnightMs)
     }
 
     function rebuild() {
         var byName = {}
-        for (var i = 0; i < metadataList.length; i++) {
-            var e = metadataList[i]
-            if (e["Frame Type"] !== "LIGHT") continue
-            var name = e["Target"]
-            if (!name || name === "Unknown" || name === "") continue
-            if (byName[name]) continue
-            var ra  = parseRaHours(e["RA"])
-            var dec = parseDecDeg(e["DEC"])
+        var places = metadataModel.objectPlaces()
+        for (var i = 0; i < places.length; i++) {
+            var ra  = parseRaHours(places[i].ra)
+            var dec = parseDecDeg(places[i].dec)
             if (isNaN(ra) || isNaN(dec)) continue
-            byName[name] = { name: name, raHours: ra, decDeg: dec }
+            byName[places[i].name] = { name: places[i].name, raHours: ra, decDeg: dec }
         }
         var arr = []
         for (var k in byName) arr.push(byName[k])
@@ -85,7 +77,8 @@ Rectangle {
         selectedTarget = (selectedTarget === name) ? "" : name
     }
 
-    onMetadataListChanged: rebuild()
+    onRevisionChanged: rebuild()
+    Component.onCompleted: rebuild()
     onLatitudeChanged:       skyCanvas.requestPaint()
     onLongitudeChanged:      skyCanvas.requestPaint()
     onSelectedTargetChanged: skyCanvas.requestPaint()
@@ -99,16 +92,10 @@ Rectangle {
         spacing: 8
 
         Text {
-            text: "Observed Sky Paths"
-            font.pixelSize: 20; font.bold: true
-            color: window.sysPal.windowText; width: parent.width
-        }
-
-        Text {
             width: parent.width
             text: !root.hasLocation
-                  ? "Set a location (scan FITS files with site coordinates, or use the planner) to plot observed paths."
-                  : "Scan FITS files with valid RA/Dec headers to plot observed target paths."
+                  ? qsTr("Set your location on the Best picks page to see where your objects have been.")
+                  : qsTr("Add photos to see the paths of the objects you have photographed.")
             color: window.sysPal.placeholderText
             font.pixelSize: 13
             wrapMode: Text.WordWrap
@@ -289,7 +276,7 @@ Rectangle {
                         Text {
                             id: label
                             text: modelData.name
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                             color: window.sysPal.windowText
                             anchors.verticalCenter: parent.verticalCenter
                         }

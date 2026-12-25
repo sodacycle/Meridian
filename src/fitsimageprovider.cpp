@@ -1,4 +1,6 @@
 #include "fitsimageprovider.h"
+#include "fitspixelreader.h"
+#include "picturemaker.h"
 #include <QFile>
 #include <QUrl>
 #include <algorithm>
@@ -26,7 +28,9 @@ static StretchParams computeParams(const std::vector<float>& sorted, double p = 
     const int lo = static_cast<int>((ns - 1) * halfTail);
     const int hi = static_cast<int>((ns - 1) * (1.0 - halfTail));
 
-    const double vmin = sorted[lo];
+    const double middle = sorted[ns / 2];
+    const double skyNoise = (middle - sorted[ns / 4]) / 0.6745;
+    const double vmin = std::max<double>(sorted[lo], middle - 2.8 * skyNoise);
     const double vmax = sorted[hi];
 
     if (vmax - vmin < 1e-6) return {vmin, vmin + 1.0};
@@ -157,36 +161,22 @@ QImage FitsImageProvider::requestImage(const QString &id, QSize *size, const QSi
     const int qmark = id.indexOf('?');
     const QString path = QUrl::fromPercentEncoding(
         (qmark >= 0 ? id.left(qmark) : id).toUtf8());
+    const QImage image = PictureMaker::make(path, PictureMaker::Look::from(qmark >= 0 ? id.mid(qmark + 1) : QString()));
+    if (size) *size = image.size();
+    return (requestedSize.isValid() && !image.isNull() && requestedSize != image.size())
+           ? image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation)
+           : image;
+}
 
-    double stretchA = 0.1, stretchP = 99.0;
-    int    denoiseR = 0;
-    double brightness = 0.0, contrast = 1.0, gamma = 1.0, saturation = 1.0;
-    if (qmark >= 0) {
-        for (const auto& part : id.mid(qmark + 1).split('&')) {
-            const int eq = part.indexOf('=');
-            if (eq < 0) continue;
-            const double val = part.mid(eq + 1).toDouble();
-            const QString key = part.left(eq);
-            if      (key == "a") stretchA   = qBound(0.001, val, 10.0);
-            else if (key == "p") stretchP   = qBound(50.0,  val, 99.99);
-            else if (key == "d") denoiseR   = qBound(0, static_cast<int>(val), 10);
-            else if (key == "b") brightness = qBound(-1.0, val, 1.0);
-            else if (key == "c") contrast   = qBound(0.1,  val, 4.0);
-            else if (key == "g") gamma      = qBound(0.1,  val, 5.0);
-            else if (key == "s") saturation = qBound(0.0,  val, 3.0);
-        }
-    }
+QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &look)
+{
+    const double stretchA = look.stretch, stretchP = look.clip;
+    const int denoiseR = look.denoise;
+    const double brightness = look.brightness, contrast = look.contrast, gamma = look.gamma, saturation = look.saturation;
 
     if (path.endsWith(".jpg",  Qt::CaseInsensitive) ||
         path.endsWith(".jpeg", Qt::CaseInsensitive)) {
-        QImage img;
-        if (img.load(path)) {
-            if (size) *size = img.size();
-            return (requestedSize.isValid() && requestedSize != img.size())
-                   ? img.scaled(requestedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation)
-                   : img;
-        }
-        return {};
+        return QImage(path);
     }
 
     QFile file(path);
@@ -241,7 +231,7 @@ QImage FitsImageProvider::requestImage(const QString &id, QSize *size, const QSi
     const qint64 ppPlane = (qint64)naxis1 * naxis2;
     const qint64 dataBytes = ppPlane * planes * bpp;
 
-    if (dataBytes > 512LL * 1024 * 1024)
+    if (dataBytes > 512LL * 1024 * 1024 && FitsPixelReader::tooBig(path))
         return {};
 
     const QByteArray raw = file.read(dataBytes);
@@ -282,7 +272,8 @@ QImage FitsImageProvider::requestImage(const QString &id, QSize *size, const QSi
             break;
         }
         }
-        return static_cast<float>(bzero + bscale * v);
+        const float shown = static_cast<float>(bzero + bscale * v);
+        return std::isfinite(shown) ? shown : 0.0f;
     };
 
     const int kSampleN = std::min((int)ppPlane, 100000);
@@ -448,10 +439,5 @@ QImage FitsImageProvider::requestImage(const QString &id, QSize *size, const QSi
     applyBoxBlur(image, denoiseR);
     applyToneAdjust(image, brightness, contrast, gamma, saturation);
 
-    if (size)
-        *size = image.size();
-
-    return (requestedSize.isValid() && requestedSize != image.size())
-           ? image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation)
-           : image;
+    return image;
 }

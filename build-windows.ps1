@@ -3,7 +3,7 @@
 # Usage (from the project root in PowerShell):
 #   .\build-windows.ps1
 #   .\build-windows.ps1 -SkipBuild      # package only, reuse existing build
-#   .\build-windows.ps1 -QtPath "C:\Qt\6.7.0\msvc2019_64"
+#   .\build-windows.ps1 -QtPath "C:\Qt\6.8.0\msvc2022_64"
 #
 # Requirements:
 #   - Qt 6 installed via the Qt Online Installer (https://www.qt.io/download)
@@ -63,7 +63,7 @@ if ($QtPath -eq "") {
 
 if ($QtPath -eq "" -or -not (Test-Path "$QtPath\bin\qmake6.exe")) {
     Fail "Cannot find Qt 6. Install Qt via https://www.qt.io/download and re-run with:
-  .\build-windows.ps1 -QtPath 'C:\Qt\6.7.0\msvc2019_64'"
+  .\build-windows.ps1 -QtPath 'C:\Qt\6.8.0\msvc2022_64'"
 }
 
 Info "Using Qt: $QtPath"

@@ -1,41 +1,46 @@
 #pragma once
+#include <QList>
 #include <QObject>
-#include <QNetworkAccessManager>
+#include <QStringList>
 
 class LightPollutionService : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(int     bortleClass  READ bortleClass  NOTIFY dataChanged)
-    Q_PROPERTY(double  sqm         READ sqm          NOTIFY dataChanged)
-    Q_PROPERTY(QString bortleLabel READ bortleLabel  NOTIFY dataChanged)
-    Q_PROPERTY(QString status      READ status       NOTIFY statusChanged)
-    Q_PROPERTY(bool    available   READ available    NOTIFY dataChanged)
+    Q_PROPERTY(int         bortleClass READ bortleClass NOTIFY dataChanged)
+    Q_PROPERTY(QString     bortleLabel READ bortleLabel NOTIFY dataChanged)
+    Q_PROPERTY(QStringList labels      READ labels      NOTIFY dataChanged)
+    Q_PROPERTY(bool        estimated   READ estimated   NOTIFY dataChanged)
+    Q_PROPERTY(bool        available   READ available   NOTIFY dataChanged)
 
 public:
     explicit LightPollutionService(QObject *parent = nullptr);
 
-    int     bortleClass() const { return m_bortle;    }
-    double  sqm()         const { return m_sqm;       }
-    QString bortleLabel() const;
-    QString status()      const { return m_status;    }
-    bool    available()   const { return m_available; }
+    int         bortleClass() const { return m_bortle; }
+    QString     bortleLabel() const { return labels().value(m_bortle - 1); }
+    QStringList labels()      const;
+    bool        available()   const { return m_bortle > 0; }
+    bool        estimated()   const { return m_estimated; }
 
-    Q_INVOKABLE void fetch(double lat, double lon);
+    static double skyBrightness(double latitude, double longitude);
+    static int    bortleFor(double brightness);
+
+    Q_INVOKABLE void setPlace(double latitude, double longitude);
+    Q_INVOKABLE void choose(int bortle);
 
 signals:
     void dataChanged();
-    void statusChanged();
 
 private:
-    void setStatus(const QString &s);
-    void applyBortle(int bortle, double sqm, bool estimated);
-    static int sqmToBortle(double sqm);
-    static int estimateFromCoords(double lat, double lon);
+    struct Place { double latitude, longitude; int bortle; };
 
-    QNetworkAccessManager *m_network;
+    qsizetype nearest() const;
+    void show();
+    void read();
+    void write() const;
+
+    QList<Place> m_places;
+    double m_latitude  = 0.0;
+    double m_longitude = 0.0;
     int    m_bortle    = 0;
-    double m_sqm       = 0.0;
-    bool   m_available = false;
-    bool   m_fetching  = false;
-    QString m_status;
+    bool   m_estimated = false;
 };

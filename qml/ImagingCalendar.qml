@@ -1,24 +1,29 @@
 import QtQuick
 import QtQuick.Controls
+import QtCore
+import Meridian
 
 Rectangle {
     id: root
     height: col.height + 32
     color:        window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
+
+    signal nightChosen(string target, string date)
 
     property var anchorDate: { var d = new Date(); d.setHours(0, 0, 0, 0); return d }
-    property var monthNames: ["January","February","March","April","May","June",
-                              "July","August","September","October","November","December"]
-    property var monthShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-    property var dayNames: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+    readonly property var usedLocale: localeFor(language.current)
+    readonly property int firstDay: usedLocale.firstDayOfWeek % 7
+    readonly property var dayNames: [0, 1, 2, 3, 4, 5, 6].map(function(i) { return dayName((firstDay + i) % 7) })
     property var calendarDays: []
     property string activeCatalogFilter: ""
     property string activeTargetFilter: ""
 
     property string density: "Compact"
+    Settings {
+        category: "calendar"
+        property alias view: root.density
+    }
     readonly property string viewMode: density === "Normal" ? "week"
                                        : (density === "Detailed" ? "3day" : "month")
 
@@ -33,43 +38,57 @@ Rectangle {
 
     function pad2(n) { return (n < 10 ? "0" : "") + n }
     function dateStrOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) }
-    function fmtShort(d) { return monthShort[d.getMonth()] + " " + d.getDate() }
+    function localeFor(code) { return Qt.locale() }
+    function dayName(day) { return usedLocale.standaloneDayName(day, Locale.ShortFormat) }
+    function fmtShort(d) { return d.toLocaleDateString(usedLocale, qsTr("MMM d", "date format: short month and day")) }
+    function fmtRange(first, last) {
+        return qsTr("%1 – %2, %3", "first day, last day, year").arg(fmtShort(first)).arg(fmtShort(last)).arg(last.getFullYear())
+    }
+    function firstColumn(year, month0) { return (new Date(year, month0, 1).getDay() - firstDay + 7) % 7 }
 
     function weeksInMonth(year, month0) {
-        var firstDow = new Date(year, month0, 1).getDay()
         var dim = new Date(year, month0 + 1, 0).getDate()
-        return Math.ceil((firstDow + dim) / 7)
+        return Math.ceil((firstColumn(year, month0) + dim) / 7)
     }
 
     function startOfWeek(d) {
         var s = new Date(d.getFullYear(), d.getMonth(), d.getDate())
-        s.setDate(s.getDate() - s.getDay())
+        s.setDate(s.getDate() - (s.getDay() - firstDay + 7) % 7)
         return s
     }
 
     function rangeLabel() {
         if (viewMode === "month")
-            return monthNames[anchorDate.getMonth()] + " " + anchorDate.getFullYear()
+            return qsTr("%1 %2", "month and year")
+                   .arg(usedLocale.standaloneMonthName(anchorDate.getMonth(), Locale.LongFormat)).arg(anchorDate.getFullYear())
         if (viewMode === "week") {
             var s = startOfWeek(anchorDate)
             var e = new Date(s); e.setDate(s.getDate() + 6)
-            return fmtShort(s) + " – " + fmtShort(e) + ", " + e.getFullYear()
+            return fmtRange(s, e)
         }
         var e2 = new Date(anchorDate); e2.setDate(anchorDate.getDate() + 2)
-        return fmtShort(anchorDate) + " – " + fmtShort(e2) + ", " + e2.getFullYear()
+        return fmtRange(anchorDate, e2)
     }
 
     function navigate(dir) {
         var d = new Date(anchorDate)
-        if (viewMode === "month")     d.setMonth(d.getMonth() + dir)
+        if (viewMode === "month")     { d.setDate(1); d.setMonth(d.getMonth() + dir) }
         else if (viewMode === "week") d.setDate(d.getDate() + dir * 7)
         else                          d.setDate(d.getDate() + dir * 3)
         anchorDate = d
-        weatherService.fetchWeather(anchorDate.getFullYear(), anchorDate.getMonth() + 1)
-        buildCalendar(window.fullMetadataList)
+        buildCalendar()
+        fetchShown()
     }
 
-    onDensityChanged: Qt.callLater(buildCalendar, window.fullMetadataList)
+    function fetchShown() {
+        if (visible && calendarDays.length > 0)
+            weatherService.fetchWeatherForDateRange(calendarDays[0].dateStr, calendarDays[calendarDays.length - 1].dateStr)
+    }
+    onVisibleChanged: fetchShown()
+    onViewModeChanged: Qt.callLater(fetchShown)
+
+    onDensityChanged: Qt.callLater(buildCalendar)
+    onFirstDayChanged: Qt.callLater(buildCalendar)
 
     function matchesCatalog(targetName, catalog) {
         if (catalog === "") return true
@@ -93,41 +112,50 @@ Rectangle {
         return true
     }
 
-    function dayObject(d, isOther, sbd, ebd) {
+    function dayObject(d, isOther, sbd, ebd, gear) {
         var ds = dateStrOf(d)
         var sessions = sbd[ds] || {}
         var wd = weatherService.weatherForDate(ds)
         return {
             dayNumber:    d.getDate(),
-            weekdayName:  dayNames[d.getDay()],
-            moonPhase:    weatherService.getMoonPhase(d),
+            weekday:      d.getDay(),
+            moonAge:      weatherService.moonAge(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23)),
             isOtherMonth: isOther,
             dateStr:      ds,
             sessions:     sessions,
             equipment:    Object.keys(ebd[ds] || {}),
+            cameras:      gear[ds] ? Object.keys(gear[ds].cameras) : [],
+            filters:      gear[ds] ? Object.keys(gear[ds].filters) : [],
+            photos:       gear[ds] ? gear[ds].photos : 0,
             weather:      wd.valid ? wd : null
         }
     }
 
-    function buildCalendar(metadataList) {
+    property var nights: ({})
+    property int nightsRevision: -1
+
+    function buildCalendar() {
+        if (nightsRevision !== metadataModel.revision) {
+            nights = metadataModel.nightTotals()
+            nightsRevision = metadataModel.revision
+        }
         var sbd = {}
         var ebd = {}
-        if (metadataList) {
-            for (var i = 0; i < metadataList.length; i++) {
-                var it = metadataList[i]
-                var dp = it["Start Time UTC"] ? it["Start Time UTC"].toString().split(" ")[0] : ""
-                var tg = it["Target"]
-                var ex = parseFloat(it["Total Exposure Time s"] || 0)
-                if (dp && tg && ex > 0 && matchesCatalog(tg, activeCatalogFilter)
-                        && (activeTargetFilter === "" || tg === activeTargetFilter)) {
-                    if (!sbd[dp]) sbd[dp] = {}
-                    sbd[dp][tg] = (sbd[dp][tg] || 0) + ex
-                    var tel = it["Telescope"]
-                    if (tel && tel !== "" && tel !== "Unknown") {
-                        if (!ebd[dp]) ebd[dp] = {}
-                        ebd[dp][tel] = true
-                    }
+        var gear = {}
+        for (var dp in nights) {
+            for (var tg in nights[dp]) {
+                if (!matchesCatalog(tg, activeCatalogFilter) || (activeTargetFilter !== "" && tg !== activeTargetFilter)) continue
+                var it = nights[dp][tg]
+                if (!sbd[dp]) {
+                    sbd[dp] = {}
+                    ebd[dp] = {}
+                    gear[dp] = { cameras: {}, filters: {}, photos: 0 }
                 }
+                sbd[dp][tg] = it.seconds
+                gear[dp].photos += it.photos
+                it.cameras.forEach(function(name) { gear[dp].cameras[name] = true })
+                it.filters.forEach(function(name) { gear[dp].filters[name] = true })
+                it.telescopes.forEach(function(name) { ebd[dp][name] = true })
             }
         }
 
@@ -135,39 +163,26 @@ Rectangle {
         if (viewMode === "month") {
             var year = anchorDate.getFullYear()
             var month = anchorDate.getMonth()
-            var firstDow = new Date(year, month, 1).getDay()
+            var firstDow = firstColumn(year, month)
             var dim = new Date(year, month + 1, 0).getDate()
             var prevDim = new Date(year, month, 0).getDate()
             for (var p = firstDow - 1; p >= 0; p--)
-                days.push(dayObject(new Date(year, month - 1, prevDim - p), true, sbd, ebd))
+                days.push(dayObject(new Date(year, month - 1, prevDim - p), true, sbd, ebd, gear))
             for (var dn = 1; dn <= dim; dn++)
-                days.push(dayObject(new Date(year, month, dn), false, sbd, ebd))
+                days.push(dayObject(new Date(year, month, dn), false, sbd, ebd, gear))
             var rem = (7 - ((firstDow + dim) % 7)) % 7
             for (var n = 1; n <= rem; n++)
-                days.push(dayObject(new Date(year, month + 1, n), true, sbd, ebd))
+                days.push(dayObject(new Date(year, month + 1, n), true, sbd, ebd, gear))
         } else if (viewMode === "week") {
             var ws = startOfWeek(anchorDate)
             for (var w = 0; w < 7; w++)
-                days.push(dayObject(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + w), false, sbd, ebd))
+                days.push(dayObject(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + w), false, sbd, ebd, gear))
         } else {
             for (var t3 = 0; t3 < 3; t3++)
                 days.push(dayObject(new Date(anchorDate.getFullYear(), anchorDate.getMonth(),
-                                             anchorDate.getDate() + t3), false, sbd, ebd))
+                                             anchorDate.getDate() + t3), false, sbd, ebd, gear))
         }
         calendarDays = days
-    }
-
-    function weatherDetail(wd) {
-        if (!wd) return ""
-        var emoji = weatherService.getWeatherEmoji(wd.weatherCode, wd.avgCloud)
-        var parts = []
-        if (wd.nightTemp !== 0) {
-            var temp = weatherService.celsius ? Math.round(wd.nightTemp)
-                                              : Math.round(wd.nightTemp * 9/5 + 32)
-            parts.push("🌡" + temp + "°" + (weatherService.celsius ? "C" : "F"))
-        }
-        if (wd.avgHumidity > 0) parts.push("💧" + Math.round(wd.avgHumidity) + "%")
-        return " |" + emoji + (parts.length > 0 ? " (" + parts.join("|") + ")" : "")
     }
 
     function dayTotalMinutes(dd) {
@@ -187,34 +202,40 @@ Rectangle {
         Row {
             width: parent.width; spacing: 8
             Text {
-                text: "Imaging Calendar"; font.pixelSize: 20; font.bold: true
+                text: root.activeTargetFilter !== "" ? root.activeTargetFilter : root.activeCatalogFilter === "Other" ? qsTr("Other", "catalog") : root.activeCatalogFilter !== "" ? root.activeCatalogFilter : qsTr("All objects"); font.pixelSize: Theme.textL; font.weight: Font.DemiBold
                 color: window.sysPal.windowText
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - densityLabel.width - densityCombo.width - tempBtn.width - 32
             }
             Text {
-                id: densityLabel; text: "View"
-                font.pixelSize: 11; color: window.sysPal.placeholderText
+                id: densityLabel; text: qsTr("View", "how much of the calendar to show")
+                font.pixelSize: 12; color: window.sysPal.placeholderText
                 anchors.verticalCenter: parent.verticalCenter
             }
             ComboBox {
                 id: densityCombo
-                model: ["Compact", "Normal", "Detailed"]
-                currentIndex: 0
-                font.pixelSize: 11; implicitWidth: 110; implicitHeight: 28
+                model: [
+                    { label: qsTr("Compact", "calendar view"),  value: "Compact" },
+                    { label: qsTr("Normal", "calendar view"),   value: "Normal" },
+                    { label: qsTr("Detailed", "calendar view"), value: "Detailed" }
+                ]
+                textRole: "label"
+                valueRole: "value"
+                currentIndex: (model, ["Compact", "Normal", "Detailed"].indexOf(root.density))
+                font.pixelSize: 12; implicitWidth: 110; implicitHeight: 28
                 anchors.verticalCenter: parent.verticalCenter
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Compact = month grid · Normal = 7-day week · Detailed = 3-day view.\nFewer days show more detail per night."
-                onActivated: root.density = currentText
+                ToolTip.text: qsTr("Compact = month grid · Normal = 7-day week · Detailed = 3-day view.\nFewer days show more detail per night.")
+                onActivated: root.density = currentValue
             }
             Button {
                 id: tempBtn; text: weatherService.celsius ? "°C / °F" : "°F / °C"
-                font.pixelSize: 11; implicitWidth: 80; implicitHeight: 28
+                font.pixelSize: 12; implicitWidth: 80; implicitHeight: 28
                 anchors.verticalCenter: parent.verticalCenter
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Toggle weather temperature display\nbetween Celsius and Fahrenheit."
+                ToolTip.text: qsTr("Toggle weather temperature display\nbetween Celsius and Fahrenheit.")
                 onClicked: weatherService.toggleUnit()
             }
         }
@@ -225,7 +246,7 @@ Rectangle {
                 text: "<"; implicitWidth: 36; implicitHeight: 28
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Go to the previous period."
+                ToolTip.text: qsTr("Go to the previous period.")
                 onClicked: root.navigate(-1)
             }
             Text {
@@ -239,15 +260,15 @@ Rectangle {
                 text: ">"; implicitWidth: 36; implicitHeight: 28
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Go to the next period."
+                ToolTip.text: qsTr("Go to the next period.")
                 onClicked: root.navigate(1)
             }
         }
 
         Text {
-            text: "Scan FITS files to populate the imaging calendar."
+            text: qsTr("Scan your folders to fill the imaging calendar.")
             color: window.sysPal.placeholderText; font.pixelSize: 13
-            visible: !window.fullMetadataList || window.fullMetadataList.length === 0
+            visible: metadataModel.totalCount === 0
             width: parent.width
         }
 
@@ -260,7 +281,7 @@ Rectangle {
                     width: root.cellW; height: 26
                     color: window.sysPal.alternateBase; radius: 3
                     Text { anchors.centerIn: parent; text: modelData
-                        color: window.sysPal.windowText; font.pixelSize: 11; font.bold: true }
+                        color: window.sysPal.windowText; font.pixelSize: 12; font.bold: true }
                 }
             }
         }
@@ -284,13 +305,29 @@ Rectangle {
                         opacity: dd.isOtherMonth ? 0.4 : 1.0; clip: true
                         Column {
                             anchors.fill: parent; anchors.margins: 4; spacing: 2
-                            Text {
-                                text: (root.viewMode === "month" ? dd.dayNumber : dd.weekdayName + " " + dd.dayNumber)
-                                      + "  " + dd.moonPhase
-                                      + (hasSessions ? root.weatherDetail(dd.weather) : "")
-                                color: window.sysPal.windowText
-                                font.pixelSize: 10; font.bold: true
-                                width: parent.width; elide: Text.ElideRight
+                            Row {
+                                spacing: 6
+                                Text {
+                                    id: dayLabel
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: root.viewMode === "month" ? dd.dayNumber : root.dayName(dd.weekday) + " " + dd.dayNumber
+                                    color: window.sysPal.windowText
+                                    font.pixelSize: 12; font.bold: true
+                                }
+                                MoonGlyph {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    age: dd.moonAge
+                                    south: weatherService.latitude < 0
+                                    rim: window.sysPal.placeholderText
+                                }
+                                WeatherStrip {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    weather: hasSessions ? dd.weather : null
+                                    humidity: true
+                                    size: 11
+                                    room: root.cellW - dayLabel.implicitWidth - 36
+                                    tint: window.sysPal.windowText
+                                }
                             }
                             Repeater {
                                 model: Object.keys(dd.sessions).slice(0, root.maxTargets)
@@ -303,28 +340,51 @@ Rectangle {
                                         anchors.fill: parent; anchors.margins: 2
                                         text: tgt + " – " + Math.round(dd.sessions[tgt]/60) + "m"
                                         color: window.sysPal.highlightedText
-                                        font.pixelSize: 9; elide: Text.ElideRight
+                                        font.pixelSize: 11; elide: Text.ElideRight
                                         verticalAlignment: Text.AlignVCenter
                                     }
                                     MouseArea {
                                         anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                                        onClicked: fileDetailsView.filterByTargetAndDate(tgt, dd.dateStr)
+                                        onClicked: root.nightChosen(tgt, dd.dateStr)
                                     }
                                 }
                             }
                             Text {
                                 visible: root.showDayExtras && hasSessions
                                 width: parent.width
-                                text: "Σ " + root.dayTotalMinutes(dd) + "m total"
+                                text: "Σ " + qsTr("%1m total").arg(root.dayTotalMinutes(dd)) + "  ·  "
+                                      + (dd.photos === 1 ? qsTr("%1 photo") : qsTr("%1 photos")).arg(dd.photos)
                                 color: window.sysPal.windowText
-                                font.pixelSize: 9; elide: Text.ElideRight
+                                font.pixelSize: 11; elide: Text.ElideRight
+                            }
+                            Row {
+                                visible: root.showDayExtras && hasSessions && (dd.equipment || []).length > 0
+                                width: parent.width; spacing: 4
+                                GlyphIcon { name: "telescope"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
+                                Text {
+                                    width: parent.width - 17
+                                    text: (dd.equipment || []).join(", ")
+                                    color: window.sysPal.placeholderText
+                                    font.pixelSize: 11; elide: Text.ElideRight
+                                }
+                            }
+                            Row {
+                                visible: root.showDayExtras && hasSessions && dd.cameras.length > 0
+                                width: parent.width; spacing: 4
+                                GlyphIcon { name: "photos"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
+                                Text {
+                                    width: parent.width - 17
+                                    text: dd.cameras.join(", ")
+                                    color: window.sysPal.placeholderText
+                                    font.pixelSize: 11; elide: Text.ElideRight
+                                }
                             }
                             Text {
-                                visible: root.showDayExtras && hasSessions && (dd.equipment || []).length > 0
+                                visible: root.showDayExtras && hasSessions && dd.filters.length > 0
                                 width: parent.width
-                                text: "🔭 " + (dd.equipment || []).join(", ")
+                                text: (dd.filters.length === 1 ? qsTr("Filter: %1") : qsTr("Filters: %1")).arg(dd.filters.join(", "))
                                 color: window.sysPal.placeholderText
-                                font.pixelSize: 9; elide: Text.ElideRight
+                                font.pixelSize: 11; elide: Text.ElideRight
                             }
                         }
                     }
@@ -335,7 +395,11 @@ Rectangle {
     }
     Connections {
         target: weatherService
-        function onWeatherUpdated() { buildCalendar(window.fullMetadataList) }
-        function onUnitChanged()    { buildCalendar(window.fullMetadataList) }
+        function onWeatherUpdated() { buildCalendar() }
+        function onLocationChanged() { fetchShown() }
+    }
+    Connections {
+        target: worldClock
+        function onChanged() { root.nightsRevision = -1; buildCalendar() }
     }
 }

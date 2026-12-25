@@ -1,16 +1,17 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
 Rectangle {
     id: root
     color:        window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
 
     property bool   jpgMode: false
     property var    jpgRows: []
     property bool   filtered: false
+    property string filterName: ""
+    onFilteredChanged: if (!filtered) filterName = ""
     property string sortCol: ""
     property bool   sortAsc: true
 
@@ -54,6 +55,34 @@ Rectangle {
     property var colW: [100,200,150,180,180,110,110,140,150,150,130,100,100,100,100,80,120,80,120,100,120,100,150]
     property int totalW: { var w=0; for(var i=0;i<colW.length;i++) w+=colW[i]; return w }
 
+    function columnLabel(key) {
+        return ({
+            "Frame Type":            qsTr("Frame Type", "column"),
+            "File":                  qsTr("File", "column"),
+            "Target":                qsTr("Target", "column"),
+            "Start Time UTC":        qsTr("Start Time UTC", "column"),
+            "End Time UTC":          qsTr("End Time UTC", "column"),
+            "Exposure Time s":       qsTr("Exposure Time s", "column"),
+            "Number of Subs":        qsTr("Number of Subs", "column"),
+            "Total Exposure Time s": qsTr("Total Exposure Time s", "column"),
+            "Telescope":             qsTr("Telescope", "column"),
+            "Camera Model":          qsTr("Camera Model", "column"),
+            "Sensor Temperature C":  qsTr("Sensor Temperature C", "column"),
+            "RA":                    qsTr("RA", "column"),
+            "DEC":                   qsTr("DEC", "column"),
+            "Latitude":              qsTr("Latitude", "column"),
+            "Longitude":             qsTr("Longitude", "column"),
+            "Binning":               qsTr("Binning", "column"),
+            "Filter Used":           qsTr("Filter Used", "column"),
+            "Gain":                  qsTr("Gain", "column"),
+            "Focal Length mm":       qsTr("Focal Length mm", "column"),
+            "Aperture mm":           qsTr("Aperture mm", "column"),
+            "Focus Position":        qsTr("Focus Position", "column"),
+            "Image Type":            qsTr("Image Type", "column"),
+            "Stacking Software":     qsTr("Stacking Software", "column")
+        })[key] || key
+    }
+
     property int displayCount: jpgMode ? jpgRows.length : metadataModel.count
 
     function setJpgRows(rows) {
@@ -83,19 +112,19 @@ Rectangle {
     function filterByCatalog(catalog) {
         jpgMode = false
         metadataModel.filterByCatalog(catalog)
-        filtered = true; showAllBtn.visible = true
+        filtered = true; filterName = catalog; showAllBtn.visible = true
     }
 
     function filterByTarget(target) {
         jpgMode = false
         metadataModel.filterByTarget(target)
-        filtered = true; showAllBtn.visible = true
+        filtered = true; filterName = target; showAllBtn.visible = true
     }
 
     function filterByTargetAndDate(target, date) {
         jpgMode = false
         metadataModel.filterByTargetAndDate(target, date)
-        filtered = true; showAllBtn.visible = true
+        filtered = true; filterName = target + ", " + date; showAllBtn.visible = true
     }
 
     function showAll() {
@@ -109,27 +138,29 @@ Rectangle {
         anchors.fill: parent; anchors.margins: 16; spacing: 10
 
         Row {
+            id: filterRow
+            visible: root.filtered || root.jpgMode
             width: parent.width; height: 36; spacing: 8
             Text {
-                text: "File-Level Details"
-                font.pixelSize: 20; font.bold: true
+                text: root.jpgMode ? qsTr("JPEGs found") : root.filterName === "Other" ? qsTr("Other", "catalog") : root.filterName !== "" ? root.filterName : qsTr("All files")
+                font.pixelSize: Theme.textL; font.weight: Font.DemiBold
                 color: window.sysPal.windowText
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - showAllBtn.width - 8
             }
             Button {
-                id: showAllBtn; text: "Show All"; visible: false
+                id: showAllBtn; text: qsTr("Show All"); visible: false
                 anchors.verticalCenter: parent.verticalCenter
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
-                ToolTip.text: "Clear the active filter and show\nall scanned FITS files."
+                ToolTip.text: qsTr("Clear the active filter and show\nall scanned FITS files.")
                 onClicked: root.showAll()
             }
         }
 
         Item {
             width: parent.width
-            height: parent.height - 46
+            height: parent.height - (filterRow.visible ? 46 : 0)
 
             ScrollBar {
                 id: hBar
@@ -161,10 +192,10 @@ Rectangle {
                                 anchors { fill: parent; leftMargin: 6 }
                                 spacing: 3
                                 Text {
-                                    text: modelData
+                                    text: root.columnLabel(modelData)
                                     color: root.sortCol === modelData
                                            ? window.sysPal.highlight : window.sysPal.windowText
-                                    font.pixelSize: 11; font.bold: true
+                                    font.pixelSize: 12; font.bold: true
                                     verticalAlignment: Text.AlignVCenter
                                     height: parent.height
                                     elide: Text.ElideRight
@@ -172,7 +203,7 @@ Rectangle {
                                 Text {
                                     text: root.sortAsc ? "▲" : "▼"
                                     color: window.sysPal.highlight
-                                    font.pixelSize: 9
+                                    font.pixelSize: 11
                                     verticalAlignment: Text.AlignVCenter
                                     height: parent.height
                                     visible: root.sortCol === modelData
@@ -240,7 +271,7 @@ Rectangle {
                                         color: (rowMouse.containsMouse || rowItem.isSelected || rowItem.isCurrent)
                                                ? window.sysPal.highlightedText
                                                : window.sysPal.windowText
-                                        font.pixelSize: 12
+                                        font.pixelSize: 13
                                         verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
                                     }
                                 }
@@ -253,7 +284,7 @@ Rectangle {
                             cursorShape: Qt.PointingHandCursor
                             ToolTip.visible: containsMouse
                             ToolTip.delay: 600
-                            ToolTip.text: "Click to select and open '" + (rowItem.rowObj["File"] || "") + "' in the Image Viewer"
+                            ToolTip.text: qsTr("Click to select and open '%1' in the Image Viewer").arg(rowItem.rowObj["File"] || "")
                             onClicked: {
                                 detailsList.currentIndex = rowItem.index
                                 detailsList.forceActiveFocus()
@@ -270,7 +301,7 @@ Rectangle {
         }
 
         Text {
-            text: "Scan FITS files to see file-level details."
+            text: qsTr("Scan your folders to see file-level details.")
             color: window.sysPal.placeholderText; font.pixelSize: 13
             visible: root.displayCount === 0
         }

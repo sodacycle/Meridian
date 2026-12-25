@@ -20,6 +20,7 @@ signals:
     void lookupFailed(const QString &objectName, const QString &error);
 
 private:
+    void tell(const QByteArray &answer, const QString &objectName);
     QNetworkAccessManager *m_network;
 
     static const QHash<QString, QString> &constellationMap();

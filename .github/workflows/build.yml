@@ -1,0 +1,102 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: '6.8.*'
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux,   os: ubuntu-24.04 }
+          - { name: Windows, os: windows-2022 }
+          - { name: macOS,   os: macos-14 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compiler settings (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: System libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libegl1
+
+      - name: Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew list ninja || brew install ninja
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          modules: qtpositioning
+          cache: true
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMERIDIAN_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --parallel 3 --timeout 300
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cmake --install build --prefix dist/Meridian
+          windeployqt --release --qmldir qml --no-translations dist/Meridian/bin/Meridian.exe
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Compress-Archive -Path dist/Meridian -DestinationPath Meridian-Windows.zip
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          macdeployqt build/bin/Meridian.app -qmldir=qml -always-overwrite
+          codesign --force --deep --sign - build/bin/Meridian.app
+          hdiutil create -volname Meridian -srcfolder build/bin/Meridian.app -ov -format UDZO Meridian-macOS.dmg
+
+      - name: Start once (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          QT_QPA_PLATFORM=offscreen build/bin/Meridian.app/Contents/MacOS/Meridian > start.log 2>&1 & app=$!
+          sleep 10
+          kill -0 $app || { cat start.log; exit 1; }
+          kill $app
+
+      - name: Start once (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Start-Process dist/Meridian/bin/Meridian.exe -PassThru
+          Start-Sleep 10
+          if ($app.HasExited) { Write-Error "Meridian closed with code $($app.ExitCode)"; exit 1 }
+          Stop-Process $app
+
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'Linux'
+        with:
+          name: Meridian-${{ matrix.name }}
+          path: |
+            Meridian-Windows.zip
+            Meridian-macOS.dmg
+          if-no-files-found: error

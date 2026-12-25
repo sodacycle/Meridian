@@ -1,4 +1,6 @@
 #include "sessionstore.h"
+#include <algorithm>
+#include "pathrules.h"
 
 #include <QStandardPaths>
 #include <QDir>
@@ -8,6 +10,8 @@
 #include <QVariant>
 
 SessionStore::SessionStore(QObject *parent) : QObject(parent) {}
+
+static constexpr int kHeaderReaderVersion = 1;
 
 bool SessionStore::open()
 {
@@ -44,6 +48,17 @@ void SessionStore::ensureSchema()
         "stackingSoftware TEXT, rejected INTEGER)"));
     q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS scan_dirs (path TEXT PRIMARY KEY)"));
     q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)"));
+
+    q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS skipped (path TEXT PRIMARY KEY, mtime INTEGER, size INTEGER)"));
+
+    int savedVersion = 0;
+    if (q.exec(QStringLiteral("PRAGMA user_version")) && q.next())
+        savedVersion = q.value(0).toInt();
+    q.finish();
+    if (savedVersion < kHeaderReaderVersion
+            && q.exec(QStringLiteral("DELETE FROM skipped"))
+            && q.exec(QStringLiteral("UPDATE files SET mtime = 0")))
+        q.exec(QStringLiteral("PRAGMA user_version = %1").arg(kHeaderReaderVersion));
 }
 
 bool SessionStore::hasSession() const
@@ -153,19 +168,8 @@ QHash<QString, MetadataEntry> SessionStore::loadByPath() const
     return out;
 }
 
-void SessionStore::syncScan(const QStringList &scannedRoots, const QList<MetadataEntry> &entries)
+void SessionStore::writePhotos(const QList<MetadataEntry> &entries)
 {
-    if (!m_ready) return;
-
-    m_db.transaction();
-
-    for (const QString &root : scannedRoots) {
-        QSqlQuery del(m_db);
-        del.prepare(QStringLiteral("DELETE FROM files WHERE instr(path, :prefix) = 1"));
-        del.bindValue(QStringLiteral(":prefix"), root + QStringLiteral("/"));
-        del.exec();
-    }
-
     QSqlQuery ins(m_db);
     ins.prepare(QStringLiteral(
         "INSERT OR REPLACE INTO files (") + kSelectCols + QStringLiteral(") VALUES "
@@ -204,6 +208,105 @@ void SessionStore::syncScan(const QStringList &scannedRoots, const QList<Metadat
         ins.bindValue(QStringLiteral(":rejected"),           e.rejected ? 1 : 0);
         ins.exec();
     }
+}
+
+QHash<QString, SkippedFile> SessionStore::loadSkipped() const
+{
+    QHash<QString, SkippedFile> out;
+    if (!m_ready) return out;
+    QSqlQuery q(m_db);
+    if (q.exec(QStringLiteral("SELECT path, mtime, size FROM skipped")))
+        while (q.next())
+            out.insert(q.value(0).toString(), { q.value(0).toString(), q.value(1).toLongLong(), q.value(2).toLongLong() });
+    return out;
+}
+
+void SessionStore::writeSkipped(const QList<SkippedFile> &skipped)
+{
+    QSqlQuery q(m_db);
+    q.prepare(QStringLiteral("INSERT OR REPLACE INTO skipped (path, mtime, size) VALUES (:path, :mtime, :size)"));
+    for (const SkippedFile &file : skipped) {
+        q.bindValue(QStringLiteral(":path"), file.path);
+        q.bindValue(QStringLiteral(":mtime"), file.mtime);
+        q.bindValue(QStringLiteral(":size"), file.size);
+        q.exec();
+    }
+}
+
+void SessionStore::addPhotos(const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped)
+{
+    if (!m_ready) return;
+    m_db.transaction();
+    writePhotos(entries);
+    writeSkipped(skipped);
+    m_db.commit();
+}
+
+bool SessionStore::unfinished() const
+{
+    if (!m_ready) return false;
+    QSqlQuery q(m_db);
+    return q.exec(QStringLiteral("SELECT value FROM meta WHERE key='unfinished'")) && q.next() && q.value(0).toInt() != 0;
+}
+
+void SessionStore::setUnfinished(bool unfinished)
+{
+    if (!m_ready) return;
+    QSqlQuery q(m_db);
+    q.prepare(QStringLiteral("INSERT OR REPLACE INTO meta (key, value) VALUES ('unfinished', :v)"));
+    q.bindValue(QStringLiteral(":v"), unfinished ? 1 : 0);
+    q.exec();
+}
+
+void SessionStore::syncScan(const QStringList &scannedRoots, const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped)
+{
+    if (!m_ready) return;
+
+    m_db.transaction();
+
+    struct Saved { qint64 mtime; qint64 size; bool rejected; };
+    QHash<QString, Saved> saved;
+    QSqlQuery all(m_db);
+    if (all.exec(QStringLiteral("SELECT path, mtime, size, rejected FROM files")))
+        while (all.next())
+            saved.insert(all.value(0).toString(), { all.value(1).toLongLong(), all.value(2).toLongLong(), all.value(3).toInt() != 0 });
+
+    QList<MetadataEntry> changedEntries;
+    for (const MetadataEntry &e : entries) {
+        const auto it = saved.constFind(e.path);
+        if (it == saved.cend() || it->mtime != e.fileMtime || it->size != e.fileSize || it->rejected != e.rejected)
+            changedEntries << e;
+        if (it != saved.cend()) saved.erase(it);
+    }
+
+    const auto scanned = [&](const QString &path) {
+        return std::any_of(scannedRoots.cbegin(), scannedRoots.cend(), [&](const QString &root) { return PathRules::isWithin(path, root); });
+    };
+
+    QSqlQuery gone(m_db);
+    gone.prepare(QStringLiteral("DELETE FROM files WHERE path = :path"));
+    for (auto it = saved.cbegin(); it != saved.cend(); ++it) {
+        if (!scanned(it.key())) continue;
+        gone.bindValue(QStringLiteral(":path"), it.key());
+        gone.exec();
+    }
+    writePhotos(changedEntries);
+
+    QHash<QString, SkippedFile> before = loadSkipped();
+    QList<SkippedFile> changedSkipped;
+    for (const SkippedFile &file : skipped) {
+        const auto it = before.constFind(file.path);
+        if (it == before.cend() || it->mtime != file.mtime || it->size != file.size)
+            changedSkipped << file;
+        if (it != before.cend()) before.erase(it);
+    }
+    gone.prepare(QStringLiteral("DELETE FROM skipped WHERE path = :path"));
+    for (auto it = before.cbegin(); it != before.cend(); ++it) {
+        if (!scanned(it.key())) continue;
+        gone.bindValue(QStringLiteral(":path"), it.key());
+        gone.exec();
+    }
+    writeSkipped(changedSkipped);
 
     QSqlQuery meta(m_db);
     meta.prepare(QStringLiteral("INSERT OR REPLACE INTO meta (key, value) VALUES ('last_scan', :v)"));
@@ -230,12 +333,55 @@ void SessionStore::setDirectories(const QStringList &dirs)
     emit changed();
 }
 
+void SessionStore::forgetPhotos(const QStringList &paths)
+{
+    if (!m_ready || paths.isEmpty()) return;
+    m_db.transaction();
+    QSqlQuery gone(m_db);
+    gone.prepare(QStringLiteral("DELETE FROM files WHERE path = :path"));
+    for (const QString &path : paths) {
+        gone.bindValue(QStringLiteral(":path"), path);
+        gone.exec();
+    }
+    m_db.commit();
+    emit changed();
+}
+
+bool SessionStore::forgetOutside(const QStringList &folders)
+{
+    if (!m_ready) return false;
+    int removed = 0;
+    m_db.transaction();
+    for (const QString &table : { QStringLiteral("files"), QStringLiteral("skipped") }) {
+        QStringList outside;
+        QSqlQuery all(m_db);
+        if (all.exec(QStringLiteral("SELECT path FROM ") + table)) {
+            while (all.next()) {
+                const QString path = all.value(0).toString();
+                if (std::none_of(folders.cbegin(), folders.cend(), [&](const QString &folder) { return PathRules::isWithin(path, folder); }))
+                    outside << path;
+            }
+        }
+        QSqlQuery gone(m_db);
+        gone.prepare(QStringLiteral("DELETE FROM %1 WHERE path = :path").arg(table));
+        for (const QString &path : std::as_const(outside)) {
+            gone.bindValue(QStringLiteral(":path"), path);
+            gone.exec();
+        }
+        if (table == QLatin1String("files")) removed = int(outside.size());
+    }
+    m_db.commit();
+    setDirectories(folders);
+    return removed > 0;
+}
+
 void SessionStore::startFresh()
 {
     if (!m_ready) return;
     m_db.transaction();
     QSqlQuery q(m_db);
     q.exec(QStringLiteral("DELETE FROM files"));
+    q.exec(QStringLiteral("DELETE FROM skipped"));
     q.exec(QStringLiteral("DELETE FROM scan_dirs"));
     q.exec(QStringLiteral("DELETE FROM meta"));
     m_db.commit();

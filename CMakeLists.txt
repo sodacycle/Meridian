@@ -8,7 +8,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
         "Or use the provided build.sh script.")
 endif()
 
-project(Meridian VERSION 1.0.4 LANGUAGES CXX)
+project(Meridian VERSION 1.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,7 +16,8 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Quick QuickControls2 Network Concurrent Positioning Sql)
+find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Quick QuickControls2 Network Concurrent Positioning Sql)
+find_package(Qt6 QUIET OPTIONAL_COMPONENTS LinguistTools)
 
 # Adopt the modern Qt QML policies to silence the configure-time author warnings:
 # QTP0001 -> the ":/qt/qml/Meridian/..." resource prefix, QTP0004 -> auto-generated
@@ -47,6 +48,11 @@ qt_add_executable(Meridian WIN32
     src/starfinder.h        src/starfinder.cpp
     src/framecullingservice.h src/framecullingservice.cpp
     src/stackingservice.h     src/stackingservice.cpp
+    src/skyplacement.h        src/skyplacement.cpp
+    src/skymosaic.h        src/skymosaic.cpp
+    src/starmatch.h        src/starmatch.cpp
+    src/picturemaker.h     src/picturemaker.cpp
+    src/pictureservice.h   src/pictureservice.cpp
     src/weatherservice.h    src/weatherservice.cpp
     src/metadatamodel.h     src/metadatamodel.cpp
     src/catalogservice.h    src/catalogservice.cpp
@@ -59,38 +65,138 @@ qt_add_executable(Meridian WIN32
     src/exportservice.h           src/exportservice.cpp
     src/sessionstore.h            src/sessionstore.cpp
     src/appsettings.h             src/appsettings.cpp
+    src/photogallerymodel.h       src/photogallerymodel.cpp
+    src/appearance.h              src/appearance.cpp
+    src/coarselocation.h
+    src/bundlepaths.h
+    src/pathrules.h
+    src/workers.h
+    src/objectpictures.h          src/objectpictures.cpp
+    src/webstore.h                src/webstore.cpp
+    src/solarsystem.h             src/solarsystem.cpp
+    src/movingobjectsmodel.h      src/movingobjectsmodel.cpp
+    src/phototime.h
+    src/objectnames.h
+    src/worldclock.h              src/worldclock.cpp
+    src/language.h                src/language.cpp
+    src/photointake.h             src/photointake.cpp
+    src/sirilservice.h            src/sirilservice.cpp
+    src/tonightpicksmodel.h       src/tonightpicksmodel.cpp
 )
+target_include_directories(Meridian PRIVATE src)
+target_compile_definitions(Meridian PRIVATE MERIDIAN_VERSION="${PROJECT_VERSION}")
+
+if(APPLE)
+    set(MERIDIAN_ICNS "${CMAKE_CURRENT_SOURCE_DIR}/resources/macos/meridian.icns")
+    set_source_files_properties("${MERIDIAN_ICNS}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    target_sources(Meridian PRIVATE "${MERIDIAN_ICNS}")
+    set_target_properties(Meridian PROPERTIES
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_BUNDLE_NAME "Meridian"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.meridian"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_ICON_FILE "meridian.icns")
+endif()
+
+if(WIN32)
+    configure_file(resources/windows/meridian.rc.in "${CMAKE_CURRENT_BINARY_DIR}/meridian.rc" @ONLY)
+    target_sources(Meridian PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/meridian.rc")
+    if(MSVC)
+        target_sources(Meridian PRIVATE resources/windows/meridian.manifest)
+    else()
+        set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/meridian.rc"
+            PROPERTIES COMPILE_DEFINITIONS MERIDIAN_EMBED_MANIFEST)
+    endif()
+endif()
+
+set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(Meridian
     URI Meridian
     VERSION 1.0
     QML_FILES
         qml/main.qml
-        qml/ControlsPanel.qml
-        qml/AdvancedToolsPanel.qml
-        qml/TargetSummaryView.qml
-        qml/CatalogBreakdown.qml
-        qml/ImagingCalendar.qml
+        qml/AboutDialog.qml
+        qml/ActivityLog.qml
+        qml/ActivityPage.qml
+        qml/AllObjectsScreen.qml
+        qml/AppShell.qml
         qml/CalibrationSummaryView.qml
+        qml/CatalogBreakdown.qml
+        qml/CometDialog.qml
+        qml/CreateScreen.qml
+        qml/CullingView.qml
         qml/FileDetailsView.qml
+        qml/FileToolsPage.qml
+        qml/FilesPage.qml
         qml/FitsImageViewer.qml
         qml/FitsViewerManager.qml
-        qml/CullingView.qml
-        qml/StackingView.qml
-        qml/FileListView.qml
-        qml/SettingsView.qml
-        qml/AppSettingsWindow.qml
-        qml/HelpWindow.qml
-        qml/PlaceholderSection.qml
-        qml/AboutDialog.qml
-        qml/AutoSortWindow.qml
-        qml/PlannerWindow.qml
-        qml/SkyArcDetailedWindow.qml
+        qml/FoldersPage.qml
+        qml/HelpPage.qml
+        qml/HorizonPage.qml
+        qml/ImagingCalendar.qml
+        qml/LocationDialog.qml
+        qml/MainMenu.qml
+        qml/ObjectDetail.qml
         qml/ObservedSkyDome.qml
+        qml/PageSlot.qml
+        qml/PhotosScreen.qml
+        qml/PlanCalendar.qml
+        qml/PlanTimes.qml
+        qml/PrivacyView.qml
+        qml/ReadyPage.qml
+        qml/ReportsPage.qml
+        qml/BlinkPage.qml
+        qml/SettingsPage.qml
+        qml/SettingsView.qml
+        qml/SideMenu.qml
+        qml/SkyArc.qml
+        qml/SkyMap.qml
+        qml/SkyPlan.qml
+        qml/StackingView.qml
+        qml/TargetSummaryView.qml
+        qml/Theme.qml
+        qml/TonightScreen.qml
+        qml/SectionTips.qml
+        qml/WelcomeView.qml
+        qml/components/AdvancedSwitch.qml
+        qml/components/AppButton.qml
+        qml/components/AppCard.qml
+        qml/components/AppDialog.qml
+        qml/components/AppMenu.qml
+        qml/components/AppMenuItem.qml
+        qml/components/AppMenuSeparator.qml
+        qml/components/AppPage.qml
+        qml/components/AppScrollBar.qml
+        qml/components/AppText.qml
+        qml/components/AppTextField.qml
+        qml/components/ChipRow.qml
+        qml/components/Choice.qml
+        qml/components/ChoiceCard.qml
+        qml/components/EmptyState.qml
+        qml/components/FocusRing.qml
+        qml/components/GlyphIcon.qml
+        qml/components/MoonGlyph.qml
+        qml/components/MenuButton.qml
+        qml/components/NightPicker.qml
+        qml/components/MonthPicker.qml
+        qml/components/ObjectPicture.qml
+        qml/components/PictureCredit.qml
         qml/components/ProgressIndicator.qml
+        qml/components/ScreenHeader.qml
+        qml/components/ScrollPage.qml
+        qml/components/SectionHeading.qml
+        qml/components/SirilButton.qml
+        qml/components/SkyGlyph.qml
+        qml/components/StatusBanner.qml
+        qml/components/TargetThumbnail.qml
+        qml/components/ToolRow.qml
+        qml/components/WeatherStrip.qml
     RESOURCES
         src/ngc-ic-messier-catalog.json
         src/bright-stars.json
+        src/night-lights.bin
         resources/meridian.svg
 )
 
@@ -109,3 +215,73 @@ install(TARGETS Meridian
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+qt_add_resources(Meridian meridian_style
+    PREFIX "/MeridianStyle"
+    BASE qml/style
+    FILES
+        qml/style/qmldir
+        qml/style/Button.qml
+        qml/style/CheckBox.qml
+        qml/style/ComboBox.qml
+        qml/style/ProgressBar.qml
+        qml/style/RadioButton.qml
+        qml/style/ScrollBar.qml
+        qml/style/Slider.qml
+        qml/style/SpinBox.qml
+        qml/style/TextField.qml
+        qml/style/ToolButton.qml
+        qml/style/ToolTip.qml
+)
+
+set(MERIDIAN_LANGUAGES es fr de pt_BR it ja zh_CN)
+
+if(TARGET Qt6::lrelease AND TARGET Qt6::lupdate)
+    set(MERIDIAN_TS_FILES)
+    set(MERIDIAN_QM_FILES)
+    set(MERIDIAN_QM_DIR "${CMAKE_CURRENT_BINARY_DIR}/i18n")
+    file(MAKE_DIRECTORY "${MERIDIAN_QM_DIR}")
+
+    set(MERIDIAN_QT_TRANSLATIONS "${QT6_INSTALL_TRANSLATIONS}")
+    if(NOT IS_ABSOLUTE "${MERIDIAN_QT_TRANSLATIONS}")
+        set(MERIDIAN_QT_TRANSLATIONS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}")
+    endif()
+
+    foreach(code IN LISTS MERIDIAN_LANGUAGES)
+        set(ts "${CMAKE_CURRENT_SOURCE_DIR}/i18n/meridian_${code}.ts")
+        set(qm "${MERIDIAN_QM_DIR}/meridian_${code}.qm")
+        list(APPEND MERIDIAN_TS_FILES "${ts}")
+        list(APPEND MERIDIAN_QM_FILES "${qm}")
+        add_custom_command(
+            OUTPUT "${qm}"
+            COMMAND Qt6::lrelease -silent "${ts}" -qm "${qm}"
+            DEPENDS "${ts}"
+            VERBATIM)
+        foreach(catalog qtbase qtdeclarative)
+            set(source "${MERIDIAN_QT_TRANSLATIONS}/${catalog}_${code}.qm")
+            if(EXISTS "${source}")
+                set(copy "${MERIDIAN_QM_DIR}/${catalog}_${code}.qm")
+                configure_file("${source}" "${copy}" COPYONLY)
+                list(APPEND MERIDIAN_QM_FILES "${copy}")
+            endif()
+        endforeach()
+    endforeach()
+
+    qt_add_resources(Meridian meridian_translations
+        PREFIX "/i18n"
+        BASE "${MERIDIAN_QM_DIR}"
+        FILES ${MERIDIAN_QM_FILES})
+
+    add_custom_target(update_translations
+        COMMAND Qt6::lupdate -extensions qml,cpp,h qml src -ts ${MERIDIAN_TS_FILES}
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        VERBATIM)
+else()
+    message(STATUS "Qt LinguistTools not found: Meridian will be built in English only")
+endif()
+
+option(MERIDIAN_BUILD_TESTS "Build the Meridian test suite" OFF)
+if(MERIDIAN_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

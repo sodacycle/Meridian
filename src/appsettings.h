@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QSettings>
 #include <QString>
+#include <QStringList>
 
 // Application-wide, persisted preferences shared by every window. Both the
 // Image Viewer's Settings tab and the top-menu Preferences window edit the
@@ -33,6 +34,24 @@ class AppSettings : public QObject
     Q_PROPERTY(QString astroFolder        READ astroFolder        WRITE setAstroFolder        NOTIFY astroFolderChanged)
     Q_PROPERTY(bool    seestarAutoImport  READ seestarAutoImport  WRITE setSeestarAutoImport  NOTIFY seestarAutoImportChanged)
 
+    Q_PROPERTY(bool    sortWhileCopying   READ sortWhileCopying   WRITE setSortWhileCopying   NOTIFY sortWhileCopyingChanged)
+    Q_PROPERTY(bool    seestarKeepUp      READ seestarKeepUp      WRITE setSeestarKeepUp      NOTIFY seestarKeepUpChanged)
+
+    Q_PROPERTY(bool advanced READ advanced WRITE setAdvanced NOTIFY advancedChanged)
+
+    Q_PROPERTY(bool followDesktopTheme READ followDesktopTheme WRITE setFollowDesktopTheme NOTIFY followDesktopThemeChanged)
+    Q_PROPERTY(bool desktopThemeActive READ desktopThemeActive CONSTANT)
+
+    Q_PROPERTY(QString lastScreen     READ lastScreen     WRITE setLastScreen     NOTIFY lastScreenChanged)
+    Q_PROPERTY(bool    welcomePending READ welcomePending WRITE setWelcomePending NOTIFY welcomePendingChanged)
+    Q_PROPERTY(QStringList tipsSeen READ tipsSeen WRITE setTipsSeen NOTIFY tipsSeenChanged)
+
+    Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
+
+    Q_PROPERTY(bool   locationPinned  READ locationPinned  NOTIFY pinnedLocationChanged)
+    Q_PROPERTY(double pinnedLatitude  READ pinnedLatitude  NOTIFY pinnedLocationChanged)
+    Q_PROPERTY(double pinnedLongitude READ pinnedLongitude NOTIFY pinnedLocationChanged)
+
     Q_PROPERTY(int viewerX      READ viewerX      WRITE setViewerX      NOTIFY viewerGeometryChanged)
     Q_PROPERTY(int viewerY      READ viewerY      WRITE setViewerY      NOTIFY viewerGeometryChanged)
     Q_PROPERTY(int viewerWidth  READ viewerWidth  WRITE setViewerWidth  NOTIFY viewerGeometryChanged)
@@ -61,6 +80,23 @@ public:
 
     QString astroFolder()       const { return m_astroFolder; }
     bool    seestarAutoImport() const { return m_seestarAutoImport; }
+    bool    sortWhileCopying()  const { return m_sortWhileCopying; }
+    bool    seestarKeepUp()  const { return m_seestarKeepUp; }
+
+    bool advanced() const { return m_advanced; }
+
+    bool followDesktopTheme() const { return m_followDesktopTheme; }
+    bool desktopThemeActive() const { return m_desktopThemeActive; }
+
+    QString lastScreen()     const { return m_lastScreen; }
+    bool    welcomePending() const { return m_welcomePending; }
+    QStringList tipsSeen()   const { return m_tipsSeen; }
+
+    QString language() const { return m_language; }
+
+    bool   locationPinned()  const { return m_locationPinned; }
+    double pinnedLatitude()  const { return m_pinnedLatitude; }
+    double pinnedLongitude() const { return m_pinnedLongitude; }
 
     int viewerX()      const { return m_viewerX; }
     int viewerY()      const { return m_viewerY; }
@@ -87,6 +123,19 @@ public:
 
     void setAstroFolder(const QString &v);
     void setSeestarAutoImport(bool v);
+    void setSortWhileCopying(bool v);
+    void setSeestarKeepUp(bool v);
+
+    void setAdvanced(bool v);
+
+    void setFollowDesktopTheme(bool v);
+    void setLastScreen(const QString &v);
+    void setWelcomePending(bool v);
+    void setTipsSeen(const QStringList &v);
+    void setLanguage(const QString &v);
+
+    Q_INVOKABLE bool pinLocation(double latitude, double longitude);
+    Q_INVOKABLE void unpinLocation();
 
     void setViewerX(int v);
     void setViewerY(int v);
@@ -116,7 +165,16 @@ signals:
     void confirmRejectDeleteChanged();
     void astroFolderChanged();
     void seestarAutoImportChanged();
+    void sortWhileCopyingChanged();
+    void seestarKeepUpChanged();
     void viewerGeometryChanged();
+    void advancedChanged();
+    void followDesktopThemeChanged();
+    void lastScreenChanged();
+    void welcomePendingChanged();
+    void tipsSeenChanged();
+    void languageChanged();
+    void pinnedLocationChanged();
 
 private:
     QSettings m_settings;
@@ -141,6 +199,23 @@ private:
 
     QString m_astroFolder;
     bool    m_seestarAutoImport;
+    bool    m_sortWhileCopying;
+    bool    m_seestarKeepUp;
+
+    bool m_advanced;
+
+    bool m_followDesktopTheme;
+    bool m_desktopThemeActive;
+
+    QString m_lastScreen;
+    bool    m_welcomePending;
+    QStringList m_tipsSeen;
+
+    QString m_language;
+
+    bool   m_locationPinned;
+    double m_pinnedLatitude;
+    double m_pinnedLongitude;
 
     int m_viewerX;
     int m_viewerY;

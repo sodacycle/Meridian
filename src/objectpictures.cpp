@@ -1,0 +1,544 @@
+#include "objectpictures.h"
+#include "catalogservice.h"
+#include "fitsparser.h"
+#include "fitsscanner.h"
+#include "pathrules.h"
+#include "picturemaker.h"
+#include "webstore.h"
+#include "workers.h"
+#include <QBuffer>
+#include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QDateTime>
+#include <QDir>
+#include <QDirIterator>
+#include <QFutureWatcher>
+#include <QImageReader>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QNetworkReply>
+#include <QRegularExpression>
+#include <QSaveFile>
+#include <QSettings>
+#include <QTextDocument>
+#include <QUrlQuery>
+#include <QtConcurrent>
+
+namespace {
+
+constexpr int    kWidth       = 720;
+constexpr int    kWanted      = 60;
+constexpr int    kPerRequest  = 50;
+constexpr qint64 kFreshFor    = 30LL * 24 * 3600;
+constexpr qint64 kAskAgain    = 7LL * 24 * 3600;
+constexpr qint64 kBiggest     = 8 * 1024 * 1024;
+
+const QString kMine = QStringLiteral("mine");
+const QString kWeb  = QStringLiteral("web");
+const QString kNone = QStringLiteral("none");
+
+QString key(const QString &name)
+{
+    QString plain = name.toUpper();
+    plain.remove(QRegularExpression(QStringLiteral("[\\s_/]+")));
+    return plain;
+}
+
+qint64 now() { return QDateTime::currentSecsSinceEpoch(); }
+
+QString nameFor(const QString &what)
+{
+    return QString::fromLatin1(QCryptographicHash::hash(what.toUtf8(), QCryptographicHash::Sha1).toHex().left(24));
+}
+
+bool better(const ObjectPictures::Stack &a, const ObjectPictures::Stack &b)
+{
+    if (a.seconds != b.seconds) return a.seconds > b.seconds;
+    return a.mtime > b.mtime;
+}
+
+QByteArray asJpeg(QImage image)
+{
+    if (image.hasAlphaChannel()) image = image.convertToFormat(QImage::Format_RGB32);
+    QByteArray bytes;
+    QBuffer out(&bytes);
+    return out.open(QIODevice::WriteOnly) && image.save(&out, "JPG", 88) ? bytes : QByteArray();
+}
+
+bool write(const QString &path, const QByteArray &bytes)
+{
+    QDir().mkpath(QFileInfo(path).path());
+    QSaveFile out(path);
+    return out.open(QIODevice::WriteOnly) && out.write(bytes) == bytes.size() && out.commit();
+}
+
+QString inline64(const QByteArray &bytes)
+{
+    return QStringLiteral("data:image/jpeg;base64,") + QString::fromLatin1(bytes.toBase64());
+}
+
+bool isFits(const QString &path)
+{
+    return path.endsWith(QLatin1String(".fit"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".fits"), Qt::CaseInsensitive);
+}
+
+}
+
+ObjectPictures::ObjectPictures(CatalogService *catalog, QObject *parent)
+    : QObject(parent)
+    , m_catalog(catalog)
+    , m_network(new QNetworkAccessManager(this))
+    , m_home(WebStore::picturesFolder())
+    , m_choice(QSettings().value(QStringLiteral("tonight/pictures"), kMine).toString())
+    , m_stop(std::make_shared<QAtomicInt>(0))
+{
+    if (m_choice != kWeb && m_choice != kNone) m_choice = kMine;
+    load();
+}
+
+ObjectPictures::~ObjectPictures()
+{
+    m_stop->storeRelaxed(1);
+    for (QFuture<void> &job : m_jobs) job.waitForFinished();
+}
+
+void ObjectPictures::setChoice(const QString &choice)
+{
+    if (choice == m_choice || (choice != kMine && choice != kWeb && choice != kNone)) return;
+    m_choice = choice;
+    QSettings().setValue(QStringLiteral("tonight/pictures"), choice);
+    m_pictures.clear();
+    for (const QString &name : std::as_const(m_wanted)) show(name);
+    emit choiceChanged();
+    emit picturesChanged();
+    gather();
+}
+
+void ObjectPictures::setFolders(const QStringList &folders)
+{
+    m_folders = folders;
+}
+
+bool ObjectPictures::busy() const
+{
+    return m_indexing || !m_rendering.isEmpty() || !m_asking.isEmpty();
+}
+
+void ObjectPictures::want(const QStringList &names)
+{
+    for (const QString &name : names) {
+        if (name.isEmpty()) continue;
+        m_wanted.removeAll(name);
+        m_wanted.append(name);
+    }
+    while (m_wanted.size() > kWanted) m_pictures.remove(m_wanted.takeFirst());
+    for (const QString &name : names) show(name);
+    emit picturesChanged();
+    gather();
+}
+
+void ObjectPictures::stop()
+{
+    m_stop->storeRelaxed(1);
+    m_stop = std::make_shared<QAtomicInt>(0);
+    const auto replies = m_network->findChildren<QNetworkReply *>();
+    for (QNetworkReply *reply : replies) reply->abort();
+}
+
+void ObjectPictures::lookAgain()
+{
+    if (m_indexing) {
+        m_again = true;
+        return;
+    }
+    m_indexed = false;
+    if (!m_wanted.isEmpty()) gather();
+}
+
+void ObjectPictures::forget()
+{
+    m_web.clear();
+    m_mine.clear();
+    m_mineFrom.clear();
+    m_pictures.clear();
+    m_wanted.clear();
+    emit picturesChanged();
+}
+
+QStringList ObjectPictures::keysOf(const QString &name) const
+{
+    QStringList keys { key(name) };
+    if (m_catalog)
+        for (const QString &other : m_catalog->otherNames(name)) keys << key(other);
+    return keys;
+}
+
+void ObjectPictures::show(const QString &name)
+{
+    m_pictures.remove(name);
+    if (m_choice == kNone) return;
+    if (m_choice == kMine) {
+        if (const QString mine = m_mine.value(name); !mine.isEmpty()) {
+            m_pictures[name] = QVariantMap { { "source", mine }, { "mine", true }, { "credit", QString() }, { "page", QString() } };
+            return;
+        }
+    }
+    const auto web = m_web.constFind(name);
+    if (web != m_web.cend() && !web->credit.isEmpty())
+        m_pictures[name] = QVariantMap { { "source", web->file.isEmpty() ? web->data : QUrl::fromLocalFile(m_home + '/' + web->file).toString() }, { "mine", false },
+                                         { "credit", web->credit }, { "page", web->page } };
+}
+
+void ObjectPictures::gather()
+{
+    if (m_choice == kNone || m_wanted.isEmpty()) return;
+    if (m_choice == kMine && !m_indexed) {
+        index();
+        return;
+    }
+    QStringList missing;
+    for (const QString &name : std::as_const(m_wanted)) {
+        if (m_choice == kMine) {
+            const Stack *best = nullptr;
+            for (const QString &one : keysOf(name)) {
+                const auto found = m_stacks.constFind(one);
+                if (found != m_stacks.cend() && !m_unusable.contains(found->path) && (!best || better(*found, *best))) best = &*found;
+            }
+            if (best) {
+                render(name, *best);
+                continue;
+            }
+            m_mineFrom.remove(name);
+            if (m_mine.remove(name)) {
+                show(name);
+                emit picturesChanged();
+            }
+        }
+        const auto known = m_web.constFind(name);
+        const qint64 keep = known != m_web.cend() && known->credit.isEmpty() ? kAskAgain : kFreshFor;
+        const qint64 age = known == m_web.cend() ? keep : now() - known->asked;
+        if ((age < 0 || age >= keep) && !m_asking.contains(name)) missing << name;
+    }
+    for (qsizetype at = 0; at < missing.size(); at += kPerRequest) askWeb(missing.mid(at, kPerRequest));
+}
+
+std::optional<ObjectPictures::Stack> ObjectPictures::stackAt(const QString &path)
+{
+    static const QRegularExpression seestar(QStringLiteral("^(?:DSO_)?Stacked_(\\d+)_(.+?)_(\\d+(?:\\.\\d+)?)s_"), QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression siril(QStringLiteral("^(.+?)_(\\d+)x(\\d+(?:\\.\\d+)?)sec"), QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression halves(QStringLiteral("starless|star_?mask|_thn\\.|^Video_"), QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression mosaic(QStringLiteral("^mosaic[ _]+|[ _]+mosaic$"), QRegularExpression::CaseInsensitiveOption);
+
+    const QString name = path.section('/', -1);
+    if (name.contains(halves)) return std::nullopt;
+
+    Stack stack;
+    stack.path = path;
+    if (const auto match = seestar.match(name); match.hasMatch()) {
+        stack.object = match.captured(2);
+        stack.seconds = match.captured(1).toDouble() * match.captured(3).toDouble();
+    } else if (const auto made = siril.match(name); made.hasMatch()) {
+        stack.object = made.captured(1);
+        stack.seconds = made.captured(2).toDouble() * made.captured(3).toDouble();
+    } else if (isFits(name)) {
+        const auto header = FitsParser::parseHeader(path);
+        const double count = FitsScanner::anyField(header, { "STACKCNT", "NFRAMES" }, "1").toDouble();
+        if (count < 2 && !name.startsWith(QLatin1String("Stacked_"), Qt::CaseInsensitive)) return std::nullopt;
+        stack.object = FitsScanner::anyField(header, { "OBJECT" }, "");
+        stack.seconds = FitsScanner::anyField(header, { "TOTALEXP", "LIVETIME" }, "0").toDouble();
+        if (stack.seconds <= 0) stack.seconds = count * FitsScanner::anyField(header, { "EXPTIME", "EXPOSURE" }, "0").toDouble();
+    }
+    stack.object.replace('_', ' ');
+    stack.object = stack.object.simplified().remove(mosaic).trimmed();
+    if (stack.object.isEmpty() || stack.object.compare(QLatin1String("Unknown"), Qt::CaseInsensitive) == 0) return std::nullopt;
+    return stack;
+}
+
+void ObjectPictures::weigh(Stack &stack)
+{
+    if (stack.mtime != 0) return;
+    const QFileInfo info(stack.path);
+    stack.mtime = info.lastModified().toSecsSinceEpoch();
+    stack.size = info.size();
+}
+
+QHash<QString, ObjectPictures::Stack> ObjectPictures::findStacks(const QStringList &folders, const QAtomicInt &stopped)
+{
+    static const QSet<QString> closed { "process", "masters", "rejected", "darks", "flats", "bias", "biases", "cache" };
+    static const QRegularExpression wanted(QStringLiteral("\\.(fits?|jpe?g|png)$"), QRegularExpression::CaseInsensitiveOption);
+    QHash<QString, Stack> best;
+    QStringList open = folders;
+    while (!open.isEmpty() && !stopped.loadRelaxed()) {
+        const QString folder = open.takeLast();
+        const bool stacks = QFileInfo(folder).fileName().compare(QLatin1String("stacked"), Qt::CaseInsensitive) == 0;
+        QDirIterator it(folder, QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks);
+        while (it.hasNext() && !stopped.loadRelaxed()) {
+            const QString path = it.next();
+            const QString name = it.fileName();
+            const bool named = name.startsWith(QLatin1String("Stacked_"), Qt::CaseInsensitive) || name.startsWith(QLatin1String("DSO_Stacked_"), Qt::CaseInsensitive);
+            if (name.startsWith(QLatin1String("Light_"))) continue;
+            if (it.fileInfo().isDir()) {
+                if (!closed.contains(name.toLower()) && !PathRules::holdsCopies(path)) open << path;
+                continue;
+            }
+            if ((!named && !stacks) || !name.contains(wanted)) continue;
+            auto stack = stackAt(path);
+            if (!stack) continue;
+            auto &entry = best[key(stack->object)];
+            if (!entry.path.isEmpty() && entry.seconds == stack->seconds) {
+                weigh(entry);
+                weigh(*stack);
+            }
+            if (entry.path.isEmpty() || better(*stack, entry)) entry = *stack;
+        }
+    }
+    for (Stack &stack : best)
+        if (!stopped.loadRelaxed()) weigh(stack);
+    return best;
+}
+
+void ObjectPictures::index()
+{
+    if (m_indexing) return;
+    m_indexing = true;
+    m_again = false;
+    const auto stop = m_stop;
+    auto *watcher = new QFutureWatcher<QHash<QString, Stack>>(this);
+    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop] {
+        watcher->deleteLater();
+        m_indexing = false;
+        if (stop->loadRelaxed()) return;
+        m_stacks = watcher->result();
+        m_unusable.clear();
+        m_indexed = !m_again;
+        gather();
+    });
+    const auto job = QtConcurrent::run(&Workers::jobs(), [folders = m_folders, stop] { return findStacks(folders, *stop); });
+    m_jobs.removeIf([](const QFuture<void> &one) { return one.isFinished(); });
+    m_jobs << QFuture<void>(job);
+    watcher->setFuture(job);
+}
+
+void ObjectPictures::render(const QString &name, const Stack &stack)
+{
+    const QString file = m_home + QStringLiteral("/mine-") + nameFor(stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
+    if (m_mineFrom.value(name) == file || m_rendering.contains(name)) return;
+    m_rendering.insert(name);
+    const auto stop = m_stop;
+    auto *watcher = new QFutureWatcher<QString>(this);
+    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop, name, file, path = stack.path] {
+        watcher->deleteLater();
+        m_rendering.remove(name);
+        if (const QString source = watcher->result(); !source.isEmpty()) {
+            m_mine[name] = source;
+            m_mineFrom[name] = file;
+            show(name);
+            emit picturesChanged();
+        } else if (!stop->loadRelaxed()) {
+            m_unusable.insert(path);
+            gather();
+        }
+    });
+    const auto job = QtConcurrent::run(&Workers::pictures(), [stop, file, path = stack.path] {
+        if (QFile::exists(file)) return QUrl::fromLocalFile(file).toString();
+        if (stop->loadRelaxed()) return QString();
+        QImage image;
+        if (isFits(path)) {
+            PictureMaker::Look look;
+            look.finish = true;
+            look.trim = true;
+            image = PictureMaker::make(path, look, false, stop.get());
+        } else {
+            QImageReader reader(path);
+            reader.setAutoTransform(true);
+            if (const QSize whole = reader.size(); whole.width() > kWidth) reader.setScaledSize(whole.scaled(kWidth, whole.height(), Qt::KeepAspectRatio));
+            image = reader.read();
+        }
+        if (image.isNull() || stop->loadRelaxed()) return QString();
+        if (image.width() > kWidth) image = image.scaledToWidth(kWidth, Qt::SmoothTransformation);
+        const QByteArray bytes = asJpeg(image);
+        if (bytes.isEmpty()) return QString();
+        return WebStore::keeps() && write(file, bytes) ? QUrl::fromLocalFile(file).toString() : inline64(bytes);
+    });
+    m_jobs.removeIf([](const QFuture<void> &one) { return one.isFinished(); });
+    m_jobs << QFuture<void>(job);
+    watcher->setFuture(job);
+}
+
+QNetworkReply *ObjectPictures::get(const QUrl &url)
+{
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::UserAgentHeader,
+                      QStringLiteral("Meridian/%1 (https://github.com/sodacycle/Meridian)").arg(QCoreApplication::applicationVersion()));
+    request.setTransferTimeout(20000);
+    return m_network->get(request);
+}
+
+QString ObjectPictures::plain(const QString &html)
+{
+    QTextDocument text;
+    text.setHtml(html);
+    return text.toPlainText().simplified();
+}
+
+QString ObjectPictures::credit(const QVariantMap &about)
+{
+    const auto value = [&](const char *field) { return plain(about.value(field).toMap().value("value").toString()); };
+    QString who = value("Attribution");
+    if (who.isEmpty()) who = value("Artist");
+    const QString licence = value("LicenseShortName");
+    if (who.isEmpty() || licence.isEmpty()) return {};
+    return who.contains(licence, Qt::CaseInsensitive) ? who : who + QStringLiteral(", ") + licence;
+}
+
+QString ObjectPictures::titleFor(const QStringList &names)
+{
+    static const QRegularExpression parts(QStringLiteral("^(NGC|IC|M)\\s*(\\d.*)$"), QRegularExpression::CaseInsensitiveOption);
+    for (const QString &name : names) {
+        const auto match = parts.match(name.trimmed());
+        if (!match.hasMatch()) continue;
+        const QString list = match.captured(1).toUpper();
+        return (list == QLatin1String("M") ? QStringLiteral("Messier") : list) + ' ' + match.captured(2);
+    }
+    const QString name = names.value(names.size() - 1);
+    return name == QLatin1String("Mercury") ? QStringLiteral("Mercury (planet)") : name;
+}
+
+void ObjectPictures::askWeb(const QStringList &names)
+{
+    QHash<QString, QString> titles;
+    for (const QString &name : names) {
+        titles[name] = titleFor((m_catalog ? m_catalog->otherNames(name) : QStringList()) + QStringList { name });
+        m_asking.insert(name);
+    }
+
+    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
+    QUrlQuery query;
+    query.setQueryItems({ { "action", "query" }, { "format", "json" }, { "formatversion", "2" }, { "redirects", "1" },
+                          { "prop", "pageimages" }, { "piprop", "name" }, { "pilicense", "free" }, { "pilimit", "50" },
+                          { "titles", QStringList(titles.values()).join('|') } });
+    url.setQuery(query);
+    QNetworkReply *reply = get(url);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, names, titles] {
+        reply->deleteLater();
+        for (const QString &name : names) m_asking.remove(name);
+        const QJsonObject answer = QJsonDocument::fromJson(reply->readAll()).object().value("query").toObject();
+        if (reply->error() != QNetworkReply::NoError || answer.isEmpty()) return;
+
+        QHash<QString, QString> becomes, images;
+        for (const char *step : { "normalized", "redirects" })
+            for (const QJsonValue &one : answer.value(QLatin1String(step)).toArray())
+                becomes[one["from"].toString()] = one["to"].toString();
+        for (const QJsonValue &page : answer.value("pages").toArray())
+            images[page["title"].toString()] = page["pageimage"].toString();
+
+        QHash<QString, QStringList> byFile;
+        QStringList without;
+        for (const QString &name : names) {
+            QString title = titles.value(name);
+            for (int hops = 0; hops < 4 && becomes.contains(title); ++hops) title = becomes.value(title);
+            QString image = images.value(title);
+            image.replace('_', ' ');
+            if (image.isEmpty() || image.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) without << name;
+            else byFile[QStringLiteral("File:") + image] << name;
+        }
+        if (!without.isEmpty()) remember(without, {});
+        if (!byFile.isEmpty()) askCredits(byFile);
+    });
+}
+
+void ObjectPictures::askCredits(const QHash<QString, QStringList> &byFile)
+{
+    QStringList names;
+    for (const QStringList &some : byFile) names << some;
+    for (const QString &name : std::as_const(names)) m_asking.insert(name);
+
+    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
+    QUrlQuery query;
+    query.setQueryItems({ { "action", "query" }, { "format", "json" }, { "formatversion", "2" }, { "prop", "imageinfo" },
+                          { "iiprop", "url|extmetadata" }, { "iiurlwidth", "500" },
+                          { "iiextmetadatafilter", "Artist|Attribution|LicenseShortName" },
+                          { "titles", QString::fromLatin1(QUrl::toPercentEncoding(QStringList(byFile.keys()).join('|'))) } });
+    url.setQuery(query);
+    QNetworkReply *reply = get(url);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, names, byFile] {
+        reply->deleteLater();
+        for (const QString &name : names) m_asking.remove(name);
+        const QJsonArray pages = QJsonDocument::fromJson(reply->readAll()).object().value("query").toObject().value("pages").toArray();
+        if (reply->error() != QNetworkReply::NoError) return;
+        for (const QJsonValue &page : pages) {
+            const QStringList some = byFile.value(page["title"].toString());
+            if (some.isEmpty()) continue;
+            const QJsonValue info = page["imageinfo"].toArray().at(0);
+            const QString who = credit(info["extmetadata"].toObject().toVariantMap());
+            const QUrl small(info["thumburl"].toString());
+            if (who.isEmpty() || small.scheme() != QLatin1String("https") || !small.host().endsWith(QLatin1String(".wikimedia.org"))) {
+                remember(some, {});
+                continue;
+            }
+            QString source = info["descriptionurl"].toString();
+            if (!source.startsWith(QLatin1String("https://"))) source.clear();
+            download(small.toString(QUrl::FullyEncoded), some, who, source);
+        }
+    });
+}
+
+void ObjectPictures::download(const QString &url, const QStringList &names, const QString &credit, const QString &page)
+{
+    for (const QString &name : names) m_asking.insert(name);
+    QNetworkReply *reply = get(QUrl(url, QUrl::StrictMode));
+    connect(reply, &QNetworkReply::downloadProgress, reply, [reply](qint64 done, qint64) { if (done > kBiggest) reply->abort(); });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, names, credit, page, url] {
+        reply->deleteLater();
+        for (const QString &name : names) m_asking.remove(name);
+        if (reply->error() != QNetworkReply::NoError) return;
+        const QByteArray bytes = asJpeg(QImage::fromData(reply->readAll()));
+        if (bytes.isEmpty()) return;
+        Found found { QStringLiteral("web-") + nameFor(url) + QStringLiteral(".jpg"), {}, credit, page, 0 };
+        if (!WebStore::keeps() || !write(m_home + '/' + found.file, bytes)) {
+            found.file.clear();
+            found.data = inline64(bytes);
+        }
+        remember(names, found);
+    });
+}
+
+void ObjectPictures::remember(const QStringList &names, const Found &found)
+{
+    for (const QString &name : names) {
+        Found &one = m_web[name];
+        if (found.credit.isEmpty() && !one.credit.isEmpty()) {
+            one.asked = now();
+            continue;
+        }
+        one = found;
+        one.asked = now();
+        show(name);
+    }
+    save();
+    emit picturesChanged();
+}
+
+void ObjectPictures::load()
+{
+    QFile file(m_home + QStringLiteral("/list.json"));
+    if (!WebStore::keeps() || !file.open(QIODevice::ReadOnly)) return;
+    const QJsonObject all = QJsonDocument::fromJson(file.readAll()).object();
+    for (auto it = all.begin(); it != all.end(); ++it) {
+        const QJsonObject kept = it.value().toObject();
+        Found one { QFileInfo(kept["file"].toString()).fileName(), {}, kept["credit"].toString(), kept["page"].toString(),
+                    qint64(kept["asked"].toDouble()) };
+        if (!one.file.isEmpty() && (one.credit.isEmpty() || !QFile::exists(m_home + '/' + one.file))) continue;
+        m_web[it.key()] = one;
+    }
+}
+
+void ObjectPictures::save() const
+{
+    if (!WebStore::keeps()) return;
+    QJsonObject all;
+    for (auto it = m_web.cbegin(); it != m_web.cend(); ++it)
+        if (it->data.isEmpty()) all[it.key()] = QJsonObject { { "file", it->file }, { "credit", it->credit }, { "page", it->page }, { "asked", double(it->asked) } };
+    write(m_home + QStringLiteral("/list.json"), QJsonDocument(all).toJson(QJsonDocument::Compact));
+}

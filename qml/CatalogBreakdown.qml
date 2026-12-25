@@ -1,13 +1,12 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
 Rectangle {
     id: root
     height: col.height + 32
     color:        window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
 
     property int    rowCount:       0
     property string selectedTarget: ""
@@ -39,6 +38,10 @@ Rectangle {
         return "Other"
     }
 
+    function catalogLabel(name) {
+        return name === "Other" ? qsTr("Other", "catalog") : name
+    }
+
     function fmtExpKey(seconds) {
         var n = Number(seconds)
         return (n === Math.floor(n) ? String(Math.floor(n)) : n.toFixed(1)) + "s"
@@ -55,34 +58,13 @@ Rectangle {
     property var targetDetails: {
         var name = root.selectedTarget
         if (!name) return null
-        var allRows = window.fullMetadataList
-        if (!allRows || !allRows.length) return null
+        if (metadataModel.revision < 0 || metadataModel.totalCount === 0) return null
 
+        var history = metadataModel.historyOf(name)
         var expGroups = {}
-        var lastDate  = ""
-
-        for (var i = 0; i < allRows.length; i++) {
-            var row = allRows[i]
-            if (row["Target"] !== name || row["Frame Type"] !== "LIGHT") continue
-
-            var exp = Number(row["Exposure Time s"])
-            if (exp > 0) {
-                var key = root.fmtExpKey(exp)
-                expGroups[key] = (expGroups[key] || 0) + 1
-            }
-
-            var d = (row["Start Time UTC"] || "").substring(0, 10)
-            if (d && d > lastDate) lastDate = d
-        }
-
-        var lastSessionSecs = 0
-        if (lastDate) {
-            for (var j = 0; j < allRows.length; j++) {
-                var r = allRows[j]
-                if (r["Target"] !== name || r["Frame Type"] !== "LIGHT") continue
-                if ((r["Start Time UTC"] || "").substring(0, 10) === lastDate)
-                    lastSessionSecs += Number(r["Total Exposure Time s"]) || 0
-            }
+        for (var i = 0; i < history.exposures.length; i++) {
+            var key = root.fmtExpKey(history.exposures[i].seconds)
+            expGroups[key] = (expGroups[key] || 0) + history.exposures[i].count
         }
 
         var expList = []
@@ -92,8 +74,8 @@ Rectangle {
         return {
             catalog:         root.classifyCatalog(name),
             expList:         expList,
-            lastDate:        lastDate || "—",
-            lastSessionSecs: lastSessionSecs
+            lastDate:        history.lastDate || "—",
+            lastSessionSecs: history.lastSeconds
         }
     }
 
@@ -104,12 +86,6 @@ Rectangle {
         anchors.right:   parent.right
         anchors.margins: 16
         spacing: 10
-
-        Text {
-            text: "Catalog Breakdown"
-            font.pixelSize: 20; font.bold: true
-            color: window.sysPal.windowText; width: parent.width
-        }
 
         Grid {
             id: catalogGrid
@@ -139,7 +115,7 @@ Rectangle {
                         anchors.margins: 8
                         spacing: 4
                         Text {
-                            text: model.catalogName || ""
+                            text: root.catalogLabel(model.catalogName || "")
                             color: ma.containsMouse ? window.sysPal.highlightedText : window.sysPal.windowText
                             font.pixelSize: 13
                             width: parent.width - 36
@@ -148,13 +124,13 @@ Rectangle {
                         }
                         Rectangle {
                             width: 28; height: 20; radius: 10
-                            color: window.sysPal.highlight
+                            color: model.catalogCount > 0 ? Theme.accent : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
                                 anchors.centerIn: parent
                                 text: model.catalogCount || "0"
-                                color: window.sysPal.highlightedText
-                                font.pixelSize: 11; font.bold: true
+                                color: model.catalogCount > 0 ? Theme.accentInk : Theme.textSoft
+                                font.pixelSize: 12; font.bold: true
                             }
                         }
                     }
@@ -168,7 +144,7 @@ Rectangle {
         }
 
         Text {
-            text: "Scan FITS files to see catalog breakdown."
+            text: qsTr("Scan your folders to see catalog breakdown.")
             color: window.sysPal.placeholderText; font.pixelSize: 13
             visible: root.rowCount === 0; width: parent.width
         }
@@ -200,9 +176,9 @@ Rectangle {
                     Text {
                         id: catalogBadge
                         anchors.centerIn: parent
-                        text: root.targetDetails ? root.targetDetails.catalog : ""
+                        text: root.targetDetails ? root.catalogLabel(root.targetDetails.catalog) : ""
                         color: window.sysPal.highlightedText
-                        font.pixelSize: 11; font.bold: true
+                        font.pixelSize: 12; font.bold: true
                     }
                 }
             }
@@ -211,8 +187,8 @@ Rectangle {
                 width: parent.width
                 spacing: 6
                 Text {
-                    text: "Exposures"
-                    font.pixelSize: 11; font.bold: true
+                    text: qsTr("Exposures")
+                    font.pixelSize: 12; font.bold: true
                     color: window.sysPal.placeholderText
                     width: 72
                     anchors.top: parent.top; topPadding: 3
@@ -232,14 +208,14 @@ Rectangle {
                                 id: expLabel
                                 anchors.centerIn: parent
                                 text: modelData.key + " × " + modelData.count
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 color: window.sysPal.windowText
                             }
                         }
                     }
                     Text {
-                        text: "No exposure data"
-                        font.pixelSize: 11; color: window.sysPal.placeholderText
+                        text: qsTr("No exposure data")
+                        font.pixelSize: 12; color: window.sysPal.placeholderText
                         visible: !root.targetDetails || root.targetDetails.expList.length === 0
                     }
                 }
@@ -248,28 +224,28 @@ Rectangle {
             Row {
                 spacing: 6
                 Text {
-                    text: "Last session"
-                    font.pixelSize: 11; font.bold: true
+                    text: qsTr("Last session")
+                    font.pixelSize: 12; font.bold: true
                     color: window.sysPal.placeholderText
                     width: 72
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
                     text: root.targetDetails ? root.targetDetails.lastDate : "—"
-                    font.pixelSize: 12; color: window.sysPal.windowText
+                    font.pixelSize: 13; color: window.sysPal.windowText
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
                     text: "·"
-                    font.pixelSize: 12; color: window.sysPal.placeholderText
+                    font.pixelSize: 13; color: window.sysPal.placeholderText
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.targetDetails && root.targetDetails.lastSessionSecs > 0
                 }
                 Text {
                     text: root.targetDetails && root.targetDetails.lastSessionSecs > 0
-                          ? root.fmtHMS(root.targetDetails.lastSessionSecs) + " observed"
+                          ? qsTr("%1 observed").arg(root.fmtHMS(root.targetDetails.lastSessionSecs))
                           : ""
-                    font.pixelSize: 12; color: window.sysPal.windowText
+                    font.pixelSize: 13; color: window.sysPal.windowText
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.targetDetails && root.targetDetails.lastSessionSecs > 0
                 }

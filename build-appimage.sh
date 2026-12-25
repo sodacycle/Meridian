@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-# build-appimage.sh — Build a portable AppImage of Meridian
-# Usage:  bash build-appimage.sh [--skip-build]
+# build-appimage.sh — Build an AppImage for this Linux distribution
+# Usage:  ./build-appimage.sh [--skip-build]
+#
+# The file is named after the distribution, for example Meridian-CachyOS-x86_64.AppImage,
+# because it only starts on systems with equally new libraries. Made on CachyOS, that means
+# CachyOS, Arch Linux and other up-to-date systems with an x86-64-v3 processor.
+# For a file that runs on older distributions too, use ./build-universal-appimage.sh instead.
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-BUILD_DIR="$SCRIPT_DIR/build-release"
+BUILD_DIR="${MERIDIAN_BUILD_DIR:-$SCRIPT_DIR/build-release}"
 APPDIR="$SCRIPT_DIR/AppDir"
 TOOLS_DIR="$SCRIPT_DIR/tools"
 BINARY_NAME="Meridian"
 ARCH="$(uname -m)"
+if [[ -z "${MERIDIAN_LABEL+set}" ]]; then
+    MERIDIAN_LABEL="$(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-${NAME:-Linux}}" | tr -cs 'A-Za-z0-9.\n' '-' | sed 's/-*$//')"
+fi
 
 SKIP_BUILD=false
 for arg in "$@"; do [[ "$arg" == "--skip-build" ]] && SKIP_BUILD=true; done
@@ -204,14 +212,27 @@ _sync_qml_module() {
 _ensure_plugin "$QT_PLUGINS_DIR/tls/libqopensslbackend.so"  "$APPDIR/usr/plugins/tls"
 _ensure_plugin "$QT_PLUGINS_DIR/tls/libqcertonlybackend.so" "$APPDIR/usr/plugins/tls"
 
+# The Qt from qt.io opens OpenSSL by name instead of linking to it, so linuxdeploy cannot see it
+TLS_LIBS=()
+if ! ldd "$QT_PLUGINS_DIR/tls/libqopensslbackend.so" 2>/dev/null | grep -q libssl; then
+    for _lib in libssl.so.3 libcrypto.so.3; do
+        _path="$(ldconfig -p | awk -v lib="$_lib" '$1 == lib && /x86-64/ { print $NF; exit }')"
+        [[ -n "$_path" ]] || die "$_lib is needed for secure connections. Install OpenSSL 3."
+        TLS_LIBS+=("--library=$_path")
+    done
+fi
+
 # SQLite SQL driver — required for the session database (SessionStore)
 _ensure_plugin "$QT_PLUGINS_DIR/sqldrivers/libqsqlite.so" "$APPDIR/usr/plugins/sqldrivers"
+
+# Location from the desktop's own location service
+_ensure_plugin "$QT_PLUGINS_DIR/position/libqtposition_geoclue2.so" "$APPDIR/usr/plugins/position"
 
 # SVG imageformat plugin — required to render .svg files via QQuickImage
 _ensure_plugin "$QT_PLUGINS_DIR/imageformats/libqsvg.so" "$APPDIR/usr/plugins/imageformats"
 
 # JPEG imageformat plugin — required to display .jpg/.jpeg files in the Image Viewer
-# linuxdeploy-plugin-qt routinely misses this on Qt6/Arch; libqjpeg.so pulls in libjpeg.so.8
+# linuxdeploy-plugin-qt routinely misses this on Qt6/Arch. libjpeg stays in the bundle: its name differs between distributions
 _ensure_plugin "$QT_PLUGINS_DIR/imageformats/libqjpeg.so" "$APPDIR/usr/plugins/imageformats"
 
 # XCB GL integrations — needed for hardware-accelerated OpenGL under XCB
@@ -235,7 +256,7 @@ done
 
 # Always re-run linuxdeploy over ALL .so files in these dirs so that every
 # plugin (new or pre-existing) has its ELF dependencies deployed.
-PASS4_LIBS=()
+PASS4_LIBS=("${TLS_LIBS[@]}")
 while IFS= read -r -d '' _so; do
     PASS4_LIBS+=("--library=$_so")
 done < <(find \
@@ -305,6 +326,19 @@ for theme_plugin in \
     fi
 done
 
+# The KDE plugin needs many KF6 libraries. All of them must come from the bundle:
+# mixing them with the ones on the computer breaks as soon as either is updated.
+# The GTK plugin deliberately uses the GTK of the computer.
+KDE_THEME="$APPDIR/usr/plugins/platformthemes/KDEPlasmaPlatformTheme6.so"
+if [[ -f "$KDE_THEME" ]]; then
+    info "  resolving deps for the KDE theme plugin..."
+    "$LINUXDEPLOY" \
+        --appdir="$APPDIR" \
+        --executable="$APPDIR/usr/bin/$BINARY_NAME" \
+        --library="$KDE_THEME" \
+        2>&1 | grep -v "Strip call failed\|relr\.dyn\|Unable to recognise\|deferred operations\|unsupported GNU_PROPERTY" || true
+fi
+
 # ── Remove unused QML modules ─────────────────────────────────────────────────
 info "Removing unused QML modules..."
 rm -rf \
@@ -335,8 +369,39 @@ for lib in \
     libavif libjxl libjxl_cms libjxl_threads libhwy libsharpyuv \
     libwebp libwebpdemux libwebpmux libopenjp2 libopenjph libjpegxr libjxrglue \
     libjasper liblcms2 libyuv libmng libx264 libx265 libopenh264 \
-    libdeflate libjbig libjpeg; do
+    libdeflate libjbig; do
     find "$APPDIR/usr/lib" -name "${lib}.so*" -delete 2>/dev/null || true
+done
+
+rm -rf "$APPDIR/usr/qml/QtQml/XmlListModel"
+
+# GLib comes from the computer: GTK does too, and an older GLib from here would break it
+rm -f "$APPDIR"/usr/lib/libglib-2.0.so* "$APPDIR"/usr/lib/libgthread-2.0.so*
+
+# Drop every library that nothing in the bundle uses (OpenSSL is opened by name)
+info "Removing libraries that nothing uses..."
+while :; do
+    NEEDED="$(find "$APPDIR/usr" -type f \( -name '*.so*' -o -name "$BINARY_NAME" \) -exec objdump -p {} + 2>/dev/null \
+        | awk '$1 == "NEEDED" { print $2 }' | sort -u)"
+    DROPPED=0
+    for _path in "$APPDIR"/usr/lib/*.so*; do
+        _name="$(basename "$_path")"
+        case "$_name" in libssl.so*|libcrypto.so.3) continue ;; esac
+        if ! grep -qxF "$_name" <<< "$NEEDED"; then rm -f "$_path"; DROPPED=1; fi
+    done
+    [[ "$DROPPED" == 1 ]] || break
+done
+
+# Common system libraries become spares: AppRun uses each one only where the computer has none.
+# Mixing our copy with the computer's own newer libraries, such as GTK, would break those.
+info "Setting spare libraries aside..."
+for lib in libblkid libmount libselinux libpcre2-8 libcap libkeyutils libssl libcrypto libdbus-1 libsystemd \
+    libgcrypt libgssapi_krb5 libkrb5 libk5crypto libkrb5support liblz4 liblzma libzstd; do
+    for _path in "$APPDIR/usr/lib/$lib.so."*; do
+        [[ -f "$_path" ]] || continue
+        mkdir -p "$APPDIR/usr/lib/spare/$(basename "$_path")"
+        mv "$_path" "$APPDIR/usr/lib/spare/$(basename "$_path")/"
+    done
 done
 
 # ── Write AppRun ──────────────────────────────────────────────────────────────
@@ -349,7 +414,20 @@ cat > "$APPDIR/AppRun" << 'APPRUN'
 #!/usr/bin/env bash
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# Meridian uses this to take the paths below away from programs it opens.
+export MERIDIAN_BUNDLE="$HERE"
+
+_LIBS="$HERE/usr/lib"
+_SYSTEM="$(PATH="$PATH:/usr/sbin:/sbin" ldconfig -p 2>/dev/null | grep 'x86-64')"
+for _SPARE in "$HERE"/usr/lib/spare/*/; do
+    [ -d "$_SPARE" ] || continue
+    _SPARE="${_SPARE%/}"
+    case "$_SYSTEM" in
+        *"${_SPARE##*/} ("*) ;;
+        *) _LIBS="$_LIBS:$_SPARE" ;;
+    esac
+done
+export LD_LIBRARY_PATH="$_LIBS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export QT_PLUGIN_PATH="$HERE/usr/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
 export QML_IMPORT_PATH="$HERE/usr/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
 export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/plugins/platforms"
@@ -364,6 +442,7 @@ export QT_QPA_PLATFORM=xcb
 # Apply the matching desktop theme plugin for native file pickers and colours.
 # Each plugin is only activated if its file was bundled at build time.
 if [ -z "$QT_QPA_PLATFORMTHEME" ]; then
+    export MERIDIAN_THEME=1
     _DESKTOP="${XDG_CURRENT_DESKTOP:-}:${DESKTOP_SESSION:-}"
     _DESKTOP_LOWER="$(echo "$_DESKTOP" | tr '[:upper:]' '[:lower:]')"
     case "$_DESKTOP_LOWER" in
@@ -379,7 +458,13 @@ if [ -z "$QT_QPA_PLATFORMTHEME" ]; then
                 export QT_QPA_PLATFORMTHEME=kde6
             elif [ -f "$HERE/usr/plugins/platformthemes/libqkde.so" ]; then
                 export QT_QPA_PLATFORMTHEME=kde
+            elif [ -f "$HERE/usr/plugins/platformthemes/libqxdgdesktopportal.so" ]; then
+                export QT_QPA_PLATFORMTHEME=xdgdesktopportal
             fi
+            ;;
+        *)
+            [ -f "$HERE/usr/plugins/platformthemes/libqxdgdesktopportal.so" ] && \
+                export QT_QPA_PLATFORMTHEME=xdgdesktopportal
             ;;
     esac
 fi
@@ -388,10 +473,27 @@ exec "$HERE/usr/bin/Meridian" "$@"
 APPRUN
 chmod +x "$APPDIR/AppRun"
 
+# ── Report which systems the result runs on ──────────────────────────────────
+# Libraries taken from the build computer decide this, not Meridian itself.
+info "Checking which systems this AppImage will run on..."
+NEEDS_GLIBC="$(find "$APPDIR/usr" -type f \( -name '*.so*' -o -name "$BINARY_NAME" \) -exec objdump -T {} + 2>/dev/null \
+    | grep -oE 'GLIBC_2\.[0-9]+' | sort -Vu | tail -1 | cut -d_ -f2 || true)"
+info "  needs glibc ${NEEDS_GLIBC:-unknown} or newer"
+if readelf -n "$APPDIR/usr/lib/libQt6Core.so.6" "$APPDIR/usr/bin/$BINARY_NAME" 2>/dev/null | grep -q "ISA needed:.*x86-64-v[234]"; then
+    warn "  built for recent processors only (x86-64-v2 or later)"
+fi
+if [[ -n "$NEEDS_GLIBC" && "$(printf '%s\n2.35\n' "$NEEDS_GLIBC" | sort -V | tail -1)" != "2.35" ]]; then
+    warn "  this file only starts on Linux systems as new as this one. For all others, use ./build-universal-appimage.sh"
+fi
+
 # ── Produce AppImage ──────────────────────────────────────────────────────────
 info "Producing AppImage..."
+install -Dm644 "$SCRIPT_DIR/resources/meridian.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/meridian.png"
+rm -f "$APPDIR/.DirIcon"
+cp "$SCRIPT_DIR/resources/meridian.png" "$APPDIR/meridian.png"
+cp "$SCRIPT_DIR/resources/meridian.png" "$APPDIR/.DirIcon"
 export ARCH="$ARCH"
-OUTPUT="$SCRIPT_DIR/Meridian-${ARCH}.AppImage"
+OUTPUT="$SCRIPT_DIR/Meridian${MERIDIAN_LABEL:+-$MERIDIAN_LABEL}-${ARCH}.AppImage"
 rm -f "$OUTPUT"
 
 if command -v appimagetool &>/dev/null && \

@@ -4,7 +4,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>Meridian</name>
-  <summary>Plan astrophotography sessions and inspect FITS file metadata</summary>
+  <summary>Copy, sort and combine photos from your telescope</summary>
 
   <developer id="app.meridian">
     <name>Meridian Contributors</name>
@@ -12,28 +12,46 @@
 
   <description>
     <p>
-      A desktop application for astrophotographers that combines session planning
-      with FITS file management. Plan your imaging nights with the built-in sky
-      planner, then scan and review your sessions after the fact.
+      Meridian copies the photos from your smart telescope, sorts them so they are
+      ready to stack, and helps you turn them into one clear picture. It also shows
+      what is worth photographing tonight.
     </p>
-    <p>Features include:</p>
+    <p>Every page starts simple. One Advanced switch shows all the tools.</p>
     <ul>
-      <li>Observation planner with NGC/IC/Messier catalog (Seestar-optimised filters)</li>
-      <li>Altitude and visibility calculations for your location and chosen night</li>
-      <li>Recursive directory scanning for .fit and .fits files</li>
-      <li>FITS header metadata extraction — no Python required</li>
-      <li>Target grouping with total integration time aggregation</li>
-      <li>Calibration frame summaries grouped by type and settings</li>
-      <li>Imaging calendar with moon phase and historical weather data</li>
-      <li>Catalog breakdown by Messier, NGC, IC, Sharpless, and more</li>
-      <li>Image viewer with live stretch controls and rejection workflow</li>
-      <li>File organiser tools for Siril preparation and cleanup</li>
+      <li>Copy photos from a Seestar and sort them into the folders Siril expects</li>
+      <li>See everything you have photographed, by object or by night</li>
+      <li>Find and leave out blurry or cloudy photos</li>
+      <li>Combine photos into one picture, including mosaics, drizzle and comets</li>
+      <li>Finish a picture with one press and save it as JPEG, PNG or TIFF</li>
+      <li>Open photos in Siril, or let Siril combine them</li>
+      <li>Find the best objects, planets and comets for tonight, anywhere in the world</li>
+      <li>Plan nights with the weather and the Moon in one calendar</li>
+      <li>Learn as you go, with short tips for each section</li>
+      <li>Available in eight languages</li>
     </ul>
   </description>
 
+  <screenshots>
+    <screenshot type="default">
+      <caption>Look at a finished picture</caption>
+      <image>https://raw.githubusercontent.com/sodacycle/Meridian/master/docs/images/photo-viewer.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>Copy photos from the telescope and sort them</caption>
+      <image>https://raw.githubusercontent.com/sodacycle/Meridian/master/docs/images/copy-and-sort.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>See the best objects for tonight</caption>
+      <image>https://raw.githubusercontent.com/sodacycle/Meridian/master/docs/images/best-picks.webp</image>
+    </screenshot>
+  </screenshots>
+
   <launchable type="desktop-id">meridian.desktop</launchable>
 
-  <url type="homepage">https://github.com/sodacycle/FITS-Metadata-Viewer</url>
+  <url type="homepage">https://github.com/sodacycle/Meridian</url>
+  <url type="bugtracker">https://github.com/sodacycle/Meridian/issues</url>
+  <url type="help">https://github.com/sodacycle/Meridian/wiki</url>
+  <url type="vcs-browser">https://github.com/sodacycle/Meridian</url>
 
   <provides>
     <binary>Meridian</binary>
@@ -48,13 +66,19 @@
     <keyword>FITS</keyword>
     <keyword>astronomy</keyword>
     <keyword>astrophotography</keyword>
-    <keyword>metadata</keyword>
+    <keyword>stacking</keyword>
+    <keyword>Siril</keyword>
     <keyword>telescope</keyword>
     <keyword>planner</keyword>
     <keyword>Seestar</keyword>
   </keywords>
 
   <releases>
+    <release version="1.1.0" date="2026-12-23">
+      <description>
+        <p>One window with a simpler layout, and Copy and sort: copy your Seestar photos and get them ready for Siril in one step. Seven more languages, planning for any place in the world, a list of objects you can see between dusk and dawn, and an Advanced switch that shows every tool.</p>
+      </description>
+    </release>
     <release version="1.0.4a" date="2026-09-26">
       <description>
         <p>Redesigned Image Viewer as a tabbed workspace (Viewer, Files, Culling, Settings) with a browsable .fit file list and a persisted Settings tab. New Frame Culling (Auto-Sort) workflow: analyze or recommend a control image, batch-classify compatible frames as Pass/Borderline/Reject, review, and apply rejections. AppImage launch fix. Version bump to 1.0.4a.</p>

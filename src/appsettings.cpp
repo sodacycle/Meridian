@@ -26,6 +26,23 @@ AppSettings::AppSettings(QObject *parent)
 
     m_astroFolder       = m_settings.value("app/astroFolder", QString()).toString();
     m_seestarAutoImport = m_settings.value("app/seestarAutoImport", false).toBool();
+    m_sortWhileCopying  = m_settings.value("app/sortWhileCopying", false).toBool();
+    m_seestarKeepUp     = m_settings.value("app/seestarKeepUp", false).toBool();
+
+    m_advanced = m_settings.value("advanced/everywhere", false).toBool();
+
+    m_followDesktopTheme = m_settings.value("app/followDesktopTheme", false).toBool();
+    m_desktopThemeActive = m_followDesktopTheme;
+
+    m_lastScreen     = m_settings.value("app/lastScreen", QString()).toString();
+    m_welcomePending = m_settings.value("app/welcomePending", false).toBool();
+    m_tipsSeen       = m_settings.value("app/tipsSeen").toStringList();
+
+    m_language = m_settings.value("app/language", QString()).toString();
+
+    m_locationPinned  = m_settings.value("location/pinned", false).toBool();
+    m_pinnedLatitude  = m_settings.value("location/latitude", 0.0).toDouble();
+    m_pinnedLongitude = m_settings.value("location/longitude", 0.0).toDouble();
 
     m_viewerX      = m_settings.value("app/viewerX", -1).toInt();
     m_viewerY      = m_settings.value("app/viewerY", -1).toInt();
@@ -167,6 +184,93 @@ void AppSettings::setSeestarAutoImport(bool v)
     m_seestarAutoImport = v;
     m_settings.setValue("app/seestarAutoImport", v);
     emit seestarAutoImportChanged();
+}
+
+void AppSettings::setSortWhileCopying(bool v)
+{
+    if (m_sortWhileCopying == v) return;
+    m_sortWhileCopying = v;
+    m_settings.setValue("app/sortWhileCopying", v);
+    emit sortWhileCopyingChanged();
+}
+
+void AppSettings::setSeestarKeepUp(bool v)
+{
+    if (m_seestarKeepUp == v) return;
+    m_seestarKeepUp = v;
+    m_settings.setValue("app/seestarKeepUp", v);
+    emit seestarKeepUpChanged();
+}
+
+void AppSettings::setAdvanced(bool v)
+{
+    if (m_advanced == v) return;
+    m_advanced = v;
+    m_settings.setValue("advanced/everywhere", v);
+    emit advancedChanged();
+}
+
+void AppSettings::setFollowDesktopTheme(bool v)
+{
+    if (m_followDesktopTheme == v) return;
+    m_followDesktopTheme = v;
+    m_settings.setValue("app/followDesktopTheme", v);
+    emit followDesktopThemeChanged();
+}
+
+void AppSettings::setLastScreen(const QString &v)
+{
+    if (m_lastScreen == v) return;
+    m_lastScreen = v;
+    m_settings.setValue("app/lastScreen", v);
+    emit lastScreenChanged();
+}
+
+void AppSettings::setWelcomePending(bool v)
+{
+    if (m_welcomePending == v) return;
+    m_welcomePending = v;
+    m_settings.setValue("app/welcomePending", v);
+    emit welcomePendingChanged();
+}
+
+void AppSettings::setTipsSeen(const QStringList &v)
+{
+    if (m_tipsSeen == v) return;
+    m_tipsSeen = v;
+    if (v.isEmpty()) m_settings.remove("app/tipsSeen");
+    else             m_settings.setValue("app/tipsSeen", v);
+    emit tipsSeenChanged();
+}
+
+void AppSettings::setLanguage(const QString &v)
+{
+    if (m_language == v) return;
+    m_language = v;
+    m_settings.setValue("app/language", v);
+    emit languageChanged();
+}
+
+bool AppSettings::pinLocation(double latitude, double longitude)
+{
+    if (!(latitude >= -90.0 && latitude <= 90.0) || !(longitude >= -180.0 && longitude <= 180.0))
+        return false;
+    m_locationPinned  = true;
+    m_pinnedLatitude  = latitude;
+    m_pinnedLongitude = longitude;
+    m_settings.setValue("location/pinned", true);
+    m_settings.setValue("location/latitude", latitude);
+    m_settings.setValue("location/longitude", longitude);
+    emit pinnedLocationChanged();
+    return true;
+}
+
+void AppSettings::unpinLocation()
+{
+    if (!m_locationPinned) return;
+    m_locationPinned = false;
+    m_settings.setValue("location/pinned", false);
+    emit pinnedLocationChanged();
 }
 
 void AppSettings::setViewerX(int v)

@@ -1,18 +1,12 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
-Dialog {
+AppDialog {
     id: root
-    parent: Overlay.overlay
-    anchors.centerIn: parent
-    modal: true
-    title: "About Meridian"
-    standardButtons: Dialog.Close
+    title: qsTr("About Meridian")
 
-    implicitWidth: 440
-
-    Column {
-        width: parent.width
+    contentItem: Column {
         spacing: 0
 
         Row {
@@ -47,7 +41,7 @@ Dialog {
                         anchors.centerIn: parent
                         text: "v" + Qt.application.version
                         color: window.sysPal.highlightedText
-                        font.pixelSize: 11; font.bold: true
+                        font.pixelSize: 12; font.bold: true
                     }
                 }
             }
@@ -62,10 +56,7 @@ Dialog {
 
         Text {
             width: parent.width
-            text: "A cross-platform desktop application for astrophotographers. " +
-                  "Plan imaging sessions with the built-in sky planner, scan directories " +
-                  "of FITS files, review metadata, organize calibration frames, preview " +
-                  "images with live stretch controls, and manage your imaging sessions."
+            text: qsTr("Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.")
             color: window.sysPal.windowText
             font.pixelSize: 13
             wrapMode: Text.WordWrap
@@ -79,15 +70,18 @@ Dialog {
             columnSpacing: 16
             rowSpacing: 8
 
-            Text { text: "Creator";         color: window.sysPal.placeholderText; font.pixelSize: 12 }
-            Text { text: "sodacycle";       color: window.sysPal.windowText;      font.pixelSize: 12 }
+            Text { text: qsTr("Creator");         color: window.sysPal.placeholderText; font.pixelSize: 13 }
+            Text { text: "sodacycle";       color: window.sysPal.windowText;      font.pixelSize: 13 }
 
-            Text { text: "Initial Release"; color: window.sysPal.placeholderText; font.pixelSize: 12 }
-            Text { text: "April 2026";      color: window.sysPal.windowText;      font.pixelSize: 12 }
+            Text { text: qsTr("Version");         color: window.sysPal.placeholderText; font.pixelSize: 13 }
+            Text { text: Qt.application.version; color: window.sysPal.windowText;      font.pixelSize: 13 }
 
-            Text { text: "Platform";        color: window.sysPal.placeholderText; font.pixelSize: 12 }
+            Text { text: qsTr("Initial Release"); color: window.sysPal.placeholderText; font.pixelSize: 13 }
+            Text { text: qsTr("April 2026");      color: window.sysPal.windowText;      font.pixelSize: 13 }
+
+            Text { text: qsTr("Platform");        color: window.sysPal.placeholderText; font.pixelSize: 13 }
             Text { text: "Linux · Windows · macOS (Qt 6)";
-                   color: window.sysPal.windowText; font.pixelSize: 12 }
+                   color: window.sysPal.windowText; font.pixelSize: 13 }
         }
         Item { width: 1; height: 18 }
 
@@ -101,22 +95,36 @@ Dialog {
             spacing: 8
 
             Text {
-                text: "Source:"
+                text: qsTr("Source:")
                 color: window.sysPal.placeholderText
-                font.pixelSize: 12
+                font.pixelSize: 13
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
                 text: "<a href='https://github.com/sodacycle/Meridian'>" +
                       "github.com/sodacycle/Meridian</a>"
                 textFormat: Text.RichText
-                font.pixelSize: 12
+                font.pixelSize: 13
                 color: window.sysPal.windowText
                 onLinkActivated: function(link) { Qt.openUrlExternally(link) }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
             }
         }
 
-        Item { width: 1; height: 6 }
+        Item { width: 1; height: 8 }
+
+        Text {
+            width: parent.width
+            text: qsTr("Data:") + " <a href='https://github.com/mattiaverga/OpenNGC'>OpenNGC</a> (Mattia Verga, CC BY-SA 4.0), "
+                  + "<a href='https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps'>Black Marble</a> (NASA Earth Observatory)"
+            textFormat: Text.RichText
+            wrapMode: Text.WordWrap
+            font.pixelSize: 13
+            color: window.sysPal.windowText
+            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
+        }
+        Item { width: 1; height: 20 }
+        AppButton { anchors.right: parent.right; text: qsTr("Close"); primary: true; onClicked: root.close() }
     }
 }

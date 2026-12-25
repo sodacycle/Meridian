@@ -6,6 +6,8 @@ CMakeCache.txt
 cmake_install.cmake
 Makefile
 install_manifest.txt
+CMakeUserPresets.json
+dist/
 Meridian.wiki/
 
 # AppImage build artifacts
@@ -19,6 +21,7 @@ moc_*.cpp
 qrc_*.cpp
 ui_*.h
 *.pro.user
+CMakeLists.txt.user*
 .qmake.stash
 
 # Compiled objects
@@ -27,12 +30,13 @@ ui_*.h
 *.so
 *.so.*
 
-# Claude Code local session data
+# Local tool settings
 .claude/
 
 # IDE files
 .vscode/
 .idea/
+.qtcreator/
 *.swp
 *.swo
 *~

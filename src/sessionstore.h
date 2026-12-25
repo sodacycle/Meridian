@@ -31,9 +31,15 @@ public:
 
     QList<MetadataEntry> loadAll() const;
     QHash<QString, MetadataEntry> loadByPath() const;
+    QHash<QString, SkippedFile> loadSkipped() const;
 
-    void syncScan(const QStringList &scannedRoots, const QList<MetadataEntry> &entries);
+    void syncScan(const QStringList &scannedRoots, const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped = {});
+    void addPhotos(const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped = {});
+    bool unfinished() const;
+    void setUnfinished(bool unfinished);
     void setDirectories(const QStringList &dirs);
+    void forgetPhotos(const QStringList &paths);
+    bool forgetOutside(const QStringList &folders);
 
     Q_INVOKABLE void startFresh();
 
@@ -41,6 +47,8 @@ signals:
     void changed();
 
 private:
+    void writePhotos(const QList<MetadataEntry> &entries);
+    void writeSkipped(const QList<SkippedFile> &skipped);
     void ensureSchema();
 
     QSqlDatabase m_db;

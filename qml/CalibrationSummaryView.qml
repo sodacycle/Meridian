@@ -1,19 +1,18 @@
 import QtQuick
 import QtQuick.Controls
+import Meridian
 
 Rectangle {
     id: root
     height: rowCount > 0 ? col.height + 32 : 0
     visible: rowCount > 0
     color:        window.sysPal.base
-    border.color: window.sysPal.mid
-    border.width: 1
-    radius: 6
+    radius: Theme.radiusM
 
     property int rowCount: 0
     property var colW: [110, 130, 80, 80, 130, 60, 200]
-    property var colL: ["Frame Type","Exposure Time s","Gain","Binning",
-                        "Sensor Temp C","Count","Most Recent"]
+    property var colL: [qsTr("Frame Type"),qsTr("Exposure Time s"),qsTr("Gain"),qsTr("Binning"),
+                        qsTr("Sensor Temp C"),qsTr("Count"),qsTr("Most Recent")]
 
     Connections {
         target: calibrationSummaryModel
@@ -30,13 +29,12 @@ Rectangle {
         anchors.margins: 16
         spacing: 10
 
-        Text {
-            text: "Calibration Frames"
-            font.pixelSize: 20; font.bold: true
-            color: window.sysPal.windowText; width: parent.width
-        }
+        Rectangle {
+            width: parent.width; height: 32
+            color: window.sysPal.alternateBase
+            visible: root.rowCount > 0
         Row {
-            spacing: 0; visible: root.rowCount > 0
+            spacing: 0
             Repeater {
                 model: root.colL
                 Rectangle {
@@ -45,11 +43,12 @@ Rectangle {
                     Text {
                         anchors.fill: parent; anchors.leftMargin: 8
                         text: modelData; color: window.sysPal.windowText
-                        font.pixelSize: 12; font.bold: true
+                        font.pixelSize: 13; font.bold: true
                         verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
                     }
                 }
             }
+        }
         }
         Item {
             width: parent.width

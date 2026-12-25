@@ -20,10 +20,19 @@
 #include "locationservice.h"
 #include "lightpollutionservice.h"
 #include "wikiservice.h"
+#include "objectpictures.h"
+#include "webstore.h"
 #include "seestarservice.h"
+#include "sirilservice.h"
+#include "pictureservice.h"
+#include "photointake.h"
 #include "exportservice.h"
 #include "sessionstore.h"
 #include "appsettings.h"
+#include "appearance.h"
+#include "bundlepaths.h"
+#include "worldclock.h"
+#include "language.h"
 
 int main(int argc, char *argv[])
 {
@@ -33,13 +42,17 @@ int main(int argc, char *argv[])
 
     QApplication app(argc, argv);
     app.setApplicationName("Meridian");
-    app.setApplicationVersion("1.0.4a");
+    app.setApplicationVersion(MERIDIAN_VERSION);
     app.setOrganizationName("Meridian");
     app.setOrganizationDomain("meridian.app");
 
     qRegisterMetaType<WeatherData>();
     qRegisterMetaType<CatalogEntry>();
     qRegisterMetaType<PlannerEntry>();
+    qRegisterMetaType<NightTimes>();
+
+    AppSettings             appSettings;
+    Language                language(&appSettings);
 
     FitsScanner             scanner;
     FileOrganizer           organizer;
@@ -53,13 +66,21 @@ int main(int argc, char *argv[])
     SchedulerService        schedulerService;
     LocationService         locationService;
     LightPollutionService   lightPollutionService;
+    WebStore                webStore;
     WikiService             wikiService;
+    ObjectPictures          objectPictures(&catalogService);
     SeestarService          seestarService;
+    PhotoIntake             photoIntake;
     FrameCullingService     frameCullingService;
     StackingService         stackingService;
+    SirilService sirilService;
+    PictureService pictureService;
     ExportService           exportService;
     SessionStore            sessionStore;
-    AppSettings             appSettings;
+    WorldClock              worldClock;
+
+    Appearance::apply(appSettings.desktopThemeActive());
+    Appearance::chooseRenderer();
 
     sessionStore.open();
     scanner.setSessionStore(&sessionStore);
@@ -68,9 +89,31 @@ int main(int argc, char *argv[])
                      &weatherService,  &WeatherService::setLocation);
 
     QObject::connect(&locationService, &LocationService::locationObtained,
-                     &lightPollutionService, &LightPollutionService::fetch);
+                     &lightPollutionService, &LightPollutionService::setPlace);
+
+    const auto protectTelescope = [&] {
+        organizer.setTelescope(seestarService.mountPath());
+        photoIntake.setTelescope(seestarService.mountPath());
+        stackingService.setTelescope(seestarService.mountPath());
+        sirilService.setTelescope(seestarService.mountPath());
+        pictureService.setTelescope(seestarService.mountPath());
+    };
+    QObject::connect(&seestarService, &SeestarService::connectedChanged, &app, protectTelescope);
+    protectTelescope();
+
+    const auto shareFolders = [&] { objectPictures.setFolders(scanner.directories()); };
+    QObject::connect(&scanner, &FitsScanner::directoriesChanged, &objectPictures, [&] { shareFolders(); objectPictures.lookAgain(); });
+    QObject::connect(&scanner, &FitsScanner::scanCompleted, &objectPictures, &ObjectPictures::lookAgain);
+    QObject::connect(&stackingService, &StackingService::resultChanged, &objectPictures, &ObjectPictures::lookAgain);
+    QObject::connect(&webStore, &WebStore::cleared, &objectPictures, &ObjectPictures::forget);
+    shareFolders();
 
     QQmlApplicationEngine engine;
+
+    QObject::connect(&language, &Language::changed, &engine, &QQmlEngine::retranslate);
+    QObject::connect(&language, &Language::changed, &locationService, &LocationService::retranslate);
+    QObject::connect(&language, &Language::changed, &lightPollutionService, &LightPollutionService::dataChanged);
+    QObject::connect(&language, &Language::changed, &frameCullingService, &FrameCullingService::retranslate);
 
     engine.addImageProvider(QStringLiteral("fitsprovider"), new FitsImageProvider());
 
@@ -88,12 +131,19 @@ int main(int argc, char *argv[])
     ctx->setContextProperty("locationService",         &locationService);
     ctx->setContextProperty("lightPollutionService",   &lightPollutionService);
     ctx->setContextProperty("wikiService",             &wikiService);
+    ctx->setContextProperty("webStore",                &webStore);
+    ctx->setContextProperty("objectPictures",          &objectPictures);
     ctx->setContextProperty("seestarService",          &seestarService);
+    ctx->setContextProperty("photoIntake",             &photoIntake);
     ctx->setContextProperty("cullingService",          &frameCullingService);
     ctx->setContextProperty("stackingService",         &stackingService);
+    ctx->setContextProperty("sirilService",            &sirilService);
+    ctx->setContextProperty("pictureService",          &pictureService);
     ctx->setContextProperty("exportService",           &exportService);
     ctx->setContextProperty("sessionStore",            &sessionStore);
     ctx->setContextProperty("appSettings",             &appSettings);
+    ctx->setContextProperty("worldClock",              &worldClock);
+    ctx->setContextProperty("language",                &language);
 
     static const QStringList columns = {
         "Frame Type", "File", "Target", "Start Time UTC", "End Time UTC",
@@ -104,41 +154,35 @@ int main(int argc, char *argv[])
         "Stacking Software", "Rejected"
     };
 
-    auto onScanData = [&](const QVariantList &meta, const QVariantList &targets, const QVariantList &cals)
+    auto showTotals = [&](const QVariantList &meta, const QVariantList &targets, const QVariantList &cals)
         {
-            metadataModel.setData(meta, columns);
             targetSummaryModel.setEntries(targets);
             calibrationSummaryModel.setEntries(cals);
             catalogModel.buildFromTargets(targets);
-            exportService.setSummary(columns, targets);
+            exportService.setSummary(columns, targets, meta);
+        };
 
-            QString minDate, maxDate;
+    auto onScanData = [&](const QVariantList &meta, const QVariantList &targets, const QVariantList &cals)
+        {
+            metadataModel.setData(meta, columns);
+            showTotals(meta, targets, cals);
 
+            if (!locationService.located())
             for (const QVariant &v : meta) {
                 const QVariantMap map = v.toMap();
 
-                if (!locationService.located()) {
-                    const double lat = map.value("Latitude").toString().toDouble();
-                    const double lon = map.value("Longitude").toString().toDouble();
-                    if (lat != 0.0 && lon != 0.0) {
-                        weatherService.setLocation(lat, lon);
-                        break;
-                    }
-                }
-
-                const QString ds = map.value("Start Time UTC").toString().left(10);
-                if (ds.length() == 10 && ds[0].isDigit()) {
-                    if (minDate.isEmpty() || ds < minDate) minDate = ds;
-                    if (maxDate.isEmpty() || ds > maxDate) maxDate = ds;
+                const double lat = map.value("Latitude").toString().toDouble();
+                const double lon = map.value("Longitude").toString().toDouble();
+                if (lat != 0.0 && lon != 0.0) {
+                    weatherService.setLocation(lat, lon);
+                    break;
                 }
             }
-
-            if (!minDate.isEmpty())
-                weatherService.fetchWeatherForDateRange(minDate, maxDate);
         };
 
     QObject::connect(&scanner, &FitsScanner::scanCompleted,        &app, onScanData);
     QObject::connect(&scanner, &FitsScanner::partialScanCompleted, &app, onScanData);
+    QObject::connect(&scanner, &FitsScanner::photosForgotten,      &app, showTotals);
 
 #if defined(__GLIBC__)
     QObject::connect(&scanner, &FitsScanner::scanCompleted, &app, []() { malloc_trim(0); });
@@ -170,6 +214,9 @@ int main(int argc, char *argv[])
         },
         Qt::QueuedConnection);
 
+    engine.addImportPath(QStringLiteral(":/"));
+    engine.addImportPath(QStringLiteral(":/qt/qml"));
     engine.load(mainQml);
+    BundlePaths::hideFromOtherPrograms();
     return app.exec();
 }

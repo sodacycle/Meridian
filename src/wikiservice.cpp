@@ -1,4 +1,7 @@
 #include "wikiservice.h"
+#include "webstore.h"
+#include <QCoreApplication>
+#include <QTimer>
 #include <QNetworkReply>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -9,36 +12,36 @@
 const QHash<QString, QString> &WikiService::constellationMap()
 {
     static const QHash<QString, QString> map = {
-        {"And", "Andromeda"},      {"Ant", "Antlia"},          {"Aps", "Apus"},
-        {"Aqr", "Aquarius"},       {"Aql", "Aquila"},          {"Ara", "Ara"},
-        {"Ari", "Aries"},          {"Aur", "Auriga"},          {"Boo", "Boötes"},
-        {"Cae", "Caelum"},         {"Cam", "Camelopardalis"},  {"Cnc", "Cancer"},
-        {"CVn", "Canes Venatici"}, {"CMa", "Canis Major"},     {"CMi", "Canis Minor"},
-        {"Cap", "Capricornus"},    {"Car", "Carina"},          {"Cas", "Cassiopeia"},
-        {"Cen", "Centaurus"},      {"Cep", "Cepheus"},         {"Cet", "Cetus"},
-        {"Cha", "Chamaeleon"},     {"Cir", "Circinus"},        {"Col", "Columba"},
-        {"Com", "Coma Berenices"}, {"CrA", "Corona Australis"},{"CrB", "Corona Borealis"},
-        {"Crv", "Corvus"},         {"Crt", "Crater"},          {"Cru", "Crux"},
-        {"Cyg", "Cygnus"},         {"Del", "Delphinus"},       {"Dor", "Dorado"},
-        {"Dra", "Draco"},          {"Equ", "Equuleus"},        {"Eri", "Eridanus"},
-        {"For", "Fornax"},         {"Gem", "Gemini"},          {"Gru", "Grus"},
-        {"Her", "Hercules"},       {"Hor", "Horologium"},      {"Hya", "Hydra"},
-        {"Hyi", "Hydrus"},         {"Ind", "Indus"},           {"Lac", "Lacerta"},
-        {"Leo", "Leo"},            {"LMi", "Leo Minor"},       {"Lep", "Lepus"},
-        {"Lib", "Libra"},          {"Lup", "Lupus"},           {"Lyn", "Lynx"},
-        {"Lyr", "Lyra"},           {"Men", "Mensa"},           {"Mic", "Microscopium"},
-        {"Mon", "Monoceros"},      {"Mus", "Musca"},           {"Nor", "Norma"},
-        {"Oct", "Octans"},         {"Oph", "Ophiuchus"},       {"Ori", "Orion"},
-        {"Pav", "Pavo"},           {"Peg", "Pegasus"},         {"Per", "Perseus"},
-        {"Phe", "Phoenix"},        {"Pic", "Pictor"},          {"Psc", "Pisces"},
-        {"PsA", "Piscis Austrinus"},{"Pup", "Puppis"},         {"Pyx", "Pyxis"},
-        {"Ret", "Reticulum"},      {"Sge", "Sagitta"},         {"Sgr", "Sagittarius"},
-        {"Sco", "Scorpius"},       {"Scl", "Sculptor"},        {"Sct", "Scutum"},
-        {"Ser", "Serpens"},        {"Sex", "Sextans"},         {"Tau", "Taurus"},
-        {"Tel", "Telescopium"},    {"Tri", "Triangulum"},      {"TrA", "Triangulum Australe"},
-        {"Tuc", "Tucana"},         {"UMa", "Ursa Major"},      {"UMi", "Ursa Minor"},
-        {"Vel", "Vela"},           {"Vir", "Virgo"},           {"Vol", "Volans"},
-        {"Vul", "Vulpecula"},
+        {"And", QT_TR_NOOP("Andromeda")},      {"Ant", QT_TR_NOOP("Antlia")},          {"Aps", QT_TR_NOOP("Apus")},
+        {"Aqr", QT_TR_NOOP("Aquarius")},       {"Aql", QT_TR_NOOP("Aquila")},          {"Ara", QT_TR_NOOP("Ara")},
+        {"Ari", QT_TR_NOOP("Aries")},          {"Aur", QT_TR_NOOP("Auriga")},          {"Boo", QT_TR_NOOP("Boötes")},
+        {"Cae", QT_TR_NOOP("Caelum")},         {"Cam", QT_TR_NOOP("Camelopardalis")},  {"Cnc", QT_TR_NOOP("Cancer")},
+        {"CVn", QT_TR_NOOP("Canes Venatici")}, {"CMa", QT_TR_NOOP("Canis Major")},     {"CMi", QT_TR_NOOP("Canis Minor")},
+        {"Cap", QT_TR_NOOP("Capricornus")},    {"Car", QT_TR_NOOP("Carina")},          {"Cas", QT_TR_NOOP("Cassiopeia")},
+        {"Cen", QT_TR_NOOP("Centaurus")},      {"Cep", QT_TR_NOOP("Cepheus")},         {"Cet", QT_TR_NOOP("Cetus")},
+        {"Cha", QT_TR_NOOP("Chamaeleon")},     {"Cir", QT_TR_NOOP("Circinus")},        {"Col", QT_TR_NOOP("Columba")},
+        {"Com", QT_TR_NOOP("Coma Berenices")}, {"CrA", QT_TR_NOOP("Corona Australis")},{"CrB", QT_TR_NOOP("Corona Borealis")},
+        {"Crv", QT_TR_NOOP("Corvus")},         {"Crt", QT_TR_NOOP("Crater")},          {"Cru", QT_TR_NOOP("Crux")},
+        {"Cyg", QT_TR_NOOP("Cygnus")},         {"Del", QT_TR_NOOP("Delphinus")},       {"Dor", QT_TR_NOOP("Dorado")},
+        {"Dra", QT_TR_NOOP("Draco")},          {"Equ", QT_TR_NOOP("Equuleus")},        {"Eri", QT_TR_NOOP("Eridanus")},
+        {"For", QT_TR_NOOP("Fornax")},         {"Gem", QT_TR_NOOP("Gemini")},          {"Gru", QT_TR_NOOP("Grus")},
+        {"Her", QT_TR_NOOP("Hercules")},       {"Hor", QT_TR_NOOP("Horologium")},      {"Hya", QT_TR_NOOP("Hydra")},
+        {"Hyi", QT_TR_NOOP("Hydrus")},         {"Ind", QT_TR_NOOP("Indus")},           {"Lac", QT_TR_NOOP("Lacerta")},
+        {"Leo", QT_TR_NOOP("Leo")},            {"LMi", QT_TR_NOOP("Leo Minor")},       {"Lep", QT_TR_NOOP("Lepus")},
+        {"Lib", QT_TR_NOOP("Libra")},          {"Lup", QT_TR_NOOP("Lupus")},           {"Lyn", QT_TR_NOOP("Lynx")},
+        {"Lyr", QT_TR_NOOP("Lyra")},           {"Men", QT_TR_NOOP("Mensa")},           {"Mic", QT_TR_NOOP("Microscopium")},
+        {"Mon", QT_TR_NOOP("Monoceros")},      {"Mus", QT_TR_NOOP("Musca")},           {"Nor", QT_TR_NOOP("Norma")},
+        {"Oct", QT_TR_NOOP("Octans")},         {"Oph", QT_TR_NOOP("Ophiuchus")},       {"Ori", QT_TR_NOOP("Orion")},
+        {"Pav", QT_TR_NOOP("Pavo")},           {"Peg", QT_TR_NOOP("Pegasus")},         {"Per", QT_TR_NOOP("Perseus")},
+        {"Phe", QT_TR_NOOP("Phoenix")},        {"Pic", QT_TR_NOOP("Pictor")},          {"Psc", QT_TR_NOOP("Pisces")},
+        {"PsA", QT_TR_NOOP("Piscis Austrinus")},{"Pup", QT_TR_NOOP("Puppis")},         {"Pyx", QT_TR_NOOP("Pyxis")},
+        {"Ret", QT_TR_NOOP("Reticulum")},      {"Sge", QT_TR_NOOP("Sagitta")},         {"Sgr", QT_TR_NOOP("Sagittarius")},
+        {"Sco", QT_TR_NOOP("Scorpius")},       {"Scl", QT_TR_NOOP("Sculptor")},        {"Sct", QT_TR_NOOP("Scutum")},
+        {"Ser", QT_TR_NOOP("Serpens")},        {"Sex", QT_TR_NOOP("Sextans")},         {"Tau", QT_TR_NOOP("Taurus")},
+        {"Tel", QT_TR_NOOP("Telescopium")},    {"Tri", QT_TR_NOOP("Triangulum")},      {"TrA", QT_TR_NOOP("Triangulum Australe")},
+        {"Tuc", QT_TR_NOOP("Tucana")},         {"UMa", QT_TR_NOOP("Ursa Major")},      {"UMi", QT_TR_NOOP("Ursa Minor")},
+        {"Vel", QT_TR_NOOP("Vela")},           {"Vir", QT_TR_NOOP("Virgo")},           {"Vol", QT_TR_NOOP("Volans")},
+        {"Vul", QT_TR_NOOP("Vulpecula")},
     };
     return map;
 }
@@ -50,7 +53,9 @@ WikiService::WikiService(QObject *parent)
 
 QString WikiService::fullConstellation(const QString &abbr) const
 {
-    return constellationMap().value(abbr, abbr.isEmpty() ? QStringLiteral("N/A") : abbr);
+    if (abbr.isEmpty()) return tr("N/A");
+    const QString name = constellationMap().value(abbr);
+    return name.isEmpty() ? abbr : tr(name.toUtf8().constData());
 }
 
 static QString articleTitle(const QString &objectName)
@@ -64,8 +69,15 @@ static QString articleTitle(const QString &objectName)
         QRegularExpression::CaseInsensitiveOption);
     const QRegularExpressionMatch m = catRx.match(objectName.trimmed());
     if (m.hasMatch())
-        return m.captured(1).toUpper() + QLatin1Char(' ') + m.captured(2);
+        return (m.captured(1).toUpper() == QLatin1String("M") ? QStringLiteral("Messier") : m.captured(1).toUpper()) + QLatin1Char(' ') + m.captured(2);
+    if (objectName == QLatin1String("Mercury")) return QStringLiteral("Mercury (planet)");
     return objectName;
+}
+
+static bool readable(const std::optional<QByteArray> &answer)
+{
+    return answer && !QJsonDocument::fromJson(*answer).object().value(QStringLiteral("query")).toObject()
+                          .value(QStringLiteral("pages")).toObject().isEmpty();
 }
 
 void WikiService::lookup(const QString &objectName)
@@ -76,8 +88,7 @@ void WikiService::lookup(const QString &objectName)
     QUrlQuery q;
     q.addQueryItem(QStringLiteral("action"),      QStringLiteral("query"));
     q.addQueryItem(QStringLiteral("titles"),      title);
-    q.addQueryItem(QStringLiteral("prop"),        QStringLiteral("pageimages|extracts"));
-    q.addQueryItem(QStringLiteral("pithumbsize"), QStringLiteral("300"));
+    q.addQueryItem(QStringLiteral("prop"),        QStringLiteral("extracts"));
     q.addQueryItem(QStringLiteral("exintro"),     QStringLiteral("1"));
     q.addQueryItem(QStringLiteral("explaintext"), QStringLiteral("1"));
     q.addQueryItem(QStringLiteral("redirects"),   QStringLiteral("1"));
@@ -86,48 +97,60 @@ void WikiService::lookup(const QString &objectName)
 
     QNetworkRequest req(url);
     req.setHeader(QNetworkRequest::UserAgentHeader,
-                  QStringLiteral("Meridian/1.0 (https://github.com/sodacycle/Meridian)"));
+                  QStringLiteral("Meridian/%1 (https://github.com/sodacycle/Meridian)").arg(QCoreApplication::applicationVersion()));
+    req.setTransferTimeout(20000);
+    const QString key = url.toString();
+    if (const auto known = WebStore::find(key, 30LL * 24 * 3600); readable(known)) {
+        QTimer::singleShot(0, this, [this, known, objectName] { tell(*known, objectName); });
+        return;
+    }
     QNetworkReply *reply = m_network->get(req);
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, objectName]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, objectName, key]() {
         reply->deleteLater();
-        if (reply->error() != QNetworkReply::NoError) {
+        const QByteArray answer = reply->readAll();
+        const bool arrived = reply->error() == QNetworkReply::NoError;
+        if (arrived && readable(answer)) {
+            WebStore::keep(key, answer);
+            tell(answer, objectName);
+        } else if (const auto old = WebStore::findAny(key); readable(old)) {
+            tell(*old, objectName);
+        } else if (arrived) {
+            tell(answer, objectName);
+        } else {
             emit lookupFailed(objectName, reply->errorString());
-            return;
         }
-
-        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll());
-        if (!doc.isObject()) {
-            emit lookupFailed(objectName, QStringLiteral("Invalid JSON"));
-            return;
-        }
-
-        const QJsonObject pages = doc.object()
-                                      .value(QStringLiteral("query")).toObject()
-                                      .value(QStringLiteral("pages")).toObject();
-        if (pages.isEmpty()) {
-            emit lookupFailed(objectName, QStringLiteral("No results"));
-            return;
-        }
-
-        const QJsonObject page = pages.begin().value().toObject();
-        if (page.contains(QStringLiteral("missing"))) {
-            emit lookupFailed(objectName, QStringLiteral("No Wikipedia article found"));
-            return;
-        }
-
-        QVariantMap data;
-        data[QStringLiteral("wikiTitle")] = page.value(QStringLiteral("title")).toString();
-
-        const QString thumbUrl = page.value(QStringLiteral("thumbnail")).toObject()
-                                     .value(QStringLiteral("source")).toString();
-        if (!thumbUrl.isEmpty())
-            data[QStringLiteral("thumbnailUrl")] = thumbUrl;
-
-        const QString extract = page.value(QStringLiteral("extract")).toString().trimmed();
-        if (!extract.isEmpty())
-            data[QStringLiteral("extract")] = extract.left(600);
-
-        emit infoboxReady(data, objectName);
     });
+}
+
+void WikiService::tell(const QByteArray &answer, const QString &objectName)
+{
+    const QJsonDocument doc = QJsonDocument::fromJson(answer);
+    if (!doc.isObject()) {
+        emit lookupFailed(objectName, tr("Invalid JSON"));
+        return;
+    }
+
+    const QJsonObject pages = doc.object()
+                                  .value(QStringLiteral("query")).toObject()
+                                  .value(QStringLiteral("pages")).toObject();
+    if (pages.isEmpty()) {
+        emit lookupFailed(objectName, tr("No results"));
+        return;
+    }
+
+    const QJsonObject page = pages.begin().value().toObject();
+    if (page.contains(QStringLiteral("missing"))) {
+        emit lookupFailed(objectName, tr("No Wikipedia article found"));
+        return;
+    }
+
+    QVariantMap data;
+    data[QStringLiteral("wikiTitle")] = page.value(QStringLiteral("title")).toString();
+
+    const QString extract = page.value(QStringLiteral("extract")).toString().trimmed();
+    if (!extract.isEmpty())
+        data[QStringLiteral("extract")] = extract.left(600);
+
+    emit infoboxReady(data, objectName);
 }

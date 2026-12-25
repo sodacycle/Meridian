@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Meridian
 
 Item {
     id: root
@@ -29,12 +30,12 @@ Item {
 
             Text {
                 text: root.scannerRunning
-                      ? "Scanning… " + scanner.filesProcessed + " files"
+                      ? qsTr("Scanning… %1 files").arg(scanner.filesProcessed)
                       : root.organizerRunning
                         ? organizer.statusText
                         : ""
-                color: "#b2bac2"
-                font.pixelSize: 12
+                color: Theme.textSoft
+                font.pixelSize: 13
                 visible: root.scannerRunning || root.organizerRunning
             }
         }
@@ -42,8 +43,8 @@ Item {
         Text {
             Layout.fillWidth: true
             text: scanner.currentFile
-            color: "#7f8895"
-            font.pixelSize: 11
+            color: Theme.textSoft
+            font.pixelSize: 12
             elide: Text.ElideMiddle
             visible: root.scannerRunning && scanner.currentFile !== ""
         }

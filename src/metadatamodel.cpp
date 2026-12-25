@@ -1,5 +1,10 @@
 #include "metadatamodel.h"
+#include "phototime.h"
+#include "worldclock.h"
+#include <QDateTime>
+#include <QFile>
 #include <QSet>
+#include <cmath>
 #include <algorithm>
 
 MetadataTableModel::MetadataTableModel(QObject *parent) : QAbstractListModel(parent) {}
@@ -32,25 +37,39 @@ void MetadataTableModel::setData(const QVariantList &rows, const QStringList &co
     m_columns = columns;
     m_allRows.clear();
     m_allRows.reserve(rows.size());
-    for (const auto &r : rows)
-        m_allRows.append(r.toMap());
+    m_removed.removeIf([](const QString &path) { return QFile::exists(path); });
+    const QSet<QString> removed(m_removed.cbegin(), m_removed.cend());
+    m_rowOf.clear();
+    m_rowOf.reserve(rows.size());
+    for (const auto &r : rows) {
+        const QVariantMap row = r.toMap();
+        const QString path = row.value("Path").toString();
+        if (removed.contains(path)) continue;
+        m_rowOf.insert(path, int(m_allRows.size()));
+        m_allRows.append(row);
+    }
     m_view.resize(m_allRows.size());
     for (int i = 0; i < m_allRows.size(); ++i)
         m_view[i] = i;
     applySort();
     endResetModel();
+    ++m_revision;
     emit viewChanged();
+    emit photosChanged();
 }
 
 void MetadataTableModel::clear()
 {
     beginResetModel();
     m_allRows.clear();
+    m_rowOf.clear();
     m_view.clear();
     m_columns.clear();
     m_sortColumn.clear();
     endResetModel();
+    ++m_revision;
     emit viewChanged();
+    emit photosChanged();
 }
 
 void MetadataTableModel::applySort()
@@ -65,9 +84,10 @@ void MetadataTableModel::applySort()
         bool ok1 = false, ok2 = false;
         const double na = va.toDouble(&ok1);
         const double nb = vb.toDouble(&ok2);
-        bool less = (ok1 && ok2) ? (na < nb)
-                                 : (va.compare(vb, Qt::CaseInsensitive) < 0);
-        return asc ? less : !less;
+        const int order = ok1 && ok2 ? (na < nb ? -1 : na > nb ? 1 : 0)
+                        : ok1 != ok2 ? (ok1 ? -1 : 1)
+                                     : va.compare(vb, Qt::CaseInsensitive);
+        return asc ? order < 0 : order > 0;
     });
 }
 
@@ -82,6 +102,7 @@ void MetadataTableModel::sortByColumn(const QString &column, bool ascending)
 
 void MetadataTableModel::rebuildView(const std::function<bool(const QVariantMap &)> &keep)
 {
+    m_keep = keep;
     beginResetModel();
     m_view.clear();
     for (int i = 0; i < m_allRows.size(); ++i) {
@@ -133,7 +154,7 @@ void MetadataTableModel::filterByTargetAndDate(const QString &target, const QStr
 {
     rebuildView([target, date](const QVariantMap &row) {
         return row.value("Target").toString() == target
-            && row.value("Start Time UTC").toString().left(10) == date;
+            && WorldClock::nightOf(row.value("Start Time UTC").toString()) == date;
     });
 }
 
@@ -144,20 +165,156 @@ void MetadataTableModel::showAll()
 
 void MetadataTableModel::removeByPath(const QString &path)
 {
-    int found = -1;
-    for (int i = 0; i < m_allRows.size(); ++i) {
-        if (m_allRows.at(i).value("Path").toString() == path) { found = i; break; }
-    }
-    if (found < 0)
+    removeByPaths({ path });
+}
+
+void MetadataTableModel::removeByPaths(const QStringList &paths)
+{
+    QSet<QString> gone;
+    for (const QString &path : paths)
+        if (rowOf(path) >= 0) gone.insert(path);
+    if (gone.isEmpty())
         return;
     beginResetModel();
-    m_allRows.removeAt(found);
+    m_removed.append(gone.values());
+    m_allRows.removeIf([&](const QVariantMap &row) { return gone.contains(row.value("Path").toString()); });
+    m_rowOf.clear();
+    for (int i = 0; i < m_allRows.size(); ++i)
+        m_rowOf.insert(m_allRows.at(i).value("Path").toString(), i);
     m_view.clear();
     for (int i = 0; i < m_allRows.size(); ++i)
-        m_view.append(i);
+        if (!m_keep || m_keep(m_allRows.at(i)))
+            m_view.append(i);
     applySort();
     endResetModel();
+    ++m_revision;
     emit viewChanged();
+    emit photosChanged();
+}
+
+int MetadataTableModel::rowOf(const QString &path) const
+{
+    return path.isEmpty() ? -1 : m_rowOf.value(path, -1);
+}
+
+QList<int> MetadataTableModel::rowsLike(const QString &path) const
+{
+    QList<int> rows;
+    const int chosen = rowOf(path);
+    if (chosen < 0) return rows;
+    static const char *const keys[] = { "Target", "Filter Used", "Exposure Time s", "Binning", "Gain", "Camera Model", "Telescope" };
+    QStringList wanted;
+    for (const char *key : keys)
+        wanted << m_allRows.at(chosen).value(key).toString();
+    for (int i = 0; i < m_allRows.size(); ++i) {
+        bool same = true;
+        for (int k = 0; same && k < wanted.size(); ++k)
+            same = m_allRows.at(i).value(keys[k]).toString() == wanted.at(k);
+        if (same) rows << i;
+    }
+    return rows;
+}
+
+bool MetadataTableModel::hasPhoto(const QString &path) const
+{
+    return rowOf(path) >= 0;
+}
+
+QString MetadataTableModel::targetOf(const QString &path) const
+{
+    const int row = rowOf(path);
+    return row < 0 ? QString() : m_allRows.at(row).value("Target").toString();
+}
+
+QStringList MetadataTableModel::pathsLike(const QString &path) const
+{
+    QStringList paths;
+    for (const int row : rowsLike(path))
+        paths << m_allRows.at(row).value("Path").toString();
+    return paths;
+}
+
+QVariantMap MetadataTableModel::placesLike(const QString &path) const
+{
+    return pointingsForPaths(pathsLike(path));
+}
+
+QStringList MetadataTableModel::rejectedPaths() const
+{
+    QStringList paths;
+    for (const QVariantMap &row : m_allRows)
+        if (row.value("Rejected").toBool())
+            paths << row.value("Path").toString();
+    return paths;
+}
+
+QVariantMap MetadataTableModel::nightTotals() const
+{
+    struct Totals { double seconds = 0; int photos = 0; QSet<QString> cameras, filters, telescopes; };
+    QHash<QString, QHash<QString, Totals>> nights;
+    const auto note = [](QSet<QString> &names, const QString &name) {
+        if (!name.isEmpty() && name != QLatin1String("Unknown")) names.insert(name);
+    };
+    for (const QVariantMap &row : m_allRows) {
+        if (row.value("Frame Type").toString() != QLatin1String("LIGHT")) continue;
+        const double seconds = row.value("Total Exposure Time s").toDouble();
+        const QString day = WorldClock::nightOf(row.value("Start Time UTC").toString());
+        const QString target = row.value("Target").toString();
+        if (day.isEmpty() || target.isEmpty()) continue;
+        Totals &totals = nights[day][target];
+        totals.seconds += seconds;
+        totals.photos  += std::max(1, row.value("Number of Subs").toInt());
+        note(totals.cameras, row.value("Camera Model").toString());
+        note(totals.filters, row.value("Filter Used").toString());
+        note(totals.telescopes, row.value("Telescope").toString());
+    }
+    QVariantMap out;
+    for (auto night = nights.cbegin(); night != nights.cend(); ++night) {
+        QVariantMap targets;
+        for (auto it = night->cbegin(); it != night->cend(); ++it)
+            targets.insert(it.key(), QVariantMap { { "seconds", it->seconds }, { "photos", it->photos },
+                                                   { "cameras", QStringList(it->cameras.values()) },
+                                                   { "filters", QStringList(it->filters.values()) },
+                                                   { "telescopes", QStringList(it->telescopes.values()) } });
+        out.insert(night.key(), targets);
+    }
+    return out;
+}
+
+QVariantList MetadataTableModel::objectPlaces() const
+{
+    const auto known = [](const QString &text) { return !text.trimmed().isEmpty() && text != QLatin1String("Unknown"); };
+    QVariantList places;
+    QSet<QString> seen;
+    for (const QVariantMap &row : m_allRows) {
+        const QString name = row.value("Target").toString();
+        if (!known(name) || seen.contains(name) || row.value("Frame Type").toString() != QLatin1String("LIGHT")) continue;
+        const QString ra = row.value("RA").toString(), dec = row.value("DEC").toString();
+        if (!known(ra) || !known(dec)) continue;
+        seen.insert(name);
+        places.append(QVariantMap { { "name", name }, { "ra", ra }, { "dec", dec } });
+    }
+    return places;
+}
+
+QVariantMap MetadataTableModel::historyOf(const QString &target) const
+{
+    QHash<double, int> lengths;
+    QHash<QString, double> nights;
+    QString last;
+    for (const QVariantMap &row : m_allRows) {
+        if (row.value("Target").toString() != target || row.value("Frame Type").toString() != QLatin1String("LIGHT")) continue;
+        const double length = row.value("Exposure Time s").toDouble();
+        if (length > 0) ++lengths[length];
+        const QString day = WorldClock::nightOf(row.value("Start Time UTC").toString());
+        if (day.isEmpty()) continue;
+        nights[day] += row.value("Total Exposure Time s").toDouble();
+        last = std::max(last, day);
+    }
+    QVariantList exposures;
+    for (auto it = lengths.cbegin(); it != lengths.cend(); ++it)
+        exposures.append(QVariantMap { { "seconds", it.key() }, { "count", it.value() } });
+    return { { "exposures", exposures }, { "lastDate", last }, { "lastSeconds", last.isEmpty() ? 0.0 : nights.value(last) } };
 }
 
 QStringList MetadataTableModel::viewPaths() const
@@ -172,17 +329,77 @@ QStringList MetadataTableModel::viewPaths() const
     return paths;
 }
 
+QStringList MetadataTableModel::allPaths() const
+{
+    QStringList paths;
+    paths.reserve(m_allRows.size());
+    for (const QVariantMap &row : m_allRows)
+        paths << row.value("Path").toString();
+    return paths;
+}
+
 QStringList MetadataTableModel::pathsForTarget(const QString &target) const
 {
     QStringList paths;
     for (const QVariantMap &row : m_allRows) {
-        if (row.value("Target").toString() == target) {
+        if (row.value("Target").toString() == target && row.value("Frame Type").toString() == QLatin1String("LIGHT")) {
             const QString p = row.value("Path").toString();
             if (!p.isEmpty())
                 paths.append(p);
         }
     }
     return paths;
+}
+
+QStringList MetadataTableModel::calibrationPaths() const
+{
+    static const QSet<QString> kinds { "DARK", "FLAT", "BIAS" };
+    QStringList paths;
+    for (const QVariantMap &row : m_allRows) {
+        const QString path = row.value("Path").toString();
+        if (!path.isEmpty() && kinds.contains(row.value("Frame Type").toString()) && !row.value("Rejected").toBool())
+            paths.append(path);
+    }
+    return paths;
+}
+
+QVariantList MetadataTableModel::framesForTarget(const QString &target) const
+{
+    QVariantList frames;
+    for (const QVariantMap &row : m_allRows) {
+        const QString path = row.value("Path").toString();
+        if (path.isEmpty() || row.value("Target").toString() != target || row.value("Frame Type").toString() != QLatin1String("LIGHT"))
+            continue;
+        const QString started = row.value("Start Time UTC").toString();
+        frames.append(QVariantMap { { "path", path }, { "name", row.value("File").toString() },
+                                    { "started", started }, { "night", WorldClock::nightOf(started) },
+                                    { "filter", row.value("Filter Used").toString() } });
+    }
+    std::stable_sort(frames.begin(), frames.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap().value("started").toString() < b.toMap().value("started").toString();
+    });
+    return frames;
+}
+
+QStringList MetadataTableModel::nightAround(const QStringList &paths, const QString &photo) const
+{
+    const QSet<QString> wanted(paths.cbegin(), paths.cend());
+    QList<std::pair<QDateTime, QString>> found;
+    QDateTime centre;
+    for (const QVariantMap &row : m_allRows) {
+        const QString path = row.value("Path").toString();
+        if (!wanted.contains(path)) continue;
+        const QDateTime when = PhotoTime::fromUtcText(row.value("Start Time UTC").toString().left(19));
+        if (!when.isValid()) continue;
+        if (path == photo) centre = when;
+        found.append({ when, path });
+    }
+    std::stable_sort(found.begin(), found.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+    if (!centre.isValid() && !found.isEmpty()) centre = found.last().first;
+    QStringList night;
+    for (const auto &[when, path] : std::as_const(found))
+        if (std::abs(centre.secsTo(when)) <= 12 * 3600) night << path;
+    return night;
 }
 
 QVariantMap MetadataTableModel::pointingsForPaths(const QStringList &paths) const
@@ -251,17 +468,16 @@ void TargetSummaryModel::sortBy(const QString &column, bool ascending)
     beginResetModel();
     std::stable_sort(m_entries.begin(), m_entries.end(),
         [&](const QVariantMap &a, const QVariantMap &b) {
-            bool less;
+            int order;
             if (column == QLatin1String("Target")) {
-                less = a.value("Target").toString().compare(
-                           b.value("Target").toString(), Qt::CaseInsensitive) < 0;
+                order = a.value("Target").toString().compare(b.value("Target").toString(), Qt::CaseInsensitive);
             } else if (column == QLatin1String("FITS Count")) {
-                less = a.value("FITS Count").toInt() < b.value("FITS Count").toInt();
+                order = a.value("FITS Count").toInt() - b.value("FITS Count").toInt();
             } else {
-                less = a.value("Total Integration Time s").toDouble()
-                     < b.value("Total Integration Time s").toDouble();
+                const double x = a.value("Total Integration Time s").toDouble(), y = b.value("Total Integration Time s").toDouble();
+                order = x < y ? -1 : x > y ? 1 : 0;
             }
-            return ascending ? less : !less;
+            return ascending ? order < 0 : order > 0;
         });
     endResetModel();
 }

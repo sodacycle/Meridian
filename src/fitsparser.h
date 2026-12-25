@@ -13,7 +13,7 @@ struct FitsCard {
 class FitsParser
 {
 public:
-    static QHash<QString, QVariant> parseHeader(const QString &filePath);
+    static QHash<QString, QVariant> parseHeader(const QString &filePath, bool *damaged = nullptr);
 };
 
 #endif

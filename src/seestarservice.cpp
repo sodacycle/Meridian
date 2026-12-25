@@ -1,148 +1,121 @@
 #include "seestarservice.h"
+#include "workers.h"
+#include "pathrules.h"
+#include <filesystem>
+#include <system_error>
 #include <QStorageInfo>
 #include <QDir>
-#include <QDirIterator>
 #include <QFileInfo>
 #include <QFile>
-#include <QtConcurrent>
+#include <QRegularExpression>
+#include <QStandardPaths>
+#include <QtConcurrentRun>
 
 SeestarService::SeestarService(QObject *parent) : QObject(parent)
 {
     connect(&m_timer, &QTimer::timeout, this, &SeestarService::poll);
+    connect(&m_watcher, &QFutureWatcher<State>::finished, this, [this] { apply(m_watcher.result()); });
     m_timer.start(2000);
-
-    connect(this, &SeestarService::reportImportProgress, this,
-            [this](int done, int total) {
-                m_importDone  = done;
-                m_importTotal = total;
-                emit importProgressChanged();
-            });
 
     poll();
 }
 
+bool SeestarService::isTelescope(const QString &volumeName, const QString &device)
+{
+    if (volumeName.trimmed().compare(QLatin1String("Seestar"), Qt::CaseInsensitive) == 0)
+        return true;
+    QString share = device;
+    share.replace(QLatin1Char('\\'), QLatin1Char('/'));
+    if (!share.startsWith(QLatin1String("//"))) return false;
+    const QString host = share.section(QLatin1Char('/'), 2, 2);
+    return host.compare(QLatin1String("seestar"), Qt::CaseInsensitive) == 0
+        || host.startsWith(QLatin1String("seestar."), Qt::CaseInsensitive)
+        || share.section(QLatin1Char('/'), 3, 3).compare(QLatin1String("EMMC Images"), Qt::CaseInsensitive) == 0;
+}
+
+QString SeestarService::networkFolderIn(const QStringList &places)
+{
+    static const QRegularExpression server(QStringLiteral("^smb-share:.*server=seestar(\\.[^,]*)?(,|$)"), QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression host(QStringLiteral("^seestar(\\..*)?$"), QRegularExpression::CaseInsensitiveOption);
+    for (const QString &place : places) {
+        const QDir dir(place);
+        for (const QString &name : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+            if (server.match(name).hasMatch())
+                return dir.filePath(name);
+            if (!name.startsWith(QLatin1String("kio-fuse"))) continue;
+            const QDir shares(dir.filePath(name + QStringLiteral("/smb")));
+            for (const QString &machine : shares.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+                if (!host.match(machine.section(QLatin1Char('@'), -1)).hasMatch()) continue;
+                const QDir folders(shares.filePath(machine));
+                for (const QString &folder : folders.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
+                    if (QFileInfo(folders.filePath(folder + QStringLiteral("/MyWorks"))).isDir())
+                        return folders.filePath(folder);
+            }
+        }
+    }
+    return {};
+}
+
+SeestarService::State SeestarService::lookForTelescope()
+{
+    State state;
+    for (const QStorageInfo &vol : QStorageInfo::mountedVolumes()) {
+        if (isTelescope(vol.name(), QString::fromUtf8(vol.device()))) {
+            state.connected  = true;
+            state.mountPath  = PathRules::withoutEndSlash(vol.rootPath());
+            state.freeBytes  = qMax<qint64>(0, vol.bytesAvailable());
+            state.hasMyWorks = QFileInfo(state.mountPath + QStringLiteral("/MyWorks")).isDir();
+            break;
+        }
+    }
+#ifdef Q_OS_LINUX
+    if (!state.connected) {
+        const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+        const QString found = runtime.isEmpty() ? QString() : networkFolderIn({ runtime + QStringLiteral("/gvfs"), runtime });
+        if (!found.isEmpty()) {
+            state.connected  = true;
+            state.mountPath  = found;
+            state.freeBytes  = qMax<qint64>(0, QStorageInfo(found).bytesAvailable());
+            state.hasMyWorks = QFileInfo(found + QStringLiteral("/MyWorks")).isDir();
+        }
+    }
+#endif
+    return state;
+}
+
 void SeestarService::poll()
 {
-    bool    found     = false;
-    QString path;
-    qint64  freeBytes = 0;
-
-    for (const QStorageInfo &vol : QStorageInfo::mountedVolumes()) {
-        if (vol.name() == QLatin1String("Seestar")) {
-            found     = true;
-            path      = vol.rootPath();
-            freeBytes = qMax<qint64>(0, vol.bytesAvailable());
-            break;
-        }
-    }
-
-    bool myWorks = found && QDir(path + "/MyWorks").exists();
-
-    if (found != m_connected || path != m_mountPath
-            || myWorks != m_hasMyWorks || freeBytes != m_freeBytes) {
-        m_connected  = found;
-        m_mountPath  = path;
-        m_hasMyWorks = myWorks;
-        m_freeBytes  = freeBytes;
-        emit connectedChanged();
-    }
+    if (!m_watcher.isRunning())
+        m_watcher.setFuture(QtConcurrent::run(&Workers::jobs(), &SeestarService::lookForTelescope));
 }
 
-void SeestarService::importMyWorks(const QString &destBase)
+void SeestarService::apply(const State &state)
 {
-    if (m_importing)
+    if (state.connected == m_state.connected && state.mountPath == m_state.mountPath
+            && state.hasMyWorks == m_state.hasMyWorks && state.freeBytes == m_state.freeBytes)
         return;
-
-    const QString src = m_mountPath + "/MyWorks";
-    if (m_mountPath.isEmpty() || !QDir(src).exists()) {
-        emit importFinished(0, 0, false, QStringLiteral("No Seestar MyWorks folder was found."));
-        return;
-    }
-    if (destBase.isEmpty()) {
-        emit importFinished(0, 0, false, QStringLiteral("No default astrophotography folder is set."));
-        return;
-    }
-
-    m_importCancel.storeRelaxed(0);
-    m_importDone  = 0;
-    m_importTotal = 0;
-    emit importProgressChanged();
-
-    m_importing = true;
-    emit importingChanged();
-
-    const QString dst = destBase;
-    QFuture<ImportResult> future = QtConcurrent::run(
-        [this, src, dst]() { return doImport(src, dst); });
-
-    m_importWatcher = new QFutureWatcher<ImportResult>(this);
-    connect(m_importWatcher, &QFutureWatcher<ImportResult>::finished,
-            this, &SeestarService::onImportFinished);
-    m_importWatcher->setFuture(future);
+    m_state = state;
+    emit connectedChanged();
 }
 
-void SeestarService::cancelImport()
+bool SeestarService::copyReplacing(const QString &source, const QString &target)
 {
-    if (m_importing)
-        m_importCancel.storeRelaxed(1);
-}
-
-SeestarService::ImportResult SeestarService::doImport(const QString &src, const QString &dst)
-{
-    ImportResult r;
-
-    QStringList files;
-    {
-        QDirIterator it(src, QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
-        while (it.hasNext())
-            files << it.next();
+    const QString partial = target + QStringLiteral(".part");
+    QFile::remove(partial);
+    if (!QFile::copy(source, partial) || QFileInfo(partial).size() != QFileInfo(source).size()) {
+        QFile::remove(partial);
+        return false;
     }
-    const int total = files.size();
-    emit reportImportProgress(0, total);
-
-    const QDir srcDir(src);
-    QDir().mkpath(dst);
-
-    int done = 0;
-    for (const QString &file : files) {
-        if (m_importCancel.loadRelaxed()) {
-            r.cancelled = true;
-            break;
-        }
-
-        const QString rel      = srcDir.relativeFilePath(file);
-        const QString target   = QDir(dst).filePath(rel);
-        const QFileInfo srcInfo(file);
-        const QFileInfo dstInfo(target);
-
-        if (dstInfo.exists() && dstInfo.size() == srcInfo.size()) {
-            ++r.skipped;
-        } else {
-            QDir().mkpath(dstInfo.absolutePath());
-            if (dstInfo.exists())
-                QFile::remove(target);
-            if (QFile::copy(file, target))
-                ++r.copied;
-            else
-                ++r.skipped;
-        }
-
-        ++done;
-        if (done == total || (done % 25) == 0)
-            emit reportImportProgress(done, total);
-    }
-
-    return r;
-}
-
-void SeestarService::onImportFinished()
-{
-    const ImportResult r = m_importWatcher->result();
-
-    m_importing = false;
-    emit importingChanged();
-    emit importFinished(r.copied, r.skipped, r.cancelled, r.error);
-
-    m_importWatcher->deleteLater();
-    m_importWatcher = nullptr;
+    std::error_code noDate;
+    const auto taken = std::filesystem::last_write_time(PathRules::nativePath(source), noDate);
+    if (!noDate)
+        std::filesystem::last_write_time(PathRules::nativePath(partial), taken, noDate);
+    const bool replaced = PathRules::patiently([&] {
+        std::error_code failure;
+        std::filesystem::rename(PathRules::nativePath(partial), PathRules::nativePath(target), failure);
+        return !failure;
+    });
+    if (!replaced)
+        QFile::remove(partial);
+    return replaced;
 }

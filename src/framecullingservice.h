@@ -8,6 +8,7 @@
 #include <QVariantMap>
 #include <QList>
 #include <QFutureWatcher>
+#include <memory>
 
 #include "starfinder.h"
 
@@ -40,15 +41,21 @@ class FrameCullingService : public QObject
     Q_PROPERTY(int     borderlineCount   READ borderlineCount   NOTIFY batchResultsChanged)
     Q_PROPERTY(int     rejectCount       READ rejectCount       NOTIFY batchResultsChanged)
     Q_PROPERTY(int     insufficientCount READ insufficientCount NOTIFY batchResultsChanged)
+    Q_PROPERTY(bool    rejectUnclear     READ rejectUnclear WRITE setRejectUnclear NOTIFY batchResultsChanged)
+    Q_PROPERTY(int     unreadableCount   READ unreadableCount   NOTIFY batchResultsChanged)
+    Q_PROPERTY(int     keptForGapsCount  READ keptForGapsCount  NOTIFY batchResultsChanged)
+    Q_PROPERTY(QString stoppedNote       READ stoppedNote       NOTIFY stoppedNoteChanged)
+    Q_PROPERTY(int     recommendLimit    READ recommendLimit    CONSTANT)
     Q_PROPERTY(int     rejectionCount    READ rejectionCount    NOTIFY batchResultsChanged)
 
 public:
     explicit FrameCullingService(QObject *parent = nullptr);
+    ~FrameCullingService() override;
 
     bool    isAnalyzing() const            { return m_analyzing; }
     QString controlPath() const            { return m_controlPath; }
-    bool    controlValid() const           { return m_controlQuality.valid; }
-    QString controlWarning() const         { return m_controlWarning; }
+    bool    controlValid() const           { return m_controlQuality.valid && m_controlQuality.usableStarCount >= kLeastStars; }
+    QString controlWarning() const;
     int     controlStarCount() const       { return m_controlQuality.starCount; }
     int     controlUsableStarCount() const { return m_controlQuality.usableStarCount; }
     double  controlFwhm() const            { return m_controlQuality.medianFwhm; }
@@ -71,21 +78,32 @@ public:
     int          borderlineCount() const   { return m_borderlineCount; }
     int          rejectCount() const       { return m_rejectCount; }
     int          insufficientCount() const { return m_insufficientCount; }
+    int          unreadableCount() const   { return m_unreadableCount; }
+    bool         rejectUnclear() const     { return m_rejectUnclear; }
+    void         setRejectUnclear(bool on);
     int          rejectionCount() const;
+    int          keptForGapsCount() const  { return m_keptForGaps; }
+    QString      stoppedNote() const;
+    static int   recommendLimit()          { return 300; }
 
     Q_INVOKABLE QString selectControlImage();
     Q_INVOKABLE void    analyzeControl(const QString &path);
-    Q_INVOKABLE void    recommendControlImage(const QStringList &candidatePaths);
+    Q_INVOKABLE void    recommendControlImage(const QStringList &candidatePaths,
+                                              const QVariantMap &places = QVariantMap());
     Q_INVOKABLE void    analyzeBatch(const QStringList &candidatePaths,
                                      const QString &sensitivity,
                                      const QStringList &enabledMetrics,
-                                     const QVariantList &panelIds = QVariantList());
+                                     const QVariantMap &places = QVariantMap());
+    Q_INVOKABLE void    cancel();
     Q_INVOKABLE void    setFrameDecision(int index, const QString &decision);
     Q_INVOKABLE QStringList  rejectionPaths() const;
     Q_INVOKABLE QStringList  unrejectionPaths() const;
     Q_INVOKABLE QVariantList thresholdTable(const QString &sensitivity) const;
     Q_INVOKABLE void         setCustomThresholds(const QVariantMap &thresholds);
     Q_INVOKABLE void         clearBatch();
+
+public slots:
+    void retranslate();
 
 signals:
     void analyzingChanged();
@@ -97,6 +115,8 @@ signals:
     void batchAnalyzingChanged();
     void batchProgress();
     void batchResultsChanged();
+    void stoppedNoteChanged();
+    void batchStopped();
 
 private slots:
     void onControlFinished();
@@ -104,9 +124,22 @@ private slots:
     void onBatchFinished();
 
 private:
+    static constexpr int kLeastStars = 15;
+
+    struct Place { bool known = false; double ra = 0, dec = 0; };
+    struct Neighbours { bool enough = false; double stars = 0, flux = 0, noise = 0; };
+    class Measured;
+
+    static QList<Place> placesOf(const QStringList &paths, const QVariantMap &places);
+    static QList<Neighbours> compareNearby(const QList<FrameQuality> &photos, const QList<Place> &places);
+    void keepSkyCovered(QVariantList &frames, const QList<FrameQuality> &photos) const;
+    void setStopped(int done, int total);
+
+    enum class ControlNote { None, BestHasFewStars, HasFewStars, TooFewStars, Unreadable };
+
     bool         m_analyzing = false;
     QString      m_controlPath;
-    QString      m_controlWarning;
+    ControlNote  m_controlNote = ControlNote::None;
     FrameQuality m_controlQuality;
     bool         m_controlRecommended = false;
 
@@ -123,12 +156,21 @@ private:
     QStringList  m_enabledMetrics;
     QVariantMap  m_customThresholds;
     QVariantList m_batchResults;
-    QList<int>   m_panelIds;
+    QList<Place> m_batchPlaces;
+    QList<Place> m_recommendPlaces;
+    int          m_keptForGaps = 0;
+    int          m_stoppedAfter = -1;
+    int          m_stoppedOf = 0;
+    QString      m_controlBefore;
+    bool         m_recommendedBefore = false;
+    std::shared_ptr<Measured> m_measured;
     QVariantList m_rejectionReasons;
     int          m_passCount = 0;
     int          m_borderlineCount = 0;
     int          m_rejectCount = 0;
     int          m_insufficientCount = 0;
+    int          m_unreadableCount = 0;
+    bool         m_rejectUnclear = false;
 
     QFutureWatcher<FrameQuality> *m_watcher = nullptr;
     QFutureWatcher<FrameQuality> *m_recWatcher = nullptr;

@@ -16,9 +16,11 @@ public:
 
     bool hasData() const { return !m_targets.isEmpty(); }
 
-    void setSummary(const QStringList &columns, const QVariantList &targets);
+    void setSummary(const QStringList &columns, const QVariantList &targets, const QVariantList &photos = {});
 
     Q_INVOKABLE QString exportTargetSummaryCsv();
+    Q_INVOKABLE QString exportSessionHistoryCsv() { return exportSessionHistoryCsv(m_photos); }
+    Q_INVOKABLE QString exportReportHtml() { return exportReportHtml(m_photos); }
     Q_INVOKABLE QString exportSessionHistoryCsv(const QVariantList &metadata);
     Q_INVOKABLE QString exportReportHtml(const QVariantList &metadata);
 
@@ -31,6 +33,7 @@ private:
 
     QStringList  m_columns;
     QVariantList m_targets;
+    QVariantList m_photos;
 };
 
 #endif

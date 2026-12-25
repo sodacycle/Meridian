@@ -2,10 +2,10 @@
 Version=1.0
 Type=Application
 Name=Meridian
-GenericName=Astrophotography Planner and Metadata Viewer
-Comment=Plan imaging sessions and inspect FITS file metadata
+GenericName=Astrophotography Manager
+Comment=Copy, sort and combine photos from your telescope
 Exec=Meridian
 Icon=meridian
 Categories=Science;Astronomy;
-Keywords=FITS;astronomy;astrophotography;metadata;planner;telescope;
+Keywords=FITS;astronomy;astrophotography;stacking;planner;telescope;Seestar;Siril;
 StartupNotify=true

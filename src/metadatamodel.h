@@ -2,6 +2,7 @@
 #define METADATAMODEL_H
 
 #include <QAbstractListModel>
+#include <QHash>
 #include <QList>
 #include <QVariantMap>
 #include <QString>
@@ -12,6 +13,7 @@ class MetadataTableModel : public QAbstractListModel
     Q_OBJECT
     Q_PROPERTY(int count READ rowCount NOTIFY viewChanged)
     Q_PROPERTY(int totalCount READ totalCount NOTIFY viewChanged)
+    Q_PROPERTY(int revision READ revision NOTIFY photosChanged)
 
 public:
     enum Roles {
@@ -21,6 +23,7 @@ public:
     explicit MetadataTableModel(QObject *parent = nullptr);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
+    int revision() const { return m_revision; }
     int totalCount() const { return static_cast<int>(m_allRows.size()); }
     QHash<int, QByteArray> roleNames() const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
@@ -34,19 +37,39 @@ public:
     Q_INVOKABLE void filterByTargetAndDate(const QString &target, const QString &date);
     Q_INVOKABLE void showAll();
     Q_INVOKABLE void removeByPath(const QString &path);
+    Q_INVOKABLE void removeByPaths(const QStringList &paths);
     Q_INVOKABLE QStringList viewPaths() const;
+    Q_INVOKABLE QStringList allPaths() const;
     Q_INVOKABLE QStringList pathsForTarget(const QString &target) const;
+    Q_INVOKABLE QStringList calibrationPaths() const;
+    Q_INVOKABLE QVariantList framesForTarget(const QString &target) const;
+    Q_INVOKABLE QStringList  nightAround(const QStringList &paths, const QString &photo) const;
     Q_INVOKABLE QVariantMap  pointingsForPaths(const QStringList &paths) const;
+    Q_INVOKABLE bool         hasPhoto(const QString &path) const;
+    Q_INVOKABLE QString      targetOf(const QString &path) const;
+    Q_INVOKABLE QStringList  pathsLike(const QString &path) const;
+    Q_INVOKABLE QVariantMap  placesLike(const QString &path) const;
+    Q_INVOKABLE QStringList  rejectedPaths() const;
+    Q_INVOKABLE QVariantMap  nightTotals() const;
+    Q_INVOKABLE QVariantList objectPlaces() const;
+    Q_INVOKABLE QVariantMap  historyOf(const QString &target) const;
 
 signals:
     void viewChanged();
+    void photosChanged();
 
 private:
+    int rowOf(const QString &path) const;
+    QList<int> rowsLike(const QString &path) const;
     void rebuildView(const std::function<bool(const QVariantMap &)> &keep);
     void applySort();
 
     QList<QVariantMap> m_allRows;
+    QHash<QString, int> m_rowOf;
+    QStringList        m_removed;
+    int                m_revision = 0;
     QList<int>         m_view;
+    std::function<bool(const QVariantMap &)> m_keep;
     QStringList        m_columns;
     QString            m_sortColumn;
     bool               m_sortAscending = true;

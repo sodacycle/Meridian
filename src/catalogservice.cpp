@@ -8,18 +8,20 @@
 #include <QVariantMap>
 
 static const QStringList ALLOWED_TYPES = {
-    QStringLiteral("Galaxy"),
-    QStringLiteral("Globular Cluster"),
-    QStringLiteral("Open Cluster"),
-    QStringLiteral("Planetary Nebula"),
-    QStringLiteral("Supernova Remnant"),
-    QStringLiteral("Emission Nebula"),
-    QStringLiteral("Reflection Nebula"),
-    QStringLiteral("Dark Nebula"),
-    QStringLiteral("Nebula"),
-    QStringLiteral("HII Ionized region"),
-    QStringLiteral("Association of Stars"),
-    QStringLiteral("Cluster of Stars"),
+    QStringLiteral("galaxy"),
+    QStringLiteral("galaxy pair"),
+    QStringLiteral("galaxy triplet"),
+    QStringLiteral("globular cluster"),
+    QStringLiteral("open cluster"),
+    QStringLiteral("star cluster + nebula"),
+    QStringLiteral("association of stars"),
+    QStringLiteral("planetary nebula"),
+    QStringLiteral("supernova remnant"),
+    QStringLiteral("emission nebula"),
+    QStringLiteral("reflection nebula"),
+    QStringLiteral("dark nebula"),
+    QStringLiteral("nebula"),
+    QStringLiteral("hii ionized region"),
 };
 
 QVariantList CatalogService::brightStars()
@@ -57,7 +59,7 @@ QVariantList CatalogService::brightStars()
     for (const QJsonValue &v : arr) {
         const QJsonArray s = v.toArray();
         if (s.size() < 3) continue;
-        m_brightStars.append(QVariantList{ s.at(0).toDouble(), s.at(1).toDouble(), s.at(2).toDouble() });
+        m_brightStars.append(QVariant(QVariantList{ s.at(0).toDouble(), s.at(1).toDouble(), s.at(2).toDouble() }));
     }
     return m_brightStars;
 }
@@ -108,6 +110,8 @@ CatalogService::CatalogService(QObject *parent) : QObject(parent)
         entry.raHours      = parseRaHours(map.value(QStringLiteral("ra")).toString());
         entry.decDeg       = parseDecDeg(map.value(QStringLiteral("dec")).toString());
         m_entries.append(entry);
+        for (const QVariant &number : map.value(QStringLiteral("m")).toList())
+            m_otherNames[entry.name] << number.toString().replace(0, 1, QStringLiteral("M "));
     }
 
     m_ready = true;
@@ -152,6 +156,6 @@ double CatalogService::parseDecDeg(const QString &dec)
 
 bool CatalogService::passesSeestarFilter(const QVariantMap &obj)
 {
-    const QString def = obj.value("object_definition").toString();
+    const QString def = obj.value("object_definition").toString().trimmed().toLower();
     return ALLOWED_TYPES.contains(def);
 }
