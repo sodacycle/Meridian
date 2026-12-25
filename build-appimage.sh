@@ -129,11 +129,11 @@ install -Dm644 "$SCRIPT_DIR/resources/meridian.svg" \
 cp "$SCRIPT_DIR/resources/meridian.desktop" "$APPDIR/meridian.desktop"
 cp "$SCRIPT_DIR/resources/meridian.svg"     "$APPDIR/meridian.svg"
 
-APPDATA="$SCRIPT_DIR/appstream/app.meridian.Meridian.metainfo.xml"
+APPDATA="$SCRIPT_DIR/resources/appstream/app.meridian.Meridian.metainfo.xml"
 if [[ -f "$APPDATA" ]]; then
     install -Dm644 "$APPDATA" "$APPDIR/usr/share/metainfo/app.meridian.Meridian.metainfo.xml"
 else
-    warn "appstream/app.meridian.Meridian.metainfo.xml not found — AppStream metadata will be missing."
+    warn "resources/appstream/app.meridian.Meridian.metainfo.xml not found — AppStream metadata will be missing."
 fi
 
 # ── Pass 1: Deploy ELF dependencies ──────────────────────────────────────────

@@ -4,7 +4,7 @@
 
 Meridian is a free desktop app for astrophotography. It takes the photos off a Seestar, sorts them into the folders [Siril](https://siril.org/) expects, combines them, and shows what is worth photographing tonight. You do not need to be an expert: every page starts simple, and one **Advanced** switch shows everything else.
 
-![Meridian's photo viewer showing the North America Nebula](docs/images/photo-viewer.webp)
+![Meridian's photo viewer showing the North America Nebula](resources/images/photo-viewer.webp)
 
 [Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.1) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
 
@@ -22,13 +22,13 @@ Meridian has been reworked from the ground up to be simple to use. The separate 
 
 Plug in the telescope, choose a folder and press one button. Every object gets its own folder with `lights`, `darks`, `flats` and `biases` inside, and the JPEGs are kept apart. Nothing on the telescope is changed, nothing is overwritten, and photos you already have are skipped.
 
-![Copy and sort](docs/images/copy-and-sort.webp)
+![Copy and sort](resources/images/copy-and-sort.webp)
 
 ### See everything you have photographed
 
 One card per object, a calendar of your nights, and a photo viewer. Your objects appear within seconds, even with tens of thousands of photos.
 
-![My Photos](docs/images/my-photos.webp)
+![My Photos](resources/images/my-photos.webp)
 
 ### Turn many photos into one
 
@@ -37,14 +37,14 @@ One card per object, a calendar of your nights, and a photo viewer. Your objects
 - **Finish** the picture with one press, then save it as JPEG, PNG or TIFF.
 - **Prefer Siril?** Open your photos in it, or let it do the combining from inside Meridian.
 
-![2,952 photos combined, before and after Finish the picture](docs/images/before-after.webp)
+![2,952 photos combined, before and after Finish the picture](resources/images/before-after.webp)
 *2,952 photos of the North America Nebula, combined by Meridian (left) and finished with one press (right).*
 
 ### Know what is up tonight
 
 The best objects for your location month by month, or all of them, with the best time and direction to look, and the planets and comets too. Cards show your own finished pictures, or one from Wikipedia. Plan your nights with the weather and the Moon in one calendar.
 
-![Best picks for tonight](docs/images/best-picks.webp)
+![Best picks for tonight](resources/images/best-picks.webp)
 
 ### Made for everyone
 
