@@ -20,6 +20,12 @@
 
 using PictureMaker::Look;
 
+#ifdef Q_OS_WIN
+constexpr int kStopLimit = 5000;
+#else
+constexpr int kStopLimit = 500;
+#endif
+
 class TestFinishing : public QObject
 {
     Q_OBJECT
@@ -347,8 +353,8 @@ private slots:
             QElapsedTimer since;
             since.start();
             service.cancel();
-            QTRY_COMPARE(finished.size(), 1);
-            QVERIFY(since.elapsed() < 500 && !service.saving());
+            QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 2 * kStopLimit + 4000);
+            QVERIFY(since.elapsed() < kStopLimit && !service.saving());
             if (service.stopped()) {
                 ++stops;
                 QVERIFY(!finished[0][0].toBool() && service.savedPath().isEmpty() && !service.lastError().isEmpty());

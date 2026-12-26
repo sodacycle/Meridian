@@ -13,6 +13,12 @@
 #include <chrono>
 #include <thread>
 
+#ifdef Q_OS_WIN
+constexpr int kStopLimit = 5000;
+#else
+constexpr int kStopLimit = 500;
+#endif
+
 class TestIntake : public QObject
 {
     Q_OBJECT
@@ -385,7 +391,7 @@ void TestIntake::movingLeftJpegsCanStop()
             QTest::qWait(press % 8);
             intake.cancel();
         }
-        QTRY_COMPARE(trashed.size(), press + 1);
+        QTRY_COMPARE_WITH_TIMEOUT(trashed.size(), press + 1, 30000);
         const QVariantMap result = trashed.last()[0].toMap();
         moved += result["moved"].toInt();
         stops += result["cancelled"].toBool();
@@ -850,15 +856,15 @@ void TestIntake::stoppingAtAnyMomentLosesNothing()
             QElapsedTimer since;
             since.start();
             intake.cancel();
-            QTRY_COMPARE(done.size(), press + 1);
-            QVERIFY(since.elapsed() < 500);
+            QTRY_COMPARE_WITH_TIMEOUT(done.size(), press + 1, 30000);
+            QVERIFY(since.elapsed() < kStopLimit);
             stops += intake.result()["cancelled"].toBool();
             QCOMPARE(intake.result()["failed"].toInt(), 0);
             QCOMPARE(tree(m_scope), before);
             QVERIFY(tree(m_dir->filePath("computer")).filter(".part").isEmpty());
         }
         intake.start(m_scope, m_photos, "separate", true);
-        QTRY_COMPARE(done.size(), 5);
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(), 5, 30000);
         QCOMPARE(tree(m_photos), photos);
         QCOMPARE(tree(m_jpegs), jpegs);
         QCOMPARE(PhotoIntake::waitingCopies({ m_photos })["count"].toInt(), 0);

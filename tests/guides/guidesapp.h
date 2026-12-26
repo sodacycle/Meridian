@@ -118,6 +118,9 @@ struct GuidesApp
             { "worldClock", &worldClock }, { "language", &language }, { "updateService", &updateService } };
         for (const auto &[name, service] : services) engine.rootContext()->setContextProperty(QString::fromLatin1(name), service);
         engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Meridian/qml/main.qml")));
+        if (!window()) return;
+        window()->showNormal();
+        window()->resize(1200, 800);
     }
     QQuickWindow *window() const { return engine.rootObjects().isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(engine.rootObjects().first()); }
 };

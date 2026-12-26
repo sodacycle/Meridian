@@ -46,12 +46,16 @@ target_include_directories(meridian_backend PUBLIC ${MERIDIAN_SRC})
 target_link_libraries(meridian_backend PUBLIC
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Concurrent Qt6::Sql Qt6::Qml Qt6::Quick Qt6::Network Qt6::Positioning)
 
+if(NOT WIN32)
+    set(MERIDIAN_TEST_ZONE ";TZ=UTC")
+endif()
+
 function(meridian_add_test name)
     qt_add_executable(${name} ${name}.cpp)
     target_link_libraries(${name} PRIVATE meridian_backend Qt6::Test)
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES
-        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;TZ=UTC;QT_FORCE_STDERR_LOGGING=1"
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen${MERIDIAN_TEST_ZONE};QT_FORCE_STDERR_LOGGING=1"
         TIMEOUT 180)
 endfunction()
 

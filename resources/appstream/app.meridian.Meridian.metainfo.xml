@@ -74,6 +74,11 @@
   </keywords>
 
   <releases>
+    <release version="1.2.2" date="2026-12-26">
+      <description>
+        <p>The first version for Windows, with an installer. On small screens Meridian now fills the screen when it opens.</p>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-25">
       <description>
         <p>Small fixes: buttons and guides fit when your system uses a wide font, a damaged photo no longer closes Meridian, and a replaced photo is shown correctly.</p>

@@ -42,7 +42,8 @@ ApplicationWindow {
         if (!window.agreed)                   window.page = "privacy"
         else if (appSettings.welcomePending)  window.page = "welcome"
         else                                  window.entered = true
-        window.visible = true
+        if (Screen.height < window.height + 90 || Screen.width < window.width) window.showMaximized()
+        else window.visible = true
         window.raise()
         window.requestActivate()
     }

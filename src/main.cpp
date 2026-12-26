@@ -1,7 +1,9 @@
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QDir>
 #include <QDirIterator>
+#include <QStandardPaths>
 
 #if defined(__GLIBC__)
 #include <malloc.h>
@@ -73,6 +75,9 @@ int main(int argc, char *argv[])
 #if defined(__GLIBC__)
     mallopt(M_ARENA_MAX, 2);
 #endif
+#ifdef Q_OS_WIN
+    qunsetenv("TZ");
+#endif
 
     if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
         std::puts("Meridian " MERIDIAN_VERSION);
@@ -86,6 +91,9 @@ int main(int argc, char *argv[])
     app.setApplicationVersion(MERIDIAN_VERSION);
     app.setOrganizationName("Meridian");
     app.setOrganizationDomain("meridian.app");
+#ifdef Q_OS_WIN
+    QDir::setCurrent(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+#endif
 
     qRegisterMetaType<WeatherData>();
     qRegisterMetaType<CatalogEntry>();

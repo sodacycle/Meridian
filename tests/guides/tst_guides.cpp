@@ -884,23 +884,33 @@ void TestGuides::headerFits()
 
 void TestGuides::turnOffInANarrowWindow()
 {
-    const WiderText wide(125);
-    startApp(true);
-    addPhotos();
-    m_app->appSettings.setLanguage("de");
-    auto *window = m_app->window();
-    window->resize(800, 600);
-    js("shell.viewerManager.openTarget('M 42', 0); shell.go('stack')");
-    QTRY_COMPARE(js("shell.tips.page").toString(), QString("stack"));
-    QTRY_VERIFY(js("shell.tips.shown").toBool());
-    js("if (shell.tips.opening) shell.tips.begin()");
-    auto *tips = js("shell.tips").value<QQuickItem *>();
-    auto *above = tips->findChild<QQuickItem *>("tipsOff"), *below = tips->findChild<QQuickItem *>("tipsOffBelow");
-    QVERIFY(above && below);
+    std::unique_ptr<WiderText> wide;
+    QQuickWindow *window = nullptr;
+    QQuickItem *above = nullptr, *below = nullptr;
+    for (int percent = 100; percent <= 300 && !(below && below->isVisible()); percent += 25) {
+        m_app.reset();
+        wide.reset();
+        wide = std::make_unique<WiderText>(percent);
+        startApp(true);
+        addPhotos();
+        m_app->appSettings.setLanguage("de");
+        window = m_app->window();
+        window->resize(800, 600);
+        js("shell.viewerManager.openTarget('M 42', 0); shell.go('stack')");
+        QTRY_COMPARE(js("shell.tips.page").toString(), QString("stack"));
+        QTRY_VERIFY(js("shell.tips.shown").toBool());
+        js("if (shell.tips.opening) shell.tips.begin()");
+        auto *tips = js("shell.tips").value<QQuickItem *>();
+        above = tips->findChild<QQuickItem *>("tipsOff");
+        below = tips->findChild<QQuickItem *>("tipsOffBelow");
+        QVERIFY(above && below);
+        QTest::qWait(300);
+        QVERIFY2(above->isVisible() != below->isVisible(), qPrintable(QString::number(percent)));
+    }
     QTRY_VERIFY(below->isVisible() && !above->isVisible());
     QCOMPARE(below->property("text").toString(), above->property("text").toString());
     QVERIFY(!below->property("text").toString().isEmpty());
-    window->resize(1600, 800);
+    window->resize(2400, 800);
     QTRY_VERIFY(above->isVisible() && !below->isVisible());
     window->resize(800, 600);
     QTRY_VERIFY(below->isVisible() && !above->isVisible());

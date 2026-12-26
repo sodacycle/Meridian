@@ -14,7 +14,7 @@ target_link_libraries(tst_tips PRIVATE meridian_backend Qt6::Test Qt6::QuickCont
 target_include_directories(tst_tips PRIVATE "${CMAKE_SOURCE_DIR}/tests")
 add_test(NAME tst_tips COMMAND tst_tips)
 set_tests_properties(tst_tips PROPERTIES
-    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;TZ=UTC;QT_FORCE_STDERR_LOGGING=1"
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software${MERIDIAN_TEST_ZONE};QT_FORCE_STDERR_LOGGING=1"
     TIMEOUT 1200)
 
 file(GLOB MERIDIAN_TIPS_QML RELATIVE "${CMAKE_SOURCE_DIR}" CONFIGURE_DEPENDS

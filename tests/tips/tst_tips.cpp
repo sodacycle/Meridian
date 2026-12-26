@@ -428,6 +428,9 @@ void TestTips::initTestCase()
     QVERIFY(m_window);
     QVERIFY2(QSettings().fileName().startsWith(home->path()), qPrintable(QSettings().fileName()));
     QTRY_VERIFY2(js("shell !== null").toBool(), "the settings of this test were not read");
+    m_window->showNormal();
+    m_window->resize(1280, 900);
+    QTest::qWait(300);
     QTest::failOnWarning(QRegularExpression(".*\\.qml:.*"));
 
     QObject *weather = qvariant_cast<QObject *>(js("weatherService"));
@@ -436,7 +439,6 @@ void TestTips::initTestCase()
     QVERIFY(network);
     network->setCache(new Weather(network));
 
-    m_window->resize(1280, 900);
     m_window->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(m_window));
 
@@ -1185,15 +1187,25 @@ static const bool prepared = [] {
     qputenv("APPDATA", at("config"));
     qputenv("LOCALAPPDATA", at("data"));
     QNetworkProxy::setApplicationProxy(QNetworkProxy(QNetworkProxy::Socks5Proxy, "127.0.0.1", 9));
-    at("config/Meridian");
     QStandardPaths::setTestModeEnabled(true);
+    QCoreApplication::setApplicationName("Meridian");
+    QCoreApplication::setOrganizationName("Meridian");
+    QCoreApplication::setOrganizationDomain("meridian.app");
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, home->filePath("config"));
-    QFile file(home->filePath("config/Meridian/Meridian.ini"));
-    if (file.open(QIODevice::WriteOnly))
-        file.write(QByteArray("[firstRun]\nconsentAccepted=true\nconsentVersion=3\n[location]\npinned=true\nlatitude=35.2\nlongitude=-111.65\n"
-                              "[app]\nlastScreen=reports\nlanguage=en\nastroFolder=") + home->filePath("photos").toUtf8() + "\n[updates]\nmode=off\n");
-    return file.isOpen();
+    QSettings settings;
+    if (!settings.fileName().startsWith(home->path())) return false;
+    settings.setValue("firstRun/consentAccepted", true);
+    settings.setValue("firstRun/consentVersion", 3);
+    settings.setValue("location/pinned", true);
+    settings.setValue("location/latitude", 35.2);
+    settings.setValue("location/longitude", -111.65);
+    settings.setValue("app/lastScreen", "reports");
+    settings.setValue("app/language", "en");
+    settings.setValue("app/astroFolder", home->filePath("photos"));
+    settings.setValue("updates/mode", "off");
+    settings.sync();
+    return settings.status() == QSettings::NoError;
 }();
 
 #include "tst_tips.moc"

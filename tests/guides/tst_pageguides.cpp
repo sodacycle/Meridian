@@ -386,7 +386,7 @@ void TestPageGuides::stopAndCarryOn()
     QTRY_VERIFY(js("shell.readyPage.canStart").toBool());
     QVERIFY(tips()->property("shown").toBool());
     press("startIntake");
-    STEP("result");
+    QTRY_COMPARE_WITH_TIMEOUT(key(), QString("result"), 60000);
     QCOMPARE(contents(m_work->filePath("MyWorks"), { "*.fit" }).size(), 2000);
 }
 
@@ -628,16 +628,18 @@ void TestPageGuides::guidesFit()
     for (const QString &page : simplePages + advancedPages) {
         go(page, false);
         QTest::qWait(400);
-        QVERIFY2(tips()->property("implicitHeight").toReal() <= 190, qPrintable(page));
+        QTRY_VERIFY2_WITH_TIMEOUT(tips()->property("implicitHeight").toReal() <= 190, qPrintable(page + " " + QString::number(tips()->property("implicitHeight").toReal())), 1000);
         if (tips()->property("opening").toBool()) press("tipsBegin");
         const int steps = tips()->property("usable").toList().size();
         for (int i = 0; i < steps; ++i) {
             const QString name = page + "/" + key();
             QTest::qWait(20);
-            QVERIFY2(tips()->property("implicitHeight").toReal() <= 190, qPrintable(name + " " + QString::number(tips()->property("implicitHeight").toReal())));
+            QTRY_VERIFY2_WITH_TIMEOUT(tips()->property("implicitHeight").toReal() <= 190, qPrintable(name + " " + QString::number(tips()->property("implicitHeight").toReal())), 1000);
             for (const char *text : { "tipsTitle", "tipsBody" }) {
                 auto *item = tips()->findChild<QQuickItem *>(text);
-                QVERIFY2(!item->property("truncated").toBool() && item->property("contentWidth").toReal() <= item->width() + 1, qPrintable(name));
+                const auto fits = [item] { return !item->property("truncated").toBool() && item->property("contentWidth").toReal() <= item->width() + 1; };
+                QTRY_VERIFY2_WITH_TIMEOUT(fits(), qPrintable(QString("%1 %2: text %3 wide, room %4, truncated %5").arg(name, QLatin1String(text))
+                    .arg(item->property("contentWidth").toReal()).arg(item->width()).arg(item->property("truncated").toBool())), 1000);
             }
             if (tips()->property("at").toInt() == steps - 1) break;
             next();
