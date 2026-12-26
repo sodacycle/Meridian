@@ -22,7 +22,7 @@ Item {
         readonly property real down: implicitHeight > 0 ? frame.height / implicitHeight : 1
         readonly property real grow: frame.whole ? Math.min(across, down) : Math.max(across, down)
         source: frame.picture ? frame.picture.source : ""
-        sourceSize.width: frame.sourceWidth > 0 ? frame.sourceWidth : undefined
+        sourceSize: frame.sourceWidth > 0 ? Qt.size(frame.sourceWidth, 0) : Qt.size(-1, -1)
         width: implicitWidth * grow
         height: implicitHeight * grow
         x: frame.place(frame.width, width, frame.focusX)

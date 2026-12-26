@@ -1063,13 +1063,13 @@ Item {
                     }
                 }
 
-                Row {
+                Flow {
                     visible: !cullingService.batchAnalyzing && total > 0
                     width: parent.width - 48
                     spacing: 10
                     Button { objectName: "reviewRejected"; id: revRejBtn; property string tip: enabled ? qsTr("Shows them one by one, so you can keep the ones you like.") : qsTr("No photo was found weak enough to reject."); Accessible.description: tip; text: qsTr("Review Rejected (%1)").arg(cullingService.rejectCount); enabled: cullingService.rejectCount > 0; onClicked: culling.reviewMode = "rejected" }
                     Button { objectName: "reviewBorderline"; id: revBorBtn; property string tip: enabled ? qsTr("Shows them one by one, so you can reject the ones you do not like.") : qsTr("No photo is borderline."); Accessible.description: tip; text: qsTr("Review Borderline (%1)").arg(cullingService.borderlineCount); enabled: cullingService.borderlineCount > 0; onClicked: culling.reviewMode = "borderline" }
-                    Item { width: Math.max(0, parent.width - revRejBtn.width - revBorBtn.width - contBtn.width - 30); height: 1 }
+                    Item { width: Math.max(0, parent.width - revRejBtn.width - revBorBtn.width - contBtn.width - 31); height: 1 }
                     Button {
                         id: contBtn
                         objectName: "continueToApply"
@@ -1104,16 +1104,17 @@ Item {
                 spacing: 16
                 padding: 24
 
-                Row {
+                Flow {
                     width: parent.width - 48
                     Text {
                         id: revTitle
-                        anchors.verticalCenter: parent.verticalCenter
+                        height: backBtn.height
+                        verticalAlignment: Text.AlignVCenter
                         text: (isReject ? qsTr("Review Rejected Frames") : qsTr("Review Borderline Frames"))
                               + (frameCount > 0 ? "    " + (culling.reviewIndex + 1) + " / " + frameCount : "")
                         font.pixelSize: Theme.textL; font.weight: Font.DemiBold; color: culling.textPrimary
                     }
-                    Item { width: Math.max(0, parent.width - revTitle.width - backBtn.width); height: 1 }
+                    Item { width: Math.max(0, parent.width - revTitle.width - backBtn.width - 1); height: 1 }
                     Button { id: backBtn; property string tip: qsTr("Back to the numbers. What you decided is kept."); Accessible.description: tip; text: qsTr("← Back to Results"); onClicked: culling.reviewMode = "" }
                 }
 

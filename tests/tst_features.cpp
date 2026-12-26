@@ -162,9 +162,11 @@ private slots:
             QDir().mkpath(folder);
             qputenv(name, folder.toUtf8());
         }
-        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_home.filePath("settings"));
         QCoreApplication::setOrganizationName("MeridianFeatureTest");
         QCoreApplication::setApplicationName("MeridianFeatureTest");
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_home.path());
+        QVERIFY(QSettings().fileName().startsWith(m_home.path()));
         QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
         m_settings = std::make_unique<AppSettings>();
         m_language = std::make_unique<Language>(m_settings.get(), QStringLiteral(MERIDIAN_QM_DIR));

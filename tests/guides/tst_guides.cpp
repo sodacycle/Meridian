@@ -2,6 +2,7 @@
 #include "../syntheticfits.h"
 
 #include <QDirIterator>
+#include <QQmlComponent>
 #include <QScopeGuard>
 #include <QStorageInfo>
 #include <QTemporaryDir>
@@ -56,6 +57,8 @@ private slots:
     void listInHelp();
     void headerFits_data();
     void headerFits();
+    void turnOffInANarrowWindow();
+    void picturesLoadAtTheRightSize();
     void fitsEverywhere_data();
     void fitsEverywhere();
 
@@ -105,7 +108,7 @@ void TestGuides::init()
     for (const QStorageInfo &volume : QStorageInfo::mountedVolumes())
         if (SeestarService::isTelescope(volume.name(), QString::fromUtf8(volume.device())))
             QSKIP("A real telescope is connected to this computer, and these tests must not touch it");
-    QTest::failOnWarning(QRegularExpression("^(?!.*FocusImage).*\\.qml.*"));
+    QTest::failOnWarning(QRegularExpression(".*\\.qml.*"));
     QSettings().clear();
 }
 
@@ -666,6 +669,7 @@ void TestGuides::checkPhotosFits_data()
 void TestGuides::checkPhotosFits()
 {
     QFETCH(QString, language);
+    const WiderText wide(112);
     startApp(true, { "guides-off" });
     addPhotos();
     m_app->appSettings.setLanguage(language);
@@ -675,8 +679,8 @@ void TestGuides::checkPhotosFits()
         QTest::qWait(250);
         auto *page = seek(m_app->window()->contentItem(), "cullingPage");
         QVERIFY(page && page->isVisible());
-        const QStringList names = cutOff(page, page);
-        QVERIFY2(names.isEmpty(), qPrintable(language + " " + where + ": " + names.join(" | ")));
+        QStringList names;
+        QTRY_VERIFY2((names = cutOff(page, page)).isEmpty(), qPrintable(language + " " + where + ": " + names.join(" | ")));
     };
     fits("choose");
     pressIn("recommendFirst");
@@ -854,11 +858,7 @@ void TestGuides::headerFits_data()
 void TestGuides::headerFits()
 {
     QFETCH(QString, language);
-    const QFont before = QGuiApplication::font();
-    QFont wide = before;
-    wide.setLetterSpacing(QFont::PercentageSpacing, 112);
-    QGuiApplication::setFont(wide);
-    const auto back = qScopeGuard([before] { QGuiApplication::setFont(before); });
+    const WiderText wide(112);
     startApp(true, { "guides-off" });
     addPhotos();
     m_app->appSettings.setLanguage(language);
@@ -873,13 +873,65 @@ void TestGuides::headerFits()
             for (QQuickItem *item : found) {
                 if (!item->isVisible()) continue;
                 if (item->objectName() == "guideButton") ++buttons;
-                const QRectF place = item->mapRectToScene(QRectF(0, 0, item->width(), item->height()));
-                QVERIFY2(place.left() >= 0 && place.right() <= m_app->window()->width() && place.bottom() <= m_app->window()->height(),
-                         qPrintable(QString("%1 %2 %3: %4 to %5").arg(language, page, name).arg(place.left()).arg(place.right())));
+                const auto place = [item] { return item->mapRectToScene(QRectF(0, 0, item->width(), item->height())); };
+                QTRY_VERIFY2(!item->isVisible() || QRectF(QPointF(), m_app->window()->size()).contains(place()),
+                             qPrintable(QString("%1 %2 %3: %4 to %5").arg(language, page, name).arg(place().left()).arg(place().right())));
             }
         }
         QVERIFY2(buttons == 1, qPrintable(language + " " + page));
     }
+}
+
+void TestGuides::turnOffInANarrowWindow()
+{
+    const WiderText wide(125);
+    startApp(true);
+    addPhotos();
+    m_app->appSettings.setLanguage("de");
+    auto *window = m_app->window();
+    window->resize(800, 600);
+    js("shell.viewerManager.openTarget('M 42', 0); shell.go('stack')");
+    QTRY_COMPARE(js("shell.tips.page").toString(), QString("stack"));
+    QTRY_VERIFY(js("shell.tips.shown").toBool());
+    js("if (shell.tips.opening) shell.tips.begin()");
+    auto *tips = js("shell.tips").value<QQuickItem *>();
+    auto *above = tips->findChild<QQuickItem *>("tipsOff"), *below = tips->findChild<QQuickItem *>("tipsOffBelow");
+    QVERIFY(above && below);
+    QTRY_VERIFY(below->isVisible() && !above->isVisible());
+    QCOMPARE(below->property("text").toString(), above->property("text").toString());
+    QVERIFY(!below->property("text").toString().isEmpty());
+    window->resize(1600, 800);
+    QTRY_VERIFY(above->isVisible() && !below->isVisible());
+    window->resize(800, 600);
+    QTRY_VERIFY(below->isVisible() && !above->isVisible());
+    QTest::qWait(100);
+
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, below->mapToScene(QPointF(below->width() / 2, below->height() / 2)).toPoint());
+    QTRY_VERIFY(!js("shell.tips.shown").toBool());
+    QVERIFY(m_app->appSettings.tipsSeen().contains("guides-off"));
+    js("shell.go('plan')");
+    QTRY_COMPARE(js("shell.tips.page").toString(), QString("plan"));
+    QTest::qWait(400);
+    QVERIFY(!js("shell.tips.shown").toBool());
+}
+
+void TestGuides::picturesLoadAtTheRightSize()
+{
+    startApp(true, { "guides-off" });
+    QTemporaryDir folder;
+    QImage image(1600, 800, QImage::Format_RGB32);
+    image.fill(Qt::darkBlue);
+    QVERIFY(image.save(folder.filePath("wide.png")));
+    QQmlComponent component(&m_app->engine);
+    component.setData("import QtQuick\nimport Meridian\nFocusImage { width: 200; height: 100; readonly property size loaded: Qt.size(children[0].implicitWidth, children[0].implicitHeight) }", QUrl("test.qml"));
+    std::unique_ptr<QObject> frame(component.create());
+    QVERIFY2(frame, qPrintable(component.errorString()));
+    frame->setProperty("picture", QVariantMap { { "source", QUrl::fromLocalFile(folder.filePath("wide.png")).toString() } });
+    QTRY_COMPARE(frame->property("loaded").toSizeF(), QSizeF(1600, 800));
+    frame->setProperty("sourceWidth", 480);
+    QTRY_COMPARE(frame->property("loaded").toSizeF(), QSizeF(480, 240));
+    frame->setProperty("sourceWidth", 0);
+    QTRY_COMPARE(frame->property("loaded").toSizeF(), QSizeF(1600, 800));
 }
 
 void TestGuides::fitsEverywhere_data()
@@ -891,6 +943,7 @@ void TestGuides::fitsEverywhere_data()
 void TestGuides::fitsEverywhere()
 {
     QFETCH(QString, language);
+    const WiderText wide(112);
     startApp(true);
     addPhotos();
     m_app->appSettings.setLanguage(language);
@@ -910,11 +963,19 @@ void TestGuides::fitsEverywhere()
                 auto *tips = js("shell.tips").value<QQuickItem *>();
                 const QByteArray where = QString("%1 %2 %3 %4").arg(language, page, at()).arg(size.width()).toUtf8();
                 QVERIFY2(js("shell.tips.numbers.length").toInt() <= 5, where);
-                QVERIFY2(tips->height() <= size.height() * 0.3, where);
+                const auto turnOffs = [tips] {
+                    int seen = 0;
+                    for (const char *name : { "tipsOff", "tipsOffBelow" })
+                        if (auto *button = tips->findChild<QQuickItem *>(name); button && button->isVisible()) ++seen;
+                    return seen;
+                };
+                const int wanted = js("shell.tips.step.over === true").toBool() ? 0 : 1;
+                QTRY_VERIFY2_WITH_TIMEOUT(turnOffs() == wanted, where + ": " + QByteArray::number(turnOffs()) + " buttons to turn off guides", 1000);
+                QTRY_VERIFY2_WITH_TIMEOUT(tips->height() <= size.height() * 0.3, where + ": " + QByteArray::number(tips->height()), 1000);
                 const auto inside = [tips](QQuickItem *part) {
                     return QRectF(-1, -1, tips->width() + 2, tips->height() + 2).contains(part->mapRectToItem(tips, QRectF(0, 0, part->width(), part->height())));
                 };
-                for (const char *name : { "tipsTitle", "tipsBody", "tipsOff", "tipsBack", "tipsShow", "tipsNext", "tipsClose", "tipsLater", "tipsBegin", "tipsParts" }) {
+                for (const char *name : { "tipsTitle", "tipsBody", "tipsOff", "tipsBack", "tipsShow", "tipsNext", "tipsClose", "tipsLater", "tipsBegin", "tipsParts", "tipsOffBelow" }) {
                     auto *part = tips->findChild<QQuickItem *>(name);
                     if (!part || !part->isVisible()) continue;
                     QTRY_VERIFY2_WITH_TIMEOUT(inside(part), where + " " + name, 1000);

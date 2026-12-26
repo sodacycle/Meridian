@@ -22,6 +22,8 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QUrlQuery>
@@ -424,7 +426,9 @@ void TestTips::initTestCase()
         settle(50);
     }
     QVERIFY(m_window);
-    QTest::failOnWarning(QRegularExpression("^(?!.*FocusImage\\.qml:25).*\\.qml:.*"));
+    QVERIFY2(QSettings().fileName().startsWith(home->path()), qPrintable(QSettings().fileName()));
+    QTRY_VERIFY2(js("shell !== null").toBool(), "the settings of this test were not read");
+    QTest::failOnWarning(QRegularExpression(".*\\.qml:.*"));
 
     QObject *weather = qvariant_cast<QObject *>(js("weatherService"));
     QVERIFY(weather);
@@ -1182,7 +1186,10 @@ static const bool prepared = [] {
     qputenv("LOCALAPPDATA", at("data"));
     QNetworkProxy::setApplicationProxy(QNetworkProxy(QNetworkProxy::Socks5Proxy, "127.0.0.1", 9));
     at("config/Meridian");
-    QFile file(home->filePath("config/Meridian/Meridian.conf"));
+    QStandardPaths::setTestModeEnabled(true);
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, home->filePath("config"));
+    QFile file(home->filePath("config/Meridian/Meridian.ini"));
     if (file.open(QIODevice::WriteOnly))
         file.write(QByteArray("[firstRun]\nconsentAccepted=true\nconsentVersion=3\n[location]\npinned=true\nlatitude=35.2\nlongitude=-111.65\n"
                               "[app]\nlastScreen=reports\nlanguage=en\nastroFolder=") + home->filePath("photos").toUtf8() + "\n[updates]\nmode=off\n");

@@ -1,6 +1,7 @@
 #include "appsettings.h"
 #include "catalogservice.h"
 #include "fitsimageprovider.h"
+#include "fitspixelreader.h"
 #include "librarypictures.h"
 #include "objectpictures.h"
 #include "photogallerymodel.h"
@@ -27,23 +28,24 @@ namespace {
 
 constexpr int W = 480, H = 360;
 
-bool writePhoto(const QString &path, int w, int h, int planes, const QByteArray &extra, const std::function<double(int, int, int)> &value)
+bool writePhoto(const QString &path, int w, int h, int planes, const QByteArray &extra, const std::function<double(int, int, int)> &value, int bits = -32)
 {
     using namespace SyntheticFits;
-    QByteArray head = numberCard("SIMPLE", "T") + numberCard("BITPIX", "-32") + numberCard("NAXIS", planes > 1 ? "3" : "2")
+    QByteArray head = numberCard("SIMPLE", "T") + numberCard("BITPIX", QString::number(bits)) + numberCard("NAXIS", planes > 1 ? "3" : "2")
                     + numberCard("NAXIS1", QString::number(w)) + numberCard("NAXIS2", QString::number(h));
     if (planes > 1) head += numberCard("NAXIS3", QString::number(planes));
     head += extra + card("END");
     padToBlock(head, ' ');
-    QByteArray data(qsizetype(w) * h * planes * 4, Qt::Uninitialized);
+    const int each = std::abs(bits) / 8;
+    QByteArray data(qsizetype(w) * h * planes * each, Qt::Uninitialized);
     char *to = data.data();
     for (int c = 0; c < planes; ++c)
         for (int y = 0; y < h; ++y)
-            for (int x = 0; x < w; ++x, to += 4) {
-                const float v = float(value(x, y, c));
-                quint32 bits;
-                memcpy(&bits, &v, 4);
-                qToBigEndian(bits, to);
+            for (int x = 0; x < w; ++x, to += each) {
+                const double light = value(x, y, c);
+                if (bits == 8) *to = char(uchar(light));
+                else if (bits == 16) qToBigEndian(qint16(light), to);
+                else qToBigEndian(float(light), to);
             }
     padToBlock(data, '\0');
     QDir().mkpath(QFileInfo(path).path());
@@ -145,10 +147,13 @@ class TestAutoLook : public QObject
 private slots:
     void initTestCase()
     {
+        QVERIFY(m_dir.isValid());
         QStandardPaths::setTestModeEnabled(true);
-        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_dir.filePath("settings"));
         QCoreApplication::setOrganizationName("MeridianTests");
         QCoreApplication::setApplicationName("tst_autolook");
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_dir.path());
+        QVERIFY(QSettings().fileName().startsWith(m_dir.path()));
     }
 
     void init()
@@ -433,6 +438,23 @@ private slots:
         QVERIFY(!ObjectPictures::kept(m_dir.filePath("bare.jpg")));
     }
 
+    void changedPhotoIsReadAgain()
+    {
+        const QString path = m_dir.filePath("again.fit");
+        const QDateTime moment = QDateTime::currentDateTime().addDays(-1);
+        const auto draw = [&](double light, int planes) {
+            if (!writePhoto(path, 120, 90, planes, {}, [&](int, int, int) { return light; })) return -1.0;
+            QFile file(path);
+            if (!file.open(QIODevice::ReadWrite) || !file.setFileTime(moment, QFileDevice::FileModificationTime)) return -1.0;
+            file.close();
+            const QImage image = PictureMaker::make(path, Look::from("auto=1"), true);
+            return image.isNull() ? -1.0 : average(image.convertToFormat(QImage::Format_RGB32), image.rect());
+        };
+        const double first = draw(500.0, 1), second = draw(0.0, 3);
+        QVERIFY2(first >= 0 && first < 90, qPrintable(QString::number(first)));
+        QVERIFY2(second >= 0 && second < 90, qPrintable(QString("the photo from before is still shown, light %1").arg(second)));
+    }
+
     void survivesNonsense_data()
     {
         QTest::addColumn<int>("kind");
@@ -463,6 +485,74 @@ private slots:
                 QVERIFY2(sky < 90, qPrintable(QString("sky at %1").arg(sky)));
             }
         }
+    }
+
+    void oddNumbersAreSafe_data()
+    {
+        QTest::addColumn<int>("bits");
+        QTest::addColumn<double>("light");
+        QTest::addColumn<double>("other");
+        const double huge = std::numeric_limits<float>::max(), endless = std::numeric_limits<double>::infinity(), none = std::numeric_limits<double>::quiet_NaN();
+        QTest::newRow("8 zeros") << 8 << 0.0 << 0.0;
+        QTest::newRow("8 full") << 8 << 255.0 << 255.0;
+        QTest::newRow("16 zeros") << 16 << 0.0 << 0.0;
+        QTest::newRow("16 lowest") << 16 << -32768.0 << -32768.0;
+        QTest::newRow("16 both ends") << 16 << -32768.0 << 32767.0;
+        QTest::newRow("huge") << -32 << huge << huge;
+        QTest::newRow("huge both ways") << -32 << -huge << huge;
+        QTest::newRow("endless") << -32 << endless << -endless;
+        QTest::newRow("endless and none") << -32 << endless << none;
+        QTest::newRow("large and even") << -32 << 1e8 << 1e8;
+        QTest::newRow("tiny") << -32 << 1e-38 << 2e-38;
+    }
+
+    void oddNumbersAreSafe()
+    {
+        QFETCH(int, bits);
+        QFETCH(double, light);
+        QFETCH(double, other);
+        for (const int planes : { 1, 3 }) {
+            const QString path = m_dir.filePath(QStringLiteral("numbers-%1.fit").arg(planes));
+            QVERIFY(writePhoto(path, 120, 90, planes, {}, [&](int x, int y, int) { return (x + y) % 2 ? other : light; }, bits));
+            for (const char *look : { "auto=1", "a=0.1&p=99", "auto=1&f=1" })
+                for (const bool deep : { false, true }) {
+                    const QByteArray what = QStringLiteral("%1 planes, %2, deep %3").arg(planes).arg(QLatin1String(look)).arg(deep).toUtf8();
+                    const QImage image = PictureMaker::make(path, Look::from(QLatin1String(look)), deep);
+                    QCOMPARE(image.size(), QSize(120, 90));
+                    if (light != other) continue;
+                    const double sky = average(image.convertToFormat(QImage::Format_RGB32), image.rect());
+                    QVERIFY2(sky < 90, what + ": light " + QByteArray::number(sky));
+                }
+        }
+    }
+
+    void damagedHeadersAreRefused_data()
+    {
+        QTest::addColumn<QString>("wide");
+        QTest::addColumn<QString>("planes");
+        QTest::newRow("less than none") << "120" << "-1";
+        QTest::newRow("no planes") << "120" << "0";
+        QTest::newRow("far too wide") << "1e300" << "3";
+        QTest::newRow("too much to count") << "2147483647" << "2147483647";
+        QTest::newRow("not a number") << "nan" << "3";
+    }
+
+    void damagedHeadersAreRefused()
+    {
+        QFETCH(QString, wide);
+        QFETCH(QString, planes);
+        using namespace SyntheticFits;
+        QByteArray head = numberCard("SIMPLE", "T") + numberCard("BITPIX", "-32") + numberCard("NAXIS", "3") + numberCard("NAXIS1", wide)
+                        + numberCard("NAXIS2", "90") + numberCard("NAXIS3", planes) + card("END");
+        padToBlock(head, ' ');
+        const QString path = m_dir.filePath("damaged.fit");
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly) && file.write(head + QByteArray(2880, 0)) > 0);
+        file.close();
+        QVERIFY(!FitsPixelReader::read(path).valid);
+        QVERIFY(!FitsPixelReader::readColor(path, true, true).valid);
+        QVERIFY(PictureMaker::make(path, Look::from("auto=1")).isNull());
+        QVERIFY(PictureMaker::make(path, Look::from("auto=1"), true).isNull());
     }
 
     void brightDiscsKeepTheirDetail()

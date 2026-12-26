@@ -78,6 +78,7 @@ private:
     QQuickItem *page() { return js("shell.tips.slot()").value<QQuickItem *>(); }
     QQuickItem *control(const QString &name, bool onlyVisible = true);
     bool outlined(const QString &name);
+    QString telescopeFolder() const { return m_dir.filePath("telescope"); }
     void telescope(int photos, bool old = true);
     void photos(const QString &folder, const QString &object, int count, bool old = true);
     void picture(const QString &name);
@@ -115,7 +116,7 @@ void TestPageGuides::init()
     for (const QStorageInfo &volume : QStorageInfo::mountedVolumes())
         if (SeestarService::isTelescope(volume.name(), QString::fromUtf8(volume.device())))
             QSKIP("A real telescope is connected to this computer, and these tests must not touch it");
-    QTest::failOnWarning(QRegularExpression("^(?!.*FocusImage).*\\.qml.*"));
+    QTest::failOnWarning(QRegularExpression(".*\\.qml.*"));
     QSettings().clear();
     m_work = std::make_unique<QTemporaryDir>();
     QVERIFY(m_work->isValid());
@@ -124,7 +125,7 @@ void TestPageGuides::init()
 void TestPageGuides::cleanup()
 {
     m_app.reset();
-    QDir(m_dir.filePath("run/gvfs")).removeRecursively();
+    QDir(telescopeFolder()).removeRecursively();
     m_work.reset();
 }
 
@@ -140,7 +141,7 @@ void TestPageGuides::startApp(bool advanced, bool placed)
     }
     kept.sync();
     m_app.reset();
-    m_app = std::make_unique<GuidesApp>();
+    m_app = std::make_unique<GuidesApp>(telescopeFolder());
     QVERIFY(m_app->window());
     m_app->appSettings.setWelcomePending(false);
     m_app->appSettings.setAdvanced(advanced);
@@ -210,7 +211,7 @@ void TestPageGuides::photos(const QString &folder, const QString &object, int co
 
 void TestPageGuides::telescope(int count, bool old)
 {
-    photos(m_dir.filePath("run/gvfs/smb-share:server=seestar,share=emmc/MyWorks/M 42_sub"), "M 42", count, old);
+    photos(telescopeFolder() + "/MyWorks/M 42_sub", "M 42", count, old);
 }
 
 void TestPageGuides::picture(const QString &name)
@@ -288,7 +289,7 @@ void TestPageGuides::copyFromTheTelescope()
     telescope(6);
     startApp(false);
     QTRY_VERIFY(m_app->seestarService.property("mountPath").toString().startsWith(m_dir.path()));
-    const auto before = contents(m_dir.filePath("run/gvfs"));
+    const auto before = contents(telescopeFolder());
     QCOMPARE(before.size(), 6);
     js("shell.readyPage.from = 'telescope'");
     go("ready", false);
@@ -314,7 +315,7 @@ void TestPageGuides::copyFromTheTelescope()
     STEP("result");
     QTRY_VERIFY(outlined("readyResult"));
     picture("ready-result");
-    QCOMPARE(contents(m_dir.filePath("run/gvfs")), before);
+    QCOMPARE(contents(telescopeFolder()), before);
     QCOMPARE(contents(m_work->filePath("MyWorks"), { "*.fit" }).size(), 6);
     next();
     STEP("end");
@@ -616,6 +617,7 @@ void TestPageGuides::guidesFit()
 {
     QFETCH(QString, language);
     QFETCH(QSize, size);
+    const WiderText wide(112);
     startApp(true);
     m_app->language.setProperty("current", language);
     m_app->window()->resize(size);

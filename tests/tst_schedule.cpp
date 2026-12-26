@@ -46,6 +46,7 @@ private slots:
         QCoreApplication::setApplicationName("tst_schedule");
         QSettings::setDefaultFormat(QSettings::IniFormat);
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_dir.path());
+        QVERIFY(QSettings().fileName().startsWith(m_dir.path()));
         QLocale::setDefault(QLocale::c());
     }
     void init() { QSettings().clear(); }

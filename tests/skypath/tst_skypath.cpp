@@ -15,6 +15,7 @@
 #include <QQuickView>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTimeZone>
 #include <QtTest>
 #include <cmath>
@@ -84,12 +85,15 @@ private slots:
     void plannedObjectsAreFoundByName();
 
 private:
+    QTemporaryDir m_settings;
+
     std::unique_ptr<QQuickView> show(Clock &clock, const PlannerEntry &e, double lat, double lon, QDate evening,
                                      const QVariantList &sectors, QSize size, int labelSize, const QString &longer);
 };
 
 void TestSkyPath::initTestCase()
 {
+    QVERIFY(m_settings.isValid());
     QStandardPaths::setTestModeEnabled(true);
     qRegisterMetaType<PlannerEntry>();
     qRegisterMetaType<SkyPath>();
@@ -97,6 +101,9 @@ void TestSkyPath::initTestCase()
     QCoreApplication::setOrganizationName("MeridianTests");
     QCoreApplication::setOrganizationDomain("tests.invalid");
     QCoreApplication::setApplicationName("tst_skypath");
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_settings.path());
+    QVERIFY(QSettings().fileName().startsWith(m_settings.path()));
 }
 
 void TestSkyPath::timesAgainstReference_data()

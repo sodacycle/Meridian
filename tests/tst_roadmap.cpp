@@ -48,12 +48,18 @@ private:
         return path;
     }
 
+    QTemporaryDir m_settings;
+
 private slots:
     void initTestCase()
     {
+        QVERIFY(m_settings.isValid());
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName("MeridianRoadmapTest");
         QCoreApplication::setApplicationName("MeridianRoadmapTest");
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_settings.path());
+        QVERIFY(QSettings().fileName().startsWith(m_settings.path()));
         QSettings().clear();
     }
 

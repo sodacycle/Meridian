@@ -300,7 +300,7 @@ Item {
     }
 
     visible: shown
-    implicitHeight: shown ? lines.implicitHeight + 2 * Theme.spaceS : 0
+    implicitHeight: shown ? lines.implicitHeight + (lines.narrow ? Theme.spaceS : 2 * Theme.spaceS) : 0
 
     Rectangle {
         id: board
@@ -326,8 +326,18 @@ Item {
 
         GridLayout {
             id: lines
-            readonly property bool narrow: board.width - buttons.implicitWidth < 420
-            readonly property bool stacked: narrow && title.implicitWidth + columnSpacing + buttons.implicitWidth > width
+            readonly property real others: {
+                var sum = 0
+                for (var i = 0; i < buttons.children.length; i++) {
+                    var one = buttons.children[i]
+                    if (one !== offButton && one.visible) sum += one.implicitWidth + (sum > 0 ? buttons.spacing : 0)
+                }
+                return sum
+            }
+            readonly property real together: others + buttons.spacing + offButton.implicitWidth
+            readonly property bool narrow: board.width - together < 420
+            readonly property bool parted: narrow && partRow.visible && title.implicitWidth + columnSpacing + together > width
+            readonly property bool stacked: narrow && (parted ? others + columnSpacing + 220 > width : title.implicitWidth + columnSpacing + together > width)
             anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter
                       leftMargin: Theme.spaceL; rightMargin: Theme.spaceM }
             columns: 2
@@ -348,6 +358,7 @@ Item {
                                                 : tips.step.title)
                 color: Theme.accentHigh
                 font.weight: Font.DemiBold
+                lineHeight: lines.narrow ? 1.1 : 1.25
             }
             AppText {
                 id: body
@@ -358,6 +369,7 @@ Item {
                 Layout.fillWidth: true
                 text: !tips.step ? "" : tips.opening ? tips.goal : tips.step.body
                 font.pixelSize: Theme.textS
+                lineHeight: lines.narrow ? 1.1 : 1.25
             }
             RowLayout {
                 id: buttons
@@ -369,7 +381,9 @@ Item {
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                 spacing: Theme.spaceXs
                 AppButton {
+                    id: offButton
                     objectName: "tipsOff"
+                    visible: !lines.parted
                     quiet: true
                     text: qsTr("Turn off guides")
                     tip: qsTr("Guides no longer open by themselves. Guide, at the top of a page, still opens one.")
@@ -471,6 +485,16 @@ Item {
                             FocusRing { shown: partButton.visualFocus; anchors.margins: 0 }
                         }
                     }
+                }
+                AppButton {
+                    objectName: "tipsOffBelow"
+                    visible: lines.parted
+                    height: 24
+                    font.pixelSize: Theme.textS
+                    quiet: true
+                    text: offButton.text
+                    tip: offButton.tip
+                    onClicked: tips.turnOff()
                 }
             }
         }

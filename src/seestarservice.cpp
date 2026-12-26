@@ -12,7 +12,7 @@
 #include <QStandardPaths>
 #include <QtConcurrentRun>
 
-SeestarService::SeestarService(QObject *parent) : QObject(parent)
+SeestarService::SeestarService(const QString &folder, QObject *parent) : QObject(parent), m_folder(folder)
 {
     connect(&m_timer, &QTimer::timeout, this, &SeestarService::poll);
     connect(&m_watcher, &QFutureWatcher<State>::finished, this, [this] { apply(m_watcher.result()); });
@@ -57,9 +57,19 @@ QString SeestarService::networkFolderIn(const QStringList &places)
     return {};
 }
 
-SeestarService::State SeestarService::lookForTelescope()
+SeestarService::State SeestarService::lookForTelescope(const QString &folder)
 {
     State state;
+    const auto found = [&state](const QString &path) {
+        state.connected  = true;
+        state.mountPath  = path;
+        state.freeBytes  = qMax<qint64>(0, QStorageInfo(path).bytesAvailable());
+        state.hasMyWorks = QFileInfo(path + QStringLiteral("/MyWorks")).isDir();
+    };
+    if (!folder.isEmpty()) {
+        if (QFileInfo(folder).isDir()) found(folder);
+        return state;
+    }
     for (const QStorageInfo &vol : QStorageInfo::mountedVolumes()) {
         if (isTelescope(vol.name(), QString::fromUtf8(vol.device()))) {
             state.connected  = true;
@@ -72,13 +82,8 @@ SeestarService::State SeestarService::lookForTelescope()
 #ifdef Q_OS_LINUX
     if (!state.connected) {
         const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
-        const QString found = runtime.isEmpty() ? QString() : networkFolderIn({ runtime + QStringLiteral("/gvfs"), runtime });
-        if (!found.isEmpty()) {
-            state.connected  = true;
-            state.mountPath  = found;
-            state.freeBytes  = qMax<qint64>(0, QStorageInfo(found).bytesAvailable());
-            state.hasMyWorks = QFileInfo(found + QStringLiteral("/MyWorks")).isDir();
-        }
+        const QString place = runtime.isEmpty() ? QString() : networkFolderIn({ runtime + QStringLiteral("/gvfs"), runtime });
+        if (!place.isEmpty()) found(place);
     }
 #endif
     return state;
@@ -87,7 +92,7 @@ SeestarService::State SeestarService::lookForTelescope()
 void SeestarService::poll()
 {
     if (!m_watcher.isRunning())
-        m_watcher.setFuture(QtConcurrent::run(&Workers::jobs(), &SeestarService::lookForTelescope));
+        m_watcher.setFuture(QtConcurrent::run(&Workers::jobs(), &SeestarService::lookForTelescope, m_folder));
 }
 
 void SeestarService::apply(const State &state)

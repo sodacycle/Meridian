@@ -48,6 +48,19 @@ qint64 FitsPixelReader::freeMemory()
     return 4LL * 1024 * 1024 * 1024;
 }
 
+int FitsPixelReader::whole(double value)
+{
+    if (std::isnan(value)) return 0;
+    return static_cast<int>(std::clamp(value, double(std::numeric_limits<int>::min()), double(std::numeric_limits<int>::max())));
+}
+
+qint64 FitsPixelReader::dataSize(int width, int height, qint64 planes, int bytesEach)
+{
+    if (width <= 0 || height <= 0 || planes <= 0 || bytesEach <= 0) return 0;
+    const qint64 plane = qint64(width) * height;
+    return plane > std::numeric_limits<qint64>::max() / planes / bytesEach ? 0 : plane * planes * bytesEach;
+}
+
 bool FitsPixelReader::tooBig(const QString &filePath)
 {
     const qint64 size = QFileInfo(filePath).size();
@@ -82,7 +95,7 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
 
             const QString valStr = QString::fromLatin1(c + 10, slashAt - 10).trimmed();
             const double  dval   = valStr.toDouble();
-            const int     ival   = static_cast<int>(dval);
+            const int     ival   = FitsPixelReader::whole(dval);
 
             if      (key == "BITPIX") bitpix = ival;
             else if (key == "NAXIS")  naxis  = ival;
@@ -111,9 +124,9 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
 
     const qint64 planes    = (naxis >= 3) ? naxis3 : 1;
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
-    const qint64 dataBytes = ppPlane * planes * bpp;
+    const qint64 dataBytes = dataSize(naxis1, naxis2, planes, bpp);
 
-    if (dataBytes <= 0 || !fits(dataBytes))
+    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes))
         return result;
 
     const QByteArray raw = file.read(dataBytes);
@@ -224,7 +237,7 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
 
             const QString valStr = QString::fromLatin1(c + 10, slashAt - 10).trimmed();
             const double  dval   = valStr.toDouble();
-            const int     ival   = static_cast<int>(dval);
+            const int     ival   = FitsPixelReader::whole(dval);
 
             if      (key == "BITPIX") bitpix = ival;
             else if (key == "NAXIS")  naxis  = ival;
@@ -253,9 +266,9 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
 
     const qint64 planes    = (naxis >= 3) ? naxis3 : 1;
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
-    const qint64 dataBytes = ppPlane * planes * bpp;
+    const qint64 dataBytes = dataSize(naxis1, naxis2, planes, bpp);
 
-    if (dataBytes <= 0 || !fits(dataBytes))
+    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes))
         return result;
 
     const QByteArray raw = file.read(dataBytes);

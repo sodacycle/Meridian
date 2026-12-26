@@ -6,6 +6,7 @@
 
 #include <QCryptographicHash>
 #include <QPainter>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QHash>
@@ -109,7 +110,19 @@ private:
         return image;
     }
 
+    QTemporaryDir m_settings;
+
 private slots:
+    void initTestCase()
+    {
+        QVERIFY(m_settings.isValid());
+        QCoreApplication::setOrganizationName("MeridianTests");
+        QCoreApplication::setApplicationName("tst_finishing");
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_settings.path());
+        QVERIFY(QSettings().fileName().startsWith(m_settings.path()));
+    }
+
     void noisyEdgesDoNotWashOutTheSky();
     void finishEvensTheSky()
     {

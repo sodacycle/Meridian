@@ -212,7 +212,7 @@ bool RawPhoto::open(const QString &path)
 
             const QString valStr = QString::fromLatin1(c + 10, slashAt - 10).trimmed();
             const double  dval   = valStr.toDouble();
-            const int     ival   = static_cast<int>(dval);
+            const int     ival   = FitsPixelReader::whole(dval);
 
             if      (key == "BITPIX") bitpix = ival;
             else if (key == "NAXIS")  naxis  = ival;
@@ -240,7 +240,8 @@ bool RawPhoto::open(const QString &path)
     ppPlane = (qint64)naxis1 * naxis2;
     W = naxis1;
     H = naxis2;
-    const qint64 dataBytes = ppPlane * planes * bpp;
+    const qint64 dataBytes = FitsPixelReader::dataSize(naxis1, naxis2, planes, bpp);
+    if (dataBytes <= 0 || dataBytes > file.size() - file.pos()) return false;
 
     if (dataBytes > 512LL * 1024 * 1024 && FitsPixelReader::tooBig(path))
         return false;
@@ -316,7 +317,7 @@ Samples sample(const RawPhoto &photo, bool withSteps)
 
     if (pattern >= 0) {
         const int nBlocksX = photo.W / 2, nBlocksY = photo.H / 2;
-        const int blockStride = std::max(1, (int)std::sqrt((double)(nBlocksX * nBlocksY) / 25000.0));
+        const int blockStride = std::max(1, (int)std::sqrt((double)nBlocksX * nBlocksY / 25000.0));
         for (int bby = 0; bby < nBlocksY; bby += blockStride)
             for (int bbx = 0; bbx < nBlocksX; bbx += blockStride)
                 for (int part = 0; part < 4; ++part) {
@@ -327,7 +328,7 @@ Samples sample(const RawPhoto &photo, bool withSteps)
                     step(c, at, v);
                 }
     } else {
-        const int count = std::min((int)photo.ppPlane, 100000);
+        const int count = (int)std::min<qint64>(photo.ppPlane, 100000);
         const float stride = (float)photo.ppPlane / count;
         for (int c = 0; c < s.channels; ++c) {
             const qint64 off = photo.ppPlane * c;
@@ -402,7 +403,16 @@ Levels suitedLevels(Samples &s)
 Levels measure(const RawPhoto &photo, const PictureMaker::Look &look)
 {
     Samples s = sample(photo, look.automatic);
-    return look.automatic ? suitedLevels(s) : chosenLevels(s, look);
+    Levels levels = look.automatic ? suitedLevels(s) : chosenLevels(s, look);
+    for (int c = 0; c < 3; ++c) {
+        if (!std::isfinite(levels.low[c]) || !std::isfinite(levels.high[c])) {
+            levels.low[c] = 0.0;
+            levels.high[c] = 1.0;
+        } else if (levels.high[c] <= levels.low[c]) {
+            levels.high[c] = levels.low[c] + 1e-6 * std::max(1.0, std::abs(levels.low[c]));
+        }
+    }
+    return levels;
 }
 
 template <typename Curve>
@@ -411,7 +421,7 @@ QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const C
     const int W = photo.W, H = photo.H;
     const auto px = [&photo](qint64 at) { return photo.px(at); };
     const auto shade = [&](int c, float v) {
-        return static_cast<int>(curve(std::max(0.0, std::min(1.0, (v - levels.low[c]) / (levels.high[c] - levels.low[c])))) * 255.0 + 0.5);
+        return static_cast<int>(curve(std::min(1.0, std::max(0.0, (v - levels.low[c]) / (levels.high[c] - levels.low[c])))) * 255.0 + 0.5);
     };
     QImage image;
 

@@ -35,6 +35,7 @@ std::array<double, 6> terms(double u, double v) { return { 1.0, u, v, u * u, u *
 struct Source {
     QString path;
     QDateTime changed;
+    qint64 size = 0;
     int width = 0, height = 0, channels = 0;
     bool topFirst = false;
     std::vector<float> plane[3];
@@ -198,7 +199,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
         if (stopped(state)) return {};
     const std::lock_guard<QMutex> lock(keeping, std::adopt_lock);
     if (stopped(state)) return {};
-    if (kept && kept->path == path && kept->changed == info.lastModified()) return kept;
+    if (kept && kept->path == path && kept->changed == info.lastModified() && kept->size == info.size()) return kept;
     kept.reset();
     unwanted.storeRelaxed(0);
     FitsColorData d = FitsPixelReader::readColor(path, true, true);
@@ -206,6 +207,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     auto s = std::make_shared<Source>();
     s->path = path;
     s->changed = info.lastModified();
+    s->size = info.size();
     s->width = d.width;
     s->height = d.height;
     s->topFirst = SkyPlacement::topRowFirst(FitsParser::parseHeader(path));
@@ -231,6 +233,8 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     if (!unwanted.loadRelaxed()) kept = s;
     return s;
 }
+
+double share(double x) { return std::min(1.0, std::max(0.0, x)); }
 
 double curve(double x, double knee) { return std::asinh(x / knee) / std::asinh(1.0 / knee); }
 
@@ -272,7 +276,7 @@ QImage draw(const Source &s, std::vector<float> (&out)[3], const Look &look, boo
     if (stopped(state)) return {};
     const auto tone = [&](double v) {
         if (look.gamma != 1.0) v = std::pow(std::max(0.0, v), 1.0 / look.gamma);
-        return std::clamp((v - 0.5) * look.contrast + 0.5 + look.brightness, 0.0, 1.0);
+        return share((v - 0.5) * look.contrast + 0.5 + look.brightness);
     };
     const bool colour = s.channels == 3;
     QImage image(W, H, deep ? (colour ? QImage::Format_RGBX64 : QImage::Format_Grayscale16)
@@ -289,7 +293,7 @@ QImage draw(const Source &s, std::vector<float> (&out)[3], const Look &look, boo
                 for (int c = 0; c < s.channels; ++c) v[c] = tone(out[c][p]);
                 if (colour && look.saturation != 1.0) {
                     const double light = 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-                    for (double &part : v) part = std::clamp(light + (part - light) * look.saturation, 0.0, 1.0);
+                    for (double &part : v) part = share(light + (part - light) * look.saturation);
                 }
                 if (deep && colour) reinterpret_cast<QRgba64 *>(line)[x] = qRgba64(quint16(v[0] * 65535 + 0.5), quint16(v[1] * 65535 + 0.5), quint16(v[2] * 65535 + 0.5), 65535);
                 else if (deep) reinterpret_cast<quint16 *>(line)[x] = quint16(v[0] * 65535 + 0.5);
@@ -313,7 +317,7 @@ QImage plainDeep(const Source &s, const Look &look, const QAtomicInt *state)
         out[c].resize(N);
         inRows(s.height, state, [&](int from, int to) {
             for (size_t p = (size_t)from * s.width; p < (size_t)to * s.width; ++p)
-                out[c][p] = (float)curve(std::clamp((s.plane[c][p] - low) / range, 0.0, 1.0), levels->knee);
+                out[c][p] = (float)curve(share((s.plane[c][p] - low) / range), levels->knee);
         });
     }
     return draw(s, out, look, true, state);
@@ -398,7 +402,7 @@ QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *
                 double v[3];
                 for (int c = 0; c < C; ++c) v[c] = lifted(c, x, y);
                 const double level = balance(v, x, y);
-                const double at = std::clamp((level - black) / (white - black), 0.0, 1.0);
+                const double at = share((level - black) / (white - black));
                 const double shown = table[size_t(at * 65535.0)];
                 if (C == 1) { out[0][p] = (float)shown; continue; }
                 double noise = 0;
@@ -407,7 +411,7 @@ QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *
                 const double over = std::max(0.0, level - light.middle);
                 const double trust = over / (over + 2.0 * noise) * (1.0 - 0.6 * std::pow(shown, 4));
                 const double part = 1.4 * trust * shown / std::max(1e-9, level - black);
-                for (int c = 0; c < 3; ++c) out[c][p] = (float)std::clamp(shown + part * (v[c] - level), 0.0, 1.0);
+                for (int c = 0; c < 3; ++c) out[c][p] = (float)share(shown + part * (v[c] - level));
             }
     });
     return draw(s, out, look, deep, state);

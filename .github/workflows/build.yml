@@ -26,7 +26,7 @@ jobs:
           - { name: Windows, os: windows-2022 }
           - { name: macOS,   os: macos-15 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Compiler settings (Windows)
         if: runner.os == 'Windows'
@@ -54,10 +54,37 @@ jobs:
       - name: Build
         run: cmake --build build --parallel
 
+      - name: Fonts for the tests (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $fonts = "$env:RUNNER_TEMP\fonts"
+          New-Item -ItemType Directory -Force $fonts | Out-Null
+          foreach ($name in 'segoeui.ttf', 'segoeuib.ttf', 'seguisb.ttf', 'seguisym.ttf', 'msgothic.ttc', 'msyh.ttc', 'msyhbd.ttc') {
+            if (Test-Path "C:\Windows\Fonts\$name") { Copy-Item "C:\Windows\Fonts\$name" $fonts } else { Write-Host "Not on this computer: $name" }
+          }
+          if (-not (Test-Path "$fonts\segoeui.ttf")) { Write-Error "Segoe UI is missing"; exit 1 }
+          "QT_QPA_FONTDIR=$fonts" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
       - name: Test
         run: ctest --test-dir build --output-on-failure --parallel 3 --timeout 300
         env:
           QT_QPA_PLATFORM: offscreen
+
+      - name: Failed tests
+        if: failure()
+        shell: bash
+        run: |
+          failed=build/Testing/Temporary/LastTestsFailed.log
+          [ -f "$failed" ] || exit 0
+          {
+            echo "### Failed tests on ${{ matrix.name }}"
+            echo '```'
+            tr -d '\r' < "$failed"
+            echo
+            tr -d '\r' < build/Testing/Temporary/LastTest.log | grep -aE -A1 '^(FAIL!|QFATAL|XPASS)' | head -n 200 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Package (Windows)
         if: runner.os == 'Windows'
@@ -92,7 +119,7 @@ jobs:
           if ($app.HasExited) { Write-Error "Meridian closed with code $($app.ExitCode)"; exit 1 }
           Stop-Process $app
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: runner.os != 'Linux'
         with:
           name: Meridian-${{ matrix.name }}

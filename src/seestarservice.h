@@ -13,7 +13,8 @@ class SeestarService : public QObject
     Q_PROPERTY(qint64  freeBytes  READ freeBytes  NOTIFY freeBytesChanged)
 
 public:
-    explicit SeestarService(QObject *parent = nullptr);
+    explicit SeestarService(QObject *parent = nullptr) : SeestarService(QString(), parent) {}
+    explicit SeestarService(const QString &folder, QObject *parent = nullptr);
 
     bool    connected()  const { return m_state.connected; }
     QString mountPath()  const { return m_state.mountPath; }
@@ -37,11 +38,12 @@ private:
         QString mountPath;
     };
 
-    static State lookForTelescope();
+    static State lookForTelescope(const QString &folder);
     void poll();
     void apply(const State &state);
 
     QTimer m_timer;
     QFutureWatcher<State> m_watcher;
     State  m_state;
+    const QString m_folder;
 };

@@ -30,6 +30,7 @@
 #include "wikiservice.h"
 #include "worldclock.h"
 
+#include <QGuiApplication>
 #include <QNetworkProxy>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -50,6 +51,18 @@ inline void useMeridianStyle(QQmlEngine &engine)
     engine.addImportPath(QStringLiteral(":/"));
     engine.addImportPath(QStringLiteral(":/qt/qml"));
 }
+
+struct WiderText
+{
+    const QFont before = QGuiApplication::font();
+    explicit WiderText(int percent)
+    {
+        QFont wide = before;
+        wide.setLetterSpacing(QFont::PercentageSpacing, percent);
+        QGuiApplication::setFont(wide);
+    }
+    ~WiderText() { QGuiApplication::setFont(before); }
+};
 
 struct GuidesApp
 {
@@ -83,7 +96,7 @@ struct GuidesApp
     UpdateService           updateService;
     QQmlApplicationEngine   engine;
 
-    GuidesApp()
+    explicit GuidesApp(const QString &telescope = {}) : seestarService(telescope)
     {
         QObject::connect(&scanner, &FitsScanner::scanCompleted, &engine, [this](const QVariantList &rows, const QVariantList &targets, const QVariantList &calibration) {
             metadataModel.setData(rows, { "Frame Type", "File", "Target", "Start Time UTC", "Exposure Time s", "Rejected" });

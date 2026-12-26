@@ -96,10 +96,13 @@ private slots:
     void initTestCase()
     {
         QVERIFY(m_catalog.ready());
+        QVERIFY(m_dir.isValid());
         QStandardPaths::setTestModeEnabled(true);
-        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, m_dir.filePath("settings"));
         QCoreApplication::setOrganizationName("MeridianTests");
         QCoreApplication::setApplicationName("tst_pictures");
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_dir.path());
+        QVERIFY(QSettings().fileName().startsWith(m_dir.path()));
     }
 
     void init()

@@ -29,6 +29,8 @@ public:
     static FitsPixelData read(const QString &filePath);
     static qint64 freeMemory();
     static bool tooBig(const QString &filePath);
+    static int whole(double value);
+    static qint64 dataSize(int width, int height, qint64 planes, int bytesEach);
     static FitsColorData readColor(const QString &filePath, bool wantColor, bool fullRes = false);
 };
 
