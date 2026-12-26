@@ -74,6 +74,11 @@
   </keywords>
 
   <releases>
+    <release version="1.2.1" date="2026-12-25">
+      <description>
+        <p>Small fixes: buttons and guides fit when your system uses a wide font, a damaged photo no longer closes Meridian, and a replaced photo is shown correctly.</p>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-25">
       <description>
         <p>Photos open with a brightness that suits them, My Photos shows your best picture of each object, and an object's path across the sky shows when it is fully dark and when the object rises and sets. Seestar photos are no longer shown mirrored.</p>
