@@ -5,7 +5,15 @@ import Meridian
 
 Rectangle {
     id: help
+    objectName: "helpPage"
     color: Theme.background
+
+    property var shell
+
+    readonly property var guided: {
+        var places = shell.pages.filter(function(p) { return appSettings.advanced || !p.advanced || p.key === "stack" })
+        return places.concat([{ key: "settings", label: qsTr("Settings") }]).filter(function(p) { return shell.tips.has(p.key) })
+    }
 
     readonly property color panel:   Theme.rail
     readonly property color card:    Theme.surfaceHigh
@@ -25,12 +33,12 @@ Rectangle {
         {
             section: qsTr("Start here"),
             title: qsTr("Copy and sort your photos"),
-            body: qsTr("<p>Open <b>Get Ready</b>, answer three questions and press the button.</p><ul><li><b>Where are your photos?</b> On a Seestar plugged in with its USB cable, or already on this computer.</li><li><b>Where should they go?</b> Pick any place. Meridian makes a folder called MyWorks there, with one folder for each object.</li><li><b>What about the JPEGs?</b> Keep them in a separate folder called MyWorks JPEGs, with the same object folders inside, or do without them.</li></ul><p>Nothing on the telescope is changed or deleted, and nothing on your computer is overwritten. If one folder holds several objects, each gets its own folder. Photos you already have are skipped, so you can do this after every night out. Each object folder ends up with a <b>lights</b> folder inside it, which is what Siril looks for. A list of every file that was moved is saved as meridian-sort-log.txt.</p><p>Photos are normally sorted after everything has been copied. To sort each one as soon as it arrives, turn on <b>Sort photos while they are copied from a Seestar</b> in <b>Settings</b>.</p>")
+            body: qsTr("<p>Open <b>Get Ready</b>, answer three questions and press the button.</p><ul><li><b>Where are your photos?</b> On a Seestar plugged in with its USB cable, or already on this computer.</li><li><b>Where should they go?</b> Pick any place. Meridian makes a folder called MyWorks there, with one folder for each object.</li><li><b>What about the JPEGs?</b> Keep them in a separate folder called MyWorks JPEGs, with the same object folders inside, or do without them. Meridian remembers your answer.</li></ul><p>Nothing on the telescope is changed or deleted, and nothing on your computer is overwritten. If one folder holds several objects, each gets its own folder. Photos you already have are skipped, so you can do this after every night out. Each object folder ends up with a <b>lights</b> folder inside it, which is what Siril looks for. A list of every file that was moved is saved as meridian-sort-log.txt.</p><p>Photos are normally sorted after everything has been copied. To sort each one as soon as it arrives, turn on <b>Sort photos while they are copied from a Seestar</b> in <b>Settings</b>.</p>")
         },
         {
             section: qsTr("Start here"),
             title: qsTr("Copying by itself"),
-            body: qsTr("<p>Turn on <b>Copy new photos by themselves while a Seestar is connected</b> in <b>Settings</b>, and Meridian looks for new photos every two minutes while the telescope is plugged in.</p><ul><li>New photos are copied and sorted. JPEGs go into MyWorks JPEGs.</li><li>A photo that is still being saved is left for the next round.</li><li>Nothing on the telescope is changed or deleted.</li><li><b>Stop</b> pauses it until you connect the telescope again.</li></ul>")
+            body: qsTr("<p>Turn on <b>Copy new photos by themselves while a Seestar is connected</b> in <b>Settings</b>, and Meridian looks for new photos every two minutes while the telescope is plugged in.</p><ul><li>New photos are copied and sorted.</li><li>JPEGs go into MyWorks JPEGs. If you chose <b>I don't need them</b> on <b>Copy and sort</b>, they are not copied. If you still have some on this computer, a line at the bottom of the window offers to move them to the Trash. Nothing is moved until you say yes.</li><li>A photo that is still being saved is left for the next round.</li><li>Nothing on the telescope is changed or deleted.</li><li><b>Stop</b> pauses it until you connect the telescope again.</li></ul>")
         },
         {
             section: qsTr("Start here"),
@@ -44,8 +52,9 @@ Rectangle {
         },
         {
             section: qsTr("Start here"),
-            title: qsTr("Tips for each section"),
-            body: qsTr("<p>The first time you open a section, a few short tips appear at the top. They never cover the page, so you can carry on working.</p><ul><li><b>Show me</b> opens the page a tip is about.</li><li><b>No more tips</b> turns them off for every section.</li><li><b>Show tips again</b>, at the top of this page, brings them back.</li></ul>")
+            title: qsTr("Guides"),
+            guides: true,
+            body: qsTr("<p>Every page has a guide that leads you through it one step at a time. It marks the button each step is about, and moves on when you have done the step. It never covers the page and never does anything for you.</p><ul><li><b>Show me how</b> starts it the first time you open a page. <b>Not now</b> puts it away.</li><li><b>Guide</b>, at the top of a page, opens it again where you left it.</li><li><b>Escape</b> closes it.</li><li><b>Turn off guides</b> stops them from appearing by themselves.</li><li><b>Show guides again</b>, at the top of this page, starts all of them afresh.</li></ul><p>Rest the mouse on anything to see what it does. You can turn that off in Settings.</p><p>Choose one here to start it. A tick means that you have finished it.</p>")
         },
         {
             section: qsTr("Start here"),
@@ -221,6 +230,61 @@ Rectangle {
                         lineHeight: 1.25
                         onLinkActivated: function(link) { Qt.openUrlExternally(link) }
                     }
+                    Repeater {
+                        model: help.current && help.current.guides === true ? help.guided : []
+                        Rectangle {
+                            id: guideRow
+                            required property var modelData
+                            readonly property bool finished: appSettings.tipsSeen.indexOf("done-" + modelData.key) >= 0
+                            width: parent.width
+                            height: Math.max(guideText.implicitHeight, guideStart.implicitHeight) + 20
+                            radius: Theme.radiusS
+                            color: help.card
+                            Text {
+                                id: guideTick
+                                objectName: "guideTick-" + guideRow.modelData.key
+                                anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                                width: 18
+                                text: guideRow.finished ? "\u2713" : ""
+                                property string tip: guideRow.finished ? qsTr("You have finished this guide.") : ""
+                                Accessible.description: tip
+                                color: help.accent
+                                font.pixelSize: 16
+                                font.bold: true
+                            }
+                            Column {
+                                id: guideText
+                                anchors { left: guideTick.right; right: guideStart.left; margins: 8; verticalCenter: parent.verticalCenter }
+                                spacing: 2
+                                Text {
+                                    width: parent.width
+                                    text: guideRow.modelData.label
+                                    color: help.primary
+                                    font.pixelSize: 14
+                                    font.weight: Font.DemiBold
+                                    wrapMode: Text.WordWrap
+                                }
+                                Text {
+                                    width: parent.width
+                                    visible: text !== ""
+                                    text: help.shell.tips.goalOf(guideRow.modelData.key)
+                                    color: help.label
+                                    font.pixelSize: 13
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+                            AppButton {
+                                id: guideStart
+                                objectName: "startGuide-" + guideRow.modelData.key
+                                anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                                text: qsTr("Start")
+                                Accessible.name: guideRow.modelData.label + ": " + text
+                                tip: qsTr("Opens the page with its guide. If you left it halfway, it goes on from there.")
+                                Accessible.description: guideRow.finished ? qsTr("Finished") + ". " + tip : tip
+                                onClicked: help.shell.startGuide(guideRow.modelData.key)
+                            }
+                        }
+                    }
                     Item { width: 1; height: 24 }
                 }
             }
@@ -249,6 +313,8 @@ Rectangle {
                     implicitHeight: 36
                     leftPadding: 10
                     placeholderText: qsTr("Search help…")
+                    property string tip: qsTr("Shows only the topics with this word in them.")
+                    Accessible.description: tip
                     color: help.primary
                     font.pixelSize: 13
                     background: Rectangle {
@@ -281,6 +347,8 @@ Rectangle {
                         height: visible ? Math.max(34, topicTitle.implicitHeight + 14) : 0
                         visible: help.matches(modelData, search.text)
                         highlighted: index === help.currentIndex
+                        property string tip: qsTr("Shows this topic on the left.")
+                        Accessible.description: tip
                         onClicked: help.currentIndex = index
 
                         background: Rectangle {

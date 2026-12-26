@@ -40,6 +40,8 @@ AppDialog {
                         id: versionLabel
                         anchors.centerIn: parent
                         text: "v" + Qt.application.version
+                        property string tip: qsTr("The version of Meridian you are using.")
+                        Accessible.description: tip
                         color: window.sysPal.highlightedText
                         font.pixelSize: 12; font.bold: true
                     }
@@ -74,7 +76,7 @@ AppDialog {
             Text { text: "sodacycle";       color: window.sysPal.windowText;      font.pixelSize: 13 }
 
             Text { text: qsTr("Version");         color: window.sysPal.placeholderText; font.pixelSize: 13 }
-            Text { text: Qt.application.version; color: window.sysPal.windowText;      font.pixelSize: 13 }
+            Text { property string tip: qsTr("The version of Meridian you are using."); Accessible.description: tip; text: Qt.application.version; color: window.sysPal.windowText;      font.pixelSize: 13 }
 
             Text { text: qsTr("Initial Release"); color: window.sysPal.placeholderText; font.pixelSize: 13 }
             Text { text: qsTr("April 2026");      color: window.sysPal.windowText;      font.pixelSize: 13 }
@@ -104,6 +106,8 @@ AppDialog {
                 text: "<a href='https://github.com/sodacycle/Meridian'>" +
                       "github.com/sodacycle/Meridian</a>"
                 textFormat: Text.RichText
+                property string tip: qsTr("Opens this page in your web browser.")
+                Accessible.description: tip
                 font.pixelSize: 13
                 color: window.sysPal.windowText
                 onLinkActivated: function(link) { Qt.openUrlExternally(link) }
@@ -118,6 +122,8 @@ AppDialog {
             text: qsTr("Data:") + " <a href='https://github.com/mattiaverga/OpenNGC'>OpenNGC</a> (Mattia Verga, CC BY-SA 4.0), "
                   + "<a href='https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps'>Black Marble</a> (NASA Earth Observatory)"
             textFormat: Text.RichText
+            property string tip: qsTr("Where the names of objects and the map of city lights come from. Opens the page in your web browser.")
+            Accessible.description: tip
             wrapMode: Text.WordWrap
             font.pixelSize: 13
             color: window.sysPal.windowText
@@ -125,6 +131,6 @@ AppDialog {
             HoverHandler { cursorShape: Qt.PointingHandCursor }
         }
         Item { width: 1; height: 20 }
-        AppButton { anchors.right: parent.right; text: qsTr("Close"); primary: true; onClicked: root.close() }
+        AppButton { anchors.right: parent.right; text: qsTr("Close"); tip: qsTr("Closes this window. Keyboard: Escape."); primary: true; onClicked: root.close() }
     }
 }

@@ -142,9 +142,9 @@ FocusScope {
                     x: 32 + Theme.spaceM
                     width: parent.width - x
                     spacing: Theme.spaceS
-                    Choice { objectName: "updatesAll"; text: qsTr("All updates"); checked: privacy.updates === "all"; onClicked: privacy.updates = "all" }
-                    Choice { objectName: "updatesBig"; text: qsTr("Only big updates"); checked: privacy.updates === "big"; onClicked: privacy.updates = "big" }
-                    Choice { objectName: "updatesOff"; text: qsTr("Don't check"); checked: privacy.updates === "off"; onClicked: privacy.updates = "off" }
+                    Choice { objectName: "updatesAll"; text: qsTr("All updates"); tip: qsTr("Tells you about every new version, small repairs too."); checked: privacy.updates === "all"; onClicked: privacy.updates = "all" }
+                    Choice { objectName: "updatesBig"; text: qsTr("Only big updates"); tip: qsTr("Tells you only about versions with new features, not about small repairs."); checked: privacy.updates === "big"; onClicked: privacy.updates = "big" }
+                    Choice { objectName: "updatesOff"; text: qsTr("Don't check"); tip: qsTr("Never looks for a new version by itself. You can still look from the Help menu."); checked: privacy.updates === "off"; onClicked: privacy.updates = "off" }
                 }
             }
 
@@ -195,6 +195,7 @@ FocusScope {
                 focus: true
                 quiet: true
                 text: privacy.showEverything ? qsTr("Back to the short version") : qsTr("Read the full privacy text")
+                tip: privacy.showEverything ? qsTr("Goes back to the summary and the buttons.") : qsTr("Shows everything Meridian looks up or sends, and what it keeps on this computer.")
                 onClicked: privacy.showFull(!privacy.showEverything, visualFocus ? Qt.TabFocusReason : Qt.MouseFocusReason)
             }
             Row {
@@ -204,18 +205,21 @@ FocusScope {
                 AppButton {
                     visible: !privacy.review
                     text: qsTr("I Do Not Agree")
+                    tip: qsTr("Meridian does not start. You can go back and change your mind.")
                     onClicked: privacy.declined()
                 }
                 AppButton {
                     visible: !privacy.review
                     primary: true
                     text: qsTr("Agree & Continue")
+                    tip: qsTr("Starts Meridian. You can read this page again from the Help menu.")
                     onClicked: privacy.accepted()
                 }
                 AppButton {
                     visible: privacy.review
                     primary: true
                     text: qsTr("Done")
+                    tip: qsTr("Closes this page. Keyboard: Escape.")
                     onClicked: privacy.closed()
                 }
             }

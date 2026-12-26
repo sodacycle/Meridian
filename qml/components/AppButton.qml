@@ -7,6 +7,7 @@ T.Button {
 
     property bool primary: false
     property bool quiet: false
+    property string tip: ""
 
     implicitWidth: Math.max(quiet ? 0 : 88, contentItem.implicitWidth + leftPadding + rightPadding)
     implicitHeight: Theme.controlHeight
@@ -16,6 +17,7 @@ T.Button {
     font.weight: primary ? Font.DemiBold : Font.Medium
     hoverEnabled: true
     Accessible.name: text
+    Accessible.description: tip
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()
 

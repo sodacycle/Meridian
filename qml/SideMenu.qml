@@ -18,6 +18,7 @@ Rectangle {
             width: 44
             glyph: "back"
             label: qsTr("Back")
+            tip: enabled ? qsTr("Goes back to the page you had open before. Keyboard: Alt and the left arrow.") : qsTr("There is no earlier page yet.")
             showLabel: false
             enabled: menu.shell.canGoBack
             onClicked: menu.shell.back()
@@ -26,6 +27,7 @@ Rectangle {
             width: 44
             glyph: "forward"
             label: qsTr("Forward")
+            tip: enabled ? qsTr("Goes to the page you came back from. Keyboard: Alt and the right arrow.") : qsTr("Works after you have gone back.")
             showLabel: false
             enabled: menu.shell.canGoForward
             onClicked: menu.shell.forward()
@@ -60,6 +62,7 @@ Rectangle {
                         height: 46
                         glyph: group.modelData.glyph
                         label: group.modelData.label
+                        tip: group.modelData.tip
                         strong: true
                         opened: group.open
                         onClicked: menu.shell.go(menu.shell.firstPage(group.modelData.key))
@@ -72,6 +75,7 @@ Rectangle {
                             width: group.width
                             height: 32
                             label: modelData.label
+                            tip: modelData.tip
                             current: menu.shell.page === modelData.key
                             pointedAt: menu.shell.tips.pointsAt === modelData.key
                             onClicked: menu.shell.go(modelData.key)
@@ -106,6 +110,7 @@ Rectangle {
             height: 38
             glyph: "settings"
             label: qsTr("Settings")
+            tip: qsTr("Language, clock, folders, updates and more.")
             opened: menu.shell.page === "settings"
             onClicked: menu.shell.go("settings")
         }
@@ -115,6 +120,7 @@ Rectangle {
             height: 38
             glyph: "help"
             label: qsTr("Help")
+            tip: qsTr("Explains every page.")
             opened: menu.shell.page === "help"
             onClicked: menu.shell.go("help")
         }

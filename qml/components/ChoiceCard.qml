@@ -7,6 +7,7 @@ T.AbstractButton {
 
     property string glyph: ""
     property string body: ""
+    property string tip: ""
 
     implicitHeight: words.implicitHeight + topPadding + bottomPadding
     padding: 20
@@ -15,7 +16,7 @@ T.AbstractButton {
     font.weight: Font.DemiBold
     Accessible.role: Accessible.Button
     Accessible.name: text
-    Accessible.description: body
+    Accessible.description: body === "" || tip === "" ? body + tip : body + " " + tip
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()
 

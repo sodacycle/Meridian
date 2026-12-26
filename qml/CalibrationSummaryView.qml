@@ -4,6 +4,7 @@ import Meridian
 
 Rectangle {
     id: root
+    objectName: "calibrationTable"
     height: rowCount > 0 ? col.height + 32 : 0
     visible: rowCount > 0
     color:        window.sysPal.base
@@ -13,6 +14,14 @@ Rectangle {
     property var colW: [110, 130, 80, 80, 130, 60, 200]
     property var colL: [qsTr("Frame Type"),qsTr("Exposure Time s"),qsTr("Gain"),qsTr("Binning"),
                         qsTr("Sensor Temp C"),qsTr("Count"),qsTr("Most Recent")]
+
+    property var tips: [qsTr("What kind of frame it is. Darks show the glow of the camera itself, flats show dust and dark corners, bias frames show what the camera adds to every photo."),
+                        qsTr("How long each frame was exposed, in seconds. Darks have to match your photos."),
+                        qsTr("How strongly the camera boosted the light. It has to match your photos."),
+                        qsTr("How many pixels were joined into one. 1 means none were. It has to match your photos."),
+                        qsTr("How warm the camera chip was. Darks work best at the same temperature as your photos."),
+                        qsTr("How many frames of this kind you have. More frames give a cleaner result."),
+                        qsTr("When the newest of them was taken.")]
 
     Connections {
         target: calibrationSummaryModel
@@ -39,6 +48,8 @@ Rectangle {
                 model: root.colL
                 Rectangle {
                     width: root.colW[index]; height: 32
+                    property string tip: root.tips[index]
+                    Accessible.description: tip
                     color: window.sysPal.alternateBase
                     Text {
                         anchors.fill: parent; anchors.leftMargin: 8
@@ -78,6 +89,9 @@ Rectangle {
                        ? Qt.rgba(window.sysPal.highlight.r, window.sysPal.highlight.g,
                                  window.sysPal.highlight.b, 0.25)
                        : (index % 2 === 0 ? window.sysPal.alternateBase : "transparent")
+
+                property string tip: qsTr("%1: %2 frames of the same kind.").arg(frameType).arg(count !== undefined ? count : 0)
+                Accessible.description: tip
 
                 Row {
                     anchors.fill: parent

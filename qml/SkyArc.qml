@@ -11,10 +11,30 @@ Canvas {
 
     TonightPicksModel { id: names }
 
-    property var watchObj:    skyCanvas.plan.selectedObj
-    property int watchNight:  skyCanvas.plan.nightOffset
-    property real watchLat:   skyCanvas.plan.latitude
-    property real watchLon:   skyCanvas.plan.longitude
+    readonly property var  watchObj:   skyCanvas.plan.selectedObj
+    readonly property int  watchNight: skyCanvas.plan.nightOffset
+    readonly property var  path: {
+        skyCanvas.plan.night
+        return visible && watchObj && skyCanvas.plan.hasLocation
+            ? plannerService.skyPathFor(watchObj, skyCanvas.plan.latitude, skyCanvas.plan.longitude, viewSectors, watchNight) : null
+    }
+    property int labelSize: 11
+    property var labels: []
+    property var spots: []
+    readonly property string tip: {
+        var near = null, best = 12 * 12
+        if (pointer.containsMouse) spots.forEach(function(spot) {
+            var dx = spot.x - pointer.mouseX, dy = spot.y - pointer.mouseY
+            if (dx * dx + dy * dy < best) { best = dx * dx + dy * dy; near = spot }
+        })
+        return near ? spotText(near)
+             : qsTr("Its path across your sky, from the horizon at the bottom to straight up at the top. The line is thick while it is fully dark, thinner in twilight and faint in daylight. Drag to turn, scroll to zoom.")
+    }
+    Accessible.role: Accessible.Graphic
+    Accessible.name: words
+    Accessible.description: tip
+    onLabelSizeChanged: Qt.callLater(requestPaint)
+    onPathChanged:      Qt.callLater(requestPaint)
     property bool watchClock: skyCanvas.plan.clockLocal
 
     property real focusAz: 0
@@ -25,8 +45,6 @@ Canvas {
 
     onWatchObjChanged:   { needCenter = true; Qt.callLater(requestPaint) }
     onWatchNightChanged: { needCenter = true; Qt.callLater(requestPaint) }
-    onWatchLatChanged:   Qt.callLater(requestPaint)
-    onWatchLonChanged:   Qt.callLater(requestPaint)
     onWatchClockChanged: Qt.callLater(requestPaint)
     property int watchRevision: skyCanvas.plan.clockRevision
     onWatchRevisionChanged: Qt.callLater(requestPaint)
@@ -39,6 +57,60 @@ Canvas {
     readonly property bool wholeSky: viewSectors.indexOf(false) < 0
     function shows(az) {
         return wholeSky || viewSectors[skyCanvas.plan.sectorOf(az)] === true
+    }
+
+    readonly property string words: {
+        skyCanvas.plan.clockRevision
+        if (!path || !watchObj) return ""
+        if (!path.night.dark) return qsTr("It does not get dark there that night.")
+        if (viewSectors.indexOf(true) < 0) return qsTr("No directions are turned on in My view.")
+        var name = names.titleFor(watchObj.name, watchObj.commonName)
+        if (!path.up) return qsTr("%1 stays below the horizon that night.").arg(name)
+        if (!path.inView) return qsTr("%1 is not in the directions you can see that night.").arg(name)
+
+        function first(ms) { return skyCanvas.plan.fmtTime(ms) }
+        function last(ms)  { return skyCanvas.plan.fmtTime(ms) + skyCanvas.plan.clockSuffix() }
+        var all = []
+        all.push(!path.fullyDark ? qsTr("It never gets fully dark that night.")
+               : path.darkAllDay ? qsTr("It stays fully dark all day.")
+               : qsTr("Fully dark from %1 to %2.").arg(first(path.darkFromMs)).arg(last(path.darkUntilMs)))
+        if (path.neverSets)       all.push(qsTr("%1 never sets that night.").arg(name))
+        else if (path.upAllNight) all.push(qsTr("%1 is up all night.").arg(name))
+        else if (path.riseMs > 0 && path.setMs > 0)
+            all.push(path.riseMs < path.setMs
+                     ? qsTr("%1 rises at %2 and sets at %3.").arg(name).arg(first(path.riseMs)).arg(last(path.setMs))
+                     : qsTr("%1 sets at %2 and rises again at %3.").arg(name).arg(first(path.setMs)).arg(last(path.riseMs)))
+        else if (path.riseMs > 0) all.push(qsTr("%1 rises at %2.").arg(name).arg(last(path.riseMs)))
+        else if (path.setMs > 0)  all.push(qsTr("%1 sets at %2.").arg(name).arg(last(path.setMs)))
+        if (path.fullyDark && !path.upInDark) all.push(qsTr("This object is up only in twilight, before or after full darkness."))
+        else if (path.fullyDark && !path.inViewInDark) all.push(qsTr("During full darkness, this object is only in directions you turned off in My view."))
+        return all.join(" ").replace(/。 /g, "。")
+    }
+
+    function markText(kind, time) {
+        switch (kind) {
+        case "dark":  return qsTr("Fully dark %1", "mark on the path, with a time").arg(time)
+        case "light": return qsTr("Getting light %1", "mark on the path, with a time").arg(time)
+        case "rise":  return qsTr("Rises %1", "mark on the path, with a time").arg(time)
+        case "set":   return qsTr("Sets %1", "mark on the path, with a time").arg(time)
+        case "dusk":  return qsTr("Dusk %1", "mark on the path, with a time").arg(time)
+        case "dawn":  return qsTr("Dawn %1", "mark on the path, with a time").arg(time)
+        }
+        return time
+    }
+
+    function spotText(spot) {
+        var time = skyCanvas.plan.fmtTime(spot.ms) + skyCanvas.plan.clockSuffix(), high = Math.round(spot.alt)
+        switch (spot.kind) {
+        case "best":  return qsTr("At its highest: %1° above the horizon at %2. The air blurs it least then.").arg(high).arg(time)
+        case "dark":  return qsTr("From %1 it is fully dark. The object is %2° above the horizon then.").arg(time).arg(high)
+        case "light": return qsTr("Full darkness ends at %1. The object is %2° above the horizon then.").arg(time).arg(high)
+        case "rise":  return qsTr("It comes up here at %1.").arg(time)
+        case "set":   return qsTr("It goes down here at %1.").arg(time)
+        case "dusk":  return qsTr("Dusk, at %1: dark enough for bright objects. It is %2° above the horizon then.").arg(time).arg(high)
+        case "dawn":  return qsTr("Dawn, at %1: too light from here on. It is %2° above the horizon then.").arg(time).arg(high)
+        }
+        return qsTr("%1° above the horizon at %2.").arg(high).arg(time)
     }
 
     function azBand() {
@@ -77,12 +149,12 @@ Canvas {
         var ctx = getContext("2d")
         ctx.clearRect(0, 0, width, height)
 
-        var o = skyCanvas.plan.selectedObj
-        if (!o || !skyCanvas.plan.hasLocation || height < 40) return
+        var path = skyCanvas.path
+        labels = []
+        spots = []
+        if (!path || height < 40) return
 
         var DEG = Math.PI / 180, RAD = 180 / Math.PI
-        var lat = skyCanvas.plan.latitude
-        var lon = skyCanvas.plan.longitude
         var bottomAxisH = 16
         var topMargin = 12
         var cx = width / 2
@@ -93,9 +165,8 @@ Canvas {
         var cMax = 2.0
         projScale = scaleX
 
-        var transitAz  = plannerService.azimuthDeg(0, o.decDeg, lat, 0)
         if (needCenter) {
-            skyCanvas.focusAz = ((transitAz % 360) + 360) % 360
+            skyCanvas.focusAz = path.middleAz
             needCenter = false
             skyCanvas.clampFocusAz()
         }
@@ -110,15 +181,7 @@ Canvas {
             var k = (c < 1e-6) ? 1 : c / Math.sin(c)
             return { x: cx + scaleX * k * ca * Math.sin(dAz), y: cy - scaleY * k * sa, c: c }
         }
-        function say(text) {
-            ctx.fillStyle = Theme.textSoft.toString()
-            ctx.font = "12px sans-serif"; ctx.textAlign = "center"
-            ctx.fillText(text, cx, topMargin + 8)
-        }
-        if (viewSectors.indexOf(true) < 0) {
-            say(qsTr("No directions are turned on in My view."))
-            return
-        }
+        if (viewSectors.indexOf(true) < 0) return
         function strokeSky(samples) {
             ctx.beginPath()
             var drawing = false
@@ -130,33 +193,20 @@ Canvas {
             }
             ctx.stroke()
         }
-        function drawPath(steps, altOf, azOf, color, lw) {
+        var line = []
+        function drawPath(points, color, lw) {
             ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash([])
             ctx.beginPath()
-            var drawing = false, seen = false
-            for (var n = 0; n <= steps; n++) {
-                var palt = altOf(n), paz = azOf(n)
-                if (palt < 0 || !shows(paz)) { drawing = false; continue }
-                var pp = proj(palt, paz)
-                if (pp.c > cMax) { drawing = false; continue }
+            var drawing = false
+            for (var n = 0; n < points.length; n++) {
+                var pt = points[n]
+                var pp = pt.y >= 0 && shows(pt.x) ? proj(pt.y, pt.x) : null
+                if (!pp || pp.c > cMax) { drawing = false; continue }
+                line.push(pp)
                 if (!drawing) { ctx.moveTo(pp.x, pp.y); drawing = true }
                 else ctx.lineTo(pp.x, pp.y)
-                seen = true
             }
             ctx.stroke()
-            return seen
-        }
-
-        var night    = plannerService.nightFor(lat, lon, skyCanvas.plan.nightOffset)
-        var jdMid    = plannerService.toJD(night.midnightMs)
-        function clockAt(h) { return skyCanvas.plan.fmtTime(night.midnightMs + h * 3600000) }
-        function altAt(h) {
-            return plannerService.altitudeDeg(o.raHours, o.decDeg, lat,
-                                              plannerService.lst(jdMid + h / 24.0, lon))
-        }
-        function azAt(h) {
-            return plannerService.azimuthDeg(o.raHours, o.decDeg, lat,
-                                             plannerService.lst(jdMid + h / 24.0, lon))
         }
 
         var pxPerDeg = scaleX * DEG
@@ -196,12 +246,6 @@ Canvas {
         for (var hz = 0; hz <= 360; hz += 2) horizon.push([0, hz])
         strokeSky(horizon)
 
-        ctx.fillStyle = Theme.textSoft.toString(); ctx.font = "9px sans-serif"; ctx.textAlign = "left"
-        if (shows(skyCanvas.focusAz)) for (var labAlt = 15; labAlt <= 75; labAlt += 15) {
-            var lp = proj(labAlt, skyCanvas.focusAz)
-            ctx.fillText(labAlt + "°", cx + 3, lp.y + 3)
-        }
-
         var cardNames = skyCanvas.plan.sectorNames
         ctx.textAlign = "center"
         for (var az = azStart; az <= skyCanvas.focusAz + halfSpanDeg; az += tickStep) {
@@ -224,68 +268,87 @@ Canvas {
             }
         }
 
-        if (!night.dark) {
-            say(qsTr("It does not get dark there that night."))
-            return
+        var taken = [], shown = []
+        function free(x, y, w, h) {
+            if (x < 2 || y < 1 || x + w > width - 2 || y + h > cy - 1) return false
+            for (var i = 0; i < taken.length; i++) {
+                var t = taken[i]
+                if (x < t.x + t.w + 3 && t.x < x + w + 3 && y < t.y + t.h + 1 && t.y < y + h + 1) return false
+            }
+            return true
         }
-        var tSet  = (night.duskMs - night.midnightMs) / 3600000
-        var tRise = (night.dawnMs - night.midnightMs) / 3600000
-
-        var maxNightAlt = -999
-        for (var nk = 0; nk <= 48; nk++) {
-            var na = altAt(tSet + (tRise - tSet) * nk / 48)
-            if (na > maxNightAlt) maxNightAlt = na
+        function onLine(x, y, w, h) {
+            return line.some(function(p) { return p.x > x - 2 && p.x < x + w + 2 && p.y > y && p.y < y + h })
         }
-
-        var name = names.titleFor(o.name, o.commonName)
-        if (maxNightAlt < 0) {
-            say(qsTr("%1 stays below the horizon that night.").arg(name))
-            return
-        }
-
-        ctx.globalAlpha = 0.35
-        drawPath(180, function(n) { return plannerService.altitudeDeg(0, o.decDeg, lat, n * 2) },
-                 function(n) { return plannerService.azimuthDeg(0, o.decDeg, lat, n * 2) }, Theme.accent.toString(), 1.2)
-        ctx.globalAlpha = 1
-        var seen = drawPath(144, function(n) { return altAt(tSet + (tRise - tSet) * n / 144) },
-                            function(n) { return azAt(tSet + (tRise - tSet) * n / 144) }, Theme.accent.toString(), 2.5)
-        if (!seen) {
-            say(qsTr("%1 is not in the directions you can see that night.").arg(name))
-            return
-        }
-
-        var bestH = null, bestAlt = 0
-        for (var b = 0; b <= 288; b++) {
-            var bh = tSet + (tRise - tSet) * b / 288, balt = altAt(bh)
-            if (balt > bestAlt && shows(azAt(bh))) { bestAlt = balt; bestH = bh }
-        }
-        if (bestH !== null) {
-            var tp = proj(bestAlt, azAt(bestH))
-            if (tp.c <= cMax) {
-                ctx.fillStyle = Theme.accent.toString()
-                ctx.beginPath(); ctx.arc(tp.x, tp.y, 4, 0, 2 * Math.PI); ctx.fill()
-                ctx.fillStyle = Theme.text.toString(); ctx.font = "10px sans-serif"; ctx.textAlign = "center"
-                ctx.fillText(bestAlt.toFixed(0) + "°  ·  " + clockAt(bestH), tp.x, Math.max(tp.y - 8, topMargin + 4))
+        function place(text, kind, spots, size, color) {
+            ctx.font = size + "px sans-serif"
+            var w = Math.ceil(ctx.measureText(text).width), h = Math.ceil(size * 1.25)
+            var tries = kind === "height" ? 1 : 2
+            for (var i = 0; i < spots.length * tries; i++) {
+                var spot = spots[i % spots.length]
+                var x = spot[0] - w * spot[2], y = spot[1] - h * spot[3]
+                if (!free(x, y, w, h) || (i < spots.length && onLine(x, y, w, h))) continue
+                taken.push({ x: x, y: y, w: w, h: h })
+                shown.push({ kind: kind, text: text, x: x, y: y, w: w, h: h })
+                ctx.textAlign = "left"
+                ctx.lineJoin = "round"
+                ctx.lineWidth = 3; ctx.strokeStyle = Theme.surface.toString()
+                ctx.strokeText(text, x, y + size)
+                ctx.fillStyle = color
+                ctx.fillText(text, x, y + size)
+                return
             }
         }
 
-        function marker(h, glyph) {
-            var ma = altAt(h)
-            if (ma < 0 || !shows(azAt(h)) || Math.abs(h - bestH) < 0.5) return
-            var mp = proj(ma, azAt(h))
-            if (mp.c > cMax) return
-            ctx.fillStyle = Theme.text.toString()
-            ctx.beginPath(); ctx.arc(mp.x, mp.y, 3, 0, 2 * Math.PI); ctx.fill()
-            ctx.font = "10px sans-serif"; ctx.textAlign = "center"
-            ctx.fillStyle = Theme.textSoft.toString()
-            ctx.fillText(glyph + " " + clockAt(h), mp.x, mp.y - 6)
+        if (path.night.dark && path.inView) {
+            var accent = Theme.accent.toString(), marks = [], m
+            ctx.globalAlpha = 0.35
+            drawPath(path.wholeDay, accent, 1.2)
+            ctx.globalAlpha = 0.75
+            drawPath(path.evening, accent, 1.8)
+            drawPath(path.morning, accent, 1.8)
+            ctx.globalAlpha = 1
+            drawPath(path.dark, accent, 3)
+
+            for (var n = path.marks.length - 1; n >= 0; n--) {
+                m = path.marks[n]
+                var q = proj(m.alt, m.az)
+                if (q.c > cMax || q.x < 3 || q.x > width - 3) continue
+                var r = m.kind === "best" ? 4 : 3
+                marks.unshift({ kind: m.kind, ms: m.ms, alt: m.alt, x: q.x, y: q.y, r: r })
+                taken.push({ x: q.x - r, y: q.y - r, w: 2 * r, h: 2 * r })
+                ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 2 * Math.PI)
+                ctx.fillStyle = (m.kind === "best" ? Theme.accent : m.kind === "dusk" || m.kind === "dawn" ? Theme.surface : Theme.text).toString()
+                ctx.fill()
+                if (m.kind === "dusk" || m.kind === "dawn") {
+                    ctx.lineWidth = 1.2; ctx.strokeStyle = Theme.textSoft.toString(); ctx.stroke()
+                }
+            }
+            spots = marks
+            for (var k = 0; k < marks.length; k++) {
+                m = marks[k]
+                var gap = m.r + 4, clock = skyCanvas.plan.fmtTime(m.ms)
+                var above = [m.x, m.y - gap, 0.5, 1], below = [m.x, m.y + gap, 0.5, 0]
+                var left = [m.x - gap, m.y, 1, 0.5], right = [m.x + gap, m.y, 0, 0.5]
+                var upLeft = [m.x - 3, m.y - gap, 1, 1], upRight = [m.x + 3, m.y - gap, 0, 1]
+                place(m.kind === "best" ? m.alt.toFixed(0) + "°  ·  " + clock : markText(m.kind, clock), m.kind,
+                      m.kind === "best" ? [above, below, upLeft, upRight, left, right]
+                      : m.x < cx ? [left, upLeft, right, below, above, upRight] : [right, upRight, left, below, above, upLeft],
+                      labelSize, (m.kind === "best" ? Theme.text : Theme.textSoft).toString())
+            }
         }
-        marker(tSet, "▲")
-        marker(tRise, "▼")
+
+        if (shows(skyCanvas.focusAz)) for (var labAlt = 15; labAlt <= 75; labAlt += 15) {
+            var lp = proj(labAlt, skyCanvas.focusAz)
+            place(labAlt + "°", "height", [[cx + 3, lp.y, 0, 0.5]], 9, Theme.textSoft.toString())
+        }
+        labels = shown
     }
 
     MouseArea {
+        id: pointer
         anchors.fill: parent
+        hoverEnabled: true
         preventStealing: true
         cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
         property real lastX: 0

@@ -12,6 +12,7 @@ Item {
     readonly property var  chosen:   shell.currentTarget !== "" && gallery.count > 0
                                      ? gallery.get(gallery.rowOf(shell.currentTarget)) : ({})
     readonly property bool hasChosen: chosen.targetName !== undefined
+    readonly property bool lookedInVain: gallery.hasResult && scanner.directories.length > 0
 
     ScreenHeader {
         id: header
@@ -21,9 +22,11 @@ Item {
                   ? (photos.gallery.count === 1 ? qsTr("%1 object, newest first") : qsTr("%1 objects, newest first")).arg(photos.gallery.count)
                   : qsTr("Everything you have photographed, by object")
         AppButton {
+            objectName: "lookForNew"
             visible: scanner.directories.length > 0
             enabled: !photos.shell.busy
             text: qsTr("Look for new")
+            tip: enabled ? qsTr("Looks through your folders for photos that were added or removed.") : photos.shell.waitTip
             quiet: true
             onClicked: scanner.scanDirectories()
         }
@@ -31,6 +34,7 @@ Item {
             visible: photos.gallery.count > 0
             enabled: !scanner.running
             text: qsTr("Add a folder")
+            tip: enabled ? qsTr("Choose another folder with photos. Meridian reads them, and changes nothing.") : qsTr("Meridian is reading your photos. You can add a folder when it is finished.")
             onClicked: photos.shell.addFolder()
         }
     }
@@ -43,6 +47,7 @@ Item {
             Layout.fillWidth: true
             Layout.leftMargin: Theme.spaceL
             Layout.rightMargin: Theme.spaceL
+            objectName: "seestarBar"
             Layout.bottomMargin: Theme.spaceM
             implicitHeight: 60
             visible: seestarService.hasMyWorks
@@ -64,12 +69,14 @@ Item {
                 }
                 AppButton {
                     text: qsTr("Show its photos")
+                    tip: enabled ? qsTr("Reads the photos on the telescope and shows them here. Nothing on it is copied or changed.") : qsTr("Meridian is reading your photos.")
                     visible: scanner.directories.indexOf(seestarService.mountPath + "/MyWorks") < 0
                     enabled: !scanner.running
                     onClicked: { photos.shell.addSeestarFolder(); scanner.scanDirectories() }
                 }
                 AppButton {
                     text: qsTr("Copy and sort…")
+                    tip: qsTr("Goes to the page that copies photos from the telescope to this computer.")
                     primary: true
                     onClicked: photos.shell.go("ready")
                 }
@@ -82,20 +89,22 @@ Item {
             visible: photos.gallery.count === 0
             glyph: "photos"
             title: scanner.running ? qsTr("Reading your photos…")
-                 : photos.gallery.hasResult ? qsTr("No telescope photos found there")
+                 : photos.lookedInVain ? qsTr("No telescope photos found there")
                  : qsTr("Your photos will appear here")
-            body: photos.gallery.hasResult && !scanner.running
+            body: photos.lookedInVain && !scanner.running
                   ? qsTr("Meridian reads the FITS files that telescopes save, ending in .fit or .fits. Try a different folder, or the one your telescope's app saves to.")
                   : qsTr("Copy them from your telescope and sort them for stacking, or just show a folder you already have without changing anything in it.")
-            note: seestarService.connected || photos.gallery.hasResult ? ""
+            note: seestarService.connected || photos.lookedInVain ? ""
                 : qsTr("Have a Seestar? Connect it to this computer and Meridian will notice it.")
             AppButton {
                 text: qsTr("Copy and sort photos")
+                tip: qsTr("Goes to three short questions. Nothing is copied or moved until you press the button there.")
                 primary: true
                 onClicked: photos.shell.go("ready")
             }
             AppButton {
                 text: qsTr("Just show a folder")
+                tip: enabled ? qsTr("Choose a folder with photos. Meridian reads them, and changes nothing.") : qsTr("Meridian is reading your photos.")
                 enabled: !scanner.running
                 onClicked: photos.shell.addFolder()
             }
@@ -136,9 +145,10 @@ Item {
                 required property int photoCount
                 required property string totalTime
                 required property string lastNight
-                required property string previewPath
 
                 objectName: "photo-" + index
+                property string tip: qsTr("Click to choose this object. Double-click to look at its photos. Photos marked as rejected are counted too.")
+                Accessible.description: tip
                 width: grid.cellWidth
                 height: grid.cellHeight
                 Accessible.role: Accessible.Button
@@ -156,7 +166,7 @@ Item {
                         id: thumb
                         anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
                         height: 140
-                        path: cell.previewPath
+                        name: cell.targetName
                     }
                     Column {
                         anchors { left: parent.left; right: parent.right; top: thumb.bottom; margins: 14; topMargin: 10 }
@@ -218,11 +228,23 @@ Item {
                     elide: Text.ElideRight
                 }
                 AppButton {
+                    objectName: "automaticPicture"
+                    visible: photos.hasChosen && libraryPictures.choices[photos.chosen.targetName] !== undefined
+                    quiet: true
+                    text: qsTr("Automatic picture")
+                    tip: qsTr("Stop using the picture you picked for this object.\nMeridian picks one again.")
+                    onClicked: libraryPictures.automatic(photos.chosen.targetName)
+                }
+                AppButton {
+                    objectName: "lookAtPhotos"
                     text: qsTr("Look at the photos")
+                    tip: qsTr("Opens the photos of this object one by one in the photo viewer.")
                     onClicked: photos.shell.viewerManager.openTarget(photos.shell.currentTarget, 0)
                 }
                 AppButton {
+                    objectName: "makeOnePicture"
                     text: qsTr("Make one picture")
+                    tip: qsTr("Goes to Make a picture with this object chosen. Nothing is combined yet.")
                     primary: true
                     onClicked: photos.shell.openCreate(photos.shell.currentTarget)
                 }

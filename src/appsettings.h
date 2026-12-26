@@ -19,6 +19,8 @@ class AppSettings : public QObject
     Q_PROPERTY(double clipMax    READ clipMax    WRITE setClipMax    NOTIFY clipMaxChanged)
     Q_PROPERTY(int    denoiseMax READ denoiseMax WRITE setDenoiseMax NOTIFY denoiseMaxChanged)
 
+    Q_PROPERTY(bool   autoStretch READ autoStretch WRITE setAutoStretch NOTIFY autoStretchChanged)
+
     Q_PROPERTY(QString cullSensitivity READ cullSensitivity WRITE setCullSensitivity NOTIFY cullSensitivityChanged)
     Q_PROPERTY(bool cullStarCount  READ cullStarCount  WRITE setCullStarCount  NOTIFY cullStarCountChanged)
     Q_PROPERTY(bool cullBrightness READ cullBrightness WRITE setCullBrightness NOTIFY cullBrightnessChanged)
@@ -37,6 +39,8 @@ class AppSettings : public QObject
     Q_PROPERTY(bool    sortWhileCopying   READ sortWhileCopying   WRITE setSortWhileCopying   NOTIFY sortWhileCopyingChanged)
     Q_PROPERTY(bool    seestarKeepUp      READ seestarKeepUp      WRITE setSeestarKeepUp      NOTIFY seestarKeepUpChanged)
 
+    Q_PROPERTY(QString jpegChoice         READ jpegChoice         WRITE setJpegChoice         NOTIFY jpegChoiceChanged)
+
     Q_PROPERTY(bool advanced READ advanced WRITE setAdvanced NOTIFY advancedChanged)
 
     Q_PROPERTY(bool followDesktopTheme READ followDesktopTheme WRITE setFollowDesktopTheme NOTIFY followDesktopThemeChanged)
@@ -44,6 +48,7 @@ class AppSettings : public QObject
 
     Q_PROPERTY(QString lastScreen     READ lastScreen     WRITE setLastScreen     NOTIFY lastScreenChanged)
     Q_PROPERTY(bool    welcomePending READ welcomePending WRITE setWelcomePending NOTIFY welcomePendingChanged)
+    Q_PROPERTY(bool tooltips READ tooltips WRITE setTooltips NOTIFY tooltipsChanged)
     Q_PROPERTY(QStringList tipsSeen READ tipsSeen WRITE setTipsSeen NOTIFY tipsSeenChanged)
 
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
@@ -65,6 +70,7 @@ public:
     double clipMin()    const { return m_clipMin; }
     double clipMax()    const { return m_clipMax; }
     int    denoiseMax() const { return m_denoiseMax; }
+    bool   autoStretch() const { return m_autoStretch; }
 
     QString cullSensitivity() const { return m_cullSensitivity; }
     bool cullStarCount()  const { return m_cullStarCount; }
@@ -83,6 +89,10 @@ public:
     bool    sortWhileCopying()  const { return m_sortWhileCopying; }
     bool    seestarKeepUp()  const { return m_seestarKeepUp; }
 
+    QString jpegChoice()     const { return m_jpegChoice; }
+    Q_INVOKABLE bool offersJpegs(const QString &folder, int count);
+    Q_INVOKABLE void declineJpegs(const QString &folder, int count);
+
     bool advanced() const { return m_advanced; }
 
     bool followDesktopTheme() const { return m_followDesktopTheme; }
@@ -90,6 +100,7 @@ public:
 
     QString lastScreen()     const { return m_lastScreen; }
     bool    welcomePending() const { return m_welcomePending; }
+    bool tooltips() const { return m_tooltips; }
     QStringList tipsSeen()   const { return m_tipsSeen; }
 
     QString language() const { return m_language; }
@@ -108,6 +119,7 @@ public:
     void setClipMin(double v);
     void setClipMax(double v);
     void setDenoiseMax(int v);
+    void setAutoStretch(bool v);
 
     void setCullSensitivity(const QString &v);
     void setCullStarCount(bool v);
@@ -125,12 +137,14 @@ public:
     void setSeestarAutoImport(bool v);
     void setSortWhileCopying(bool v);
     void setSeestarKeepUp(bool v);
+    void setJpegChoice(const QString &v);
 
     void setAdvanced(bool v);
 
     void setFollowDesktopTheme(bool v);
     void setLastScreen(const QString &v);
     void setWelcomePending(bool v);
+    void setTooltips(bool v);
     void setTipsSeen(const QStringList &v);
     void setLanguage(const QString &v);
 
@@ -153,6 +167,7 @@ signals:
     void clipMinChanged();
     void clipMaxChanged();
     void denoiseMaxChanged();
+    void autoStretchChanged();
     void cullSensitivityChanged();
     void cullStarCountChanged();
     void cullBrightnessChanged();
@@ -167,11 +182,13 @@ signals:
     void seestarAutoImportChanged();
     void sortWhileCopyingChanged();
     void seestarKeepUpChanged();
+    void jpegChoiceChanged();
     void viewerGeometryChanged();
     void advancedChanged();
     void followDesktopThemeChanged();
     void lastScreenChanged();
     void welcomePendingChanged();
+    void tooltipsChanged();
     void tipsSeenChanged();
     void languageChanged();
     void pinnedLocationChanged();
@@ -184,6 +201,7 @@ private:
     double m_clipMin;
     double m_clipMax;
     int    m_denoiseMax;
+    bool   m_autoStretch;
 
     QString m_cullSensitivity;
     bool m_cullStarCount;
@@ -201,6 +219,7 @@ private:
     bool    m_seestarAutoImport;
     bool    m_sortWhileCopying;
     bool    m_seestarKeepUp;
+    QString m_jpegChoice;
 
     bool m_advanced;
 
@@ -209,6 +228,7 @@ private:
 
     QString m_lastScreen;
     bool    m_welcomePending;
+    bool m_tooltips;
     QStringList m_tipsSeen;
 
     QString m_language;

@@ -1,6 +1,7 @@
 #include "seestarservice.h"
 #include "workers.h"
 #include "pathrules.h"
+#include "photointake.h"
 #include <filesystem>
 #include <system_error>
 #include <QStorageInfo>
@@ -91,31 +92,20 @@ void SeestarService::poll()
 
 void SeestarService::apply(const State &state)
 {
-    if (state.connected == m_state.connected && state.mountPath == m_state.mountPath
-            && state.hasMyWorks == m_state.hasMyWorks && state.freeBytes == m_state.freeBytes)
-        return;
+    const bool otherRoom = state.freeBytes != m_state.freeBytes;
+    const bool otherTelescope = state.connected != m_state.connected || state.mountPath != m_state.mountPath
+                             || state.hasMyWorks != m_state.hasMyWorks;
     m_state = state;
-    emit connectedChanged();
+    if (otherRoom) emit freeBytesChanged();
+    if (otherTelescope) emit connectedChanged();
+}
+
+bool SeestarService::folderAway(const QString &folder)
+{
+    return !folder.isEmpty() && !QFileInfo(folder).isDir();
 }
 
 bool SeestarService::copyReplacing(const QString &source, const QString &target)
 {
-    const QString partial = target + QStringLiteral(".part");
-    QFile::remove(partial);
-    if (!QFile::copy(source, partial) || QFileInfo(partial).size() != QFileInfo(source).size()) {
-        QFile::remove(partial);
-        return false;
-    }
-    std::error_code noDate;
-    const auto taken = std::filesystem::last_write_time(PathRules::nativePath(source), noDate);
-    if (!noDate)
-        std::filesystem::last_write_time(PathRules::nativePath(partial), taken, noDate);
-    const bool replaced = PathRules::patiently([&] {
-        std::error_code failure;
-        std::filesystem::rename(PathRules::nativePath(partial), PathRules::nativePath(target), failure);
-        return !failure;
-    });
-    if (!replaced)
-        QFile::remove(partial);
-    return replaced;
+    return PhotoIntake::copyWhole(source, target);
 }

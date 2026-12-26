@@ -386,13 +386,22 @@ QStringList MetadataTableModel::nightAround(const QStringList &paths, const QStr
     const QSet<QString> wanted(paths.cbegin(), paths.cend());
     QList<std::pair<QDateTime, QString>> found;
     QDateTime centre;
+    QStringList untimed;
+    qint64 clock = 0;
     for (const QVariantMap &row : m_allRows) {
         const QString path = row.value("Path").toString();
         if (!wanted.contains(path)) continue;
         const QDateTime when = PhotoTime::fromUtcText(row.value("Start Time UTC").toString().left(19));
-        if (!when.isValid()) continue;
+        if (!when.isValid()) { untimed << path; continue; }
         if (path == photo) centre = when;
+        if (const QDateTime name = PhotoTime::inName(path); name.isValid()) clock = name.secsTo(when);
         found.append({ when, path });
+    }
+    for (const QString &path : std::as_const(untimed)) {
+        const QDateTime name = PhotoTime::inName(path);
+        if (!name.isValid()) continue;
+        if (path == photo) centre = name.addSecs(clock);
+        found.append({ name.addSecs(clock), path });
     }
     std::stable_sort(found.begin(), found.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
     if (!centre.isValid() && !found.isEmpty()) centre = found.last().first;
@@ -400,6 +409,18 @@ QStringList MetadataTableModel::nightAround(const QStringList &paths, const QStr
     for (const auto &[when, path] : std::as_const(found))
         if (std::abs(centre.secsTo(when)) <= 12 * 3600) night << path;
     return night;
+}
+
+QStringList MetadataTableModel::withoutTime(const QStringList &paths) const
+{
+    const QSet<QString> wanted(paths.cbegin(), paths.cend());
+    QStringList untimed;
+    for (const QVariantMap &row : m_allRows) {
+        const QString path = row.value("Path").toString();
+        if (wanted.contains(path) && !PhotoTime::fromUtcText(row.value("Start Time UTC").toString().left(19)).isValid() && !PhotoTime::inName(path).isValid())
+            untimed << path;
+    }
+    return untimed;
 }
 
 QVariantMap MetadataTableModel::pointingsForPaths(const QStringList &paths) const

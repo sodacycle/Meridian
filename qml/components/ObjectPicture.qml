@@ -13,12 +13,10 @@ Item {
         color: "#000000"
         visible: frame.ready
     }
-    Image {
+    FocusImage {
         id: image
         anchors.fill: parent
-        source: frame.picture ? frame.picture.source : ""
-        fillMode: frame.crop ? Image.PreserveAspectCrop : Image.PreserveAspectFit
-        clip: frame.crop
-        asynchronous: true
+        picture: frame.picture
+        whole: !frame.crop
     }
 }

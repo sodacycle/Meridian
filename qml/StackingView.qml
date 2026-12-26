@@ -15,6 +15,7 @@ Item {
     signal openResultRequested(string path)
 
     property alias cometDialog: cometDialog
+    property alias mosaicQuestion: mosaicDialog
 
     Settings {
         category: "stacking"
@@ -116,7 +117,7 @@ Item {
     // frame's panel; no mosaic → the whole list unchanged.
     function stackPlan() {
         if (root.cometMode)
-            return { list: root.cometPhotos(), panelIds: [], mosaic: false }
+            return { list: root.cometPhotos().concat(metadataModel.withoutTime(root.frameList())), panelIds: [], mosaic: false }
         var fl = root.frameList()
         var info = root.clusterIds(fl)
         if (root.mosaicActive)
@@ -226,6 +227,7 @@ Item {
         root.darkPaths = found.darks || []
         root.flatPaths = found.flats || []
         root.biasPaths = found.bias || []
+        root.flatDarkPaths = found.flatDarks || []
         var borrowed = [found.darksFrom, found.flatsFrom, found.biasFrom].indexOf("library") >= 0
         root.calibNote = root.darkPaths.length + root.flatPaths.length + root.biasPaths.length === 0
             ? qsTr("No matching calibration frames were found beside the photos or in your other folders.")
@@ -242,10 +244,12 @@ Item {
     property var  darkPaths: []
     property var  flatPaths: []
     property var  biasPaths: []
+    property var  flatDarkPaths: []
+    readonly property bool flatsAlone: flatPaths.length > 0 && biasPaths.length === 0 && darkPaths.length === 0 && flatDarkPaths.length === 0
 
     function clearCalibration() {
         stackingService.stopSearch()
-        root.darkPaths = []; root.flatPaths = []; root.biasPaths = []; root.calibProbed = false
+        root.darkPaths = []; root.flatPaths = []; root.biasPaths = []; root.flatDarkPaths = []; root.calibProbed = false
     }
 
     Rectangle { anchors.fill: parent; color: Theme.background }
@@ -264,6 +268,7 @@ Item {
 
 
             Rectangle {
+                objectName: "stackSummary"
                 width: parent.width
                 height: summaryCol.height + 24
                 radius: 6; color: Theme.surface; border.color: Theme.line; border.width: 1
@@ -284,11 +289,14 @@ Item {
                         }
                     }
                     Row {
+                        objectName: "stackSource"
                         spacing: 8
                         Text { text: qsTr("Use:"); color: Theme.textSoft; font.pixelSize: 13
                                anchors.verticalCenter: parent.verticalCenter }
                         RadioButton {
                             id: srcTarget
+                            property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : root.targetName === "" ? qsTr("Meridian does not know which object this is.") : qsTr("Uses all your photos of this object, from every folder and night.")
+                            Accessible.description: tip
                             text: qsTr("All photos of this object")
                             checked: root.sourceMode === "target"
                             enabled: !stackingService.stacking && root.targetName !== ""
@@ -301,6 +309,8 @@ Item {
                         }
                         RadioButton {
                             id: srcShown
+                            property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Uses only the photos in the list under All files.")
+                            Accessible.description: tip
                             text: qsTr("Only the ones listed in All files")
                             checked: root.sourceMode === "shown"
                             enabled: !stackingService.stacking
@@ -318,16 +328,21 @@ Item {
                         Text {
                             text: (root.sourceMode === "target" ? qsTr("%1 of %2") : qsTr("%1 of %2 listed"))
                                   .arg(root.availableCount).arg(root.effectiveCandidates.length)
+                                  property string tip: qsTr("How many photos will be used. Rejected ones are left out.")
+                                  Accessible.description: tip
                             color: Theme.text; font.pixelSize: 13; font.bold: true
                         }
                     }
                     Row {
+                        objectName: "linedUpTo"
                         spacing: 8
                         Text { text: qsTr("Lined up to:"); color: Theme.textSoft; font.pixelSize: 13 }
                         Text {
                             width: summaryCol.width - 90
                             text: root.referencePath !== ""
                                   ? root.referencePath.split("/").pop() : qsTr("(first frame)")
+                                  property string tip: qsTr("All the others are turned and shifted to fit this photo. Open another photo to change it.")
+                                  Accessible.description: tip
                             color: Theme.text; font.pixelSize: 13
                             elide: Text.ElideMiddle
                         }
@@ -336,6 +351,7 @@ Item {
             }
 
             Rectangle {
+                objectName: "mosaicChoice"
                 visible: root.significantPanels >= 2
                 width: parent.width
                 height: mosaicCol.height + 24
@@ -358,6 +374,8 @@ Item {
                     }
                     RadioButton {
                         id: mosaicAll
+                        property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : qsTr("Joins the photos side by side into one wide picture. Needs more memory and time.")
+                        Accessible.description: tip
                         text: qsTr("One wide picture (all photos)")
                         checked: root.mosaicMode
                         enabled: !stackingService.stacking && root.alignFrames
@@ -369,6 +387,8 @@ Item {
                     }
                     RadioButton {
                         id: mosaicOne
+                        property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Leaves out the photos of other parts of the sky.")
+                        Accessible.description: tip
                         text: qsTr("Only the photos near the open one")
                         checked: !root.mosaicMode
                         enabled: !stackingService.stacking
@@ -401,6 +421,9 @@ Item {
 
                 CheckBox {
                     id: alignCheck
+                    objectName: "alignPhotos"
+                    property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Turns and shifts every photo so the stars lie on top of each other. Without it, stars come out as lines.")
+                    Accessible.description: tip
                     text: qsTr("Line the photos up on their stars")
                     checked: root.alignFrames
                     onCheckedChanged: root.alignFrames = checked
@@ -421,6 +444,7 @@ Item {
                 }
 
                 Row {
+                    objectName: "combineMethod"
                     spacing: 16
                     Text {
                         text: qsTr("Combine:"); color: Theme.textSoft; font.pixelSize: 13
@@ -428,6 +452,8 @@ Item {
                     }
                     RadioButton {
                         id: rbAverage
+                        property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Adds the photos up and divides. Quick, but satellite trails stay visible.")
+                        Accessible.description: tip
                         text: qsTr("Average")
                         checked: root.combineMethod === "average"
                         enabled: !stackingService.stacking
@@ -440,6 +466,8 @@ Item {
                     }
                     RadioButton {
                         id: rbSigma
+                        property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Leaves out dots that are far brighter or darker than in the other photos, such as satellite trails. Takes longer.")
+                        Accessible.description: tip
                         text: qsTr("Sigma-clipped average")
                         checked: root.combineMethod === "sigma"
                         enabled: !stackingService.stacking
@@ -462,6 +490,8 @@ Item {
 
                 CheckBox {
                     objectName: "favourBest"
+                    property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : qsTr("Gives sharp photos with many stars more weight. No photo is left out by this.")
+                    Accessible.description: tip
                     text: qsTr("Let the best photos count more")
                     checked: root.favourBest
                     enabled: !root.busy && root.alignFrames
@@ -471,7 +501,7 @@ Item {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     leftPadding: 26
-                    text: qsTr("Sharp, clear photos add more to the picture than hazy or blurred ones.")
+                    text: !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : qsTr("Sharp, clear photos add more to the picture than hazy or blurred ones.")
                     color: Theme.textSoft; font.pixelSize: 12
                 }
                 Row {
@@ -482,6 +512,8 @@ Item {
                     }
                     ComboBox {
                         objectName: "keepBest"
+                        property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : qsTr("How many of the photos to use. The weakest are left out of the picture. They are not moved or deleted.")
+                        Accessible.description: tip
                         width: 220
                         enabled: !root.busy && root.alignFrames
                         model: [{ label: qsTr("Every photo"), value: 100 }, { label: qsTr("The best %1%").arg(95), value: 95 },
@@ -502,6 +534,8 @@ Item {
                     spacing: 6
                     CheckBox {
                         objectName: "cometMode"
+                        property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Lines the photos up on the comet, not on the stars. You mark the comet in two photos first.")
+                        Accessible.description: tip
                         text: qsTr("This is a comet")
                         checked: root.cometMode
                         enabled: !root.busy
@@ -521,6 +555,8 @@ Item {
                         spacing: 10
                         Button {
                             objectName: "markComet"
+                            property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : root.availableCount < 2 ? qsTr("This needs at least two photos.") : qsTr("Opens two photos of the night, so you can click the comet in both.")
+                            Accessible.description: tip
                             text: root.cometMarks ? qsTr("Mark the comet again…") : qsTr("Mark the comet…")
                             highlighted: !root.cometMarks
                             enabled: !root.busy && root.availableCount >= 2
@@ -530,6 +566,8 @@ Item {
                             visible: root.cometMarks !== null
                             anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("✓ Marked"); color: Theme.good; font.pixelSize: 13
+                            property string tip: qsTr("You marked the comet in two photos.")
+                            Accessible.description: tip
                         }
                     }
                 }
@@ -542,6 +580,9 @@ Item {
                     }
                     ComboBox {
                         id: outputCombo
+                        objectName: "outputMode"
+                        property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("What kind of picture to make: colour, black and white, or one colour only.")
+                        Accessible.description: tip
                         width: 220
                         enabled: !stackingService.stacking
                         model: [
@@ -575,6 +616,8 @@ Item {
 
                 CheckBox {
                     id: balanceCheck
+                    property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Evens out red, green and blue, so the sky looks grey and not green.")
+                    Accessible.description: tip
                     text: qsTr("Auto colour balance")
                     visible: root.colourOutput
                     checked: root.autoBalance
@@ -598,6 +641,9 @@ Item {
 
                 CheckBox {
                     id: calibCheck
+                    objectName: "useCalibration"
+                    property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Uses special frames to remove hot dots, dust spots and dark corners from the photos.")
+                    Accessible.description: tip
                     text: qsTr("Apply calibration frames (darks / flats / bias)")
                     checked: root.calibrationEnabled
                     onCheckedChanged: { root.calibrationEnabled = checked; if (!checked) stackingService.stopSearch() }
@@ -627,6 +673,8 @@ Item {
                         spacing: 16
                         RadioButton {
                             id: calAuto
+                            property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Looks beside the photos and in your other folders for frames that match.")
+                            Accessible.description: tip
                             text: qsTr("Find them for me")
                             checked: root.calibMode === "auto"
                             enabled: !stackingService.stacking
@@ -638,6 +686,8 @@ Item {
                         }
                         RadioButton {
                             id: calManual
+                            property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("You show Meridian the folder for each kind of frame.")
+                            Accessible.description: tip
                             text: qsTr("Choose folders")
                             checked: root.calibMode === "manual"
                             enabled: !stackingService.stacking
@@ -654,12 +704,16 @@ Item {
                         spacing: 10
                         Button {
                             objectName: "findCalibration"
+                            property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : stackingService.searching ? qsTr("The search is running.") : root.availableCount === 0 ? qsTr("There are no photos to match them to.") : qsTr("Looks for darks, flats and bias frames that fit these photos. Nothing is moved.")
+                            Accessible.description: tip
                             text: stackingService.searching ? qsTr("Searching…") : qsTr("Find matching calibration")
                             enabled: !stackingService.stacking && !stackingService.searching && root.frameList().length > 0
                             onClicked: root.findCalibration()
                         }
                         Button {
                             objectName: "stopSearch"
+                            property string tip: qsTr("Stops looking. Frames found earlier stay chosen.")
+                            Accessible.description: tip
                             visible: stackingService.searching
                             text: qsTr("Stop")
                             onClicked: stackingService.stopSearch()
@@ -685,6 +739,10 @@ Item {
                             Button {
                                 visible: root.calibMode === "manual"
                                 text: modelData.choose
+                                property string tip: stackingService.stacking ? qsTr("Wait until the photos are combined, or stop it.") : modelData.key === "dark" ? qsTr("Choose the folder with your darks. Those are taken with the lens covered, as long as your photos.")
+                                                                              : modelData.key === "flat" ? qsTr("Choose the folder with your flats. Those are photos of an evenly lit surface.")
+                                                                              : qsTr("Choose the folder with your bias frames. Those are taken with the lens covered, as short as possible.")
+                                Accessible.description: tip
                                 width: 150
                                 enabled: !stackingService.stacking
                                 onClicked: {
@@ -701,12 +759,26 @@ Item {
                                 readonly property int cnt: modelData.key === "dark" ? root.darkPaths.length
                                                          : (modelData.key === "flat" ? root.flatPaths.length
                                                             : root.biasPaths.length)
+                                                            property string tip: modelData.key === "dark" ? qsTr("Darks show the glow of the camera itself, so that it can be taken away.")
+                                                    : modelData.key === "flat" ? qsTr("Flats show dust and dark corners, so that they can be evened out.")
+                                                    : qsTr("Bias frames show what the camera adds to every photo, so that it can be taken away.")
+                                                            Accessible.description: tip
                                 text: modelData.label + ": " + (cnt === 0 ? qsTr("none", "calibration frames")
                                                               : (cnt === 1 ? qsTr("%1 frame") : qsTr("%1 frames")).arg(cnt))
                                 color: cnt > 0 ? Theme.good : Theme.textSoft
                                 font.pixelSize: 13
                             }
                         }
+                    }
+                    Text {
+                        objectName: "flatsHint"
+                        visible: root.flatsAlone || (root.flatPaths.length > 0 && root.biasPaths.length === 0 && root.flatDarkPaths.length > 0)
+                        width: parent.width - 26
+                        wrapMode: Text.WordWrap
+                        text: root.flatsAlone
+                              ? qsTr("These flats have no bias frames, so the corners may come out too bright. You can still go on. Bias frames: lens covered, shortest exposure, same gain.")
+                              : qsTr("There are no bias frames. Short darks that match the flats are used instead (%1).").arg(root.flatDarkPaths.length)
+                        color: root.flatsAlone ? Theme.caution : Theme.textSoft; font.pixelSize: 12
                     }
                 }
             }
@@ -722,6 +794,8 @@ Item {
                     Text { text: qsTr("Calibration masters:"); color: Theme.textSoft; font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
                     ComboBox {
                         objectName: "masterMethod"
+                        property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("How the darks, flats and bias frames are joined before they are used. Median takes the middle value of each dot.")
+                        Accessible.description: tip
                         width: 220
                         enabled: !root.busy
                         model: [{ label: qsTr("Sigma-clipped average"), value: "clip" }, { label: qsTr("Median"), value: "median" }]
@@ -738,6 +812,8 @@ Item {
                     Text { text: qsTr("Drizzle:"); color: Theme.textSoft; font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
                     ComboBox {
                         id: drizzleCombo
+                        property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : qsTr("Drizzle spreads each photo as small drops over a larger picture. With many photos this can show finer detail. Takes longer and needs more memory.")
+                        Accessible.description: tip
                         objectName: "drizzle"
                         width: 220
                         enabled: !root.busy && root.alignFrames
@@ -756,6 +832,8 @@ Item {
                     }
                     Slider {
                         objectName: "dropSize"
+                        property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("How large each drop is. Smaller can be sharper but needs more photos, or the picture gets grainy.")
+                        Accessible.description: tip
                         visible: root.drizzle > 1
                         width: 140
                         from: 0.4; to: 1.0; stepSize: 0.1
@@ -767,7 +845,7 @@ Item {
                 }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
-                    text: root.drizzle > 1
+                    text: !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : root.drizzle > 1
                           ? qsTr("Brings out finer detail when there are many photos that are slightly shifted from each other. Works best with 30 or more. The picture is much larger and takes longer.")
                           : qsTr("Drizzle can bring out finer detail when you have 30 or more photos.")
                     color: Theme.textSoft; font.pixelSize: 12
@@ -776,9 +854,9 @@ Item {
                     visible: root.mosaicActive
                     width: parent.width
                     spacing: 6
-                    CheckBox { objectName: "blendSeams"; text: qsTr("Blend the seams between photos"); checked: root.blendSeams; enabled: !root.busy; onToggled: root.blendSeams = checked }
-                    CheckBox { objectName: "evenBackground"; text: qsTr("Even out the sky background"); checked: root.evenBackground; enabled: !root.busy; onToggled: root.evenBackground = checked }
-                    CheckBox { objectName: "placeByPointing"; text: qsTr("Place photos that share no stars by where the telescope pointed"); checked: root.placeByPointing; enabled: !root.busy; onToggled: root.placeByPointing = checked }
+                    CheckBox { objectName: "blendSeams"; text: qsTr("Blend the seams between photos"); checked: root.blendSeams; enabled: !root.busy; onToggled: root.blendSeams = checked; property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Fades the photos into each other, so no edges show."); Accessible.description: tip }
+                    CheckBox { objectName: "evenBackground"; text: qsTr("Even out the sky background"); checked: root.evenBackground; enabled: !root.busy; onToggled: root.evenBackground = checked; property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Makes the empty sky equally bright in every part."); Accessible.description: tip }
+                    CheckBox { objectName: "placeByPointing"; text: qsTr("Place photos that share no stars by where the telescope pointed"); checked: root.placeByPointing; enabled: !root.busy; onToggled: root.placeByPointing = checked; property string tip: root.busy ? qsTr("Wait until the photos are combined, or stop it.") : qsTr("Less exact, but keeps parts that would be left out. Turned off, they are left out."); Accessible.description: tip }
                 }
             }
 
@@ -787,6 +865,11 @@ Item {
 
                 Button {
                     id: stackBtn
+                    objectName: "combinePhotos"
+                    property string tip: root.busy ? qsTr("Photos are already being combined.") : stackingService.searching ? qsTr("Wait until the search for calibration frames is done, or stop it.")
+                                         : root.availableCount < 2 ? qsTr("Combining needs at least two photos.") : root.cometMode && !root.cometMarks ? qsTr("Mark the comet first.")
+                                         : qsTr("Makes one better picture out of all these photos. This can take a while. The photos stay as they are.")
+                    Accessible.description: tip
                     text: stackingService.stacking
                           ? qsTr("Stacking…")
                           : (root.mosaicActive ? qsTr("Combine into a mosaic") : qsTr("Combine the photos"))
@@ -802,7 +885,7 @@ Item {
                                                    root.outputMode,
                                                    root.autoBalance,
                                                    root.calibrationEnabled
-                                                      ? { darks: root.darkPaths, flats: root.flatPaths, bias: root.biasPaths }
+                                                      ? { darks: root.darkPaths, flats: root.flatPaths, bias: root.biasPaths, flatDarks: root.flatDarkPaths }
                                                       : ({}),
                                                    plan.panelIds,
                                                    plan.mosaic,
@@ -811,6 +894,8 @@ Item {
                 }
                 Button {
                     objectName: "stopStacking"
+                    property string tip: qsTr("Stops combining. No picture is made and your photos stay as they are.")
+                    Accessible.description: tip
                     text: qsTr("Stop")
                     visible: stackingService.stacking
                     onClicked: stackingService.cancel()
@@ -818,13 +903,15 @@ Item {
             }
 
             Text {
-                visible: root.availableCount < 2
-                text: qsTr("Open a photo in the Photo viewer first. Combining needs at least two that match.")
+                objectName: "whyNot"
+                visible: root.availableCount < 2 || root.cometMode && !root.cometMarks
+                text: root.availableCount >= 2 ? qsTr("Mark the comet first.") : qsTr("Open a photo in the Photo viewer first. Combining needs at least two that match.")
                 color: Theme.caution; font.pixelSize: 13
                 width: parent.width; wrapMode: Text.WordWrap
             }
 
             Column {
+                objectName: "stackProgress"
                 width: parent.width
                 spacing: 6
                 visible: stackingService.stacking
@@ -832,6 +919,8 @@ Item {
                 Text {
                     text: stackingService.phase + "  "
                           + stackingService.progressDone + " / " + stackingService.progressTotal
+                          property string tip: qsTr("What is being done now, and how far it is.")
+                          Accessible.description: tip
                     color: Theme.textSoft; font.pixelSize: 13
                 }
                 Rectangle {
@@ -846,6 +935,7 @@ Item {
             }
 
             Rectangle {
+                objectName: "stackResult"
                 width: parent.width
                 height: resultCol.height + 24
                 radius: 6
@@ -897,12 +987,17 @@ Item {
                         visible: stackingService.resultPath !== ""
                         spacing: 10
                         Button {
+                            objectName: "openResult"
                             text: qsTr("Open Result in Viewer")
+                            property string tip: qsTr("Shows the new picture, where you can make it brighter and save it to share.")
+                            Accessible.description: tip
                             highlighted: true
                             onClicked: root.openResultRequested(stackingService.resultPath)
                         }
                         Button {
                             objectName: "resultSiril"
+                            property string tip: enabled ? qsTr("Starts Siril with the new picture open.") : qsTr("Siril is already being started.")
+                            Accessible.description: tip
                             enabled: !sirilService.opening
                             text: qsTr("Open in Siril")
                             onClicked: sirilService.openFiles([stackingService.resultPath], root.targetName)
@@ -937,10 +1032,12 @@ Item {
                     : sirilService.lastError !== "" ? sirilService.lastError
                     : sirilService.resultPath !== "" ? qsTr("Finished. Saved to %1").arg(sirilService.resultPath)
                     : !sirilService.available ? qsTr("Siril is a free program with more ways to process photos. Install it, or show Meridian where it is.")
+                    : root.availableCount < 3 ? qsTr("Siril needs at least three photos.")
                     : root.mosaicActive ? qsTr("Siril joins all the photos into one wide picture. This needs Siril 1.4 or newer, an internet connection for its star maps, and a lot of free space.")
                     : qsTr("Sends these photos and the calibration frames chosen above to Siril, then brings the finished picture back. Your originals are not changed.")
                 AppButton {
                     objectName: "findSiril"
+                    tip: qsTr("Asks where Siril is on this computer.")
                     visible: !sirilService.available
                     text: qsTr("Find Siril…")
                     onClicked: sirilService.chooseProgram()
@@ -950,17 +1047,19 @@ Item {
                     visible: sirilService.available && !sirilService.running
                     quiet: true
                     text: qsTr("Change…")
-                    ToolTip.visible: hovered; ToolTip.delay: 400
-                    ToolTip.text: qsTr("Show Meridian where Siril is.\nNow: %1").arg(sirilService.program)
+                    tip: qsTr("Show Meridian where Siril is. Now: %1").arg(sirilService.program)
                     onClicked: sirilService.chooseProgram()
                 }
                 AppButton {
                     visible: sirilService.resultPath !== "" && !sirilService.running
                     text: qsTr("Open the picture")
+                    tip: qsTr("Shows the picture Siril made.")
                     onClicked: root.openResultRequested(sirilService.resultPath)
                 }
                 AppButton {
                     objectName: "startSiril"
+                    tip: enabled ? qsTr("Siril combines the photos in the background. This can take long and needs much free space. Your originals are not changed.")
+                         : root.busy ? qsTr("Photos are already being combined.") : stackingService.searching ? qsTr("Wait until the search for calibration frames is done, or stop it.") : qsTr("Siril needs at least three photos.")
                     visible: sirilService.available && !sirilService.running
                     enabled: !root.busy && !stackingService.searching && root.availableCount >= 3
                     text: qsTr("Combine with Siril")
@@ -969,12 +1068,14 @@ Item {
                         sirilService.start(plan.list,
                                            root.calibrationEnabled ? root.darkPaths : [],
                                            root.calibrationEnabled ? root.flatPaths : [],
-                                           root.calibrationEnabled ? root.biasPaths : [],
+                                           root.calibrationEnabled ? (root.biasPaths.length > 0 ? root.biasPaths : root.flatDarkPaths) : [],
                                            root.targetName, stackingService.isColour(plan.list[0]), plan.mosaic)
                     }
                 }
-                AppButton { visible: sirilService.running; text: qsTr("Stop"); onClicked: sirilService.cancel() }
+                AppButton { visible: sirilService.running; text: qsTr("Stop"); tip: qsTr("Stops Siril. No picture is made and your photos stay as they are."); onClicked: sirilService.cancel() }
                 below: ProgressBar {
+                    property string tip: qsTr("How far Siril is.")
+                    Accessible.description: tip
                     visible: sirilService.running
                     Layout.fillWidth: true
                     from: 0
@@ -1022,10 +1123,12 @@ Item {
                 anchors.right: parent.right
                 AppButton {
                     text: qsTr("Only nearby photos")
+                    tip: qsTr("Combines only the photos taken close to the open one. You can change this later.")
                     onClicked: { root.setMosaicDecision(root.targetName, false); mosaicDialog.close() }
                 }
                 AppButton {
                     text: qsTr("One wide picture")
+                    tip: qsTr("Joins all the photos into one wide picture. You can change this later.")
                     primary: true
                     onClicked: { root.setMosaicDecision(root.targetName, true); mosaicDialog.close() }
                 }

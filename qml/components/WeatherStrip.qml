@@ -17,15 +17,18 @@ Row {
     readonly property var all: {
         var w = weather
         if (!w || !w.valid) return []
-        var parts = [ { glyph: weatherService.sky(w.weatherCode, w.avgCloud), text: Math.round(w.avgCloud) + "%" } ]
+        var parts = [ { glyph: weatherService.sky(w.weatherCode, w.avgCloud), text: Math.round(w.avgCloud) + "%",
+                        tip: (w.avgCloud < 20 ? qsTr("Mostly clear: about %1% of the sky is covered by clouds that night.")
+                            : w.avgCloud < 80 ? qsTr("Partly cloudy: about %1% of the sky is covered by clouds that night.")
+                            : qsTr("Mostly cloudy: about %1% of the sky is covered by clouds that night.")).arg(Math.round(w.avgCloud)) } ]
         if (w.hasTemp) {
             var c = weatherService.celsius
-            parts.push({ glyph: "", text: Math.round(c ? w.nightTemp : w.nightTemp * 9 / 5 + 32) + "°" + (c ? "C" : "F") })
+            parts.push({ glyph: "", text: Math.round(c ? w.nightTemp : w.nightTemp * 9 / 5 + 32) + "°" + (c ? "C" : "F"), tip: qsTr("The average temperature during the night.") })
         }
-        if (humidity && w.avgHumidity > 0) parts.push({ glyph: "drop", text: Math.round(w.avgHumidity) + "%" })
+        if (humidity && w.avgHumidity > 0) parts.push({ glyph: "drop", text: Math.round(w.avgHumidity) + "%", tip: qsTr("How damp the air is that night. Above about 85%, dew can form on the telescope.") })
         if (wind && w.windSpeed > 0)
-            parts.push({ glyph: "wind", text: Math.round(w.windSpeed) + " km/h " + (directions[Math.round(w.windDir / 45) % 8] || "") })
-        if (sun && w.sunset !== "" && w.sunrise !== "") parts.push({ glyph: "sunset", text: w.sunset + "–" + w.sunrise })
+            parts.push({ glyph: "wind", text: Math.round(w.windSpeed) + " km/h " + (directions[Math.round(w.windDir / 45) % 8] || ""), tip: qsTr("The average wind that night, and where it comes from. Strong wind shakes the telescope and blurs the stars.") })
+        if (sun && w.sunset !== "" && w.sunrise !== "") parts.push({ glyph: "sunset", text: w.sunset + "–" + w.sunrise, tip: qsTr("When the Sun sets, and when it rises again.") })
         return parts
     }
     readonly property var parts: {
@@ -47,6 +50,10 @@ Row {
         delegate: Row {
             id: part
             required property var modelData
+            readonly property string tip: modelData.tip
+            Accessible.role: Accessible.StaticText
+            Accessible.name: modelData.text
+            Accessible.description: tip
             spacing: 3
             GlyphIcon {
                 visible: part.modelData.glyph !== ""

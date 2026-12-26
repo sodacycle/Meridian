@@ -93,6 +93,7 @@ Item {
         AppButton {
             visible: tonight.shell.hasLocation && tonight.width >= 720
             text: qsTr("Change location")
+            tip: qsTr("Set another place. All times and heights are worked out for it.")
             quiet: true
             onClicked: tonight.shell.askLocation()
         }
@@ -100,10 +101,11 @@ Item {
             objectName: "showAll"
             visible: tonight.shell.hasLocation
             text: qsTr("Show all")
+            tip: qsTr("Goes to the full list of everything that is up, with search and filters.")
             onClicked: tonight.shell.go("all")
         }
-        MonthPicker { visible: tonight.shell.hasLocation && !tonight.moving; plan: tonight.planner }
-        NightPicker { visible: tonight.shell.hasLocation && (tonight.moving || appSettings.advanced); plan: tonight.planner }
+        MonthPicker { objectName: "pickMonth"; visible: tonight.shell.hasLocation && !tonight.moving; plan: tonight.planner }
+        NightPicker { objectName: "pickNight"; visible: tonight.shell.hasLocation && (tonight.moving || appSettings.advanced); plan: tonight.planner }
     }
 
     Item {
@@ -120,19 +122,23 @@ Item {
                 : locationService.failed
                   ? qsTr("Your location could not be found. You can enter it instead.") : ""
             AppButton {
+                objectName: "findPlace"
                 text: qsTr("Find my location")
+                tip: enabled ? qsTr("Asks this computer where it is, or else looks it up from your internet connection. It takes a few seconds.") : qsTr("Meridian is looking up where you are.")
                 primary: true
                 enabled: !tonight.searching
                 onClicked: tonight.shell.findLocation()
             }
             AppButton {
                 text: qsTr("Enter it myself")
+                tip: qsTr("Type the numbers of your town. Any map app shows them.")
                 onClicked: tonight.shell.askLocation()
             }
         }
 
         EmptyState {
             anchors.fill: parent
+            objectName: "picksEmpty"
             visible: tonight.shell.hasLocation && tonight.picks.count === 0
             glyph: "tonight"
             title: tonight.picks.getsDark ? (tonight.moving ? qsTr("None of them are up that night") : qsTr("No bright showpieces that night")) : qsTr("It does not get dark enough that night")
@@ -141,6 +147,7 @@ Item {
                   : qsTr("The Sun does not set there that night. Try another date.")
             AppButton {
                 text: qsTr("Show all objects")
+                tip: qsTr("Goes to the full list of everything that is up, also small and faint things.")
                 primary: true
                 visible: tonight.picks.getsDark
                 onClicked: tonight.shell.go("all")
@@ -156,6 +163,7 @@ Item {
 
             GridView {
                 id: grid
+                objectName: "picksGrid"
                 readonly property bool sharesSpace: detail.shown && body.width >= 860
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -176,7 +184,7 @@ Item {
                 function choose(row) {
                     currentIndex = row
                     var pick = tonight.picks.entryAt(row), full = plannerService.objects.find(pick.name)
-                    tonight.planner.selectedObj = full.name !== "" ? full : pick
+                    tonight.planner.choose(full.name !== "" ? full : pick)
                 }
                 Keys.onReturnPressed: if (currentIndex >= 0) choose(currentIndex)
                 Keys.onEnterPressed:  if (currentIndex >= 0) choose(currentIndex)
@@ -210,6 +218,8 @@ Item {
                     readonly property var picture: objectPictures.pictures[catalogName] || null
 
                     objectName: "pick-" + index
+                    property string tip: qsTr("Click to read about it, see its path across the sky and add it to your plan.")
+                    Accessible.description: tip
                     width: grid.cellWidth
                     height: grid.cellHeight
                     Accessible.role: Accessible.Button
@@ -289,6 +299,7 @@ Item {
 
             ObjectDetail {
                 id: detail
+                objectName: "objectDetail"
                 Layout.fillHeight: true
                 Layout.fillWidth: shown && !grid.sharesSpace
                 Layout.preferredWidth: grid.sharesSpace ? 360 : -1

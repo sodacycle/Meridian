@@ -4,6 +4,7 @@ import Meridian
 
 Rectangle {
     id: root
+    objectName: "totalsByObject"
     width: 520
     implicitHeight: 16
                     + (root.rowCount > 0 ? (32 + 10 + root.listContentH) : placeholder.implicitHeight)
@@ -53,6 +54,9 @@ Rectangle {
                 required property string modelData
                 required property int    index
                 width: root.colW[index]; height: 32
+                property string tip: (modelData === "Target" ? qsTr("What was photographed.") : modelData === "FITS Count" ? qsTr("How many photos you have of it.") : qsTr("How long the camera collected light, all photos added up."))
+                                       + " " + qsTr("Click to sort by this. Click again to turn the order round.")
+                Accessible.description: tip
                 color: root.sortCol === modelData
                        ? Qt.rgba(window.sysPal.highlight.r, window.sysPal.highlight.g,
                                  window.sysPal.highlight.b, 0.22)
@@ -117,6 +121,10 @@ Rectangle {
                 required property string integrationTime
 
                 readonly property bool isCurrent: ListView.isCurrentItem
+                property string tip: qsTr("Click to see only the nights and files of %1.").arg(targetName)
+                Accessible.description: tip
+                Accessible.role: Accessible.Button
+                Accessible.name: targetName
 
                 width: targetList.width; height: 36
                 color: (rowMouse.containsMouse || isCurrent)
@@ -169,9 +177,6 @@ Rectangle {
                         targetList.forceActiveFocus()
                         root.targetSelected(targetName)
                     }
-                    ToolTip.visible: containsMouse
-                    ToolTip.delay: 500
-                    ToolTip.text: qsTr("Filter calendar and file list to show only '%1'").arg(targetName)
                 }
             }
         }

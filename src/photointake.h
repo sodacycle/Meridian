@@ -16,6 +16,7 @@ class PhotoIntake : public QObject
     Q_PROPERTY(bool    looking READ looking NOTIFY stateChanged)
     Q_PROPERTY(bool    working READ working NOTIFY stateChanged)
     Q_PROPERTY(bool    settling READ settling NOTIFY stateChanged)
+    Q_PROPERTY(bool    trashing READ trashing NOTIFY stateChanged)
     Q_PROPERTY(bool    checking READ checking NOTIFY checkingChanged)
     Q_PROPERTY(QString phase   READ phase   NOTIFY progressChanged)
     Q_PROPERTY(QString current READ current NOTIFY progressChanged)
@@ -32,6 +33,7 @@ public:
     bool checking() const { return m_checking; }
     bool working() const { return m_working; }
     bool settling() const { return m_settling; }
+    bool trashing() const { return m_trashing; }
     QString phase() const { return m_phase; }
     QString current() const { return m_current; }
     int done() const { return m_done; }
@@ -48,7 +50,9 @@ public:
     Q_INVOKABLE void start(const QString &source, const QString &photosFolder,
                            const QString &jpegs, bool sortForSiril, bool sortWhileCopying = false,
                            bool leaveUnfinished = false);
-    Q_INVOKABLE void keepUp(const QString &source, const QString &photosFolder, bool sortWhileCopying);
+    Q_INVOKABLE void keepUp(const QString &source, const QString &photosFolder, bool sortWhileCopying,
+                            const QString &choice = QStringLiteral("separate"));
+    Q_INVOKABLE void trashJpegs(const QString &source = {});
     Q_INVOKABLE static QVariantMap waitingCopies(const QStringList &photosFolders);
     Q_INVOKABLE void settleCopies(const QString &photosFolder, bool trash);
     Q_INVOKABLE void cancel();
@@ -67,6 +71,8 @@ public:
     static bool sameContents(const QString &first, const QString &second, const QAtomicInt *cancelled = nullptr);
     static QString twinOf(const QString &file, const QString &wanted, const QAtomicInt *cancelled = nullptr);
     static bool settle(const QString &photosFolder, bool trash, const QAtomicInt *cancelled = nullptr);
+    static QStringList leftJpegs(const QString &photosFolder, const QAtomicInt &cancelled);
+    static QVariantMap trash(const QStringList &jpegs, const QString &photosFolder, const QAtomicInt &cancelled);
     static QString freeName(const QString &target);
     static bool copyWhole(const QString &source, const QString &target, const QAtomicInt *cancelled = nullptr);
     static bool moveFile(const QString &from, const QString &target, const QAtomicInt *cancelled = nullptr);
@@ -79,6 +85,7 @@ signals:
     void progressChanged();
     void finished(const QVariantMap &result);
     void copiesSettled(bool worked, bool trash, const QString &folder, bool stopped);
+    void jpegsTrashed(const QVariantMap &result);
     void reportProgress(const QString &phase, const QString &file, int done, int total);
 
 private:
@@ -98,10 +105,13 @@ private:
     int  m_lookId = 0;
     bool m_checking = false;
     bool m_settling = false;
+    bool m_trashing = false;
+    QStringList m_leftJpegs;
+    QString m_leftIn;
     QString m_phase;
     QString m_current;
     QVariantMap m_found;
     QVariantMap m_result;
-    Stop m_stopLook, m_stopCheck, m_stopWork, m_stopSettle;
+    Stop m_stopLook, m_stopCheck, m_stopWork, m_stopSettle, m_stopTrash;
     QList<Job> m_jobs;
 };

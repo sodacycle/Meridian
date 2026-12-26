@@ -7,6 +7,7 @@ T.AbstractButton {
 
     property string glyph: ""
     property string label: ""
+    property string tip: ""
     property bool showLabel: true
     property bool strong: false
     property bool opened: false
@@ -17,6 +18,7 @@ T.AbstractButton {
     implicitHeight: 40
     hoverEnabled: true
     Accessible.name: label
+    Accessible.description: tip
     Accessible.selected: opened || current
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()

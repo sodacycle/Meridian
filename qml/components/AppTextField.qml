@@ -5,6 +5,9 @@ import Meridian
 T.TextField {
     id: control
 
+    property string tip: ""
+
+    Accessible.description: tip
     implicitWidth: 160
     implicitHeight: Theme.controlHeight
     leftPadding: 12

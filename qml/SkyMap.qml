@@ -17,7 +17,10 @@ Rectangle {
     property real zoom:  1.0
     property bool showGrid: true
     property bool showLabels: true
-    property string selectedName: ""
+    property var    chosen: null
+    property string chosenNote: ""
+    readonly property string selectedName: chosen ? chosen.name : ""
+    onChosenChanged: rebuildObjects()
 
     property double nowMs: Date.now()
     property double displayMs: nowMs
@@ -43,11 +46,12 @@ Rectangle {
         var list = []
         var model = plannerService.objects
         var n = model.entryCount()
-        for (var i = 0; i < n; i++) {
-            var e = model.entryAt(i)
+        for (var i = 0; i <= n; i++) {
+            var e = i < n ? model.entryAt(i) : skyMap.chosen
+            if (!e || (i === n && list.some(function(o) { return o.name === e.name }))) continue
             var integ = skyMap.secondsOf(e.name)
             list.push({
-                index: i, name: e.name, commonName: e.commonName, type: e.type,
+                index: i, moving: i === n ? e : null, name: e.name, commonName: e.commonName, type: e.type,
                 raHours: e.raHours, decDeg: e.decDeg, mag: e.mag,
                 integ: integ, observed: integ > 0
             })
@@ -120,33 +124,29 @@ Rectangle {
 
         Row {
             id: mapButtons
+            objectName: "skyButtons"
             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
             spacing: 6
             Button { text: qsTr("Zoom In"); flat: true; implicitHeight: 28
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Magnify the sky around the current centre.\nYou can also scroll the wheel over the dome.")
+                property string tip: qsTr("Shows a smaller part of the sky, larger. The mouse wheel does the same.")
+                Accessible.description: tip
                 onClicked: skyMap.zoom = Math.min(8.0, skyMap.zoom * 1.2) }
             Button { text: qsTr("Zoom Out"); flat: true; implicitHeight: 28
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Widen the field of view to show more sky.")
+                property string tip: qsTr("Shows more of the sky at once. The mouse wheel does the same.")
+                Accessible.description: tip
                 onClicked: skyMap.zoom = Math.max(0.5, skyMap.zoom / 1.2) }
             Button { text: qsTr("Reset View"); flat: true; implicitHeight: 28
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Return to the zenith-centred whole-sky view at 1× zoom.")
+                property string tip: qsTr("Shows the whole sky again, with straight up in the middle.")
+                Accessible.description: tip
                 onClicked: skyMap.resetView() }
             Button { text: qsTr("Grid"); flat: true; implicitHeight: 28; checkable: true
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Show or hide the horizon, altitude rings,\nand azimuth spokes.")
+                property string tip: checked ? qsTr("Hides the horizon and the lines for height and direction.") : qsTr("Shows the horizon and lines for height and direction.")
+                Accessible.description: tip
                 checked: skyMap.showGrid
                 onToggled: skyMap.showGrid = checked }
             Button { text: qsTr("Labels"); flat: true; implicitHeight: 28; checkable: true
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Show or hide cardinal-direction and object labels.")
+                property string tip: checked ? qsTr("Hides the names of objects and directions.") : qsTr("Shows the names of objects and directions.")
+                Accessible.description: tip
                 checked: skyMap.showLabels
                 onToggled: skyMap.showLabels = checked }
         }
@@ -154,6 +154,7 @@ Rectangle {
 
     Item {
         id: domeArea
+        objectName: "skyDome"
         anchors { top: headerBar.bottom; left: parent.left; right: featurePanel.left; bottom: parent.bottom }
         clip: true
 
@@ -162,6 +163,14 @@ Rectangle {
             anchors.fill: parent
 
             property var screenObjects: []
+            property string tip: {
+                var near = domeMouse.containsMouse ? domeCanvas.nearest(domeMouse.mouseX, domeMouse.mouseY) : null
+                return near ? qsTr("%1. Click to choose it on the Tonight pages.").arg(near.label)
+                            : qsTr("The sky above you: straight up is in the middle, the horizon is the outer line. Drag to turn it, scroll to zoom, click an object to choose it.")
+            }
+            Accessible.description: tip
+            Accessible.role: Accessible.Graphic
+            Accessible.name: qsTr("The sky above you")
             property bool interacting: false
             readonly property real scaleFactor:
                 (Math.min(width, height) / 2 - 44) / (Math.PI / 2) * skyMap.zoom
@@ -185,7 +194,7 @@ Rectangle {
             onWidthChanged:  requestPaint()
             onHeightChanged: requestPaint()
 
-            function selectAt(mx, my) {
+            function nearest(mx, my) {
                 var best = null, bestD = 16 * 16
                 for (var i = 0; i < screenObjects.length; i++) {
                     var s = screenObjects[i]
@@ -193,9 +202,13 @@ Rectangle {
                     var d = dx * dx + dy * dy
                     if (d < bestD) { bestD = d; best = s }
                 }
+                return best
+            }
+
+            function selectAt(mx, my) {
+                var best = nearest(mx, my)
                 if (best) {
-                    skyMap.selectedName = best.name
-                    skyMap.objectSelected(plannerService.objects.entryAt(best.index))
+                    skyMap.objectSelected(best.name === skyMap.selectedName ? skyMap.chosen : plannerService.objects.entryAt(best.index))
                 }
             }
 
@@ -449,6 +462,13 @@ Rectangle {
 
                 var lstNow = plannerService.lst(jdShow, lon)
 
+                skyMap.objects.forEach(function(one) {
+                    if (!one.moving) return
+                    var place = plannerService.placeAt(one.moving, (jdShow - 2440587.5) * 86400000)
+                    one.raHours = place.x
+                    one.decDeg = place.y
+                })
+
                 var selDec = null, selRa = 0, selColor = "#ffd060"
                 for (var pi = 0; pi < skyMap.objects.length; pi++) {
                     var po = skyMap.objects[pi]
@@ -493,13 +513,14 @@ Rectangle {
                         ctx.fillText(nm, p.x + dotR + 3, p.y + 3)
                     }
 
-                    screenObjects.push({ x: p.x, y: p.y, name: o.name, index: o.index })
+                    screenObjects.push({ x: p.x, y: p.y, name: o.name, index: o.index, label: skyMap.nameText(o) })
                 }
             }
 
             MouseArea {
                 id: domeMouse
                 anchors.fill: parent
+                hoverEnabled: true
                 property real lastX: 0
                 property real lastY: 0
                 property bool dragging: false
@@ -558,98 +579,123 @@ Rectangle {
             return null
         }
 
-        Column {
-            anchors { fill: parent; margins: 20 }
-            spacing: 12
+        Flickable {
+            anchors { fill: parent; leftMargin: 1 }
+            contentWidth: width
+            contentHeight: panelColumn.height + 40
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: AppScrollBar { policy: ScrollBar.AsNeeded }
 
-            Text { text: qsTr("%1, sunset to sunrise").arg(skyMap.nightLabel)
-                   font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
-            Text {
-                width: parent.width
-                text: {
-                    var time = skyMap.timeText(skyMap.displayMs)
-                    var stars = skyMap.stars.length.toLocaleString(Qt.locale(), "f", 0)
-                    return skyMap.displayLive ? qsTr("Live now, %1  ·  %2 stars").arg(time).arg(stars)
-                                              : qsTr("Middle of the night, %1  ·  %2 stars").arg(time).arg(stars)
+            Column {
+                id: panelColumn
+                x: 19; y: 20
+                width: parent.width - 39
+                spacing: 12
+
+                Text { width: parent.width; wrapMode: Text.WordWrap
+                       text: qsTr("%1, sunset to sunrise").arg(skyMap.nightLabel)
+                       font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
+                Text {
+                    width: parent.width
+                    text: {
+                        var time = skyMap.timeText(skyMap.displayMs)
+                        var stars = skyMap.stars.length.toLocaleString(Qt.locale(), "f", 0)
+                        return skyMap.displayLive ? qsTr("Live now, %1  ·  %2 stars").arg(time).arg(stars)
+                                                  : qsTr("Middle of the night, %1  ·  %2 stars").arg(time).arg(stars)
+                    }
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 13; color: Theme.text
                 }
-                wrapMode: Text.WordWrap
-                font.pixelSize: 13; color: Theme.text
-            }
-            Text {
-                width: parent.width
-                text: qsTr("Centre %1° high · direction %2° · %3×").arg(Math.round(skyMap.focusAltDeg)).arg(Math.round(skyMap.focusAzDeg)).arg(skyMap.zoom.toFixed(1))
-                wrapMode: Text.WordWrap
-                font.pixelSize: 12; color: Theme.textSoft
-            }
+                Text {
+                    width: parent.width
+                    text: qsTr("Centre %1° high · direction %2° · %3×").arg(Math.round(skyMap.focusAltDeg)).arg(Math.round(skyMap.focusAzDeg)).arg(skyMap.zoom.toFixed(1))
+                    property string tip: qsTr("The middle of the picture. 90° high is straight up. Direction 0° is north, 90° east, 180° south and 270° west. The last number is the zoom.")
+                    Accessible.description: tip
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 12; color: Theme.textSoft
+                }
 
-            Rectangle { width: parent.width; height: 1; color: Theme.line }
+                Rectangle { width: parent.width; height: 1; color: Theme.line }
 
-            Text { text: qsTr("Selected Object"); font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
-            Text {
-                width: parent.width
-                text: featurePanel.selObj
-                      ? skyMap.nameText(featurePanel.selObj)
-                      : qsTr("Click an object on the dome")
-                font.pixelSize: 15; font.bold: true; color: Theme.text
-                wrapMode: Text.WordWrap
-            }
-            Text {
-                width: parent.width
-                visible: featurePanel.selObj !== null
-                text: featurePanel.selObj
-                      ? skyMap.typeText(featurePanel.selObj.type) + "  ·  "
-                        + (featurePanel.selObj.observed ? qsTr("%1 h photographed").arg((featurePanel.selObj.integ / 3600).toFixed(1)) : qsTr("not photographed yet"))
-                      : ""
-                font.pixelSize: 13; color: Theme.textSoft
-                wrapMode: Text.WordWrap
-            }
-            Text {
-                width: parent.width
-                visible: featurePanel.selObj !== null
-                text: qsTr("Its path across the sky is highlighted, and it is chosen on the other Tonight pages too.")
-                font.pixelSize: 12; color: Theme.textSoft
-                wrapMode: Text.WordWrap
-            }
+                Text { text: qsTr("Selected Object"); font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
+                Text {
+                    width: parent.width
+                    text: featurePanel.selObj
+                          ? skyMap.nameText(featurePanel.selObj)
+                          : qsTr("Click an object on the dome")
+                    font.pixelSize: 15; font.bold: true; color: Theme.text
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    width: parent.width
+                    visible: featurePanel.selObj !== null
+                    text: featurePanel.selObj
+                          ? skyMap.typeText(featurePanel.selObj.type) + "  ·  "
+                            + (featurePanel.selObj.observed ? qsTr("%1 h photographed").arg((featurePanel.selObj.integ / 3600).toFixed(1)) : qsTr("not photographed yet"))
+                          : ""
+                    font.pixelSize: 13; color: Theme.textSoft
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    width: parent.width
+                    visible: skyMap.chosenNote !== ""
+                    text: skyMap.chosenNote
+                    font.pixelSize: 13; color: Theme.caution
+                    wrapMode: Text.WordWrap
+                }
+                Text {
+                    width: parent.width
+                    visible: featurePanel.selObj !== null && skyMap.chosenNote === ""
+                    text: qsTr("Its path across the sky is highlighted, and it is chosen on the other Tonight pages too.")
+                    font.pixelSize: 12; color: Theme.textSoft
+                    wrapMode: Text.WordWrap
+                }
 
-            Rectangle { width: parent.width; height: 1; color: Theme.line }
+                Rectangle { width: parent.width; height: 1; color: Theme.line }
 
-            Text { text: qsTr("Legend"); font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
-            Row {
-                spacing: 8
-                Rectangle { width: 8; height: 8; radius: 4; color: "white"; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Star — brighter = larger"); font.pixelSize: 12; color: Theme.text
-                       anchors.verticalCenter: parent.verticalCenter }
-            }
-            Row {
-                spacing: 8
-                Rectangle { width: 7; height: 7; radius: 3.5; color: Qt.rgba(0.59, 0.67, 0.75, 0.6)
-                            anchors.verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Catalogue object, up now"); font.pixelSize: 12; color: Theme.text
-                       anchors.verticalCenter: parent.verticalCenter }
-            }
-            Row {
-                spacing: 8
-                Rectangle { width: 10; height: 10; radius: 5; color: Qt.hsva(0.55, 0.65, 0.95, 1)
-                            anchors.verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Imaged target — own colour + path"); font.pixelSize: 12; color: Theme.text
-                       anchors.verticalCenter: parent.verticalCenter }
-            }
-            Row {
-                spacing: 8
-                Rectangle { width: 12; height: 12; radius: 6; color: "transparent"
-                            border.color: "#ffd060"; border.width: 2
-                            anchors.verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Selected object"); font.pixelSize: 12; color: Theme.text
-                       anchors.verticalCenter: parent.verticalCenter }
-            }
+                Text { text: qsTr("Legend"); font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
+                Row {
+                    spacing: 8
+                    Rectangle { width: 8; height: 8; radius: 4; color: "white"; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: qsTr("Star — brighter = larger"); font.pixelSize: 12; color: Theme.text
+                           width: Math.min(implicitWidth, panelColumn.width - x); wrapMode: Text.WordWrap
+                           anchors.verticalCenter: parent.verticalCenter }
+                }
+                Row {
+                    spacing: 8
+                    Rectangle { width: 7; height: 7; radius: 3.5; color: Qt.rgba(0.59, 0.67, 0.75, 0.6)
+                                anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: qsTr("Catalogue object, up now"); font.pixelSize: 12; color: Theme.text
+                           width: Math.min(implicitWidth, panelColumn.width - x); wrapMode: Text.WordWrap
+                           anchors.verticalCenter: parent.verticalCenter }
+                }
+                Row {
+                    spacing: 8
+                    Rectangle { width: 10; height: 10; radius: 5; color: Qt.hsva(0.55, 0.65, 0.95, 1)
+                                anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: qsTr("Imaged target — own colour + path"); font.pixelSize: 12; color: Theme.text
+                           width: Math.min(implicitWidth, panelColumn.width - x); wrapMode: Text.WordWrap
+                           anchors.verticalCenter: parent.verticalCenter }
+                }
+                Row {
+                    spacing: 8
+                    Rectangle { width: 12; height: 12; radius: 6; color: "transparent"
+                                border.color: "#ffd060"; border.width: 2
+                                anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: qsTr("Selected object"); font.pixelSize: 12; color: Theme.text
+                           width: Math.min(implicitWidth, panelColumn.width - x); wrapMode: Text.WordWrap
+                           anchors.verticalCenter: parent.verticalCenter }
+                }
 
-            Rectangle { width: parent.width; height: 1; color: Theme.line }
+                Rectangle { width: parent.width; height: 1; color: Theme.line }
 
-            Text {
-                width: parent.width
-                text: qsTr("Drag to re-centre the sky · scroll to zoom · click an object to choose it. Stars and positions update live for your location.")
-                font.pixelSize: 12; color: Theme.textSoft
-                wrapMode: Text.WordWrap
+                Text {
+                    width: parent.width
+                    text: qsTr("Drag to re-centre the sky · scroll to zoom · click an object to choose it. Stars and positions update live for your location.")
+                    font.pixelSize: 12; color: Theme.textSoft
+                    wrapMode: Text.WordWrap
+                }
             }
         }
     }

@@ -1,7 +1,11 @@
 #include "fitsimageprovider.h"
+#include "fitsparser.h"
 #include "fitspixelreader.h"
 #include "picturemaker.h"
+#include "skyplacement.h"
 #include <QFile>
+#include <QHash>
+#include <QMutex>
 #include <QUrl>
 #include <algorithm>
 #include <cmath>
@@ -16,6 +20,8 @@ static inline double asinhStretch(double x, double a)
 {
     return std::asinh(x / a) / std::asinh(1.0 / a);
 }
+
+using PictureMaker::Levels;
 
 struct StretchParams { double vmin, vmax; };
 
@@ -168,24 +174,27 @@ QImage FitsImageProvider::requestImage(const QString &id, QSize *size, const QSi
            : image;
 }
 
-QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &look)
+namespace {
+
+struct RawPhoto
 {
-    const double stretchA = look.stretch, stretchP = look.clip;
-    const int denoiseR = look.denoise;
-    const double brightness = look.brightness, contrast = look.contrast, gamma = look.gamma, saturation = look.saturation;
+    int     bitpix = 0, W = 0, H = 0, bpp = 0;
+    qint64  planes = 1, ppPlane = 0;
+    double  bzero = 0.0, bscale = 1.0;
+    QString bayerPat;
+    QByteArray raw;
 
-    if (path.endsWith(".jpg",  Qt::CaseInsensitive) ||
-        path.endsWith(".jpeg", Qt::CaseInsensitive)) {
-        return QImage(path);
-    }
+    bool open(const QString &path);
+    float px(qint64 idx) const;
+};
 
+bool RawPhoto::open(const QString &path)
+{
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
-        return {};
+        return false;
 
-    int    bitpix = 0, naxis = 0, naxis1 = 0, naxis2 = 0, naxis3 = 1;
-    double bzero  = 0.0, bscale = 1.0;
-    QString bayerPat;
+    int    naxis = 0, naxis1 = 0, naxis2 = 0, naxis3 = 1;
     bool   endFound = false;
 
     while (!endFound && !file.atEnd()) {
@@ -224,105 +233,192 @@ QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &l
     }
 
     if (!endFound || naxis < 2 || naxis1 <= 0 || naxis2 <= 0)
-        return {};
+        return false;
 
-    const int    bpp     = std::abs(bitpix) / 8;
-    const qint64 planes  = (naxis >= 3) ? naxis3 : 1;
-    const qint64 ppPlane = (qint64)naxis1 * naxis2;
+    bpp     = std::abs(bitpix) / 8;
+    planes  = (naxis >= 3) ? naxis3 : 1;
+    ppPlane = (qint64)naxis1 * naxis2;
+    W = naxis1;
+    H = naxis2;
     const qint64 dataBytes = ppPlane * planes * bpp;
 
     if (dataBytes > 512LL * 1024 * 1024 && FitsPixelReader::tooBig(path))
-        return {};
+        return false;
 
-    const QByteArray raw = file.read(dataBytes);
-    file.close();
-    if ((qint64)raw.size() < dataBytes)
-        return {};
+    raw = file.read(dataBytes);
+    return (qint64)raw.size() >= dataBytes;
+}
 
-    const uchar *d = reinterpret_cast<const uchar *>(raw.constData());
+inline float RawPhoto::px(qint64 idx) const
+{
+    const uchar *p = reinterpret_cast<const uchar *>(raw.constData()) + idx * bpp;
+    double v = 0.0;
+    switch (bitpix) {
+    case 8:
+        v = p[0];
+        break;
+    case 16: {
+        const quint16 u = (quint16(p[0]) << 8) | p[1];
+        v = static_cast<qint16>(u);
+        break;
+    }
+    case 32: {
+        const quint32 u = (quint32(p[0])<<24)|(quint32(p[1])<<16)|(quint32(p[2])<<8)|p[3];
+        v = static_cast<qint32>(u);
+        break;
+    }
+    case -32: {
+        quint32 u = (quint32(p[0])<<24)|(quint32(p[1])<<16)|(quint32(p[2])<<8)|p[3];
+        float f; std::memcpy(&f, &u, 4);
+        v = f;
+        break;
+    }
+    case -64: {
+        quint64 u = 0;
+        for (int b = 0; b < 8; ++b) u = (u << 8) | p[b];
+        double f; std::memcpy(&f, &u, 8);
+        v = f;
+        break;
+    }
+    }
+    const float shown = static_cast<float>(bzero + bscale * v);
+    return std::isfinite(shown) ? shown : 0.0f;
+}
 
-    const auto px = [&](qint64 idx) -> float {
-        const uchar *p = d + idx * bpp;
-        double v = 0.0;
-        switch (bitpix) {
-        case 8:
-            v = p[0];
-            break;
-        case 16: {
-            const quint16 u = (quint16(p[0]) << 8) | p[1];
-            v = static_cast<qint16>(u);
-            break;
-        }
-        case 32: {
-            const quint32 u = (quint32(p[0])<<24)|(quint32(p[1])<<16)|(quint32(p[2])<<8)|p[3];
-            v = static_cast<qint32>(u);
-            break;
-        }
-        case -32: {
-            quint32 u = (quint32(p[0])<<24)|(quint32(p[1])<<16)|(quint32(p[2])<<8)|p[3];
-            float f; std::memcpy(&f, &u, 4);
-            v = f;
-            break;
-        }
-        case -64: {
-            quint64 u = 0;
-            for (int b = 0; b < 8; ++b) u = (u << 8) | p[b];
-            double f; std::memcpy(&f, &u, 8);
-            v = f;
-            break;
-        }
-        }
-        const float shown = static_cast<float>(bzero + bscale * v);
-        return std::isfinite(shown) ? shown : 0.0f;
+constexpr int kBayer[4][4] = {
+    {0, 1, 1, 2},
+    {1, 0, 2, 1},
+    {1, 2, 0, 1},
+    {2, 1, 1, 0},
+};
+
+int patternOf(const RawPhoto &photo)
+{
+    if (photo.bayerPat.isEmpty() || photo.planes != 1 || photo.W < 2 || photo.H < 2) return -1;
+    return photo.bayerPat == "RGGB" ? 0 : photo.bayerPat == "GRBG" ? 1 : photo.bayerPat == "GBRG" ? 2 : 3;
+}
+
+struct Samples
+{
+    std::vector<float> values[3], steps[3];
+    int channels = 1;
+};
+
+Samples sample(const RawPhoto &photo, bool withSteps)
+{
+    Samples s;
+    const int pattern = patternOf(photo);
+    s.channels = pattern >= 0 || photo.planes >= 3 ? 3 : 1;
+    const auto step = [&](int c, qint64 at, float v) {
+        if (!withSteps || at % photo.W + 4 >= photo.W || v == 0.0f) return;
+        if (const float next = photo.px(at + 4); next != 0.0f) s.steps[c].push_back(std::abs(v - next));
     };
 
-    const int kSampleN = std::min((int)ppPlane, 100000);
-    const auto samplePlane = [&](qint64 off) -> std::vector<float> {
-        const float step = (float)ppPlane / kSampleN;
-        std::vector<float> s;
-        s.reserve(kSampleN);
-        for (int i = 0; i < kSampleN; ++i) {
-            const float v = px(off + (qint64)(i * step));
-            if (v != 0.0f) s.push_back(v);   // skip no-data (e.g. mosaic canvas padding)
+    if (pattern >= 0) {
+        const int nBlocksX = photo.W / 2, nBlocksY = photo.H / 2;
+        const int blockStride = std::max(1, (int)std::sqrt((double)(nBlocksX * nBlocksY) / 25000.0));
+        for (int bby = 0; bby < nBlocksY; bby += blockStride)
+            for (int bbx = 0; bbx < nBlocksX; bbx += blockStride)
+                for (int part = 0; part < 4; ++part) {
+                    const int c = kBayer[pattern][part];
+                    const qint64 at = (qint64)(bby * 2 + part / 2) * photo.W + bbx * 2 + part % 2;
+                    const float v = photo.px(at);
+                    s.values[c].push_back(v);
+                    step(c, at, v);
+                }
+    } else {
+        const int count = std::min((int)photo.ppPlane, 100000);
+        const float stride = (float)photo.ppPlane / count;
+        for (int c = 0; c < s.channels; ++c) {
+            const qint64 off = photo.ppPlane * c;
+            s.values[c].reserve(count);
+            for (int i = 0; i < count; ++i) {
+                const qint64 at = (qint64)(i * stride);
+                const float v = photo.px(off + at);
+                if (v == 0.0f) continue;
+                s.values[c].push_back(v);
+                if (withSteps && at % photo.W + 4 < photo.W)
+                    if (const float next = photo.px(off + at + 4); next != 0.0f) s.steps[c].push_back(std::abs(v - next));
+            }
+            if (s.values[c].empty()) s.values[c].assign(count, 0.0f);
         }
-        if (s.empty()) {                     // all no-data — fall back to raw samples
-            for (int i = 0; i < kSampleN; ++i)
-                s.push_back(px(off + (qint64)(i * step)));
-        }
-        std::sort(s.begin(), s.end());
-        return s;
-    };
+    }
+    return s;
+}
 
-    const auto applyStretch = [&](qint64 off, const StretchParams& sp) -> std::vector<uchar> {
-        const double range = sp.vmax - sp.vmin;
-        std::vector<uchar> out(ppPlane);
-        for (qint64 i = 0; i < ppPlane; ++i) {
-            const double xn = std::max(0.0, std::min(1.0,
-                              (static_cast<double>(px(off + i)) - sp.vmin) / range));
-            out[i] = static_cast<uchar>(asinhStretch(xn, stretchA) * 255.0 + 0.5);
-        }
-        return out;
-    };
+Levels chosenLevels(Samples &s, const PictureMaker::Look &look)
+{
+    Levels levels;
+    levels.knee = look.stretch;
+    for (int c = 0; c < s.channels; ++c) {
+        std::sort(s.values[c].begin(), s.values[c].end());
+        const StretchParams p = computeParams(s.values[c], look.clip);
+        levels.low[c] = p.vmin;
+        levels.high[c] = p.vmax;
+    }
+    return levels;
+}
 
-    const int W = naxis1, H = naxis2;
+Levels suitedLevels(Samples &s)
+{
+    constexpr double kBrightPart = 0.6;
+    double middle[3] = {}, spread[3] = {}, grain[3] = {}, top[3] = {}, span[3] = {}, below = 0.0, bright = 0.0, rough = 0.0;
+    for (int c = 0; c < s.channels; ++c) {
+        std::vector<float> &values = s.values[c];
+        values.erase(std::remove(values.begin(), values.end(), 0.0f), values.end());
+        if (values.empty()) values.push_back(0.0f);
+        std::sort(values.begin(), values.end());
+        const PictureMaker::Level sky = PictureMaker::skyOf(values);
+        if (std::vector<float> &steps = s.steps[c]; !steps.empty()) {
+            std::nth_element(steps.begin(), steps.begin() + steps.size() / 2, steps.end());
+            grain[c] = steps[steps.size() / 2] / (0.6745 * std::sqrt(2.0));
+        }
+        middle[c] = values.size() > 50 ? sky.middle : values[values.size() / 2];
+        spread[c] = values.size() > 50 ? sky.spread : 0.0;
+        top[c] = std::max(values[size_t((values.size() - 1) * 0.9995)] - middle[c], 1e-6 * std::max(1.0, std::abs(middle[c])));
+        rough += grain[c] / top[c] / s.channels;
+    }
+    const double noisy = std::clamp((rough - 0.02) / 0.02, 0.0, 1.0);
+    const double wantedSky = 0.15 + 0.07 * noisy, depth = 1.5 - 0.3 * noisy, reach = 30.0 - 15.0 * noisy;
+    for (int c = 0; c < s.channels; ++c) {
+        const std::vector<float> &values = s.values[c];
+        span[c] = std::max(top[c], reach * grain[c]);
+        below += depth * spread[c] / span[c] / s.channels;
+        bright += (values[size_t((values.size() - 1) * 0.95)] - middle[c]) / span[c] / s.channels;
+    }
+    below = std::clamp(below, 0.0005, 1.0);
+
+    Levels levels;
+    levels.noisy = noisy;
+    for (int c = 0; c < s.channels; ++c) {
+        levels.low[c] = middle[c] - below * span[c];
+        levels.high[c] = middle[c] + span[c];
+    }
+    levels.knee = std::max({ 0.0005, PictureMaker::kneeFor(below / (1.0 + below), wantedSky),
+                             PictureMaker::kneeFor(std::clamp((bright + below) / (1.0 + below), 0.0, 1.0), kBrightPart) });
+    return levels;
+}
+
+Levels measure(const RawPhoto &photo, const PictureMaker::Look &look)
+{
+    Samples s = sample(photo, look.automatic);
+    return look.automatic ? suitedLevels(s) : chosenLevels(s, look);
+}
+
+template <typename Curve>
+QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const Curve &curve)
+{
+    const int W = photo.W, H = photo.H;
+    const auto px = [&photo](qint64 at) { return photo.px(at); };
+    const auto shade = [&](int c, float v) {
+        return static_cast<int>(curve(std::max(0.0, std::min(1.0, (v - levels.low[c]) / (levels.high[c] - levels.low[c])))) * 255.0 + 0.5);
+    };
     QImage image;
 
-    if (!bayerPat.isEmpty() && planes == 1 && W >= 2 && H >= 2) {
-
-        static constexpr int bayerTable[4][4] = {
-            {0, 1, 1, 2},
-            {1, 0, 2, 1},
-            {1, 2, 0, 1},
-            {2, 1, 1, 0},
-        };
-        const int patIdx = (bayerPat == "RGGB") ? 0 :
-                           (bayerPat == "GRBG") ? 1 :
-                           (bayerPat == "GBRG") ? 2 : 3;
-
+    if (const int pattern = patternOf(photo); pattern >= 0) {
         const auto bayerColor = [&](int x, int y) -> int {
-            return bayerTable[patIdx][((y & 1) << 1) | (x & 1)];
+            return kBayer[pattern][((y & 1) << 1) | (x & 1)];
         };
-
         const auto reflectCoord = [](int v, int max) -> int {
             if (v < 0)    return -v;
             if (v >= max) return 2 * max - 2 - v;
@@ -332,47 +428,9 @@ QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &l
             return px((qint64)reflectCoord(y, H) * W + reflectCoord(x, W));
         };
 
-        int rDx = 0, rDy = 0, bDx = 0, bDy = 0;
-        int g1Dx = 0, g1Dy = 0, g2Dx = 0, g2Dy = 0;
-        bool foundG1 = false;
-        for (int dy = 0; dy < 2; ++dy) {
-            for (int dx = 0; dx < 2; ++dx) {
-                const int c = bayerTable[patIdx][(dy << 1) | dx];
-                if      (c == 0)   { rDx  = dx; rDy  = dy; }
-                else if (c == 2)   { bDx  = dx; bDy  = dy; }
-                else if (!foundG1) { g1Dx = dx; g1Dy = dy; foundG1 = true; }
-                else               { g2Dx = dx; g2Dy = dy; }
-            }
-        }
-
-        const int nBlocksX = W / 2;
-        const int nBlocksY = H / 2;
-        const int blockStride = std::max(1, (int)std::sqrt((double)(nBlocksX * nBlocksY) / 25000.0));
-
-        std::vector<float> rSamp, gSamp, bSamp;
-        rSamp.reserve(25000); gSamp.reserve(50000); bSamp.reserve(25000);
-
-        for (int bby = 0; bby < nBlocksY; bby += blockStride) {
-            for (int bbx = 0; bbx < nBlocksX; bbx += blockStride) {
-                const int baseX = bbx * 2;
-                const int baseY = bby * 2;
-                rSamp.push_back(px((qint64)(baseY + rDy) * W + (baseX + rDx)));
-                gSamp.push_back(px((qint64)(baseY + g1Dy) * W + (baseX + g1Dx)));
-                gSamp.push_back(px((qint64)(baseY + g2Dy) * W + (baseX + g2Dx)));
-                bSamp.push_back(px((qint64)(baseY + bDy) * W + (baseX + bDx)));
-            }
-        }
-        std::sort(rSamp.begin(), rSamp.end());
-        std::sort(gSamp.begin(), gSamp.end());
-        std::sort(bSamp.begin(), bSamp.end());
-
-        const auto pR = computeParams(rSamp, stretchP);
-        const auto pG = computeParams(gSamp, stretchP);
-        const auto pB = computeParams(bSamp, stretchP);
-
         image = QImage(W, H, QImage::Format_RGB32);
         for (int y = 0; y < H; ++y) {
-            QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(H - 1 - y));
+            QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(topFirst ? y : H - 1 - y));
             for (int x = 0; x < W; ++x) {
                 const float p = px((qint64)y * W + x);
                 const int   c = bayerColor(x, y);
@@ -395,49 +453,70 @@ QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &l
                     else         { b = hv; r = vv; }
                 }
 
-                const double rn = std::max(0.0, std::min(1.0, (r - pR.vmin) / (pR.vmax - pR.vmin)));
-                const double gn = std::max(0.0, std::min(1.0, (g - pG.vmin) / (pG.vmax - pG.vmin)));
-                const double bn = std::max(0.0, std::min(1.0, (b - pB.vmin) / (pB.vmax - pB.vmin)));
-
-                line[x] = qRgb(
-                    static_cast<int>(asinhStretch(rn, stretchA) * 255.0 + 0.5),
-                    static_cast<int>(asinhStretch(gn, stretchA) * 255.0 + 0.5),
-                    static_cast<int>(asinhStretch(bn, stretchA) * 255.0 + 0.5)
-                );
+                line[x] = qRgb(shade(0, r), shade(1, g), shade(2, b));
             }
         }
-
-    } else if (planes >= 3) {
-        const auto p0 = computeParams(samplePlane(0),           stretchP);
-        const auto p1 = computeParams(samplePlane(ppPlane),     stretchP);
-        const auto p2 = computeParams(samplePlane(ppPlane * 2), stretchP);
-
-        const auto R = applyStretch(0,           p0);
-        const auto G = applyStretch(ppPlane,     p1);
-        const auto B = applyStretch(ppPlane * 2, p2);
-
+    } else if (photo.planes >= 3) {
         image = QImage(W, H, QImage::Format_RGB32);
         for (int y = 0; y < H; ++y) {
-            QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(H - 1 - y));
+            QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(topFirst ? y : H - 1 - y));
             for (int x = 0; x < W; ++x) {
-                const int i = y * W + x;
-                line[x] = qRgb(R[i], G[i], B[i]);
+                const qint64 at = (qint64)y * W + x;
+                line[x] = qRgb(shade(0, px(at)), shade(1, px(photo.ppPlane + at)), shade(2, px(photo.ppPlane * 2 + at)));
             }
         }
-
     } else {
-        const auto sp = computeParams(samplePlane(0), stretchP);
-        const auto L  = applyStretch(0, sp);
-
         image = QImage(W, H, QImage::Format_Grayscale8);
         for (int y = 0; y < H; ++y) {
-            uchar *line = image.scanLine(H - 1 - y);
-            std::memcpy(line, L.data() + y * W, W);
+            uchar *line = image.scanLine(topFirst ? y : H - 1 - y);
+            for (int x = 0; x < W; ++x) line[x] = uchar(shade(0, px((qint64)y * W + x)));
         }
     }
-
-    applyBoxBlur(image, denoiseR);
-    applyToneAdjust(image, brightness, contrast, gamma, saturation);
-
     return image;
+}
+
+QMutex s_measuring;
+QHash<QString, double> s_knees;
+
+}
+
+QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &look)
+{
+    if (path.endsWith(".jpg",  Qt::CaseInsensitive) ||
+        path.endsWith(".jpeg", Qt::CaseInsensitive)) {
+        return QImage(path);
+    }
+
+    RawPhoto photo;
+    if (!photo.open(path)) return {};
+    const Levels levels = measure(photo, look);
+    const bool topFirst = SkyPlacement::topRowFirst(FitsParser::parseHeader(path));
+    QImage image;
+    if (look.automatic) {
+        std::vector<float> table(65536);
+        for (size_t k = 0; k < table.size(); ++k) table[k] = float(asinhStretch(double(k) / 65535.0, levels.knee));
+        image = paint(photo, topFirst, levels, [&table](double x) { return double(table[size_t(x * 65535.0 + 0.5)]); });
+        const QMutexLocker lock(&s_measuring);
+        if (s_knees.size() > 200) s_knees.clear();
+        s_knees[path] = levels.knee;
+    } else {
+        image = paint(photo, topFirst, levels, [a = look.stretch](double x) { return asinhStretch(x, a); });
+    }
+
+    applyBoxBlur(image, look.denoise);
+    applyToneAdjust(image, look.brightness, look.contrast, look.gamma, look.saturation);
+    return image;
+}
+
+std::optional<Levels> FitsImageProvider::levels(const QString &path, const PictureMaker::Look &look)
+{
+    RawPhoto photo;
+    if (!photo.open(path)) return std::nullopt;
+    return measure(photo, look);
+}
+
+double FitsImageProvider::suitedStretch(const QString &path)
+{
+    const QMutexLocker lock(&s_measuring);
+    return s_knees.value(path, 0.0);
 }

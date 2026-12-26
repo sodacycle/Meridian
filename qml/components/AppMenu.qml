@@ -5,6 +5,8 @@ import Meridian
 Basic.Menu {
     id: menu
 
+    property string tip: ""
+
     padding: 5
     delegate: AppMenuItem {}
 

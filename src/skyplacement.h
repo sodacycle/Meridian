@@ -21,11 +21,14 @@ struct Map {
 
 struct Tie { Pointing from; Pointing to; Map map; };
 
+bool     topRowFirst(const QHash<QString, QVariant> &header);
 Pointing read(const QHash<QString, QVariant> &header, int width, int height);
 double   separation(const Pointing &a, const Pointing &b);
 void     turn(Pointing &p, double degrees);
 bool     findRotation(const std::vector<Tie> &ties, double &degrees, bool &mirrored);
 void     mirror(Pointing &p);
+bool     find(const Pointing &p, double ra, double dec, double &x, double &y);
+void     toJ2000(double &ra, double &dec, double year);
 Map      between(const Pointing &from, const Pointing &to, int width, int height);
 
 }

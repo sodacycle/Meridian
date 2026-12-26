@@ -3,6 +3,7 @@
 
 #include <QQuickImageProvider>
 #include <QImage>
+#include <optional>
 #include "picturemaker.h"
 
 class FitsImageProvider : public QQuickImageProvider
@@ -11,6 +12,8 @@ public:
     FitsImageProvider();
     QImage requestImage(const QString &id, QSize *size, const QSize &requestedSize) override;
     static QImage plain(const QString &path, const PictureMaker::Look &look);
+    static std::optional<PictureMaker::Levels> levels(const QString &path, const PictureMaker::Look &look);
+    static double suitedStretch(const QString &path);
 };
 
 #endif

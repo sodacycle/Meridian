@@ -10,7 +10,7 @@ class SeestarService : public QObject
     Q_PROPERTY(bool    connected  READ connected  NOTIFY connectedChanged)
     Q_PROPERTY(QString mountPath  READ mountPath  NOTIFY connectedChanged)
     Q_PROPERTY(bool    hasMyWorks READ hasMyWorks NOTIFY connectedChanged)
-    Q_PROPERTY(qint64  freeBytes  READ freeBytes  NOTIFY connectedChanged)
+    Q_PROPERTY(qint64  freeBytes  READ freeBytes  NOTIFY freeBytesChanged)
 
 public:
     explicit SeestarService(QObject *parent = nullptr);
@@ -20,12 +20,14 @@ public:
     bool    hasMyWorks() const { return m_state.hasMyWorks; }
     qint64  freeBytes()  const { return m_state.freeBytes; }
 
+    Q_INVOKABLE static bool folderAway(const QString &folder);
     static bool isTelescope(const QString &volumeName, const QString &device);
     static QString networkFolderIn(const QStringList &places);
     static bool copyReplacing(const QString &source, const QString &target);
 
 signals:
     void connectedChanged();
+    void freeBytesChanged();
 
 private:
     struct State {

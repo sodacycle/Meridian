@@ -51,6 +51,8 @@ AppDialog {
         }
         ProgressBar {
             objectName: "updateProgress"
+            property string tip: qsTr("How much of the new version has arrived.")
+            Accessible.description: tip
             width: parent.width
             visible: root.stage === "downloading" || root.stage === "testing" || root.stage === "looking"
             indeterminate: root.stage !== "downloading"
@@ -61,6 +63,7 @@ AppDialog {
             visible: root.stage === "available" && updateService.installs
             quiet: true
             text: qsTr("See what is new")
+            tip: qsTr("Opens the page about this version in your web browser.")
             onClicked: updateService.openPage()
         }
 
@@ -74,6 +77,7 @@ AppDialog {
                 visible: root.stage === "available" && updateService.installs
                 primary: true
                 text: qsTr("Update now")
+                tip: qsTr("Downloads the new version and puts it in place of this one. You can carry on working meanwhile.")
                 onClicked: updateService.install()
             }
             AppButton {
@@ -81,6 +85,7 @@ AppDialog {
                 visible: root.stage === "ready" && !root.othersWorking
                 primary: true
                 text: qsTr("Restart now")
+                tip: qsTr("Closes Meridian and opens the new version, with your photos as they are now.")
                 onClicked: updateService.restart()
             }
             AppButton {
@@ -88,12 +93,14 @@ AppDialog {
                 visible: root.stage === "failed" || (root.stage === "available" && !updateService.installs)
                 primary: true
                 text: qsTr("Open the download page")
+                tip: qsTr("Opens the page in your web browser, where you can get the new version yourself.")
                 onClicked: { updateService.openPage(); root.close() }
             }
             AppButton {
                 objectName: "updateAgain"
                 visible: root.stage === "failed"
                 text: qsTr("Try again")
+                tip: qsTr("Starts the update again from the beginning.")
                 onClicked: updateService.installs ? updateService.install() : updateService.look()
             }
             AppButton {
@@ -103,12 +110,17 @@ AppDialog {
                     : root.stage === "downloading" || root.stage === "waiting" ? qsTr("Hide")
                     : root.stage === "ready" && !root.othersWorking ? qsTr("Next time")
                     : root.stage === "looking" ? qsTr("Stop") : qsTr("Close")
+                    tip: root.stage === "available" ? qsTr("Closes this window. Meridian offers the update again another time.")
+                   : root.stage === "downloading" || root.stage === "waiting" ? qsTr("Hides this window. The update carries on.")
+                   : root.stage === "ready" && !root.othersWorking ? qsTr("Carry on working. The new version opens the next time you start Meridian.")
+                   : root.stage === "looking" ? qsTr("Stops looking for a new version.") : qsTr("Closes this window. Keyboard: Escape.")
                 onClicked: root.close()
             }
             AppButton {
                 objectName: "updateStop"
                 visible: updateService.busy
                 text: qsTr("Stop")
+                tip: qsTr("Stops the update. The version you have keeps working.")
                 onClicked: updateService.stop()
             }
             AppButton {
@@ -116,6 +128,7 @@ AppDialog {
                 visible: root.stage === "available"
                 quiet: true
                 text: qsTr("Skip this version")
+                tip: qsTr("Meridian does not offer this version again, only a newer one.")
                 onClicked: { updateService.skip(); root.close() }
             }
         }

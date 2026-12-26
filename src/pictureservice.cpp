@@ -1,5 +1,6 @@
 #include "pictureservice.h"
 #include "workers.h"
+#include "fitsimageprovider.h"
 #include "fitspixelreader.h"
 #include "pathrules.h"
 #include "picturemaker.h"
@@ -164,4 +165,9 @@ void PictureService::clear()
 void PictureService::forget()
 {
     PictureMaker::forget();
+}
+
+double PictureService::suitedStretch(const QString &photo) const
+{
+    return FitsImageProvider::suitedStretch(photo);
 }

@@ -72,6 +72,8 @@ AppPage {
         textRole: "targetName"
         displayText: blink.shell.currentTarget !== "" ? blink.shell.currentTarget : qsTr("Pick an object")
         Accessible.name: qsTr("Pick an object")
+        property string tip: qsTr("Whose photos to play.")
+        Accessible.description: tip
         onActivated: blink.shell.currentTarget = currentText
     }
 
@@ -81,6 +83,7 @@ AppPage {
 
         Rectangle {
             id: view
+            objectName: "blinkView"
             Layout.fillWidth: true
             Layout.fillHeight: true
             color: "black"
@@ -89,6 +92,8 @@ AppPage {
             focus: true
             Accessible.role: Accessible.Graphic
             Accessible.name: blink.current ? blink.current.name : qsTr("No photo")
+            property string tip: blink.current && !blink.playing ? qsTr("Click to play or pause. Keyboard: Space plays, the arrows step, X rejects or keeps.") : ""
+            Accessible.description: tip
 
             Keys.onPressed: function(event) {
                 if (event.key === Qt.Key_Space) blink.togglePlay()
@@ -150,6 +155,8 @@ AppPage {
             Rectangle {
                 anchors { right: parent.right; top: parent.top; margins: Theme.spaceM }
                 visible: blink.currentRejected
+                property string tip: qsTr("This photo is marked as rejected, so it is left out of the picture. The file stays.")
+                Accessible.description: tip
                 width: badge.implicitWidth + 24
                 height: 32
                 radius: 16
@@ -180,6 +187,7 @@ AppPage {
             MouseArea {
                 anchors.fill: parent
                 enabled: blink.zoom === 1
+                property string tip: blink.playing ? qsTr("Click to pause.") : qsTr("Click to play.")
                 onClicked: { view.forceActiveFocus(); blink.togglePlay() }
             }
         }
@@ -193,6 +201,8 @@ AppPage {
             value: blink.at
             enabled: blink.frames.length > 1
             Accessible.name: qsTr("Position")
+            property string tip: enabled ? qsTr("Drag to go to any photo. Playing pauses.") : qsTr("You need at least two photos to flip through.")
+            Accessible.description: tip
             onMoved: { blink.playing = false; blink.at = Math.round(value) }
         }
 
@@ -202,35 +212,40 @@ AppPage {
             elide: Text.ElideMiddle
             soft: true
             font.pixelSize: Theme.textS
-            text: blink.current ? qsTr("%1 of %2", "files done so far, and all files").arg(blink.at + 1).arg(blink.frames.length) + "   " + blink.current.name : ""
+            text: blink.current ? qsTr("%1 of %2", "files done so far, and all files").arg(blink.at + 1).arg(blink.frames.length) + "   " + (blink.frames.length === 1 ? qsTr("You need at least two photos to flip through.") : blink.current.name) : ""
         }
 
         Flow {
             Layout.fillWidth: true
             spacing: Theme.spaceS
 
-            AppButton { objectName: "blinkBack"; text: qsTr("Previous"); enabled: blink.frames.length > 1; onClicked: { blink.playing = false; blink.step(-1) } }
-            AppButton { objectName: "blinkPlay"; primary: true; text: blink.playing ? qsTr("Pause") : qsTr("Play"); enabled: blink.frames.length > 1; onClicked: blink.togglePlay() }
-            AppButton { objectName: "blinkNext"; text: qsTr("Next"); enabled: blink.frames.length > 1; onClicked: { blink.playing = false; blink.step(1) } }
+            AppButton { objectName: "blinkBack"; text: qsTr("Previous"); tip: enabled ? qsTr("Pauses and goes one photo back. Keyboard: left arrow.") : qsTr("You need at least two photos to flip through."); enabled: blink.frames.length > 1; onClicked: { blink.playing = false; blink.step(-1) } }
+            AppButton { objectName: "blinkPlay"; primary: true; text: blink.playing ? qsTr("Pause") : qsTr("Play"); tip: !enabled ? qsTr("You need at least two photos to flip through.") : blink.playing ? qsTr("Stops at this photo. Keyboard: Space.") : qsTr("Shows the photos one after another, again and again. Keyboard: Space."); enabled: blink.frames.length > 1; onClicked: blink.togglePlay() }
+            AppButton { objectName: "blinkNext"; text: qsTr("Next"); tip: enabled ? qsTr("Pauses and goes one photo on. Keyboard: right arrow.") : qsTr("You need at least two photos to flip through."); enabled: blink.frames.length > 1; onClicked: { blink.playing = false; blink.step(1) } }
             AppButton {
                 objectName: "blinkReject"
                 text: blink.currentRejected ? qsTr("Keep this photo") : qsTr("Reject this photo")
+                tip: !enabled ? qsTr("Pick an object first.") : blink.currentRejected ? qsTr("Takes the mark off, so the photo is used again. Keyboard: X.") : qsTr("Marks this photo as weak, so it is left out of the picture. The file stays. Keyboard: X.")
                 enabled: blink.current !== null
                 onClicked: blink.toggleReject()
             }
             ChipRow {
-                choices: [{ label: qsTr("Slow"), value: "1" }, { label: qsTr("Medium", "speed"), value: "3" }, { label: qsTr("Fast"), value: "8" }]
+                objectName: "blinkSpeed"
+                choices: [{ label: qsTr("Slow"), tip: qsTr("One photo each second."), value: "1" }, { label: qsTr("Medium", "speed"), tip: qsTr("Three photos each second."), value: "3" }, { label: qsTr("Fast"), tip: qsTr("Eight photos each second."), value: "8" }]
                 value: String(blink.perSecond)
                 onChosen: function(value) { blink.perSecond = Number(value) }
             }
             ChipRow {
-                choices: [{ label: "1×", value: "1" }, { label: "2×", value: "2" }, { label: "4×", value: "4" }]
+                objectName: "blinkZoom"
+                choices: [{ label: "1×", tip: qsTr("Shows the whole photo."), value: "1" }, { label: "2×", tip: qsTr("Shows the photo twice as large. Drag to move it."), value: "2" }, { label: "4×", tip: qsTr("Shows the photo four times as large. Drag to move it."), value: "4" }]
                 value: String(blink.zoom)
                 onChosen: function(value) { blink.zoom = Number(value) }
             }
             CheckBox {
                 objectName: "blinkHide"
                 text: qsTr("Skip rejected photos")
+                property string tip: qsTr("Leaves out photos you have rejected while playing.")
+                Accessible.description: tip
                 checked: blink.hideRejected
                 onToggled: blink.hideRejected = checked
             }
@@ -241,6 +256,8 @@ AppPage {
                 model: [qsTr("Every night")].concat(blink.nights.map(blink.nightText))
                 currentIndex: blink.nights.indexOf(blink.night) + 1
                 Accessible.name: qsTr("Night")
+                property string tip: qsTr("Plays only the photos of one night.")
+                Accessible.description: tip
                 onActivated: function(index) { blink.night = index === 0 ? "" : blink.nights[index - 1]; blink.at = 0 }
             }
         }

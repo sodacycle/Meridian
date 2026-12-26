@@ -1,7 +1,9 @@
 #include "picturemaker.h"
 #include "workers.h"
 #include "fitsimageprovider.h"
+#include "fitsparser.h"
 #include "fitspixelreader.h"
+#include "skyplacement.h"
 
 #include <QDateTime>
 #include <QFileInfo>
@@ -19,6 +21,7 @@
 #include <memory>
 #include <mutex>
 #include <numeric>
+#include <optional>
 #include <vector>
 
 namespace PictureMaker {
@@ -33,6 +36,7 @@ struct Source {
     QString path;
     QDateTime changed;
     int width = 0, height = 0, channels = 0;
+    bool topFirst = false;
     std::vector<float> plane[3];
     Surface glow[3] = {};
     double glowMiddle[3] = {};
@@ -48,6 +52,8 @@ struct Source {
         const auto at = [&](int gx, int gy) { return double(grain[c][(size_t)gy * across + gx]); };
         return (at(x0, y0) * (1 - u + x0) + at(x1, y0) * (u - x0)) * (1 - v + y0) + (at(x0, y1) * (1 - u + x0) + at(x1, y1) * (u - x0)) * (v - y0);
     }
+
+    int shownRow(int y) const { return topFirst ? y : height - 1 - y; }
 
     bool empty(size_t p) const
     {
@@ -202,6 +208,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     s->changed = info.lastModified();
     s->width = d.width;
     s->height = d.height;
+    s->topFirst = SkyPlacement::topRowFirst(FitsParser::parseHeader(path));
     s->channels = d.channels == 3 ? 3 : 1;
     if (s->channels == 3) { s->plane[0] = std::move(d.r); s->plane[1] = std::move(d.g); s->plane[2] = std::move(d.b); }
     else s->plane[0] = std::move(d.luma);
@@ -214,7 +221,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     inRows(s->height, state, [&](int from, int to) {
         for (int y = from; y < to; ++y)
             for (int x = 0; x < s->width; ++x)
-                bits[(s->height - 1 - y) * stride + x] = s->empty((size_t)y * s->width + x) ? 0 : 255;
+                bits[s->shownRow(y) * stride + x] = s->empty((size_t)y * s->width + x) ? 0 : 255;
     });
     if (stopped(state)) return {};
     s->whole = wholePart(covered);
@@ -225,34 +232,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     return s;
 }
 
-struct Level { double middle = 0.0, spread = 1.0; };
-
-Level skyOf(std::vector<float> values)
-{
-    Level l;
-    for (int round = 0; round < 8 && values.size() > 50; ++round) {
-        l.middle = middleOf(values);
-        std::vector<float> below;
-        for (float v : values) if (v <= l.middle) below.push_back((float)l.middle - v);
-        l.spread = std::max(1e-9, 1.4826 * middleOf(below));
-        const size_t before = values.size();
-        values.erase(std::remove_if(values.begin(), values.end(), [&](float v) { return v > l.middle + 2.0 * l.spread; }), values.end());
-        if (values.size() == before) break;
-    }
-    return l;
-}
-
 double curve(double x, double knee) { return std::asinh(x / knee) / std::asinh(1.0 / knee); }
-
-double kneeFor(double x, double wanted)
-{
-    double low = std::log(1e-5), high = std::log(10.0);
-    for (int k = 0; k < 60; ++k) {
-        const double middle = 0.5 * (low + high);
-        if (curve(x, std::exp(middle)) > wanted) low = middle; else high = middle;
-    }
-    return std::exp(0.5 * (low + high));
-}
 
 void soften(std::vector<float> &plane, int W, int H, int radius, const QAtomicInt *state)
 {
@@ -302,7 +282,7 @@ QImage draw(const Source &s, std::vector<float> (&out)[3], const Look &look, boo
     const qsizetype stride = image.bytesPerLine();
     inRows(H, state, [&](int from, int to) {
         for (int y = from; y < to; ++y) {
-            uchar *const line = bits + (H - 1 - y) * stride;
+            uchar *const line = bits + s.shownRow(y) * stride;
             for (int x = 0; x < W; ++x) {
                 const size_t p = (size_t)y * W + x;
                 double v[3];
@@ -323,23 +303,17 @@ QImage draw(const Source &s, std::vector<float> (&out)[3], const Look &look, boo
 
 QImage plainDeep(const Source &s, const Look &look, const QAtomicInt *state)
 {
+    const std::optional<Levels> levels = FitsImageProvider::levels(s.path, look);
+    if (!levels) return {};
     std::vector<float> out[3];
     const size_t N = (size_t)s.width * s.height;
     for (int c = 0; c < s.channels; ++c) {
         if (stopped(state)) return {};
-        std::vector<float> samples;
-        const double step = std::max(1.0, N / 100000.0);
-        for (double at = 0; at < N; at += step) if (const float v = s.plane[c][(size_t)at]; v != 0.0f) samples.push_back(v);
-        if (samples.empty()) samples.push_back(0.0f);
-        std::sort(samples.begin(), samples.end());
-        const double tail = (100.0 - look.clip) * 0.005;
-        const double low = samples[size_t((samples.size() - 1) * tail)];
-        double range = samples[size_t((samples.size() - 1) * (1.0 - tail))] - low;
-        if (range < 1e-6) range = 1.0;
+        const double low = levels->low[c], range = levels->high[c] - low;
         out[c].resize(N);
         inRows(s.height, state, [&](int from, int to) {
             for (size_t p = (size_t)from * s.width; p < (size_t)to * s.width; ++p)
-                out[c][p] = (float)curve(std::clamp((s.plane[c][p] - low) / range, 0.0, 1.0), look.stretch);
+                out[c][p] = (float)curve(std::clamp((s.plane[c][p] - low) / range, 0.0, 1.0), levels->knee);
         });
     }
     return draw(s, out, look, true, state);
@@ -441,6 +415,31 @@ QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *
 
 }
 
+Level skyOf(std::vector<float> values)
+{
+    Level l;
+    for (int round = 0; round < 8 && values.size() > 50; ++round) {
+        l.middle = middleOf(values);
+        std::vector<float> below;
+        for (float v : values) if (v <= l.middle) below.push_back((float)l.middle - v);
+        l.spread = std::max(1e-9, 1.4826 * middleOf(below));
+        const size_t before = values.size();
+        values.erase(std::remove_if(values.begin(), values.end(), [&](float v) { return v > l.middle + 2.0 * l.spread; }), values.end());
+        if (values.size() == before) break;
+    }
+    return l;
+}
+
+double kneeFor(double x, double wanted)
+{
+    double low = std::log(1e-5), high = std::log(10.0);
+    for (int k = 0; k < 60; ++k) {
+        const double middle = 0.5 * (low + high);
+        if (curve(x, std::exp(middle)) > wanted) low = middle; else high = middle;
+    }
+    return std::exp(0.5 * (low + high));
+}
+
 Look Look::from(const QString &query)
 {
     Look look;
@@ -449,7 +448,8 @@ Look Look::from(const QString &query)
         if (eq < 0) continue;
         const QString key = part.left(eq);
         const double v = part.mid(eq + 1).toDouble();
-        if      (key == "a")  look.stretch    = std::clamp(v, 0.001, 10.0);
+        if      (key == "auto") look.automatic = v > 0.0;
+        else if (key == "a")  look.stretch    = std::clamp(v, 0.001, 10.0);
         else if (key == "p")  look.clip       = std::clamp(v, 50.0, 99.99);
         else if (key == "d")  look.denoise    = std::clamp(int(v), 0, 10);
         else if (key == "b")  look.brightness = std::clamp(v, -1.0, 1.0);
@@ -466,8 +466,9 @@ Look Look::from(const QString &query)
     return look;
 }
 
-QImage make(const QString &path, const Look &look, bool deep, const QAtomicInt *state)
+QImage make(const QString &path, const Look &look, bool deep, const QAtomicInt *state, QRectF *shown)
 {
+    if (shown) *shown = QRectF(0, 0, 1, 1);
     const bool photo = path.endsWith(QLatin1String(".jpg"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".jpeg"), Qt::CaseInsensitive);
     if (photo || (!look.finish && !look.trim && !deep)) return FitsImageProvider::plain(path, look);
     const std::shared_ptr<const Source> source = open(path, state);
@@ -478,7 +479,10 @@ QImage make(const QString &path, const Look &look, bool deep, const QAtomicInt *
     QRect part = source->whole;
     const int more = int(look.trimMore * std::min(part.width(), part.height()));
     part.adjust(more, more, -more, -more);
-    return part.width() > 8 && part.height() > 8 && part != image.rect() ? image.copy(part) : image;
+    if (part.width() <= 8 || part.height() <= 8 || part == image.rect()) return image;
+    if (shown) *shown = QRectF(double(part.x()) / image.width(), double(part.y()) / image.height(),
+                               double(part.width()) / image.width(), double(part.height()) / image.height());
+    return image.copy(part);
 }
 
 QRect wholePart(const QImage &covered)

@@ -17,10 +17,10 @@ AppPage {
     title: qsTr("All files")
     subtitle: qsTr("Every photo with the details stored in it. Click a heading to sort.")
     actions: [
-        AppButton { text: qsTr("Open", "verb, on a button"); enabled: page.hasFile; onClicked: page.shell.viewerManager.openFile(view.selectedFilePath) },
-        AppButton { text: qsTr("Open in Siril"); enabled: page.hasFile && !sirilService.opening; onClicked: sirilService.openFiles([view.selectedFilePath], "") },
-        AppButton { text: qsTr("Reject"); enabled: page.hasFile; onClicked: page.act("reject") },
-        AppButton { text: qsTr("Delete"); enabled: page.hasFile; onClicked: page.act("delete") }
+        AppButton { objectName: "fileOpen"; text: qsTr("Open", "verb, on a button"); tip: enabled ? qsTr("Opens this photo in the photo viewer.") : qsTr("Click a photo in the list first."); enabled: page.hasFile; onClicked: page.shell.viewerManager.openFile(view.selectedFilePath) },
+        AppButton { text: qsTr("Open in Siril"); tip: !page.hasFile ? qsTr("Click a photo in the list first.") : enabled ? qsTr("Starts Siril with this photo open. The first time, Meridian may ask where Siril is.") : qsTr("Meridian is already getting photos ready for Siril."); enabled: page.hasFile && !sirilService.opening; onClicked: sirilService.openFiles([view.selectedFilePath], "") },
+        AppButton { objectName: "fileReject"; text: qsTr("Reject"); tip: enabled ? qsTr("Moves this photo to a folder called rejected, next to where it is now, and takes it off the list.") : qsTr("Click a photo in the list first."); enabled: page.hasFile; onClicked: page.act("reject") },
+        AppButton { text: qsTr("Delete"); tip: enabled ? qsTr("Moves this photo to the Trash and takes it off the list. You can still get it back from the Trash.") : qsTr("Click a photo in the list first."); enabled: page.hasFile; onClicked: page.act("delete") }
     ]
 
     area: FileDetailsView {
@@ -61,8 +61,8 @@ AppPage {
             Row {
                 anchors.right: parent.right
                 spacing: Theme.spaceS
-                AppButton { text: qsTr("Cancel"); onClicked: dialog.reject() }
-                AppButton { text: dialog.kind === "reject" ? qsTr("Reject") : qsTr("Move to the Trash"); primary: true; onClicked: dialog.accept() }
+                AppButton { text: qsTr("Cancel"); tip: qsTr("Closes this question. The photo stays where it is."); onClicked: dialog.reject() }
+                AppButton { text: dialog.kind === "reject" ? qsTr("Reject") : qsTr("Move to the Trash"); tip: dialog.kind === "reject" ? qsTr("Moves the photo to the rejected folder. You can move it back yourself.") : qsTr("Moves the photo to the Trash. You can still get it back from there."); primary: true; onClicked: dialog.accept() }
             }
         }
     }

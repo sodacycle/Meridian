@@ -7,6 +7,7 @@ T.RadioButton {
     id: control
 
     property string note: ""
+    property string tip: ""
 
     Layout.fillWidth: true
     Layout.fillHeight: true
@@ -16,7 +17,7 @@ T.RadioButton {
     hoverEnabled: true
     autoExclusive: false
     font.pixelSize: Theme.textM
-    Accessible.description: note
+    Accessible.description: note === "" || tip === "" ? note + tip : note + " " + tip
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()
 

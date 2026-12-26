@@ -1,7 +1,9 @@
 #pragma once
 
 #include <QDateTime>
+#include <QFileInfo>
 #include <QHash>
+#include <QRegularExpression>
 #include <QString>
 #include <QTimeZone>
 
@@ -32,6 +34,16 @@ inline QDateTime fromLocalClock(const QDate &date, const QTime &time)
         shift = known.insert(start, QDateTime(quarter.date(), quarter.time()).toSecsSinceEpoch() - start);
     }
     return plain.addSecs(*shift);
+}
+
+inline QDateTime inName(const QString &path)
+{
+    static const QRegularExpression pattern(QStringLiteral("(?<!\\d)(20\\d{6})[-_T]?(\\d{6})(?!\\d)"));
+    const auto found = pattern.match(QFileInfo(path).completeBaseName());
+    if (!found.hasMatch()) return {};
+    const QDate date = QDate::fromString(found.captured(1), QStringLiteral("yyyyMMdd"));
+    const QTime time = QTime::fromString(found.captured(2), QStringLiteral("HHmmss"));
+    return date.isValid() && time.isValid() ? QDateTime(date, time, QTimeZone::utc()) : QDateTime();
 }
 
 }

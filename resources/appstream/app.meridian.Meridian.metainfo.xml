@@ -26,7 +26,7 @@
       <li>Open photos in Siril, or let Siril combine them</li>
       <li>Find the best objects, planets and comets for tonight, anywhere in the world</li>
       <li>Plan nights with the weather and the Moon in one calendar</li>
-      <li>Learn as you go, with short tips for each section</li>
+      <li>Learn as you go, with a step-by-step guide on every page</li>
       <li>Available in eight languages</li>
     </ul>
   </description>
@@ -74,6 +74,11 @@
   </keywords>
 
   <releases>
+    <release version="1.2.0" date="2026-12-25">
+      <description>
+        <p>Photos open with a brightness that suits them, My Photos shows your best picture of each object, and an object's path across the sky shows when it is fully dark and when the object rises and sets. Seestar photos are no longer shown mirrored.</p>
+      </description>
+    </release>
     <release version="1.1.1" date="2026-12-25">
       <description>
         <p>Meridian can look for a new version when it opens, and update itself when you say yes.</p>

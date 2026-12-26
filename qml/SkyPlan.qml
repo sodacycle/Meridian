@@ -117,10 +117,19 @@ Item {
         var date = today()
         if (planDateStr(date) !== planDateStr(tonightDate)) tonightDate = date
         plannerService.compute(latitude, longitude, nightOffset)
-        if (selectedObj) {
-            var fresh = plannerService.objects.find(selectedObj.name)
-            if (fresh.name !== "") selectedObj = fresh
-        }
+    }
+    function choose(entry) {
+        selectedObj = entry && entry.name !== "" ? plannerService.entryFor(entry) : null
+    }
+
+    readonly property string selectedNote: {
+        plannerService.night; clockRevision
+        var why = selectedObj ? plannerService.whyNotUp(selectedObj) : ""
+        if (why === "") return ""
+        if (why === "bright") return qsTr("It does not get dark there that night.")
+        var title = schedulerService.titleOf(selectedObj.name)
+        return why === "view" ? qsTr("%1 is not in the part of the sky you chose in My view that night.").arg(title)
+                              : qsTr("%1 does not get high enough to photograph that night.").arg(title)
     }
 
     property var planAnchor: nightDate(0)
@@ -196,12 +205,8 @@ Item {
 
     function selectScheduledObject(dayOffset, name) {
         plan.nightOffset = dayOffset
-        var model = plannerService.objects
-        var count = model.entryCount()
-        for (var i = 0; i < count; i++) {
-            var e = model.entryAt(i)
-            if (e.name === name) { plan.selectedObj = e; return }
-        }
+        var entry = plannerService.entryNamed(name)
+        if (entry.name !== "") plan.selectedObj = entry
     }
 
     function colorForObject(name) {
@@ -394,6 +399,7 @@ Item {
             if (plannerService.ready)
                 plan.applySort()
         }
+        function onNightChanged() { if (plan.selectedObj) plan.choose(plan.selectedObj) }
     }
 
     Connections {

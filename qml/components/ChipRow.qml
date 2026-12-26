@@ -17,11 +17,13 @@ Row {
             id: chip
             required property var modelData
             readonly property bool on: chips.value === modelData.value
+            readonly property string tip: modelData.tip || ""
             objectName: "chip-" + modelData.label
             width: label.implicitWidth + 28
             height: 34
             hoverEnabled: true
             Accessible.name: modelData.label
+            Accessible.description: tip
             Accessible.checked: on
             onClicked: chips.chosen(modelData.value)
             Keys.onReturnPressed: click()

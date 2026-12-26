@@ -7,6 +7,7 @@ Rectangle {
 
     property var picture: null
     property bool overlay: false
+    readonly property string tip: leads ? qsTr("Who made this picture, and its licence. Opens the page it came from in your web browser.") : ""
     readonly property string text: !picture ? "" : picture.mine ? qsTr("Your own picture") : qsTr("Photo: %1", "who made it and the licence").arg(picture.credit)
     readonly property bool leads: picture !== null && picture.page !== ""
 
@@ -15,6 +16,7 @@ Rectangle {
     activeFocusOnTab: leads && !overlay
     Accessible.role: leads ? Accessible.Link : Accessible.StaticText
     Accessible.name: text
+    Accessible.description: tip
     Accessible.onPressAction: open()
 
     function open() { if (leads) Qt.openUrlExternally(picture.page) }
@@ -40,7 +42,4 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: credit.open()
     }
-    ToolTip.visible: area.containsMouse && label.truncated
-    ToolTip.text: credit.text
-    ToolTip.delay: 400
 }

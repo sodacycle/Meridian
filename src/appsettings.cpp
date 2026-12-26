@@ -1,5 +1,10 @@
 #include "appsettings.h"
 
+static bool isJpegChoice(const QString &v)
+{
+    return v == QLatin1String("separate") || v == QLatin1String("trash") || v == QLatin1String("keep");
+}
+
 // Keys mirror the QML Settings categories used before these preferences were
 // centralised, so values saved by earlier builds (group "viewer" / "culling")
 // are picked up unchanged. Application behaviour lives under group "app".
@@ -11,6 +16,7 @@ AppSettings::AppSettings(QObject *parent)
     m_clipMin    = m_settings.value("viewer/clipMin", 90.0).toDouble();
     m_clipMax    = m_settings.value("viewer/clipMax", 99.9).toDouble();
     m_denoiseMax = m_settings.value("viewer/denoiseMax", 5).toInt();
+    m_autoStretch = m_settings.value("viewer/autoStretch", true).toBool();
 
     m_cullSensitivity = m_settings.value("culling/sensitivity", "balanced").toString();
     m_cullStarCount   = m_settings.value("culling/metricStarCount", true).toBool();
@@ -28,6 +34,8 @@ AppSettings::AppSettings(QObject *parent)
     m_seestarAutoImport = m_settings.value("app/seestarAutoImport", false).toBool();
     m_sortWhileCopying  = m_settings.value("app/sortWhileCopying", false).toBool();
     m_seestarKeepUp     = m_settings.value("app/seestarKeepUp", false).toBool();
+    m_jpegChoice        = m_settings.value("app/jpegChoice").toString();
+    if (!isJpegChoice(m_jpegChoice)) m_jpegChoice = "separate";
 
     m_advanced = m_settings.value("advanced/everywhere", false).toBool();
 
@@ -36,6 +44,7 @@ AppSettings::AppSettings(QObject *parent)
 
     m_lastScreen     = m_settings.value("app/lastScreen", QString()).toString();
     m_welcomePending = m_settings.value("app/welcomePending", false).toBool();
+    m_tooltips       = m_settings.value("app/tooltips", true).toBool();
     m_tipsSeen       = m_settings.value("app/tipsSeen").toStringList();
 
     m_language = m_settings.value("app/language", QString()).toString();
@@ -88,6 +97,14 @@ void AppSettings::setDenoiseMax(int v)
     m_denoiseMax = v;
     m_settings.setValue("viewer/denoiseMax", v);
     emit denoiseMaxChanged();
+}
+
+void AppSettings::setAutoStretch(bool v)
+{
+    if (m_autoStretch == v) return;
+    m_autoStretch = v;
+    m_settings.setValue("viewer/autoStretch", v);
+    emit autoStretchChanged();
 }
 
 void AppSettings::setCullSensitivity(const QString &v)
@@ -202,6 +219,28 @@ void AppSettings::setSeestarKeepUp(bool v)
     emit seestarKeepUpChanged();
 }
 
+void AppSettings::setJpegChoice(const QString &v)
+{
+    if (m_jpegChoice == v || !isJpegChoice(v)) return;
+    m_jpegChoice = v;
+    m_settings.setValue("app/jpegChoice", v);
+    emit jpegChoiceChanged();
+}
+
+bool AppSettings::offersJpegs(const QString &folder, int count)
+{
+    if (m_settings.value("app/jpegsDeclinedIn").toString() != folder) return count > 0;
+    const int declined = m_settings.value("app/jpegsDeclined", 0).toInt();
+    if (count < declined) declineJpegs(folder, count);
+    return count > declined;
+}
+
+void AppSettings::declineJpegs(const QString &folder, int count)
+{
+    m_settings.setValue("app/jpegsDeclinedIn", folder);
+    m_settings.setValue("app/jpegsDeclined", count);
+}
+
 void AppSettings::setAdvanced(bool v)
 {
     if (m_advanced == v) return;
@@ -232,6 +271,14 @@ void AppSettings::setWelcomePending(bool v)
     m_welcomePending = v;
     m_settings.setValue("app/welcomePending", v);
     emit welcomePendingChanged();
+}
+
+void AppSettings::setTooltips(bool v)
+{
+    if (m_tooltips == v) return;
+    m_tooltips = v;
+    m_settings.setValue("app/tooltips", v);
+    emit tooltipsChanged();
 }
 
 void AppSettings::setTipsSeen(const QStringList &v)

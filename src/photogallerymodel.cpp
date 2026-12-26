@@ -80,6 +80,16 @@ QVariantMap PhotoGalleryModel::get(int row) const
     return out;
 }
 
+QStringList PhotoGalleryModel::photosOf(const QString &targetName) const
+{
+    QList<QPair<QString, QString>> photos = m_items.value(rowOf(targetName)).photos;
+    std::stable_sort(photos.begin(), photos.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
+    QStringList paths;
+    paths.reserve(photos.size());
+    for (const auto &photo : std::as_const(photos)) paths << photo.second;
+    return paths;
+}
+
 QString PhotoGalleryModel::plainDuration(double seconds)
 {
     if (!(seconds > 0.0)) return {};
@@ -134,6 +144,7 @@ void PhotoGalleryModel::load(const QVariantList &files, const QVariantList &targ
             start.clear();
         if (start > item.lastStart)
             item.lastStart = start;
+        if (!path.isEmpty()) item.photos.append({ start, path });
         const bool rejected = map.value(QStringLiteral("Rejected")).toBool();
         if (!rejected && !path.isEmpty() && (item.previewPath.isEmpty() || start > item.previewStart)) {
             item.previewPath  = path;

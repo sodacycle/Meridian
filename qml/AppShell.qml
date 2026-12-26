@@ -15,6 +15,7 @@ Item {
     property string notice: ""
     property int    jpgCount: 0
     property bool   keepUpPaused: false
+    property var    leftJpegs: null
 
     property alias plan:          plan
     property alias gallery:       gallery
@@ -28,37 +29,48 @@ Item {
     property alias stage:         stage
     property alias tips:          tips
     property alias popHost:       popHost
+    property alias popTips:       popTips
+    property alias locationDialog: locationDialog
+    property alias foldersPage:   foldersPage
+    property alias blinkPage:     blinkPage
+    property alias horizonPage:   horizonPage
+    property alias reportsPage:   reportsPage
+    property alias fileToolsPage: fileToolsPage
+    property alias settingsPage:  settingsPage
+    property alias skyMap:        skyMap
+    property alias calibrationView: calibration
+    property alias helpPage:      helpPage
 
     readonly property var sections: [
-        { key: "ready",   label: qsTr("Get Ready"), glyph: "ready" },
-        { key: "photos",  label: qsTr("My Photos"), glyph: "photos" },
-        { key: "create",  label: qsTr("Create"),    glyph: "create" },
-        { key: "tonight", label: qsTr("Tonight"),   glyph: "tonight" },
-        { key: "tools",   label: qsTr("Tools"),     glyph: "tools" }
+        { key: "ready",   label: qsTr("Get Ready"), glyph: "ready", tip: qsTr("Bring your photos in, and choose the folders Meridian looks in.") },
+        { key: "photos",  label: qsTr("My Photos"), glyph: "photos", tip: qsTr("Everything you have photographed, by object, by night or one by one.") },
+        { key: "create",  label: qsTr("Create"),    glyph: "create", tip: qsTr("Turn many photos of one object into a single clear picture.") },
+        { key: "tonight", label: qsTr("Tonight"),   glyph: "tonight", tip: qsTr("What you can see from where you are, and when. Plan your nights here.") },
+        { key: "tools",   label: qsTr("Tools"),     glyph: "tools", tip: qsTr("Save a record of your photos. With Advanced on, also jobs for your folders.") }
     ]
     readonly property var pages: [
-        { key: "ready",       section: "ready",   label: qsTr("Copy and sort") },
-        { key: "folders",     section: "ready",   label: qsTr("Folders") },
-        { key: "objects",     section: "photos",  label: qsTr("Objects") },
-        { key: "nights",      section: "photos",  label: qsTr("Calendar") },
-        { key: "viewer",      section: "photos",  label: qsTr("Photo viewer") },
-        { key: "files",       section: "photos",  label: qsTr("All files"),          advanced: true },
-        { key: "totals",      section: "photos",  label: qsTr("Totals"),             advanced: true },
-        { key: "calibration", section: "photos",  label: qsTr("Calibration frames"), advanced: true },
-        { key: "paths",       section: "photos",  label: qsTr("Sky paths"),          advanced: true },
-        { key: "picture",     section: "create",  label: qsTr("Make a picture") },
-        { key: "blink",       section: "create",  label: qsTr("Flip through") },
-        { key: "check",       section: "create",  label: qsTr("Check photos"),       advanced: true },
-        { key: "stack",       section: "create",  label: qsTr("Stacking"),           advanced: true },
-        { key: "best",        section: "tonight", label: qsTr("Best picks") },
-        { key: "moving",      section: "tonight", label: qsTr("Planets and comets") },
-        { key: "all",         section: "tonight", label: qsTr("All objects") },
-        { key: "plan",        section: "tonight", label: qsTr("Plan ahead") },
-        { key: "view",        section: "tonight", label: qsTr("My view"),            advanced: true },
-        { key: "sky",         section: "tonight", label: qsTr("Sky map"),            advanced: true },
-        { key: "reports",     section: "tools",   label: qsTr("Reports") },
-        { key: "filetools",   section: "tools",   label: qsTr("File tools"),         advanced: true },
-        { key: "activity",    section: "tools",   label: qsTr("Activity log"),       advanced: true }
+        { key: "ready",       section: "ready",   label: qsTr("Copy and sort"), tip: qsTr("Copy photos from your telescope, or sort the ones already on this computer, ready for stacking.") },
+        { key: "folders",     section: "ready",   label: qsTr("Folders"), tip: qsTr("The folders Meridian looks in for photos. Add one, or take one off the list.") },
+        { key: "objects",     section: "photos",  label: qsTr("Objects"), tip: qsTr("Everything you have photographed, one card for each object.") },
+        { key: "nights",      section: "photos",  label: qsTr("Calendar"), tip: qsTr("What you photographed each night, with the weather and the Moon.") },
+        { key: "viewer",      section: "photos",  label: qsTr("Photo viewer"), tip: qsTr("Look closely at the photos of one object, and leave weak ones out.") },
+        { key: "files",       section: "photos",  label: qsTr("All files"),          advanced: true, tip: qsTr("Every photo in one list, with the details stored in it.") },
+        { key: "totals",      section: "photos",  label: qsTr("Totals"),             advanced: true, tip: qsTr("How long you have photographed each object, and how much of each catalog you have.") },
+        { key: "calibration", section: "photos",  label: qsTr("Calibration frames"), advanced: true, tip: qsTr("The darks, flats and bias frames found in your folders.") },
+        { key: "paths",       section: "photos",  label: qsTr("Sky paths"),          advanced: true, tip: qsTr("How the objects you have photographed cross your sky.") },
+        { key: "picture",     section: "create",  label: qsTr("Make a picture"), tip: qsTr("Combine the photos of one object into a single clear picture.") },
+        { key: "blink",       section: "create",  label: qsTr("Flip through"), tip: qsTr("Play the photos of one object one after another, so clouds and trails jump out.") },
+        { key: "check",       section: "create",  label: qsTr("Check photos"),       advanced: true, tip: qsTr("Compares each photo with a good one and marks the weak ones.") },
+        { key: "stack",       section: "create",  label: qsTr("Stacking"),           advanced: true, tip: qsTr("Combine photos with every choice in your own hands.") },
+        { key: "best",        section: "tonight", label: qsTr("Best picks"), tip: qsTr("Objects that suit your place and the month you choose.") },
+        { key: "moving",      section: "tonight", label: qsTr("Planets and comets"), tip: qsTr("The planets, the Moon and comets you can see.") },
+        { key: "all",         section: "tonight", label: qsTr("All objects"), tip: qsTr("Every object above your horizon that night, in a list you can search and sort.") },
+        { key: "plan",        section: "tonight", label: qsTr("Plan ahead"), tip: qsTr("A calendar with the weather and the Moon, where you give objects a night and a time.") },
+        { key: "view",        section: "tonight", label: qsTr("My view"),            advanced: true, tip: qsTr("Tell Meridian which directions trees and houses hide.") },
+        { key: "sky",         section: "tonight", label: qsTr("Sky map"),            advanced: true, tip: qsTr("The whole sky above you, now or in the middle of the night you choose.") },
+        { key: "reports",     section: "tools",   label: qsTr("Reports"), tip: qsTr("Save lists of your objects and photos to print or open as a spreadsheet.") },
+        { key: "filetools",   section: "tools",   label: qsTr("File tools"),         advanced: true, tip: qsTr("Sort, tidy and clean up all the folders in your list, one job at a time.") },
+        { key: "activity",    section: "tools",   label: qsTr("Activity log"),       advanced: true, tip: qsTr("What Meridian has done to your files since you opened it.") }
     ]
     readonly property var viewerPages: ({ viewer: 0, check: 2, stack: 3 })
 
@@ -69,11 +81,16 @@ Item {
     readonly property bool canGoBack:    trailAt > 0
     readonly property bool canGoForward: trailAt < trail.length - 1
     readonly property bool hasLocation:  weatherService.latitude !== 0 || weatherService.longitude !== 0
-    readonly property bool busy:         scanner.running || organizer.running || photoIntake.working
+    readonly property bool busy:         scanner.running || organizer.running || photoIntake.working || photoIntake.trashing
+    readonly property string waitTip: qsTr("Meridian is still busy with your files. Wait until that is finished, or press Stop at the bottom of the window.")
 
     function pageInfo(key) {
         for (var i = 0; i < pages.length; i++) if (pages[i].key === key) return pages[i]
         return null
+    }
+    function tipFor(name) {
+        for (var i = 0; i < sections.length; i++) if (sections[i].key === name) return sections[i].tip
+        return ""
     }
     function pagesIn(name) {
         return pages.filter(function(p) {
@@ -131,7 +148,7 @@ Item {
     property string sortedFolder: ""
     property bool copiesPostponed: false
     function askAboutCopies() {
-        if (copiesPostponed || copiesDialog.opened || photoIntake.working) return
+        if (copiesPostponed || copiesDialog.opened || deleteJpgDialog.opened || photoIntake.working) return
         var waiting = photoIntake.waitingCopies([sortedFolder, appSettings.astroFolder].concat(scanner.directories))
         if (waiting.count === 0) return
         copiesDialog.waiting = waiting
@@ -174,10 +191,10 @@ Item {
 
     function showOnSkyMap() {
         var chosen = plan.selectedObj
-        skyMap.selectedName = chosen ? chosen.name : ""
         if (chosen) {
+            var place = plannerService.placeAt(chosen, plan.localMidnightUTC().getTime())
             var lst = plannerService.lst(plannerService.toJD(plan.localMidnightUTC().getTime()), plan.longitude)
-            skyMap.focusAzDeg = plannerService.azimuthDeg(chosen.raHours, chosen.decDeg, plan.latitude, lst)
+            skyMap.focusAzDeg = plannerService.azimuthDeg(place.x, place.y, plan.latitude, lst)
         }
         shell.go("sky")
     }
@@ -187,13 +204,19 @@ Item {
         var path = seestarService.mountPath + "/MyWorks"
         if (scanner.directories.indexOf(path) === -1) {
             scanner.addDirectory(path)
-            window.seestarAutoAddedPath = path
+            window.rememberTelescope(path)
         }
     }
+    function recogniseSeestarFolder() {
+        var path = seestarService.mountPath + "/MyWorks"
+        if (seestarService.hasMyWorks && scanner.directories.indexOf(path) !== -1) window.rememberTelescope(path)
+    }
     function noticeSeestar() {
+        shell.recogniseSeestarFolder()
         if (appSettings.astroFolder === "" && scanner.directories.length === 0 && !sessionStore.hasSession) shell.addSeestarFolder()
     }
     function dropSeestarFolder() {
+        shell.recogniseSeestarFolder()
         var row = scanner.directories.indexOf(window.seestarAutoAddedPath)
         if (row !== -1) scanner.removeDirectory(row)
         window.seestarAutoAddedPath = ""
@@ -220,12 +243,38 @@ Item {
         filesPage.view.showFits()
         log.add(qsTr("JPEG list cleared."))
     }
-    function askDeleteJpgs() { deleteJpgDialog.open() }
+    function askDeleteJpgs() {
+        deleteJpgDialog.offered = false
+        deleteJpgDialog.open()
+    }
+
+    readonly property bool offersJpegs: leftJpegs !== null && appSettings.jpegChoice === "trash" && !working && window.page === ""
+    function offerJpegs(result) {
+        if (deleteJpgDialog.offered) deleteJpgDialog.close()
+        leftJpegs = result.jpegsLeft > 0 && appSettings.offersJpegs(result.photosFolder, result.jpegsLeft) ? result : null
+    }
+    function askLeftJpegs() {
+        photoIntake.cancel()
+        deleteJpgDialog.offered = true
+        deleteJpgDialog.source = seestarService.hasMyWorks ? seestarService.mountPath + "/MyWorks" : ""
+        deleteJpgDialog.open()
+    }
+    function declineJpegs() {
+        appSettings.declineJpegs(leftJpegs.photosFolder, leftJpegs.jpegsLeft)
+        leftJpegs = null
+    }
 
     function showTips() {
         appSettings.tipsSeen = []
-        shell.say(qsTr("A few short tips appear when you open each section."))
+        shell.say(qsTr("Each page shows its guide again the next time you open it."))
     }
+    function toggleGuide(page) { (page === shell.poppedPage ? popTips : tips).toggle() }
+    function startGuide(page) {
+        var guide = page === shell.poppedPage ? popTips : tips
+        shell.go(page)
+        guide.start()
+    }
+    function guidesOff() { shell.say(qsTr("Guides are off. Press Guide at the top of a page to see its steps.")) }
 
     function say(message) {
         shell.notice = message
@@ -251,6 +300,8 @@ Item {
     function resume() {
         viewerManager.resetViewer()
         scanner.loadSession()
+        if (window.seestarAutoAddedPath === "" && seestarService.folderAway(window.lastTelescope)) window.seestarAutoAddedPath = window.lastTelescope
+        if (!seestarService.hasMyWorks) shell.dropSeestarFolder()
         shell.noticeSeestar()
     }
 
@@ -289,10 +340,10 @@ Item {
         interval: 120000
         repeat: true
         triggeredOnStart: true
-        running: appSettings.seestarKeepUp && appSettings.astroFolder !== "" && seestarService.hasMyWorks && !shell.keepUpPaused
+        running: appSettings.seestarKeepUp && appSettings.astroFolder !== "" && seestarService.hasMyWorks && !shell.keepUpPaused && !photoIntake.looking
         onTriggered: {
-            if (!shell.busy && !stackingService.stacking && !sirilService.running && (!updateService.busy || updateService.state === "waiting"))
-                photoIntake.keepUp(seestarService.mountPath + "/MyWorks", appSettings.astroFolder, appSettings.sortWhileCopying)
+            if (!shell.busy && !deleteJpgDialog.opened && !stackingService.stacking && !sirilService.running && (!updateService.busy || updateService.state === "waiting"))
+                photoIntake.keepUp(seestarService.mountPath + "/MyWorks", appSettings.astroFolder, appSettings.sortWhileCopying, appSettings.jpegChoice)
         }
     }
 
@@ -300,6 +351,7 @@ Item {
         id: gallery
         scanner: window.photoScanner
     }
+    Binding { target: libraryPictures; property: "gallery"; value: gallery }
 
     Connections {
         target: weatherService
@@ -394,7 +446,18 @@ Item {
             log.add(message)
             shell.say(message)
         }
+        function onJpegsTrashed(result) {
+            var parts = []
+            if (result.moved > 0) parts.push(readyPage.countOf(result.moved, qsTr("%1 JPEG in the Trash"), qsTr("%1 JPEGs in the Trash")))
+            if (result.failed > 0) parts.push(readyPage.countOf(result.failed, qsTr("%1 file could not be moved."), qsTr("%1 files could not be moved.")))
+            parts.forEach(function(part) { log.add(part) })
+            if (parts.length > 0) shell.say(parts.reduce(readyPage.listed))
+            shell.offerJpegs(result)
+            if (result.failed > 0) appSettings.declineJpegs(result.photosFolder, result.failed)
+            if (shell.jpgCount > 0) Qt.callLater(shell.runTool, "jpg")
+        }
         function onFinished(result) {
+            shell.offerJpegs(result)
             if (result.problem || result.cancelled) shell.keepUpPaused = true
             if (result.photosFolder) shell.sortedFolder = result.photosFolder
             if (result.duplicates > 0) {
@@ -407,7 +470,7 @@ Item {
             }
             log.add(qsTr("Copy and sort: %1 copied, %2 sorted, %3 JPEGs moved, %4 JPEGs in the Trash.")
                     .arg(result.copied).arg(result.sorted + result.stacks).arg(result.jpegsMoved).arg(result.jpegsTrashed))
-            if (!result.cancelled) shell.dropSeestarFolder()
+            if (!result.cancelled || result.copied + result.skipped > 0) shell.dropSeestarFolder()
             shell.ensureFolder(result.photosFolder)
             scanner.scanDirectories()
         }
@@ -416,6 +479,7 @@ Item {
     Connections {
         target: seestarService
         function onConnectedChanged() {
+            if (deleteJpgDialog.offered) deleteJpgDialog.close()
             if (seestarService.hasMyWorks) {
                 shell.noticeSeestar()
                 if (appSettings.seestarAutoImport && !window.seestarImportPrompted && !shell.busy) {
@@ -423,6 +487,7 @@ Item {
                     photoIntake.forget()
                     readyPage.from = "telescope"
                     shell.go("ready")
+                    readyPage.refresh()
                 }
             } else {
                 shell.dropSeestarFolder()
@@ -443,9 +508,11 @@ Item {
         id: tips
         anchors { left: menu.right; right: parent.right; top: parent.top }
         height: implicitHeight
-        section: shell.section
-        page: shell.page
+        shell: shell
+        host: stage
+        page: shell.page === shell.poppedPage ? "" : shell.page
         onPageWanted: function(page) { shell.go(page) }
+        onTurnedOff: shell.guidesOff()
     }
 
     Item {
@@ -457,11 +524,11 @@ Item {
             visible: shell.poppedPage !== "" && shell.poppedPage === shell.page
             glyph: "tools"
             title: qsTr("This page is open in its own window")
-            AppButton { text: qsTr("Bring it back here"); primary: true; onClicked: popWindow.close() }
+            AppButton { text: qsTr("Bring it back here"); tip: qsTr("Closes the other window and shows the page here again."); primary: true; onClicked: popWindow.close() }
         }
 
         PageSlot { owner: shell; page: "ready";   ReadyPage   { id: readyPage; anchors.fill: parent; shell: shell } }
-        PageSlot { owner: shell; page: "folders"; FoldersPage { anchors.fill: parent; shell: shell } }
+        PageSlot { owner: shell; page: "folders"; FoldersPage { id: foldersPage; anchors.fill: parent; shell: shell } }
 
         PageSlot { owner: shell; page: "objects"; PhotosScreen { anchors.fill: parent; shell: shell } }
         PageSlot {
@@ -473,8 +540,10 @@ Item {
                 subtitle: qsTr("What you photographed each night. Click a name to see its files.")
                 scrolls: true
                 actions: AppButton {
+                    objectName: "calendarShowAll"
                     visible: calendar.activeTargetFilter !== "" || calendar.activeCatalogFilter !== ""
                     text: qsTr("Show all objects")
+                    tip: qsTr("The calendar shows only what you chose. This shows every object again.")
                     onClicked: {
                         calendar.activeTargetFilter = ""
                         calendar.activeCatalogFilter = ""
@@ -498,7 +567,7 @@ Item {
                 title: qsTr("Totals")
                 subtitle: qsTr("Time spent on each object, and how much of each catalog you have")
                 scrolls: true
-                actions: AppButton { text: qsTr("Save a report…"); onClicked: shell.go("reports") }
+                actions: AppButton { objectName: "saveReport"; text: qsTr("Save a report…"); tip: qsTr("Goes to Reports, where you can save these totals to print or open as a spreadsheet."); onClicked: shell.go("reports") }
                 Flow {
                     width: parent.width
                     spacing: Theme.spaceM
@@ -550,7 +619,7 @@ Item {
         }
 
         PageSlot { owner: shell; page: "picture"; CreateScreen { anchors.fill: parent; shell: shell } }
-        PageSlot { owner: shell; page: "blink"; BlinkPage { anchors.fill: parent; shell: shell } }
+        PageSlot { owner: shell; page: "blink"; BlinkPage { id: blinkPage; anchors.fill: parent; shell: shell } }
 
         PageSlot { owner: shell; page: "best"; TonightScreen    { anchors.fill: parent; shell: shell } }
         PageSlot { owner: shell; page: "moving"; TonightScreen  { anchors.fill: parent; shell: shell; moving: true } }
@@ -564,25 +633,36 @@ Item {
                 title: qsTr("Plan ahead")
                 subtitle: qsTr("Weather, Moon and the objects you have planned for each night")
                 scrolls: true
-                actions: NightPicker { plan: plan }
+                actions: NightPicker { objectName: "planNight"; plan: plan }
+                ToolRow {
+                    width: parent.width
+                    visible: !shell.hasLocation
+                    glyph: "place"
+                    title: qsTr("Where are you looking from?")
+                    body: qsTr("Meridian needs a place before it can tell when it gets dark.")
+                    AppButton { objectName: "planPlace"; text: qsTr("Set my location"); tip: qsTr("Let Meridian find your place, or type it in."); primary: true; onClicked: shell.askLocation() }
+                }
                 ToolRow {
                     width: parent.width
                     glyph: "tonight"
                     title: plan.selectedObj ? skyNames.titleFor(plan.selectedObj.name, plan.selectedObj.commonName) : qsTr("No object chosen")
-                    body: plan.selectedObj ? qsTr("Give it a time in the list under the calendar.")
+                    body: plan.selectedNote !== "" ? plan.selectedNote
+                        : plan.selectedObj ? qsTr("Give it a time in the list under the calendar.")
                                            : qsTr("Choose one from the list to add it to a night.")
-                    AppButton { text: qsTr("Choose an object"); onClicked: shell.go("all") }
+                    AppButton { objectName: "planChoose"; text: qsTr("Choose an object"); tip: qsTr("Goes to All objects. Click one there, then come back here to add it to a night."); onClicked: shell.go("all") }
                     AppButton {
+                        objectName: "planAdd"
                         visible: plan.selectedObj !== null
                         primary: !plan.selectedPlanned
                         text: (plan.selectedPlanned ? qsTr("Remove from %1", "%1 is a night, such as Tonight or Fri 5 Dec") : qsTr("Add to %1", "%1 is a night, such as Tonight or Fri 5 Dec")).arg(plan.nightLabel())
+                        tip: plan.selectedPlanned ? qsTr("Takes the object off this night, together with the times you gave it.") : qsTr("Puts the object on this night. You can give it a time in the list under the calendar.")
                         onClicked: plan.togglePlanned()
                     }
                 }
                 PlanCalendar { width: parent.width; plan: plan }
             }
         }
-        PageSlot { owner: shell; page: "view"; HorizonPage { anchors.fill: parent; shell: shell } }
+        PageSlot { owner: shell; page: "view"; HorizonPage { id: horizonPage; anchors.fill: parent; shell: shell } }
         PageSlot {
             owner: shell
             page: "sky"
@@ -590,7 +670,7 @@ Item {
                 anchors.fill: parent
                 title: qsTr("Sky map")
                 subtitle: qsTr("Drag to look around, scroll to zoom, click an object to choose it")
-                actions: NightPicker { plan: plan }
+                actions: NightPicker { objectName: "skyNight"; plan: plan }
                 area: SkyMap {
                     id: skyMap
                     anchors.fill: parent
@@ -604,16 +684,18 @@ Item {
                     typeText: function(type) { return skyNames.typeText(type) }
                     nameText: function(object) { return skyNames.titleFor(object.name, object.commonName) }
                     TonightPicksModel { id: skyNames }
-                    onObjectSelected: function(entry) { plan.selectedObj = entry }
+                    chosen: plan.selectedObj
+                    chosenNote: plan.selectedNote
+                    onObjectSelected: function(entry) { plan.choose(entry) }
                 }
             }
         }
 
-        PageSlot { owner: shell; page: "reports";   ReportsPage   { anchors.fill: parent; shell: shell } }
-        PageSlot { owner: shell; page: "filetools"; FileToolsPage { anchors.fill: parent; shell: shell } }
+        PageSlot { owner: shell; page: "reports";   ReportsPage   { id: reportsPage; anchors.fill: parent; shell: shell } }
+        PageSlot { owner: shell; page: "filetools"; FileToolsPage { id: fileToolsPage; anchors.fill: parent; shell: shell } }
         PageSlot { owner: shell; page: "activity";  ActivityPage  { anchors.fill: parent; shell: shell } }
 
-        PageSlot { owner: shell; page: "settings"; SettingsPage { anchors.fill: parent; onClosed: shell.back(); onUpdatesWanted: updateDialog.lookNow() } }
+        PageSlot { owner: shell; page: "settings"; SettingsPage { id: settingsPage; anchors.fill: parent; onClosed: shell.back(); onUpdatesWanted: updateDialog.lookNow() } }
         PageSlot {
             owner: shell
             page: "help"
@@ -622,17 +704,23 @@ Item {
                 title: qsTr("Help")
                 subtitle: qsTr("How everything in Meridian works")
                 actions: [
-                    AppButton { text: qsTr("Show tips again"); quiet: true; enabled: appSettings.tipsSeen.length > 0; onClicked: shell.showTips() },
-                    AppButton { text: qsTr("Welcome"); quiet: true; onClicked: window.openWelcome() },
-                    AppButton { text: qsTr("Privacy"); quiet: true; onClicked: window.openPrivacy() },
-                    AppButton { text: qsTr("About"); quiet: true; onClicked: aboutDialog.open() }
+                    AppButton { text: qsTr("Show guides again"); tip: enabled ? qsTr("Every page offers its guide once more, and the ticks in Help are cleared. This works at once.") : qsTr("Every guide is already waiting to be shown."); quiet: true; enabled: appSettings.tipsSeen.length > 0; onClicked: shell.showTips() },
+                    AppButton { text: qsTr("Welcome"); tip: qsTr("Opens the first page again, where you say what you have. Your photos and settings stay."); quiet: true; onClicked: window.openWelcome() },
+                    AppButton { text: qsTr("Privacy"); tip: qsTr("Shows what Meridian looks up on the internet, and what it does with your photos."); quiet: true; onClicked: window.openPrivacy() },
+                    AppButton { text: qsTr("About"); tip: qsTr("Shows the version you have, who made Meridian, and where its data comes from."); quiet: true; onClicked: aboutDialog.open() }
                 ]
-                area: HelpPage { anchors.fill: parent }
+                area: HelpPage {
+                    id: helpPage
+                    anchors.fill: parent
+                    shell: shell
+                }
             }
         }
 
         Item {
             id: viewerStage
+            readonly property var owner: shell
+            readonly property string guidePage: shell.page
             anchors.fill: parent
             visible: shell.viewerPages[shell.page] !== undefined
             ScreenHeader {
@@ -645,11 +733,13 @@ Item {
                 AppButton {
                     visible: shell.page !== "viewer" && viewerManager.hasFile
                     text: qsTr("Look at the photos")
+                    tip: qsTr("Opens these photos one by one in the photo viewer.")
                     onClicked: shell.go("viewer")
                 }
                 AppButton {
                     visible: shell.page === "viewer" && viewerManager.hasFile
                     text: qsTr("Choose photos")
+                    tip: qsTr("Goes to Objects, where you can pick another object to look at.")
                     onClicked: shell.go("objects")
                 }
             }
@@ -664,39 +754,52 @@ Item {
                 glyph: "photos"
                 title: qsTr("Pick an object first")
                 body: qsTr("Choose what you photographed, then its photos open here.")
-                AppButton { text: qsTr("Choose photos"); primary: true; onClicked: shell.go("objects") }
+                AppButton { text: qsTr("Choose photos"); tip: qsTr("Goes to Objects. Pick one there, then press Look at the photos."); primary: true; onClicked: shell.go("objects") }
             }
         }
     }
 
     readonly property var jobs: {
         var list = []
-        var add = function(on, key, text, page, stop) { if (on) list.push({ key: key, text: text, page: page, stop: stop }) }
+        var add = function(on, key, text, page, stop, tip) { if (on) list.push({ key: key, text: text, page: page, stop: stop, tip: tip || qsTr("Stops this. What is already done stays.") }) }
         var many = function(n) { return Number(n).toLocaleString(Qt.locale(), "f", 0) }
         add(photoIntake.working && shell.page !== "ready", "copy",
-            qsTr("Copying and sorting… %1 of %2").arg(many(photoIntake.done)).arg(many(photoIntake.total)), "ready", function() { photoIntake.cancel() })
-        add(photoIntake.looking && shell.page !== "ready", "look", qsTr("Counting your photos…"), "ready", function() { photoIntake.cancel() })
-        add(photoIntake.settling, "settle", qsTr("Putting the exact copies away…"), "", function() { photoIntake.cancel() })
+            qsTr("Copying and sorting… %1 of %2").arg(many(photoIntake.done)).arg(many(photoIntake.total)), "ready", function() { photoIntake.cancel() },
+            qsTr("Stops copying and sorting. Everything done so far is safe, and you can carry on later."))
+        add(photoIntake.looking && shell.page !== "ready", "look", qsTr("Counting your photos…"), "ready", function() { photoIntake.cancel() },
+            qsTr("Stops counting. You can still start copying and sorting."))
+        add(photoIntake.trashing, "trash", qsTr("Moving %1 JPEGs to the Trash…").arg(many(shell.leftJpegs ? shell.leftJpegs.jpegsLeft : 0)), "", function() { photoIntake.cancel() })
+        add(photoIntake.settling, "settle", qsTr("Putting the exact copies away…"), "", function() { photoIntake.cancel() },
+            qsTr("Stops here. Copies that are not put away yet stay where they are, and Meridian asks about them again."))
         add(scanner.running, "read", scanner.filesTotal > 0
             ? qsTr("Reading your photos… %1 of %2").arg(many(scanner.filesProcessed)).arg(many(scanner.filesTotal))
-            : qsTr("Looking for photos…"), "", function() { scanner.cancel() })
-        add(organizer.running, "files", organizer.statusText, "", function() { organizer.cancel() })
+            : qsTr("Looking for photos…"), "", function() { scanner.cancel() },
+            qsTr("Stops reading. Photos read so far are kept, and the rest is read next time."))
+        add(organizer.running, "files", organizer.statusText, "", function() { organizer.cancel() },
+            qsTr("Stops this job. Files already moved stay in their new place."))
         add(stackingService.stacking && shell.page !== "stack" && shell.page !== "picture", "stack",
             qsTr("Combining: %1 %2 of %3", "%1 is the step, such as Aligning").arg(stackingService.phase)
-                .arg(stackingService.progressDone).arg(stackingService.progressTotal), "stack", function() { stackingService.cancel() })
-        add(sirilService.running && shell.page !== "stack", "siril", qsTr("Siril is working…"), "stack", function() { sirilService.cancel() })
-        add(sirilService.opening, "opening", qsTr("Getting the photos ready for Siril…"), "", function() { sirilService.stopOpening() })
+                .arg(stackingService.progressDone).arg(stackingService.progressTotal), "stack", function() { stackingService.cancel() },
+            qsTr("Stops combining. No picture is made, and your photos stay as they are."))
+        add(sirilService.running && shell.page !== "stack", "siril", qsTr("Siril is working…"), "stack", function() { sirilService.cancel() },
+            qsTr("Stops Siril. No picture is made, and your photos stay as they are."))
+        add(sirilService.opening, "opening", qsTr("Getting the photos ready for Siril…"), "", function() { sirilService.stopOpening() },
+            qsTr("Stops getting the photos ready, and removes the copies made so far."))
         add(cullingService.recommending && shell.page !== "check", "recommend",
             qsTr("Looking for a good photo to compare with… %1 of %2").arg(many(cullingService.recommendDone)).arg(many(cullingService.recommendTotal)),
-            "check", function() { cullingService.cancel() })
+            "check", function() { cullingService.cancel() },
+            qsTr("Stops checking. No photo is left out."))
         add(cullingService.batchAnalyzing && shell.page !== "check", "check",
             qsTr("Checking your photos… %1 of %2").arg(many(cullingService.batchDone)).arg(many(cullingService.batchTotal)),
-            "check", function() { cullingService.cancel() })
-        add(pictureService.saving, "save", qsTr("Saving the picture…"), "", function() { pictureService.cancel() })
+            "check", function() { cullingService.cancel() },
+            qsTr("Stops checking. No photo is left out."))
+        add(pictureService.saving, "save", qsTr("Saving the picture…"), "", function() { pictureService.cancel() },
+            qsTr("Stops saving. No half-finished picture is left behind."))
         add(updateService.busy && !updateDialog.visible, "update", updateService.state === "waiting" ? qsTr("The update waits until everything is finished")
             : updateService.state === "testing" ? qsTr("Checking the new version…")
             : qsTr("Getting Meridian %1… %2%").arg(updateService.version).arg(Math.floor(100 * updateService.received / Math.max(1, updateService.bytes))),
-            "", function() { updateService.stop() })
+            "", function() { updateService.stop() },
+            qsTr("Stops the update. The version you have keeps working."))
         return list
     }
     readonly property bool working: busy || photoIntake.looking || photoIntake.settling || stackingService.stacking || sirilService.running
@@ -705,7 +808,7 @@ Item {
     readonly property bool jobRunning: busy || photoIntake.looking || photoIntake.checking || photoIntake.settling || stackingService.stacking || stackingService.searching
                                        || sirilService.running || sirilService.opening || cullingService.recommending
                                        || cullingService.batchAnalyzing || cullingService.analyzing || pictureService.saving
-                                       || sirilService.cleaning || objectPictures.reading
+                                       || sirilService.cleaning || objectPictures.reading || libraryPictures.reading
     Binding { target: updateService; property: "hold"; value: shell.jobRunning }
 
     function stopEverything() {
@@ -718,6 +821,7 @@ Item {
         cullingService.cancel()
         pictureService.cancel()
         objectPictures.stop()
+        libraryPictures.stop()
         updateService.stop()
     }
 
@@ -725,7 +829,7 @@ Item {
         id: strip
         anchors { left: menu.right; right: parent.right; bottom: parent.bottom }
         height: visible ? rows.height : 0
-        visible: shell.jobs.length > 0 || shell.notice !== ""
+        visible: shell.jobs.length > 0 || shell.notice !== "" || shell.offersJpegs
         color: Theme.surfaceHigh
 
         Column {
@@ -752,11 +856,13 @@ Item {
                     AppButton {
                         visible: job !== null && job.page !== ""
                         text: qsTr("Show")
+                        tip: qsTr("Goes to the page where this is being done.")
                         onClicked: shell.go(job.page)
                     }
                     AppButton {
                         objectName: job ? "stop-" + job.key : ""
                         text: qsTr("Stop")
+                        tip: job ? job.tip : ""
                         quiet: true
                         onClicked: job.stop()
                     }
@@ -776,7 +882,39 @@ Item {
                     elide: Text.ElideMiddle
                     text: shell.notice
                 }
-                AppButton { text: qsTr("Close"); quiet: true; onClicked: shell.notice = "" }
+                AppButton { text: qsTr("Close"); tip: qsTr("Hides this message. It is also in the Activity log."); quiet: true; onClicked: shell.notice = "" }
+            }
+
+            RowLayout {
+                objectName: "jpegOffer"
+                x: Theme.spaceL
+                width: rows.width - Theme.spaceL - Theme.spaceM
+                height: 52
+                visible: shell.offersJpegs
+                spacing: Theme.spaceS
+
+                AppText {
+                    objectName: "jpegOfferText"
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                    text: shell.leftJpegs ? readyPage.countOf(shell.leftJpegs.jpegsLeft, qsTr("%1 JPEG you don't need takes up %2."), qsTr("%1 JPEGs you don't need take up %2."))
+                                                .arg(readyPage.sizeOf(shell.leftJpegs.jpegsLeftBytes)) : ""
+                }
+                AppButton {
+                    objectName: "trashLeftJpegs"
+                    text: qsTr("Move to the Trash…")
+                    tip: qsTr("Asks first. Only JPEGs that came with your telescope photos are moved.")
+                    onClicked: shell.askLeftJpegs()
+                }
+                AppButton {
+                    objectName: "keepLeftJpegs"
+                    text: qsTr("Not now")
+                    tip: qsTr("The JPEGs stay. Meridian asks again only when there are more.")
+                    quiet: true
+                    onClicked: shell.declineJpegs()
+                }
             }
         }
     }
@@ -793,7 +931,17 @@ Item {
             return "Meridian" + (found ? " - " + found.label : "")
         }
         onClosing: shell.poppedPage = ""
-        Item { id: popHost; anchors.fill: parent }
+        SectionTips {
+            id: popTips
+            anchors { left: parent.left; right: parent.right; top: parent.top }
+            height: implicitHeight
+            shell: shell
+            host: popHost
+            page: shell.poppedPage
+            onPageWanted: function(page) { shell.go(page) }
+            onTurnedOff: shell.guidesOff()
+        }
+        Item { id: popHost; anchors { left: parent.left; right: parent.right; top: popTips.bottom; bottom: parent.bottom } }
     }
 
     FitsViewerManager {
@@ -817,23 +965,37 @@ Item {
 
     AppDialog {
         id: deleteJpgDialog
+        objectName: "deleteJpgDialog"
+        property bool offered: false
+        property string source: ""
+        readonly property int count: offered ? (shell.leftJpegs ? shell.leftJpegs.jpegsLeft : 0) : shell.jpgCount
+        onClosed: offered = false
         title: qsTr("Move the JPEGs to the Trash?")
         contentItem: Column {
             spacing: Theme.spaceM
             AppText {
                 width: parent.width
-                text: (shell.jpgCount === 1 ? qsTr("%1 JPEG in your folders will be moved. You can still get them back from the Trash.")
-                                            : qsTr("%1 JPEGs in your folders will be moved. You can still get them back from the Trash.")).arg(shell.jpgCount)
+                text: (deleteJpgDialog.count === 1 ? qsTr("%1 JPEG in your folders will be moved. You can still get them back from the Trash.")
+                                            : qsTr("%1 JPEGs in your folders will be moved. You can still get them back from the Trash.")).arg(deleteJpgDialog.count)
             }
             Row {
                 anchors.right: parent.right
                 spacing: Theme.spaceS
-                AppButton { text: qsTr("Cancel"); onClicked: deleteJpgDialog.close() }
+                AppButton { text: qsTr("Cancel"); tip: qsTr("Closes this question. The JPEGs stay where they are."); onClicked: deleteJpgDialog.close() }
                 AppButton {
                     text: qsTr("Move to the Trash")
+                    objectName: "trashJpegsYes"
+                    tip: deleteJpgDialog.offered ? qsTr("Moves the JPEGs that came with your telescope photos. The photos and all other pictures stay.")
+                                                 : qsTr("Moves every JPEG in your folders to the Trash. Your telescope photos stay.")
                     primary: true
                     onClicked: {
+                        var offered = deleteJpgDialog.offered, source = deleteJpgDialog.source
                         deleteJpgDialog.close()
+                        if (offered) {
+                            appSettings.declineJpegs(shell.leftJpegs.photosFolder, 0)
+                            photoIntake.trashJpegs(source)
+                            return
+                        }
                         log.add(qsTr("Moving %1 JPEGs to the Trash…").arg(shell.jpgCount))
                         organizer.removeJpg(scanner.directories)
                     }
@@ -870,9 +1032,9 @@ Item {
                 width: parent.width
                 layoutDirection: Qt.RightToLeft
                 spacing: Theme.spaceS
-                AppButton { objectName: "copiesTrash"; text: qsTr("Move to the Trash"); primary: true; onClicked: copiesDialog.settle(true) }
-                AppButton { objectName: "copiesKeep"; text: qsTr("Keep in a folder"); onClicked: copiesDialog.settle(false) }
-                AppButton { objectName: "copiesLater"; text: qsTr("Decide later"); quiet: true; onClicked: copiesDialog.close() }
+                AppButton { objectName: "copiesTrash"; text: qsTr("Move to the Trash"); primary: true; tip: qsTr("Moves the copies to the Trash. The photos they are copies of stay sorted."); onClicked: copiesDialog.settle(true) }
+                AppButton { objectName: "copiesKeep"; text: qsTr("Keep in a folder"); tip: qsTr("Keeps the copies in a folder of their own next to your photos, and does not ask about them again."); onClicked: copiesDialog.settle(false) }
+                AppButton { objectName: "copiesLater"; text: qsTr("Decide later"); tip: qsTr("The copies stay set aside. Meridian asks again the next time it opens."); quiet: true; onClicked: copiesDialog.close() }
             }
         }
 
@@ -912,6 +1074,7 @@ Item {
                 spacing: Theme.spaceS
                 AppButton {
                     text: qsTr("Start fresh")
+                    tip: qsTr("Empties the list of folders and photos Meridian remembers. The files stay on your computer.")
                     onClicked: {
                         viewerManager.resetViewer()
                         sessionStore.startFresh()
@@ -921,6 +1084,7 @@ Item {
                 }
                 AppButton {
                     text: qsTr("Resume")
+                    tip: qsTr("Shows the photos from last time straight away.")
                     primary: true
                     focus: true
                     onClicked: {

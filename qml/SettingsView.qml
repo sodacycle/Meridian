@@ -67,11 +67,11 @@ Item {
                     }
 
                     Text { text: qsTr("Metrics to weigh"); color: settingsView.label; font.pixelSize: Theme.textS }
-                    CheckBox { text: qsTr("Star Count");        checked: settingsView.model.cullStarCount;  onToggled: settingsView.model.cullStarCount = checked;  font.pixelSize: Theme.textS }
-                    CheckBox { text: qsTr("Star Brightness");   checked: settingsView.model.cullBrightness; onToggled: settingsView.model.cullBrightness = checked; font.pixelSize: Theme.textS }
-                    CheckBox { text: qsTr("FWHM");              checked: settingsView.model.cullFwhm;       onToggled: settingsView.model.cullFwhm = checked;       font.pixelSize: Theme.textS }
-                    CheckBox { text: qsTr("Star Eccentricity"); checked: settingsView.model.cullEcc;        onToggled: settingsView.model.cullEcc = checked;        font.pixelSize: Theme.textS }
-                    CheckBox { text: qsTr("Background Noise");  checked: settingsView.model.cullNoise;      onToggled: settingsView.model.cullNoise = checked;      font.pixelSize: Theme.textS }
+                    CheckBox { text: qsTr("Star Count"); property string tip: qsTr("Counts the stars in each photo. Clouds and haze hide stars."); Accessible.description: tip;        checked: settingsView.model.cullStarCount;  onToggled: settingsView.model.cullStarCount = checked;  font.pixelSize: Theme.textS }
+                    CheckBox { text: qsTr("Star Brightness"); property string tip: qsTr("Compares how bright the stars are. Thin clouds make them dimmer."); Accessible.description: tip;   checked: settingsView.model.cullBrightness; onToggled: settingsView.model.cullBrightness = checked; font.pixelSize: Theme.textS }
+                    CheckBox { text: qsTr("FWHM"); property string tip: qsTr("Measures how wide the stars are. Wide stars mean a blurry photo."); Accessible.description: tip;              checked: settingsView.model.cullFwhm;       onToggled: settingsView.model.cullFwhm = checked;       font.pixelSize: Theme.textS }
+                    CheckBox { text: qsTr("Star Eccentricity"); property string tip: qsTr("Measures how round the stars are. Long stars mean the telescope moved."); Accessible.description: tip; checked: settingsView.model.cullEcc;        onToggled: settingsView.model.cullEcc = checked;        font.pixelSize: Theme.textS }
+                    CheckBox { text: qsTr("Background Noise"); property string tip: qsTr("Measures the grain in the dark parts. Moonlight and haze make more of it."); Accessible.description: tip;  checked: settingsView.model.cullNoise;      onToggled: settingsView.model.cullNoise = checked;      font.pixelSize: Theme.textS }
 
                     Rectangle { width: parent.width; height: 1; color: settingsView.divider }
 
@@ -79,10 +79,10 @@ Item {
                     Flow {
                         width: parent.width
                         spacing: 12
-                        RadioButton { text: qsTr("Conservative"); checked: settingsView.model.cullSensitivity === "conservative"; onToggled: if (checked) settingsView.model.cullSensitivity = "conservative"; font.pixelSize: Theme.textS }
-                        RadioButton { text: qsTr("Balanced");     checked: settingsView.model.cullSensitivity === "balanced";     onToggled: if (checked) settingsView.model.cullSensitivity = "balanced"; font.pixelSize: Theme.textS }
-                        RadioButton { text: qsTr("Aggressive");   checked: settingsView.model.cullSensitivity === "aggressive";   onToggled: if (checked) settingsView.model.cullSensitivity = "aggressive"; font.pixelSize: Theme.textS }
-                        RadioButton { text: qsTr("Custom");       checked: settingsView.model.cullSensitivity === "custom";       onToggled: if (checked) settingsView.model.cullSensitivity = "custom"; font.pixelSize: Theme.textS }
+                        RadioButton { text: qsTr("Conservative"); property string tip: qsTr("Marks only photos that are clearly bad."); Accessible.description: tip; checked: settingsView.model.cullSensitivity === "conservative"; onToggled: if (checked) settingsView.model.cullSensitivity = "conservative"; font.pixelSize: Theme.textS }
+                        RadioButton { text: qsTr("Balanced"); property string tip: qsTr("Marks photos that are clearly weaker than the good one. The usual choice."); Accessible.description: tip;     checked: settingsView.model.cullSensitivity === "balanced";     onToggled: if (checked) settingsView.model.cullSensitivity = "balanced"; font.pixelSize: Theme.textS }
+                        RadioButton { text: qsTr("Aggressive"); property string tip: qsTr("Marks every photo that is a little weaker, so fewer but better ones are left."); Accessible.description: tip;   checked: settingsView.model.cullSensitivity === "aggressive";   onToggled: if (checked) settingsView.model.cullSensitivity = "aggressive"; font.pixelSize: Theme.textS }
+                        RadioButton { text: qsTr("Custom"); property string tip: qsTr("You set the limit for each measure yourself in Check photos."); Accessible.description: tip;       checked: settingsView.model.cullSensitivity === "custom";       onToggled: if (checked) settingsView.model.cullSensitivity = "custom"; font.pixelSize: Theme.textS }
                     }
                     Text {
                         width: parent.width; wrapMode: Text.WordWrap
@@ -116,9 +116,9 @@ Item {
                         Row {
                             width: parent.width
                             Text { width: parent.width - v1.width; text: qsTr("Stretch (a) minimum"); color: settingsView.label; font.pixelSize: Theme.textS }
-                            Text { id: v1; text: settingsView.model.stretchMin.toFixed(3); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
+                            Text { id: v1; property string tip: qsTr("The lowest value of the Stretch slider in the photo viewer."); Accessible.description: tip; text: settingsView.model.stretchMin.toFixed(3); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
                         }
-                        Slider { width: parent.width; from: 0.001; to: 0.5; stepSize: 0.001; value: settingsView.model.stretchMin; onMoved: settingsView.model.stretchMin = value }
+                        Slider { width: parent.width; from: 0.001; to: 0.5; stepSize: 0.001; value: settingsView.model.stretchMin; onMoved: settingsView.model.stretchMin = value; property string tip: qsTr("The strongest brightening the Stretch slider can give. Lower shows fainter things, with more grain."); Accessible.description: tip }
                     }
 
                     Column {
@@ -126,9 +126,9 @@ Item {
                         Row {
                             width: parent.width
                             Text { width: parent.width - v2.width; text: qsTr("Stretch (a) maximum"); color: settingsView.label; font.pixelSize: Theme.textS }
-                            Text { id: v2; text: settingsView.model.stretchMax.toFixed(2); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
+                            Text { id: v2; property string tip: qsTr("The highest value of the Stretch slider in the photo viewer."); Accessible.description: tip; text: settingsView.model.stretchMax.toFixed(2); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
                         }
-                        Slider { width: parent.width; from: 0.5; to: 5.0; stepSize: 0.1; value: settingsView.model.stretchMax; onMoved: settingsView.model.stretchMax = value }
+                        Slider { width: parent.width; from: 0.5; to: 5.0; stepSize: 0.1; value: settingsView.model.stretchMax; onMoved: settingsView.model.stretchMax = value; property string tip: qsTr("The gentlest brightening the Stretch slider can give."); Accessible.description: tip }
                     }
 
                     Column {
@@ -136,9 +136,9 @@ Item {
                         Row {
                             width: parent.width
                             Text { width: parent.width - v3.width; text: qsTr("Clip minimum (%)"); color: settingsView.label; font.pixelSize: Theme.textS }
-                            Text { id: v3; text: settingsView.model.clipMin.toFixed(1); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
+                            Text { id: v3; property string tip: qsTr("The lowest value of the Clip slider in the photo viewer."); Accessible.description: tip; text: settingsView.model.clipMin.toFixed(1); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
                         }
-                        Slider { width: parent.width; from: 70.0; to: 99.0; stepSize: 0.5; value: settingsView.model.clipMin; onMoved: settingsView.model.clipMin = value }
+                        Slider { width: parent.width; from: 70.0; to: 99.0; stepSize: 0.5; value: settingsView.model.clipMin; onMoved: settingsView.model.clipMin = value; property string tip: qsTr("The lowest value the Clip slider can reach. Lower turns more of the bright parts white."); Accessible.description: tip }
                     }
 
                     Column {
@@ -146,9 +146,9 @@ Item {
                         Row {
                             width: parent.width
                             Text { width: parent.width - v4.width; text: qsTr("Clip maximum (%)"); color: settingsView.label; font.pixelSize: Theme.textS }
-                            Text { id: v4; text: settingsView.model.clipMax.toFixed(1); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
+                            Text { id: v4; property string tip: qsTr("The highest value of the Clip slider in the photo viewer."); Accessible.description: tip; text: settingsView.model.clipMax.toFixed(1); color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
                         }
-                        Slider { width: parent.width; from: 95.0; to: 100.0; stepSize: 0.1; value: settingsView.model.clipMax; onMoved: settingsView.model.clipMax = value }
+                        Slider { width: parent.width; from: 95.0; to: 100.0; stepSize: 0.1; value: settingsView.model.clipMax; onMoved: settingsView.model.clipMax = value; property string tip: qsTr("The highest value the Clip slider can reach. 100 keeps every bright part."); Accessible.description: tip }
                     }
 
                     Column {
@@ -156,15 +156,16 @@ Item {
                         Row {
                             width: parent.width
                             Text { width: parent.width - v5.width; text: qsTr("Denoise maximum radius"); color: settingsView.label; font.pixelSize: Theme.textS }
-                            Text { id: v5; text: settingsView.model.denoiseMax; color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
+                            Text { id: v5; property string tip: qsTr("The highest value of the Denoise slider in the photo viewer."); Accessible.description: tip; text: settingsView.model.denoiseMax; color: settingsView.primary; font.pixelSize: Theme.textS; font.family: Theme.fixedFont }
                         }
-                        Slider { width: parent.width; from: 1; to: 10; stepSize: 1; value: settingsView.model.denoiseMax; onMoved: settingsView.model.denoiseMax = Math.round(value) }
+                        Slider { width: parent.width; from: 1; to: 10; stepSize: 1; value: settingsView.model.denoiseMax; onMoved: settingsView.model.denoiseMax = Math.round(value); property string tip: qsTr("The strongest smoothing the Denoise slider can give. High values blur fine detail."); Accessible.description: tip }
                     }
                 }
             }
 
         AppButton {
             text: qsTr("Reset to defaults")
+            tip: qsTr("Puts the choices on this page back as they were at first, at once.")
             visible: settingsView.showReset
             onClicked: settingsView.model.resetViewerDefaults()
         }

@@ -2,9 +2,12 @@
 #include <QObject>
 #include <QAbstractListModel>
 #include <QList>
+#include <QPointF>
 #include <QString>
 #include <QVariant>
 #include "catalogservice.h"
+#include "solarsystem.h"
+#include <memory>
 
 struct PlannerEntry {
     Q_GADGET
@@ -41,6 +44,7 @@ public:
     double  fromMs        = 0.0;
     double  untilMs       = 0.0;
     double  bestMs        = 0.0;
+    std::shared_ptr<const SolarSystem::Comet> orbit;
 };
 Q_DECLARE_METATYPE(PlannerEntry)
 
@@ -63,6 +67,53 @@ public:
     double dawnMs     = 0.0;
 };
 Q_DECLARE_METATYPE(NightTimes)
+
+struct SkyPath {
+    Q_GADGET
+    Q_PROPERTY(NightTimes night       READ times)
+    Q_PROPERTY(bool   fullyDark       MEMBER fullyDark)
+    Q_PROPERTY(bool   darkAllDay      MEMBER darkAllDay)
+    Q_PROPERTY(bool   neverSets       MEMBER neverSets)
+    Q_PROPERTY(bool   up              MEMBER up)
+    Q_PROPERTY(bool   upAllNight      MEMBER upAllNight)
+    Q_PROPERTY(bool   upInDark        MEMBER upInDark)
+    Q_PROPERTY(bool   inView          MEMBER inView)
+    Q_PROPERTY(bool   inViewInDark    MEMBER inViewInDark)
+    Q_PROPERTY(double darkFromMs      MEMBER darkFromMs)
+    Q_PROPERTY(double darkUntilMs     MEMBER darkUntilMs)
+    Q_PROPERTY(double riseMs          MEMBER riseMs)
+    Q_PROPERTY(double setMs           MEMBER setMs)
+    Q_PROPERTY(double bestMs          MEMBER bestMs)
+    Q_PROPERTY(double middleAz        MEMBER middleAz)
+    Q_PROPERTY(QVariantList marks     MEMBER marks)
+    Q_PROPERTY(QVariantList wholeDay  MEMBER wholeDay)
+    Q_PROPERTY(QVariantList evening   MEMBER evening)
+    Q_PROPERTY(QVariantList dark      MEMBER dark)
+    Q_PROPERTY(QVariantList morning   MEMBER morning)
+public:
+    NightTimes times() const { return night; }
+    NightTimes night;
+    bool   fullyDark    = false;
+    bool   darkAllDay   = false;
+    bool   neverSets    = false;
+    bool   up           = false;
+    bool   upAllNight   = false;
+    bool   upInDark     = false;
+    bool   inView       = false;
+    bool   inViewInDark = false;
+    double darkFromMs   = 0.0;
+    double darkUntilMs  = 0.0;
+    double riseMs       = 0.0;
+    double setMs        = 0.0;
+    double bestMs       = 0.0;
+    double middleAz     = 180.0;
+    QVariantList marks;
+    QVariantList wholeDay;
+    QVariantList evening;
+    QVariantList dark;
+    QVariantList morning;
+};
+Q_DECLARE_METATYPE(SkyPath)
 
 class VisibleObjectsModel : public QAbstractListModel
 {
@@ -134,9 +185,17 @@ public:
 
     void computeAt(double lat, double lon, int nightOffset, qint64 nowMs);
 
+    Q_INVOKABLE PlannerEntry entryFor(const PlannerEntry &object) const;
+    Q_INVOKABLE PlannerEntry entryNamed(const QString &name) const;
+    Q_INVOKABLE QString whyNotUp(const PlannerEntry &object) const;
+    Q_INVOKABLE QPointF placeAt(const PlannerEntry &object, double ms) const;
+
     static NightTimes nightTimes(double lat, double lon, qint64 nowMs, int nightOffset);
     static double sunAltitude(qint64 ms, double lat, double lon);
     Q_INVOKABLE NightTimes nightFor(double lat, double lon, int nightOffset) const;
+
+    static SkyPath skyPath(const PlannerEntry &object, double lat, double lon, const QVariantList &sectors, qint64 nowMs, int nightOffset);
+    Q_INVOKABLE SkyPath skyPathFor(const PlannerEntry &object, double lat, double lon, const QVariantList &sectors, int nightOffset) const;
 
     Q_INVOKABLE double toJD(double epochMs) const;
     Q_INVOKABLE double lst(double jd, double lonDeg) const;
@@ -149,6 +208,7 @@ signals:
 
 private:
     void   doCompute();
+    PlannerEntry factsFor(const PlannerEntry &object, bool onlyView) const;
 
     CatalogService      *m_catalog;
     VisibleObjectsModel *m_model;

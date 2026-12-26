@@ -6,7 +6,11 @@ Meridian is a free desktop app for astrophotography. It takes the photos off a S
 
 ![Meridian's photo viewer showing the North America Nebula](resources/images/photo-viewer.webp)
 
-[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.1) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.0) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+
+## New in 1.2.0
+
+Photos look right as soon as they open, without touching a slider. **My Photos** shows your best combined picture of each object. An object's path across the sky tells you when it is fully dark and when the object rises and sets. Seestar photos are no longer mirrored. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.0)
 
 ## New in 1.1.1
 
@@ -14,19 +18,19 @@ Meridian can keep itself up to date. When it opens, it looks for a new version a
 
 ## New in 1.1.0
 
-Meridian has been reworked from the ground up to be simple to use. The separate windows are gone: everything now lives in one redesigned window with a clear menu, plain words, and short tips along the way. Copying and sorting your photos comes first and takes one button. Nothing was taken away, because every in-depth tool is still there behind the **Advanced** switch. [See everything that changed](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.0).
+Meridian has been reworked from the ground up to be simple to use. The separate windows are gone: everything now lives in one redesigned window with a clear menu, plain words, and a guide on every page. Copying and sorting your photos comes first and takes one button. Nothing was taken away, because every in-depth tool is still there behind the **Advanced** switch. [See everything that changed](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.0).
 
 ## What it does
 
 ### Get your photos ready
 
-Plug in the telescope, choose a folder and press one button. Every object gets its own folder with `lights`, `darks`, `flats` and `biases` inside, and the JPEGs are kept apart. Nothing on the telescope is changed, nothing is overwritten, and photos you already have are skipped.
+Plug in the telescope, choose a folder and press one button. Every object gets its own folder with `lights`, `darks`, `flats` and `biases` inside, and the JPEGs are kept apart, or left out if you don't need them. Nothing on the telescope is changed, nothing is overwritten, and photos you already have are skipped.
 
 ![Copy and sort](resources/images/copy-and-sort.webp)
 
 ### See everything you have photographed
 
-One card per object, a calendar of your nights, and a photo viewer. Your objects appear within seconds, even with tens of thousands of photos.
+One card per object with your best picture of it, a calendar of your nights, and a photo viewer. Your objects appear within seconds, even with tens of thousands of photos. They can stay on an external hard drive over USB: [what to expect from your drive](https://github.com/sodacycle/Meridian/wiki/Installation#what-to-expect-from-your-drive).
 
 ![My Photos](resources/images/my-photos.webp)
 
@@ -48,16 +52,16 @@ The best objects for your location month by month, or all of them, with the best
 
 ### Made for everyone
 
-Works anywhere in the world, in English, Spanish, French, German, Brazilian Portuguese, Italian, Japanese and Simplified Chinese. Short tips introduce each section the first time you open it.
+Works anywhere in the world, in English, Spanish, French, German, Brazilian Portuguese, Italian, Japanese and Simplified Chinese. Every page has a guide that shows you what to do, step by step.
 
 ## Download
 
-The current release is **1.1.1**. There are two files for Linux. They look and work the same:
+The current release is **1.2.0**. There are two files for Linux. They look and work the same:
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 

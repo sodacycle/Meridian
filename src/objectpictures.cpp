@@ -4,6 +4,7 @@
 #include "fitsscanner.h"
 #include "pathrules.h"
 #include "picturemaker.h"
+#include "skyplacement.h"
 #include "webstore.h"
 #include "workers.h"
 #include <QBuffer>
@@ -38,11 +39,13 @@ constexpr qint64 kBiggest     = 8 * 1024 * 1024;
 const QString kMine = QStringLiteral("mine");
 const QString kWeb  = QStringLiteral("web");
 const QString kNone = QStringLiteral("none");
+const QString kFocus = QStringLiteral("Focus");
 
 QString key(const QString &name)
 {
+    static const QRegularExpression gaps(QStringLiteral("[\\s_/]+"));
     QString plain = name.toUpper();
-    plain.remove(QRegularExpression(QStringLiteral("[\\s_/]+")));
+    plain.remove(gaps);
     return plain;
 }
 
@@ -59,9 +62,10 @@ bool better(const ObjectPictures::Stack &a, const ObjectPictures::Stack &b)
     return a.mtime > b.mtime;
 }
 
-QByteArray asJpeg(QImage image)
+QByteArray asJpeg(QImage image, const QPointF &focus = { 0.5, 0.5 })
 {
     if (image.hasAlphaChannel()) image = image.convertToFormat(QImage::Format_RGB32);
+    image.setText(kFocus, QString::number(focus.x(), 'f', 4) + ' ' + QString::number(focus.y(), 'f', 4));
     QByteArray bytes;
     QBuffer out(&bytes);
     return out.open(QIODevice::WriteOnly) && image.save(&out, "JPG", 88) ? bytes : QByteArray();
@@ -155,6 +159,27 @@ void ObjectPictures::lookAgain()
     }
     m_indexed = false;
     if (!m_wanted.isEmpty()) gather();
+    emit stacksOutdated();
+}
+
+void ObjectPictures::readStacks()
+{
+    if (!m_indexed) index();
+}
+
+std::optional<ObjectPictures::Stack> ObjectPictures::bestStack(const QString &name) const
+{
+    const Stack *best = nullptr;
+    for (const QString &one : keysOf(name)) {
+        const auto found = m_stacks.constFind(one);
+        if (found != m_stacks.cend() && !m_unusable.contains(found->path) && (!best || better(*found, *best))) best = &*found;
+    }
+    return best ? std::optional<Stack>(*best) : std::nullopt;
+}
+
+bool ObjectPictures::sameObject(const QString &name, const QString &other) const
+{
+    return keysOf(name).contains(key(other));
 }
 
 void ObjectPictures::forget()
@@ -180,8 +205,10 @@ void ObjectPictures::show(const QString &name)
     m_pictures.remove(name);
     if (m_choice == kNone) return;
     if (m_choice == kMine) {
-        if (const QString mine = m_mine.value(name); !mine.isEmpty()) {
-            m_pictures[name] = QVariantMap { { "source", mine }, { "mine", true }, { "credit", QString() }, { "page", QString() } };
+        if (const Small mine = m_mine.value(name); !mine.source.isEmpty()) {
+            QVariantMap shown = mine.map();
+            shown.insert({ { "mine", true }, { "credit", QString() }, { "page", QString() } });
+            m_pictures[name] = shown;
             return;
         }
     }
@@ -201,12 +228,7 @@ void ObjectPictures::gather()
     QStringList missing;
     for (const QString &name : std::as_const(m_wanted)) {
         if (m_choice == kMine) {
-            const Stack *best = nullptr;
-            for (const QString &one : keysOf(name)) {
-                const auto found = m_stacks.constFind(one);
-                if (found != m_stacks.cend() && !m_unusable.contains(found->path) && (!best || better(*found, *best))) best = &*found;
-            }
-            if (best) {
+            if (const auto best = bestStack(name)) {
                 render(name, *best);
                 continue;
             }
@@ -264,7 +286,7 @@ void ObjectPictures::weigh(Stack &stack)
     stack.size = info.size();
 }
 
-QHash<QString, ObjectPictures::Stack> ObjectPictures::findStacks(const QStringList &folders, const QAtomicInt &stopped)
+QHash<QString, ObjectPictures::Stack> ObjectPictures::findStacks(const QStringList &folders, const QAtomicInt &stopped, QHash<QString, QStringList> *places)
 {
     static const QSet<QString> closed { "process", "masters", "rejected", "darks", "flats", "bias", "biases", "cache" };
     static const QRegularExpression wanted(QStringLiteral("\\.(fits?|jpe?g|png)$"), QRegularExpression::CaseInsensitiveOption);
@@ -286,6 +308,8 @@ QHash<QString, ObjectPictures::Stack> ObjectPictures::findStacks(const QStringLi
             if ((!named && !stacks) || !name.contains(wanted)) continue;
             auto stack = stackAt(path);
             if (!stack) continue;
+            if (places) (*places)[name] << path;
+            if (QFileInfo::exists(path + QStringLiteral(".mrj"))) continue;
             auto &entry = best[key(stack->object)];
             if (!entry.path.isEmpty() && entry.seconds == stack->seconds) {
                 weigh(entry);
@@ -306,18 +330,26 @@ void ObjectPictures::index()
     emit readingChanged();
     m_again = false;
     const auto stop = m_stop;
-    auto *watcher = new QFutureWatcher<QHash<QString, Stack>>(this);
+    auto *watcher = new QFutureWatcher<Index>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop] {
         watcher->deleteLater();
         m_indexing = false;
         const auto told = qScopeGuard([this] { emit readingChanged(); });
         if (stop->loadRelaxed()) return;
-        m_stacks = watcher->result();
+        const Index found = watcher->result();
+        m_stacks = found.best;
+        m_places = found.places;
         m_unusable.clear();
         m_indexed = !m_again;
         gather();
+        if (m_indexed) emit stacksRead();
+        else emit stacksOutdated();
     });
-    const auto job = QtConcurrent::run(&Workers::jobs(), [folders = m_folders, stop] { return findStacks(folders, *stop); });
+    const auto job = QtConcurrent::run(&Workers::jobs(), [folders = m_folders, stop] {
+        Index found;
+        found.best = findStacks(folders, *stop, &found.places);
+        return found;
+    });
     m_jobs.removeIf([](const QFuture<void> &one) { return one.isFinished(); });
     m_jobs << QFuture<void>(job);
     watcher->setFuture(job);
@@ -325,18 +357,18 @@ void ObjectPictures::index()
 
 void ObjectPictures::render(const QString &name, const Stack &stack)
 {
-    const QString file = m_home + QStringLiteral("/mine-") + nameFor(stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
+    const QString file = m_home + QStringLiteral("/mine-") + nameFor(QStringLiteral("upright|") + stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
     if (m_mineFrom.value(name) == file || m_rendering.contains(name)) return;
     m_rendering.insert(name);
     emit readingChanged();
     const auto stop = m_stop;
-    auto *watcher = new QFutureWatcher<QString>(this);
+    auto *watcher = new QFutureWatcher<Small>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, stop, name, file, path = stack.path] {
         watcher->deleteLater();
         m_rendering.remove(name);
         const auto told = qScopeGuard([this] { emit readingChanged(); });
-        if (const QString source = watcher->result(); !source.isEmpty()) {
-            m_mine[name] = source;
+        if (const Small small = watcher->result(); !small.source.isEmpty()) {
+            m_mine[name] = small;
             m_mineFrom[name] = file;
             show(name);
             emit picturesChanged();
@@ -345,30 +377,85 @@ void ObjectPictures::render(const QString &name, const Stack &stack)
             gather();
         }
     });
-    const auto job = QtConcurrent::run(&Workers::pictures(), [stop, file, path = stack.path] {
-        if (QFile::exists(file)) return QUrl::fromLocalFile(file).toString();
-        if (stop->loadRelaxed()) return QString();
-        QImage image;
-        if (isFits(path)) {
-            PictureMaker::Look look;
-            look.finish = true;
-            look.trim = true;
-            image = PictureMaker::make(path, look, false, stop.get());
-        } else {
-            QImageReader reader(path);
-            reader.setAutoTransform(true);
-            if (const QSize whole = reader.size(); whole.width() > kWidth) reader.setScaledSize(whole.scaled(kWidth, whole.height(), Qt::KeepAspectRatio));
-            image = reader.read();
-        }
-        if (image.isNull() || stop->loadRelaxed()) return QString();
-        if (image.width() > kWidth) image = image.scaledToWidth(kWidth, Qt::SmoothTransformation);
-        const QByteArray bytes = asJpeg(image);
-        if (bytes.isEmpty()) return QString();
-        return WebStore::keeps() && write(file, bytes) ? QUrl::fromLocalFile(file).toString() : inline64(bytes);
+    const auto job = QtConcurrent::run(&Workers::pictures(), [stop, file, path = stack.path, place = placeOf(name)] {
+        PictureMaker::Look look;
+        look.finish = true;
+        look.trim = true;
+        return smallPicture(path, look, file, stop.get(), place);
     });
     m_jobs.removeIf([](const QFuture<void> &one) { return one.isFinished(); });
     m_jobs << QFuture<void>(job);
     watcher->setFuture(job);
+}
+
+std::optional<ObjectPictures::Place> ObjectPictures::placeOf(const QString &name) const
+{
+    if (m_catalog && m_positions.isEmpty())
+        for (const CatalogEntry &entry : m_catalog->entries()) {
+            const Place place { entry.raHours * 15.0, entry.decDeg, entry.sizeArcmin / 120.0 };
+            for (const QString &one : m_catalog->otherNames(entry.name) + QStringList { entry.name })
+                if (const QString known = key(one); !m_positions.contains(known)) m_positions.insert(known, place);
+        }
+    const auto found = m_positions.constFind(key(name));
+    return found == m_positions.cend() ? std::nullopt : std::optional<Place>(*found);
+}
+
+std::optional<QPointF> ObjectPictures::whereIs(const std::optional<Place> &place, const QString &path)
+{
+    if (!place || !isFits(path)) return std::nullopt;
+    const auto header = FitsParser::parseHeader(path);
+    const auto text = [&](const char *field) { return FitsScanner::anyField(header, { QLatin1String(field) }, ""); };
+    const int width = int(text("NAXIS1").toDouble()), height = int(text("NAXIS2").toDouble());
+    if (width < 2 || height < 2) return std::nullopt;
+    SkyPlacement::Pointing sky = SkyPlacement::read(header, width, height);
+    if (!sky.ok) return std::nullopt;
+    if (!sky.rotationKnown) {
+        static const QRegularExpression mosaicStack(QStringLiteral("^(?!Light_).*mosaic"), QRegularExpression::CaseInsensitiveOption);
+        const QDateTime taken = QDateTime::fromString(text("DATE-OBS").left(19), Qt::ISODate);
+        if (text("EQMODE").toDouble() != 1.0 || !text("INSTRUME").contains(QLatin1String("Seestar"), Qt::CaseInsensitive)
+                || !taken.isValid() || QFileInfo(path).fileName().contains(mosaicStack))
+            return std::nullopt;
+        SkyPlacement::toJ2000(sky.ra, sky.dec, taken.date().year() + taken.date().dayOfYear() / 365.25);
+        sky.cd[1][1] = SkyPlacement::topRowFirst(header) ? sky.cd[0][0] : -sky.cd[0][0];
+    }
+    double x, y;
+    if (!SkyPlacement::find(sky, place->ra, place->dec, x, y)) return std::nullopt;
+    const double scale = std::sqrt(std::abs(sky.cd[0][0] * sky.cd[1][1] - sky.cd[0][1] * sky.cd[1][0]));
+    const double outX = std::max({ 0.0, -x, x - width }), outY = std::max({ 0.0, -y, y - height });
+    if (std::hypot(outX, outY) * scale > place->radius) return std::nullopt;
+    return QPointF((x + 0.5) / width, SkyPlacement::topRowFirst(header) ? (y + 0.5) / height : 1.0 - (y + 0.5) / height);
+}
+
+std::optional<ObjectPictures::Small> ObjectPictures::kept(const QString &file)
+{
+    if (!QFile::exists(file)) return std::nullopt;
+    const QStringList parts = QImageReader(file).text(kFocus).split(' ');
+    if (parts.size() != 2) return std::nullopt;
+    return Small { QUrl::fromLocalFile(file).toString(), { parts[0].toDouble(), parts[1].toDouble() } };
+}
+
+ObjectPictures::Small ObjectPictures::smallPicture(const QString &path, const PictureMaker::Look &look, const QString &file, const QAtomicInt *stop, const std::optional<Place> &place)
+{
+    if (const auto before = kept(file)) return *before;
+    if (stop->loadRelaxed()) return {};
+    QImage image;
+    QRectF shown(0, 0, 1, 1);
+    if (isFits(path)) {
+        image = PictureMaker::make(path, look, false, stop, &shown);
+    } else {
+        QImageReader reader(path);
+        reader.setAutoTransform(true);
+        if (const QSize whole = reader.size(); whole.width() > kWidth) reader.setScaledSize(whole.scaled(kWidth, whole.height(), Qt::KeepAspectRatio));
+        image = reader.read();
+    }
+    if (image.isNull() || stop->loadRelaxed()) return {};
+    if (image.width() > kWidth) image = image.scaledToWidth(kWidth, Qt::SmoothTransformation);
+    QPointF focus(0.5, 0.5);
+    if (const auto at = whereIs(place, path))
+        focus = { std::clamp((at->x() - shown.x()) / shown.width(), 0.0, 1.0), std::clamp((at->y() - shown.y()) / shown.height(), 0.0, 1.0) };
+    const QByteArray bytes = asJpeg(image, focus);
+    if (bytes.isEmpty()) return {};
+    return { WebStore::keeps() && write(file, bytes) ? QUrl::fromLocalFile(file).toString() : inline64(bytes), focus };
 }
 
 QNetworkReply *ObjectPictures::get(const QUrl &url)

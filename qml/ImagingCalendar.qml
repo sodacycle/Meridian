@@ -214,6 +214,7 @@ Rectangle {
             }
             ComboBox {
                 id: densityCombo
+                objectName: "calendarView"
                 model: [
                     { label: qsTr("Compact", "calendar view"),  value: "Compact" },
                     { label: qsTr("Normal", "calendar view"),   value: "Normal" },
@@ -224,29 +225,29 @@ Rectangle {
                 currentIndex: (model, ["Compact", "Normal", "Detailed"].indexOf(root.density))
                 font.pixelSize: 12; implicitWidth: 110; implicitHeight: 28
                 anchors.verticalCenter: parent.verticalCenter
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Compact = month grid · Normal = 7-day week · Detailed = 3-day view.\nFewer days show more detail per night.")
+                property string tip: qsTr("Compact shows a month, Normal a week and Detailed three days. Fewer days show more about each night.")
+                Accessible.description: tip
                 onActivated: root.density = currentValue
             }
             Button {
                 id: tempBtn; text: weatherService.celsius ? "°C / °F" : "°F / °C"
                 font.pixelSize: 12; implicitWidth: 80; implicitHeight: 28
                 anchors.verticalCenter: parent.verticalCenter
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Toggle weather temperature display\nbetween Celsius and Fahrenheit.")
+                Accessible.name: qsTr("Celsius or Fahrenheit")
+                property string tip: weatherService.celsius ? qsTr("Temperatures are in Celsius. Click for Fahrenheit.") : qsTr("Temperatures are in Fahrenheit. Click for Celsius.")
+                Accessible.description: tip
                 onClicked: weatherService.toggleUnit()
             }
         }
 
         Row {
+            objectName: "calendarMove"
             width: parent.width; spacing: 0
             Button {
                 text: "<"; implicitWidth: 36; implicitHeight: 28
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Go to the previous period.")
+                Accessible.name: qsTr("Earlier")
+                property string tip: qsTr("Goes one month, week or three days back.")
+                Accessible.description: tip
                 onClicked: root.navigate(-1)
             }
             Text {
@@ -258,9 +259,9 @@ Rectangle {
             }
             Button {
                 text: ">"; implicitWidth: 36; implicitHeight: 28
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Go to the next period.")
+                Accessible.name: qsTr("Later")
+                property string tip: qsTr("Goes one month, week or three days on.")
+                Accessible.description: tip
                 onClicked: root.navigate(1)
             }
         }
@@ -287,6 +288,7 @@ Rectangle {
         }
 
         Item {
+            objectName: "calendarDays"
             width: parent.width; height: root.gridAreaH
 
             Grid {
@@ -297,6 +299,8 @@ Rectangle {
                         required property var modelData
                         property var dd: modelData
                         property bool hasSessions: Object.keys(dd.sessions).length > 0
+                        property string tip: hasSessions ? qsTr("You photographed this night. Each bar is one object. Click a bar to see its files.") : qsTr("No photos from this night in your folders.")
+                        Accessible.description: tip
                         width: root.cellW; height: root.cellH
                         color: window.sysPal.base
                         border.color: hasSessions ? window.sysPal.highlight : window.sysPal.mid
@@ -334,6 +338,11 @@ Rectangle {
                                 delegate: Rectangle {
                                     required property string modelData
                                     property string tgt: modelData
+                                    property string tip: qsTr("You photographed this for %1 minutes. Click to see the files of this night.").arg(Math.round(dd.sessions[tgt] / 60))
+                                    Accessible.description: tip
+                                    Accessible.role: Accessible.Button
+                                    Accessible.name: tgt
+                                    Accessible.onPressAction: root.nightChosen(tgt, dd.dateStr)
                                     width: parent.width; height: 17
                                     color: window.sysPal.highlight; radius: 3
                                     Text {
@@ -352,6 +361,8 @@ Rectangle {
                             Text {
                                 visible: root.showDayExtras && hasSessions
                                 width: parent.width
+                                property string tip: qsTr("How long you photographed that night, all objects together, and how many photos that made.")
+                                Accessible.description: tip
                                 text: "Σ " + qsTr("%1m total").arg(root.dayTotalMinutes(dd)) + "  ·  "
                                       + (dd.photos === 1 ? qsTr("%1 photo") : qsTr("%1 photos")).arg(dd.photos)
                                 color: window.sysPal.windowText
@@ -359,6 +370,8 @@ Rectangle {
                             }
                             Row {
                                 visible: root.showDayExtras && hasSessions && (dd.equipment || []).length > 0
+                                property string tip: qsTr("The telescope used that night.")
+                                Accessible.description: tip
                                 width: parent.width; spacing: 4
                                 GlyphIcon { name: "telescope"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
                                 Text {
@@ -370,6 +383,8 @@ Rectangle {
                             }
                             Row {
                                 visible: root.showDayExtras && hasSessions && dd.cameras.length > 0
+                                property string tip: qsTr("The camera used that night.")
+                                Accessible.description: tip
                                 width: parent.width; spacing: 4
                                 GlyphIcon { name: "photos"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
                                 Text {
@@ -381,6 +396,8 @@ Rectangle {
                             }
                             Text {
                                 visible: root.showDayExtras && hasSessions && dd.filters.length > 0
+                                property string tip: qsTr("A filter lets only some colours of light through.")
+                                Accessible.description: tip
                                 width: parent.width
                                 text: (dd.filters.length === 1 ? qsTr("Filter: %1") : qsTr("Filters: %1")).arg(dd.filters.join(", "))
                                 color: window.sysPal.placeholderText

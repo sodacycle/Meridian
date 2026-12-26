@@ -50,12 +50,7 @@ private slots:
     void preferencesKeepAdvancedInStep();
     void preferencesSaveLanguageAndClock();
     void preferencesKeepWebData();
-    void tipsShowOneSectionAtATime();
-    void tipsFollowThePage();
-    void tipsCanBeTurnedOffAndOn();
-    void tipsChangeWithAdvanced();
-    void tipsFit_data();
-    void tipsFit();
+    void tipsComeBackFromTheSettings();
     void jpegListComesAndGoes();
     void updateWindowSaysWhatHappened();
 
@@ -526,151 +521,18 @@ void TestWelcome::preferencesKeepWebData()
     QCOMPARE(m_pictures->choice(), QString("mine"));
 }
 
-void TestWelcome::tipsShowOneSectionAtATime()
+void TestWelcome::tipsComeBackFromTheSettings()
 {
-    QQuickItem *tips = show("SectionTips");
-    QVERIFY(tips);
-    QVERIFY(!tips->property("shown").toBool());
-    QCOMPARE(tips->implicitHeight(), 0.0);
-
-    for (const QString &section : { QString("photos"), QString("tonight"), QString("ready"), QString("create"), QString("tools") }) {
-        tips->setProperty("section", section);
-        QVERIFY(tips->property("shown").toBool());
-        QVERIFY(tips->implicitHeight() > 0);
-        QCOMPARE(tips->property("at").toInt(), 0);
-        const int steps = tips->property("steps").toList().size();
-        QVERIFY(steps >= 2 && steps <= 4);
-        for (int i = 0; i < steps; ++i) {
-            QVERIFY2(tips->property("shown").toBool(), qPrintable(section));
-            QCOMPARE(tips->property("at").toInt(), i);
-            QQuickItem *next = tips->findChild<QQuickItem *>("tipsNext");
-            QVERIFY(next);
-            QCOMPARE(next->property("text").toString(), i == steps - 1 ? QString("Got it") : QString("Next"));
-            QVERIFY(QMetaObject::invokeMethod(next, "clicked"));
-        }
-        QVERIFY(!tips->property("shown").toBool());
-        QVERIFY(AppSettings().tipsSeen().contains(section));
-    }
-    QCOMPARE(m_settings->tipsSeen().size(), 5);
-    tips->setProperty("section", "settings");
-    QVERIFY(!tips->property("shown").toBool());
-}
-
-void TestWelcome::tipsFollowThePage()
-{
-    QQuickItem *tips = show("SectionTips");
-    QVERIFY(tips);
-    QSignalSpy wanted(tips, SIGNAL(pageWanted(QString)));
-    tips->setProperty("section", "photos");
-    tips->setProperty("page", "objects");
-    QTRY_COMPARE(tips->property("at").toInt(), 0);
-    QQuickItem *showMe = tips->findChild<QQuickItem *>("tipsShow");
-    QVERIFY(showMe && !showMe->isVisible());
-    QCOMPARE(tips->property("pointsAt").toString(), QString());
-
-    QVERIFY(QMetaObject::invokeMethod(tips, "next"));
-    QVERIFY(showMe->isVisible());
-    QCOMPARE(tips->property("pointsAt").toString(), QString("nights"));
-    QVERIFY(QMetaObject::invokeMethod(showMe, "clicked"));
-    QCOMPARE(wanted.count(), 1);
-    QCOMPARE(wanted.first().first().toString(), QString("nights"));
-    tips->setProperty("page", "nights");
-    QVERIFY(!showMe->isVisible());
-    QCOMPARE(tips->property("pointsAt").toString(), QString());
-
-    tips->setProperty("page", "viewer");
-    QTRY_COMPARE(tips->property("at").toInt(), 2);
-
-    tips->setProperty("section", "tonight");
-    tips->setProperty("page", "plan");
-    QTRY_COMPARE(tips->property("at").toInt(), 2);
-    tips->setProperty("section", "photos");
-    tips->setProperty("page", "paths");
-    QTest::qWait(20);
-    QCOMPARE(tips->property("at").toInt(), 2);
-    QVERIFY(m_settings->tipsSeen().isEmpty());
-}
-
-void TestWelcome::tipsCanBeTurnedOffAndOn()
-{
-    QQuickItem *tips = show("SectionTips");
-    QVERIFY(tips);
-    tips->setProperty("section", "create");
-    QVERIFY(QMetaObject::invokeMethod(tips, "next"));
-    QVERIFY(QMetaObject::invokeMethod(tips->findChild<QQuickItem *>("tipsOff"), "clicked"));
-    for (const QString &section : { QString("ready"), QString("photos"), QString("create"), QString("tonight"), QString("tools") }) {
-        tips->setProperty("section", section);
-        QVERIFY(!tips->property("shown").toBool());
-    }
-    QCOMPARE(AppSettings().tipsSeen().size(), 5);
-
-    m_settings->setTipsSeen({});
-    QVERIFY(AppSettings().tipsSeen().isEmpty());
-    tips->setProperty("section", "create");
-    QVERIFY(tips->property("shown").toBool());
-    QCOMPARE(tips->property("at").toInt(), 0);
-
-    m_settings->setTipsSeen({ "ready" });
-    QCOMPARE(AppSettings().tipsSeen(), QStringList({ "ready" }));
+    m_settings->setTipsSeen({ "guide-ready", "guides-off" });
+    QCOMPARE(AppSettings().tipsSeen(), QStringList({ "guide-ready", "guides-off" }));
     QQuickItem *page = show("SettingsPage", QSize(900, 700));
     QVERIFY(page);
     QQuickItem *again = page->findChild<QQuickItem *>("tipsAgain");
     QVERIFY(again && again->isEnabled());
     QVERIFY(QMetaObject::invokeMethod(again, "clicked"));
     QVERIFY(m_settings->tipsSeen().isEmpty());
+    QVERIFY(AppSettings().tipsSeen().isEmpty());
     QVERIFY(!again->isEnabled());
-}
-
-void TestWelcome::tipsChangeWithAdvanced()
-{
-    QQuickItem *tips = show("SectionTips");
-    QVERIFY(tips);
-    tips->setProperty("section", "tools");
-    tips->setProperty("page", "reports");
-    QVERIFY(QMetaObject::invokeMethod(tips, "next"));
-    QCOMPARE(tips->property("pointsAt").toString(), QString("advanced"));
-    m_settings->setAdvanced(true);
-    QCOMPARE(tips->property("pointsAt").toString(), QString("filetools"));
-    tips->setProperty("section", "create");
-    for (int i = 0; i < 3; ++i) QVERIFY(QMetaObject::invokeMethod(tips, "next"));
-    QCOMPARE(tips->property("at").toInt(), 3);
-    m_settings->setAdvanced(false);
-    QCOMPARE(tips->property("at").toInt(), 1);
-}
-
-void TestWelcome::tipsFit_data()
-{
-    QTest::addColumn<int>("width");
-    QTest::addColumn<QString>("section");
-    for (const int width : { 516, 616, 992, 1700 })
-        for (const char *section : { "ready", "photos", "create", "tonight", "tools" })
-            QTest::newRow(qPrintable(QString("%1 %2").arg(section).arg(width))) << width << section;
-}
-
-void TestWelcome::tipsFit()
-{
-    QFETCH(int, width);
-    QFETCH(QString, section);
-    m_settings->setAdvanced(true);
-    QQuickItem *tips = show("SectionTips", QSize(width, 220));
-    QVERIFY(tips);
-    tips->setProperty("section", section);
-    const int steps = tips->property("steps").toList().size();
-    for (int i = 0; i < steps; ++i) {
-        QTest::qWait(20);
-        QVERIFY2(tips->implicitHeight() <= 170, qPrintable(QString::number(tips->implicitHeight())));
-        QList<QQuickItem *> items { tips };
-        while (!items.isEmpty()) {
-            QQuickItem *item = items.takeFirst();
-            if (!item->isVisible()) continue;
-            items.append(item->childItems());
-            if (!item->inherits("QQuickText") || item->property("text").toString().isEmpty()) continue;
-            const QRectF box = item->mapRectToScene(item->boundingRect());
-            QVERIFY2(box.left() >= 0 && box.right() <= width + 1, qPrintable(item->property("text").toString()));
-            QVERIFY2(!item->property("truncated").toBool(), qPrintable(item->property("text").toString()));
-        }
-        if (i < steps - 1) QVERIFY(QMetaObject::invokeMethod(tips, "next"));
-    }
 }
 
 void TestWelcome::jpegListComesAndGoes()

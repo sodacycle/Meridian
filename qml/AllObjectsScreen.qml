@@ -12,24 +12,24 @@ Item {
 
     readonly property bool compact: detail.shown || width < 760
     readonly property var columns: compact ? [
-        { key: "Name", label: qsTr("Name"), width: 0 },
-        { key: "Type", label: qsTr("What it is"), width: 150 },
-        { key: "Mag",  label: qsTr("How easy"),   width: 126 }
+        { key: "Name", label: qsTr("Name"), width: 0, tip: qsTr("The everyday name if it has one, or else its name in a catalog.") },
+        { key: "Type", label: qsTr("What it is"), width: 150, tip: qsTr("The kind of object.") },
+        { key: "Mag",  label: qsTr("How easy"),   width: 126, tip: qsTr("How bright it is for a small telescope.") }
     ] : advanced ? [
-        { key: "Name",        label: qsTr("Name"),     width: 0   },
-        { key: "Type",        label: qsTr("Type"),     width: 160 },
-        { key: "Con",         label: qsTr("Con"),      width: 52  },
-        { key: "Mag",         label: qsTr("Mag"),      width: 60  },
-        { key: "Size",        label: qsTr("Size"),     width: 64  },
-        { key: "Peak Alt",    label: qsTr("Highest"),  width: 84  },
-        { key: "Window",      label: qsTr("Up for"),   width: 100  },
-        { key: "UTC Visible", label: qsTr("Visible"), width: 156 }
+        { key: "Name",        label: qsTr("Name"),     width: 0, tip: qsTr("The everyday name if it has one, or else its name in a catalog.") },
+        { key: "Type",        label: qsTr("Type"),     width: 160, tip: qsTr("The kind of object.") },
+        { key: "Con",         label: qsTr("Con"),      width: 52, tip: qsTr("The constellation it is in, in the usual three letters.") },
+        { key: "Mag",         label: qsTr("Mag"),      width: 60, tip: qsTr("Magnitude: how bright it looks. A lower number is brighter.") },
+        { key: "Size",        label: qsTr("Size"),     width: 64, tip: qsTr("How wide it looks in the sky. The full Moon is about 30' wide, which is half a degree.") },
+        { key: "Peak Alt",    label: qsTr("Highest"),  width: 84, tip: qsTr("How high it climbs that night. 90° is straight up.") },
+        { key: "Window",      label: qsTr("Up for"),   width: 100, tip: qsTr("How long it is high enough to photograph while it is dark.") },
+        { key: "UTC Visible", label: qsTr("Visible"), width: 156, tip: qsTr("From when until when it is high enough to photograph while it is dark.") }
     ] : [
-        { key: "Name",     label: qsTr("Name"),           width: 0   },
-        { key: "Type",     label: qsTr("What it is"),     width: 210 },
-        { key: "",         label: qsTr("Best time"),      width: 110 },
-        { key: "Peak Alt", label: qsTr("How high"),       width: 110 },
-        { key: "Mag",      label: qsTr("How easy"),       width: 130 }
+        { key: "Name",     label: qsTr("Name"),           width: 0, tip: qsTr("The everyday name if it has one, or else its name in a catalog.") },
+        { key: "Type",     label: qsTr("What it is"),     width: 210, tip: qsTr("The kind of object.") },
+        { key: "",         label: qsTr("Best time"),      width: 110, tip: qsTr("When it is at its highest. The air blurs it least then.") },
+        { key: "Peak Alt", label: qsTr("How high"),       width: 110, tip: qsTr("How high it climbs that night. The higher, the clearer.") },
+        { key: "Mag",      label: qsTr("How easy"),       width: 130, tip: qsTr("How bright it is for a small telescope.") }
     ]
     readonly property real fixedWidth: columns.reduce(function(sum, c) { return sum + c.width }, 0)
 
@@ -46,7 +46,7 @@ Item {
             return screen.plan.viewFilterEnabled ? qsTr("%1 up between dusk and dawn (%2), in the directions you can see").arg(count).arg(hours)
                                                  : qsTr("%1 up between dusk and dawn (%2)").arg(count).arg(hours)
         }
-        NightPicker { plan: screen.plan }
+        NightPicker { objectName: "allNight"; plan: screen.plan }
     }
 
     EmptyState {
@@ -55,7 +55,7 @@ Item {
         glyph: "place"
         title: qsTr("Where are you looking from?")
         body: qsTr("Meridian needs a place before it can tell what is up.")
-        AppButton { text: qsTr("Set my location"); primary: true; onClicked: screen.shell.askLocation() }
+        AppButton { objectName: "setPlace"; text: qsTr("Set my location"); tip: qsTr("Let Meridian find your place, or type it in."); primary: true; onClicked: screen.shell.askLocation() }
     }
 
     Flow {
@@ -69,29 +69,31 @@ Item {
             width: 220
             height: 34
             placeholderText: qsTr("Search by name")
+            tip: qsTr("Type part of a name, such as Orion, or a number, such as M 31. The list follows as you type.")
             onTextChanged: screen.plan.searchText = text
         }
         ChipRow {
-            choices: [ { label: qsTr("Everything"), value: "" }, { label: qsTr("Galaxies"), value: "galaxy" },
-                       { label: qsTr("Nebulae"), value: "nebula" }, { label: qsTr("Star clusters"), value: "cluster" } ]
+            choices: [ { label: qsTr("Everything"), tip: qsTr("Shows every kind of object."), value: "" }, { label: qsTr("Galaxies"), tip: qsTr("Only galaxies: huge groups of stars far outside our own."), value: "galaxy" },
+                       { label: qsTr("Nebulae"), tip: qsTr("Only nebulae: glowing or dark clouds of gas and dust."), value: "nebula" }, { label: qsTr("Star clusters"), tip: qsTr("Only groups of stars that belong together."), value: "cluster" } ]
             value: screen.plan.kind
             onChosen: function(value) { screen.plan.kind = value }
         }
         ChipRow {
             visible: screen.advanced
-            choices: [ { label: qsTr("Local time"), value: "local" }, { label: "UTC", value: "utc" } ]
+            choices: [ { label: qsTr("Local time"), tip: qsTr("Shows times in the clock you chose in Settings."), value: "local" }, { label: "UTC", tip: qsTr("Shows times in world time, which is the same everywhere."), value: "utc" } ]
             value: screen.plan.clockLocal ? "local" : "utc"
             onChosen: function(value) { screen.plan.clockLocal = value === "local" }
         }
         ChipRow {
             visible: screen.advanced
-            choices: [ { label: qsTr("Whole sky"), value: "all" }, { label: qsTr("Only my view"), value: "view" } ]
+            objectName: "moreFilters"
+            choices: [ { label: qsTr("Whole sky"), tip: qsTr("Shows objects in every direction."), value: "all" }, { label: qsTr("Only my view"), tip: qsTr("Leaves out what trees and houses hide. You set that in My view."), value: "view" } ]
             value: screen.plan.viewFilterEnabled ? "view" : "all"
             onChosen: function(value) { screen.plan.viewFilterEnabled = value === "view" }
         }
         ChipRow {
             visible: screen.advanced
-            choices: [ { label: qsTr("Any time that night"), value: "any" }, { label: qsTr("Up all night"), value: "all" } ]
+            choices: [ { label: qsTr("Any time that night"), tip: qsTr("Also shows objects that are up for only part of the night."), value: "any" }, { label: qsTr("Up all night"), tip: qsTr("Only objects you can photograph from dusk until dawn."), value: "all" } ]
             value: screen.plan.allNightOnly ? "all" : "any"
             onChosen: function(value) { screen.plan.allNightOnly = value === "all" }
         }
@@ -112,6 +114,7 @@ Item {
 
             Row {
                 id: heads
+                objectName: "listHeads"
                 x: Theme.spaceL
                 height: 34
                 Repeater {
@@ -120,6 +123,11 @@ Item {
                         id: head
                         required property var modelData
                         readonly property bool sorted: modelData.key !== "" && screen.plan.sortCol === modelData.key
+                        property string tip: modelData.key === "" ? modelData.tip : modelData.tip + " " + qsTr("Click to sort by it, and again to turn the order around.")
+                        Accessible.description: tip
+                        Accessible.role: modelData.key !== "" ? Accessible.Button : Accessible.StaticText
+                        Accessible.name: modelData.label
+                        Accessible.onPressAction: if (modelData.key !== "") screen.plan.headerClicked(modelData.key)
                         width: modelData.width || table.nameWidth
                         height: 34
                         AppText {
@@ -155,7 +163,7 @@ Item {
 
                 function choose(row) {
                     currentIndex = row
-                    screen.plan.selectedObj = plannerService.objects.entryAt(row)
+                    screen.plan.choose(plannerService.objects.entryAt(row))
                 }
                 onActiveFocusChanged: if (activeFocus && currentIndex < 0) currentIndex = 0
                 Keys.onReturnPressed: if (currentIndex >= 0) choose(currentIndex)
@@ -196,6 +204,8 @@ Item {
                     Accessible.role: Accessible.ListItem
                     Accessible.name: (commonName !== "" ? commonName + ", " : "") + name + ", " + cells.join(", ")
                     Accessible.onPressAction: list.choose(index)
+                    property string tip: planned ? qsTr("On your plan for this night, shown by the bar on the left. Click to read about it.") : qsTr("Click to read about it and add it to your plan.")
+                    Accessible.description: tip
 
                     Rectangle {
                         anchors { fill: parent; leftMargin: Theme.spaceL; rightMargin: Theme.spaceL }
@@ -282,6 +292,7 @@ Item {
 
         ObjectDetail {
             id: detail
+            objectName: "objectDetail"
             Layout.fillHeight: true
             Layout.fillWidth: shown && !table.sharesSpace
             Layout.preferredWidth: table.sharesSpace ? 380 : -1

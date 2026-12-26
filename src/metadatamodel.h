@@ -44,6 +44,7 @@ public:
     Q_INVOKABLE QStringList calibrationPaths() const;
     Q_INVOKABLE QVariantList framesForTarget(const QString &target) const;
     Q_INVOKABLE QStringList  nightAround(const QStringList &paths, const QString &photo) const;
+    Q_INVOKABLE QStringList withoutTime(const QStringList &paths) const;
     Q_INVOKABLE QVariantMap  pointingsForPaths(const QStringList &paths) const;
     Q_INVOKABLE bool         hasPhoto(const QString &path) const;
     Q_INVOKABLE QString      targetOf(const QString &path) const;

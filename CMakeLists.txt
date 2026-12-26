@@ -8,7 +8,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
         "Or use the provided build.sh script.")
 endif()
 
-project(Meridian VERSION 1.1.1 LANGUAGES CXX)
+project(Meridian VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -72,6 +72,7 @@ qt_add_executable(Meridian WIN32
     src/pathrules.h
     src/workers.h
     src/objectpictures.h          src/objectpictures.cpp
+    src/librarypictures.h         src/librarypictures.cpp
     src/webstore.h                src/webstore.cpp
     src/updateservice.h           src/updateservice.cpp
     src/solarsystem.h             src/solarsystem.cpp
@@ -80,6 +81,7 @@ qt_add_executable(Meridian WIN32
     src/objectnames.h
     src/worldclock.h              src/worldclock.cpp
     src/language.h                src/language.cpp
+    src/tips.h                    src/tips.cpp
     src/photointake.h             src/photointake.cpp
     src/sirilservice.h            src/sirilservice.cpp
     src/tonightpicksmodel.h       src/tonightpicksmodel.cpp
@@ -162,6 +164,11 @@ qt_add_qml_module(Meridian
         qml/SectionTips.qml
         qml/UpdateDialog.qml
         qml/WelcomeView.qml
+        qml/guides/CreateGuide.qml
+        qml/guides/PhotosGuide.qml
+        qml/guides/ReadyGuide.qml
+        qml/guides/TonightGuide.qml
+        qml/guides/ToolsGuide.qml
         qml/components/AdvancedSwitch.qml
         qml/components/AppButton.qml
         qml/components/AppCard.qml
@@ -179,10 +186,12 @@ qt_add_qml_module(Meridian
         qml/components/EmptyState.qml
         qml/components/FocusRing.qml
         qml/components/GlyphIcon.qml
+        qml/components/GuideOutline.qml
         qml/components/MoonGlyph.qml
         qml/components/MenuButton.qml
         qml/components/NightPicker.qml
         qml/components/MonthPicker.qml
+        qml/components/FocusImage.qml
         qml/components/ObjectPicture.qml
         qml/components/PictureCredit.qml
         qml/components/ProgressIndicator.qml
@@ -193,6 +202,7 @@ qt_add_qml_module(Meridian
         qml/components/SkyGlyph.qml
         qml/components/StatusBanner.qml
         qml/components/TargetThumbnail.qml
+        qml/components/TipBubble.qml
         qml/components/ToolRow.qml
         qml/components/WeatherStrip.qml
     RESOURCES

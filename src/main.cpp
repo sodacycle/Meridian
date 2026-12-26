@@ -21,6 +21,7 @@
 #include "lightpollutionservice.h"
 #include "wikiservice.h"
 #include "objectpictures.h"
+#include "librarypictures.h"
 #include "webstore.h"
 #include "seestarservice.h"
 #include "sirilservice.h"
@@ -34,6 +35,7 @@
 #include "worldclock.h"
 #include "language.h"
 #include "updateservice.h"
+#include "tips.h"
 
 #include <QTimer>
 #include <QQmlComponent>
@@ -89,6 +91,7 @@ int main(int argc, char *argv[])
     qRegisterMetaType<CatalogEntry>();
     qRegisterMetaType<PlannerEntry>();
     qRegisterMetaType<NightTimes>();
+    qRegisterMetaType<SkyPath>();
 
     AppSettings             appSettings;
     Language                language(&appSettings);
@@ -108,6 +111,7 @@ int main(int argc, char *argv[])
     WebStore                webStore;
     WikiService             wikiService;
     ObjectPictures          objectPictures(&catalogService);
+    LibraryPictures         libraryPictures(&objectPictures);
     SeestarService          seestarService;
     PhotoIntake             photoIntake;
     FrameCullingService     frameCullingService;
@@ -146,6 +150,7 @@ int main(int argc, char *argv[])
     QObject::connect(&scanner, &FitsScanner::scanCompleted, &objectPictures, &ObjectPictures::lookAgain);
     QObject::connect(&stackingService, &StackingService::resultChanged, &objectPictures, &ObjectPictures::lookAgain);
     QObject::connect(&webStore, &WebStore::cleared, &objectPictures, &ObjectPictures::forget);
+    QObject::connect(&webStore, &WebStore::cleared, &libraryPictures, &LibraryPictures::forget);
     shareFolders();
 
     QQmlApplicationEngine engine;
@@ -173,6 +178,7 @@ int main(int argc, char *argv[])
     ctx->setContextProperty("wikiService",             &wikiService);
     ctx->setContextProperty("webStore",                &webStore);
     ctx->setContextProperty("objectPictures",          &objectPictures);
+    ctx->setContextProperty("libraryPictures",         &libraryPictures);
     ctx->setContextProperty("seestarService",          &seestarService);
     ctx->setContextProperty("photoIntake",             &photoIntake);
     ctx->setContextProperty("cullingService",          &frameCullingService);
@@ -247,6 +253,9 @@ int main(int argc, char *argv[])
 
     engine.addImportPath(QStringLiteral(":/"));
     engine.addImportPath(QStringLiteral(":/qt/qml"));
+    Tips tips(&engine, mainQml.resolved(QUrl(QStringLiteral("components/TipBubble.qml"))));
+    tips.setOn(appSettings.tooltips());
+    QObject::connect(&appSettings, &AppSettings::tooltipsChanged, &tips, [&] { tips.setOn(appSettings.tooltips()); });
     engine.load(mainQml);
     BundlePaths::hideFromOtherPrograms();
     QTimer::singleShot(20000, &updateService, &UpdateService::settle);

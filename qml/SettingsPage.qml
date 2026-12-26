@@ -47,6 +47,7 @@ Rectangle {
         property bool cullNoise:      true
         property bool advanced:     false
         property bool followDesktopTheme:     false
+        property bool tooltips:               true
         property bool launchViewerOnSelect:   true
         property bool reuseViewerWindow:      true
         property bool rememberViewerGeometry: false
@@ -89,6 +90,7 @@ Rectangle {
         draft.cullNoise      = appSettings.cullNoise
         draft.advanced     = appSettings.advanced
         draft.followDesktopTheme     = appSettings.followDesktopTheme
+        draft.tooltips               = appSettings.tooltips
         draft.launchViewerOnSelect   = appSettings.launchViewerOnSelect
         draft.reuseViewerWindow      = appSettings.reuseViewerWindow
         draft.rememberViewerGeometry = appSettings.rememberViewerGeometry
@@ -118,6 +120,7 @@ Rectangle {
         appSettings.cullNoise      = draft.cullNoise
         appSettings.advanced     = draft.advanced
         appSettings.followDesktopTheme     = draft.followDesktopTheme
+        appSettings.tooltips               = draft.tooltips
         appSettings.launchViewerOnSelect   = draft.launchViewerOnSelect
         appSettings.reuseViewerWindow      = draft.reuseViewerWindow
         appSettings.rememberViewerGeometry = draft.rememberViewerGeometry
@@ -137,6 +140,7 @@ Rectangle {
         draft.resetViewerDefaults()
         draft.advanced     = false
         draft.followDesktopTheme     = false
+        draft.tooltips               = true
         draft.launchViewerOnSelect   = true
         draft.reuseViewerWindow      = true
         draft.rememberViewerGeometry = false
@@ -165,6 +169,8 @@ Rectangle {
     component Picker: ComboBox {
         id: picker
 
+        property string tip: ""
+        Accessible.description: tip
         property string chosen: ""
         signal picked(string value)
 
@@ -196,15 +202,17 @@ Rectangle {
                 text: qsTr("Defaults")
                 quiet: true
                 onClicked: { prefs.loadDefaultsIntoDraft(); prefs.commitDraft() }
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Go back to the original settings and save them.")
+                tip: qsTr("Puts every setting back as it was at first and saves them at once. Your photos folder and your photos stay as they are.")
             }
             AppButton {
                 text: qsTr("Cancel")
+                tip: qsTr("Closes Settings without keeping your changes.")
                 onClicked: prefs.closed()
             }
             AppButton {
+                objectName: "settingsSave"
                 text: qsTr("Save")
+                tip: qsTr("Keeps your changes and closes Settings.")
                 primary: true
                 onClicked: { prefs.commitDraft(); prefs.closed() }
             }
@@ -242,6 +250,7 @@ Rectangle {
                     Picker {
                         objectName: "languagePicker"
                         Accessible.name: qsTr("Language")
+                        tip: qsTr("The language of every text in Meridian. It changes when you press Save.")
                         model: [{ code: "", name: qsTr("Same as this computer") }].concat(language.choices)
                         chosen: draft.language
                         onPicked: function(value) { draft.language = value }
@@ -251,6 +260,7 @@ Rectangle {
                     Picker {
                         objectName: "clockPicker"
                         Accessible.name: qsTr("Clock")
+                        tip: qsTr("The time zone for all times Meridian shows, such as when an object is highest.")
                         model: [{ code: "", name: qsTr("Automatic") }, { code: "computer", name: qsTr("This computer's clock") }]
                                .concat(worldClock.zones().map(function(zone) { return { code: zone, name: zone } }))
                         chosen: draft.clock
@@ -263,7 +273,10 @@ Rectangle {
                     }
 
                     CheckBox {
+                        objectName: "showAdvanced"
                         text: qsTr("Show advanced tools")
+                        property string tip: qsTr("The same as Advanced in the side menu. It changes when you press Save.")
+                        Accessible.description: tip
                         checked: draft.advanced
                         onToggled: draft.advanced = checked
                         font.pixelSize: Theme.textS
@@ -276,6 +289,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Use my desktop's colours and controls")
+                        property string tip: qsTr("Follows the colours of your computer, also light ones. Restart Meridian to see it.")
+                        Accessible.description: tip
                         checked: draft.followDesktopTheme
                         onToggled: draft.followDesktopTheme = checked
                         font.pixelSize: Theme.textS
@@ -286,14 +301,31 @@ Rectangle {
                         color: prefs.muted; font.pixelSize: Theme.textS
                     }
 
+                    CheckBox {
+                        objectName: "tooltips"
+                        text: qsTr("Show tooltips when I rest the mouse on something")
+                        property string tip: qsTr("Small explanations like this one, also when you move with the Tab key. It changes when you press Save.")
+                        Accessible.description: tip
+                        checked: draft.tooltips
+                        onToggled: draft.tooltips = checked
+                        font.pixelSize: Theme.textS
+                    }
+                    Text {
+                        width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
+                        text: qsTr("Text that does not fit is still shown in full.")
+                        color: prefs.muted; font.pixelSize: Theme.textS
+                    }
+
                     AppButton {
                         objectName: "tipsAgain"
                         enabled: appSettings.tipsSeen.length > 0
-                        text: qsTr("Show the tips for each section again")
+                        text: qsTr("Show guides again")
+                        tip: enabled ? qsTr("Every page offers its guide once more, and the ticks in Help are cleared. This works at once.") : qsTr("Every guide is already waiting to be shown.")
                         onClicked: appSettings.tipsSeen = []
                     }
                     AppButton {
                         text: qsTr("Save and show the welcome again")
+                        tip: qsTr("Keeps your changes, then opens the first page, where you say what you have.")
                         onClicked: {
                             prefs.commitDraft()
                             appSettings.welcomePending = true
@@ -304,6 +336,7 @@ Rectangle {
             }
 
             Rectangle {
+                objectName: "settingsPhotos"
                 width: parent.width - 48
                 height: appCol.height + 32
                 color: prefs.card; border.color: prefs.divider; border.width: 1; radius: 6
@@ -323,6 +356,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Open a photo when I click it in All files")
+                        property string tip: qsTr("Off: a click only selects the photo, and Open shows it.")
+                        Accessible.description: tip
                         checked: draft.launchViewerOnSelect
                         onToggled: draft.launchViewerOnSelect = checked
                         font.pixelSize: Theme.textS
@@ -335,6 +370,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Open each photo in its own window")
+                        property string tip: qsTr("Lets you put photos side by side.")
+                        Accessible.description: tip
                         checked: !draft.reuseViewerWindow
                         onToggled: draft.reuseViewerWindow = !checked
                         font.pixelSize: Theme.textS
@@ -347,6 +384,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Remember the size and position of photo windows")
+                        property string tip: qsTr("Photo windows open where you last left them. This is about photos in their own window.")
+                        Accessible.description: tip
                         checked: draft.rememberViewerGeometry
                         onToggled: draft.rememberViewerGeometry = checked
                         font.pixelSize: Theme.textS
@@ -354,6 +393,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Confirm before rejecting or deleting frames")
+                        property string tip: qsTr("Asks each time before a photo is moved to the rejected folder or the Trash. Off: it happens at once.")
+                        Accessible.description: tip
                         checked: draft.confirmRejectDelete
                         onToggled: draft.confirmRejectDelete = checked
                         font.pixelSize: Theme.textS
@@ -362,6 +403,7 @@ Rectangle {
             }
 
             Rectangle {
+                objectName: "settingsWeb"
                 width: parent.width - 48
                 height: webCol.height + 32
                 color: prefs.card; border.color: prefs.divider; border.width: 1; radius: 6
@@ -382,6 +424,8 @@ Rectangle {
                     CheckBox {
                         objectName: "keepWeb"
                         text: qsTr("Keep a copy of what was looked up")
+                        property string tip: qsTr("Keeps weather, descriptions, pictures and comet paths on this computer, so they are not asked for again each time.")
+                        Accessible.description: tip
                         checked: draft.keepWeb
                         onToggled: draft.keepWeb = checked
                         font.pixelSize: Theme.textS
@@ -402,6 +446,7 @@ Rectangle {
                             enabled: webStore.bytes > 0
                             onClicked: webStore.clear()
                             Accessible.name: qsTr("Clear what was looked up")
+                            tip: enabled ? qsTr("Deletes the weather, descriptions, pictures and comet paths kept here, at once. They are looked up again when needed.") : qsTr("There is nothing to clear.")
                         }
                         Text {
                             objectName: "webSize"
@@ -422,6 +467,7 @@ Rectangle {
                     Picker {
                         objectName: "picturesPicker"
                         Accessible.name: qsTr("Pictures on Best picks")
+                        tip: qsTr("Which pictures you see next to the objects under Tonight.")
                         model: [{ code: "mine", name: qsTr("My own stacks first, then Wikipedia") },
                                 { code: "web", name: qsTr("Always Wikipedia") },
                                 { code: "none", name: qsTr("Drawings only") }]
@@ -451,6 +497,7 @@ Rectangle {
                     Picker {
                         objectName: "updatesPicker"
                         Accessible.name: qsTr("Updates")
+                        tip: qsTr("Which new versions Meridian tells you about when it opens.")
                         model: [{ code: "all", name: qsTr("All updates") },
                                 { code: "big", name: qsTr("Only big updates") },
                                 { code: "off", name: qsTr("Don't check") }]
@@ -467,12 +514,14 @@ Rectangle {
                     AppButton {
                         objectName: "checkUpdates"
                         text: qsTr("Check now")
+                        tip: qsTr("Looks on the internet for a new version now. Nothing is changed until you say so.")
                         onClicked: prefs.updatesWanted()
                     }
                 }
             }
 
             Rectangle {
+                objectName: "settingsSeestar"
                 width: parent.width - 48
                 height: libCol.height + 32
                 color: prefs.card; border.color: prefs.divider; border.width: 1; radius: 6
@@ -510,6 +559,7 @@ Rectangle {
                         AppButton {
                             id: chooseBtn
                             text: qsTr("Choose…")
+                            tip: qsTr("Choose the folder Copy and sort copies to. Photos already in another folder are not moved.")
                             onClicked: {
                                 var d = scanner.selectDirectory()
                                 if (d !== "") draft.astroFolder = d
@@ -518,6 +568,7 @@ Rectangle {
                         AppButton {
                             id: clearBtn
                             text: qsTr("Clear", "verb, on a button")
+                            tip: enabled ? qsTr("Forgets this choice. The folder and its photos stay.") : qsTr("No folder is chosen.")
                             enabled: draft.astroFolder !== ""
                             onClicked: draft.astroFolder = ""
                         }
@@ -532,6 +583,8 @@ Rectangle {
 
                     CheckBox {
                         text: qsTr("Open Copy and sort when a Seestar is connected")
+                        property string tip: enabled ? qsTr("Takes you to that page as soon as you plug the telescope in.") : qsTr("Choose a photos folder first.")
+                        Accessible.description: tip
                         checked: draft.seestarAutoImport
                         enabled: draft.astroFolder !== ""
                         onToggled: draft.seestarAutoImport = checked
@@ -539,14 +592,16 @@ Rectangle {
                     }
                     Text {
                         width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
-                        visible: !draft.seestarKeepUp
-                        text: qsTr("Nothing is copied until you press the button there.")
+                        visible: !draft.seestarKeepUp || draft.astroFolder === ""
+                        text: draft.astroFolder === "" ? qsTr("Choose a photos folder first.") : qsTr("Nothing is copied until you press the button there.")
                         color: prefs.muted; font.pixelSize: Theme.textS
                     }
 
                     CheckBox {
                         objectName: "seestarKeepUp"
                         text: qsTr("Copy new photos by themselves while a Seestar is connected")
+                        property string tip: enabled ? qsTr("Copies in the background, without asking each time.") : qsTr("Choose a photos folder first.")
+                        Accessible.description: tip
                         checked: draft.seestarKeepUp
                         enabled: draft.astroFolder !== ""
                         onToggled: draft.seestarKeepUp = checked
@@ -554,13 +609,15 @@ Rectangle {
                     }
                     Text {
                         width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
-                        text: qsTr("Meridian looks every two minutes, sorts what is new and puts JPEGs in their own folder. Nothing on the telescope is changed. Stop pauses it until you connect the Seestar again.")
+                        text: qsTr("Meridian looks every two minutes and sorts what is new. JPEGs go in their own folder, or are not copied if you chose I don't need them on Copy and sort. Nothing on the telescope is changed. Stop pauses it until you connect the Seestar again.")
                         color: prefs.muted; font.pixelSize: Theme.textS
                     }
 
                     CheckBox {
                         objectName: "sortWhileCopying"
                         text: qsTr("Sort photos while they are copied from a Seestar")
+                        property string tip: qsTr("Saves a second round of moving files at the end.")
+                        Accessible.description: tip
                         checked: draft.sortWhileCopying
                         onToggled: draft.sortWhileCopying = checked
                         font.pixelSize: Theme.textS

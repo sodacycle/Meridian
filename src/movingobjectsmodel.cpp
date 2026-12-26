@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 namespace {
 
@@ -109,7 +110,8 @@ QList<MovingObjectsModel::Pick> MovingObjectsModel::choose(const QList<SolarSyst
     if (dark) *dark = !dusk.isEmpty();
 
     QList<Pick> picks;
-    const auto consider = [&](const QString &name, const QString &type, const QList<double> &times, const auto &spotAt) {
+    const auto consider = [&](const QString &name, const QString &type, const QList<double> &times, const auto &spotAt,
+                              const std::shared_ptr<const SolarSystem::Comet> &orbit = {}) {
         Pick best;
         bool open = false;
         double from = 0;
@@ -136,6 +138,7 @@ QList<MovingObjectsModel::Pick> MovingObjectsModel::choose(const QList<SolarSyst
         if (best.entry.bestMs == 0) return;
         best.entry.name = name;
         best.entry.type = type;
+        best.entry.orbit = orbit;
         if (type != QLatin1String("Comet")) best.entry.commonName = name;
         best.entry.windowH = (best.entry.untilMs - best.entry.fromMs) / 3600000.0;
         best.entry.allNight = times.size() > 1 && best.entry.fromMs == times.first() && best.entry.untilMs == times.last();
@@ -153,7 +156,8 @@ QList<MovingObjectsModel::Pick> MovingObjectsModel::choose(const QList<SolarSyst
     const double middle = julian(night.midnightMs);
     for (const SolarSystem::Comet &comet : comets)
         if (SolarSystem::comet(comet, middle).mag <= faintest)
-            consider(comet.name, QStringLiteral("Comet"), deep.isEmpty() ? dusk : deep, [&](double jd) { return SolarSystem::comet(comet, jd); });
+            consider(comet.name, QStringLiteral("Comet"), deep.isEmpty() ? dusk : deep, [&](double jd) { return SolarSystem::comet(comet, jd); },
+                     std::make_shared<const SolarSystem::Comet>(comet));
     std::stable_sort(picks.begin() + first, picks.end(), [](const Pick &a, const Pick &b) { return a.entry.mag < b.entry.mag; });
     return picks;
 }
@@ -176,6 +180,12 @@ void MovingObjectsModel::refresh()
     m_getsDark = dark;
     endResetModel();
     emit picksChanged();
+}
+
+QList<SolarSystem::Comet> MovingObjectsModel::keptComets()
+{
+    const auto file = WebStore::findAny(kComets);
+    return file ? SolarSystem::readComets(*file) : QList<SolarSystem::Comet>();
 }
 
 void MovingObjectsModel::useComets(const QByteArray &file)

@@ -30,6 +30,7 @@ AppDialog {
         }
         AppButton {
             text: dialog.searching ? qsTr("Looking…") : qsTr("Find my location")
+            tip: enabled ? qsTr("Asks this computer where it is, or else looks it up from your internet connection. It takes a few seconds.") : qsTr("Meridian is looking up where you are.")
             enabled: !dialog.searching
             onClicked: {
                 dialog.shell.findLocation()
@@ -45,6 +46,7 @@ AppDialog {
                     id: latitudeField
                     placeholderText: qsTr("e.g. %1").arg("51.5")
                     Accessible.name: qsTr("Latitude")
+                    tip: qsTr("How far north or south you are, from -90 to 90. South of the equator is negative.")
                     validator: DoubleValidator { bottom: -90; top: 90; locale: "C"; notation: DoubleValidator.StandardNotation }
                     onAccepted: dialog.save()
                 }
@@ -56,6 +58,7 @@ AppDialog {
                     id: longitudeField
                     placeholderText: qsTr("e.g. %1").arg("-0.13")
                     Accessible.name: qsTr("Longitude")
+                    tip: qsTr("How far east or west you are, from -180 to 180. The Americas are negative.")
                     validator: DoubleValidator { bottom: -180; top: 180; locale: "C"; notation: DoubleValidator.StandardNotation }
                     onAccepted: dialog.save()
                 }
@@ -72,12 +75,14 @@ AppDialog {
             spacing: Theme.spaceS
             AppButton {
                 text: qsTr("Cancel")
+                tip: qsTr("Closes this window. Your place stays as it was.")
                 quiet: true
                 onClicked: dialog.close()
             }
             AppButton {
                 id: saveButton
                 text: qsTr("Use this place")
+                tip: enabled ? qsTr("Keeps this place until you change it. The weather and all times are worked out for it.") : qsTr("Type both numbers first.")
                 primary: true
                 enabled: latitudeField.acceptableInput && longitudeField.acceptableInput
                 onClicked: dialog.save()

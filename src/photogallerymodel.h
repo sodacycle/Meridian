@@ -35,6 +35,8 @@ public:
 
     Q_INVOKABLE int rowOf(const QString &targetName) const;
     Q_INVOKABLE QVariantMap get(int row) const;
+    QString nameAt(int row) const { return m_items.value(row).name; }
+    QStringList photosOf(const QString &targetName) const;
 
     static QString plainDuration(double seconds);
     static QString plainNight(const QString &utcStart);
@@ -55,6 +57,7 @@ private:
         QString lastStart;
         QString previewStart;
         QString previewPath;
+        QList<QPair<QString, QString>> photos;
     };
 
     QObject    *m_scanner = nullptr;

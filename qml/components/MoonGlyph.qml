@@ -7,6 +7,13 @@ Canvas {
     property real age: 0
     property bool south: false
     property color rim: Theme.textSoft
+    readonly property int lit: Math.round(50 * (1 - Math.cos(2 * Math.PI * age)))
+    readonly property string phase: lit <= 2 ? qsTr("New Moon") : lit >= 98 ? qsTr("Full Moon") : age < 0.5 ? qsTr("Growing Moon") : qsTr("Shrinking Moon")
+    readonly property string tip: qsTr("%1, %2% lit. The darker the Moon, the better for faint objects.").arg(phase).arg(lit)
+
+    Accessible.role: Accessible.Graphic
+    Accessible.name: phase
+    Accessible.description: tip
 
     implicitWidth: 14
     implicitHeight: 14

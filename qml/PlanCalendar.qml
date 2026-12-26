@@ -39,9 +39,9 @@ Item {
         height: 28
         Button {
             text: "‹"; flat: true; implicitWidth: 32; implicitHeight: 28
-            ToolTip.visible: hovered
-            ToolTip.delay: 500
-            ToolTip.text: qsTr("Show the previous period on the calendar.")
+            Accessible.name: qsTr("Earlier")
+            property string tip: qsTr("Goes one month, week or three days back. The night you chose stays chosen.")
+            Accessible.description: tip
             onClicked: calendar.plan.planNavigate(-1)
         }
         Text {
@@ -53,13 +53,14 @@ Item {
         }
         Button {
             text: "›"; flat: true; implicitWidth: 32; implicitHeight: 28
-            ToolTip.visible: hovered
-            ToolTip.delay: 500
-            ToolTip.text: qsTr("Show the next period on the calendar.")
+            Accessible.name: qsTr("Later")
+            property string tip: qsTr("Goes one month, week or three days on. The night you chose stays chosen.")
+            Accessible.description: tip
             onClicked: calendar.plan.planNavigate(1)
         }
         ComboBox {
             id: calDensityCombo
+            objectName: "planDensity"
             model: [qsTr("Month"), qsTr("Week"), qsTr("3 days")]
             readonly property int wanted: ["Compact", "Normal", "Detailed"].indexOf(calendar.plan.calendarDensity)
             onWantedChanged: currentIndex = wanted
@@ -67,9 +68,8 @@ Item {
             Component.onCompleted: currentIndex = wanted
             font.pixelSize: 12; implicitWidth: 100; implicitHeight: 26
             anchors.verticalCenter: parent.verticalCenter
-            ToolTip.visible: hovered
-            ToolTip.delay: 500
-            ToolTip.text: qsTr("How much of the calendar to show at once.")
+            property string tip: qsTr("How many days to show at once. With 3 days you can drag across a night to set times.")
+            Accessible.description: tip
             onActivated: calendar.plan.calendarDensity = ["Compact", "Normal", "Detailed"][currentIndex]
         }
     }
@@ -92,6 +92,7 @@ Item {
 
     Item {
         id: calGrid
+        objectName: "planGrid"
         anchors { top: calDayNames.bottom; left: parent.left; right: parent.right }
         height: calendar.plan.calGridAreaH
         clip: true
@@ -117,6 +118,10 @@ Item {
                     readonly property bool isToday:      daysFromToday === 0
                     readonly property bool isPast:       daysFromToday < 0
                     readonly property bool isSelectable: daysFromToday >= 0
+                    property string tip: isPast ? qsTr("This night is over, so it cannot be planned.")
+                                                   : isSelected ? qsTr("This is the night you are planning. Its times are in the list under the calendar.")
+                                                   : qsTr("Click to plan this night. Its times appear in the list under the calendar.")
+                    Accessible.description: tip
 
                     readonly property var wd: {
                         var _ = calendar.plan.weatherRevision
@@ -216,10 +221,11 @@ Item {
                                         verticalAlignment: Text.AlignVCenter
                                     }
 
-                                    HoverHandler { id: pillHover }
-                                    ToolTip.visible: pillHover.hovered
-                                    ToolTip.delay: 600
-                                    ToolTip.text: calendar.fullTitleOf(modelData)
+                                    property string tip: calendar.fullTitleOf(modelData) + "\n" + (objMouse.enabled ? qsTr("Planned for this night. Click to choose it.") : qsTr("Planned for this night."))
+                                    Accessible.role: Accessible.Button
+                                    Accessible.name: calendar.titleOf(modelData)
+                                    Accessible.description: tip
+                                    Accessible.onPressAction: if (objMouse.enabled) calendar.plan.selectScheduledObject(daysFromToday, modelData)
 
                                     MouseArea {
                                         id: objMouse
@@ -241,6 +247,8 @@ Item {
                                     return extra > 0 ? qsTr("+%1 more").arg(extra) : ""
                                 }
                                 font.pixelSize: 12; font.italic: true
+                                property string tip: qsTr("There is no room here for all of them. Choose this night to see every object under the calendar.")
+                                Accessible.description: tip
                                 color: Theme.textSoft
                                 visible: text !== ""
                             }
@@ -285,18 +293,24 @@ Item {
                                 anchors { left: parent.left; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.fromMs)
+                                property string tip: qsTr("Sunset. Times can be planned from here on.")
+                                Accessible.description: tip
                                 font.pixelSize: 11; color: Theme.textSoft
                             }
                             Text {
                                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.fromMs + timeline.span / 2)
+                                property string tip: qsTr("The middle of the night.")
+                                Accessible.description: tip
                                 font.pixelSize: 11; color: Theme.textSoft
                             }
                             Text {
                                 anchors { right: parent.right; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.untilMs)
+                                property string tip: qsTr("Sunrise. Times can be planned until here.")
+                                Accessible.description: tip
                                 font.pixelSize: 11; color: Theme.textSoft
                             }
 
@@ -305,6 +319,9 @@ Item {
                                 anchors { left: parent.left; right: parent.right
                                           top: parent.top; topMargin: timeline.labelH; bottom: parent.bottom }
                                 enabled: isSelectable && timeline.night.open && calendar.plan.selectedObj !== null
+                                property string tip: isPast ? qsTr("This night is over, so it cannot be planned.") : enabled ? qsTr("Drag across to give %1 a time. Everything here is between sunset and sunrise.").arg(calendar.titleOf(calendar.plan.selectedObj.name))
+                                                   : timeline.night.open ? qsTr("Choose an object first, then drag across here to give it a time.") : qsTr("The Sun does not set that night, so no times can be planned.")
+                                Accessible.description: tip
                                 property real startMs: -1
                                 property real curMs: -1
                                 onPressed: function(mouse) { startMs = timeline.msAt(mouse.x); curMs = startMs }
@@ -378,6 +395,7 @@ Item {
                                         id: blockMenu
                                         AppMenuItem {
                                             text: qsTr("Remove this time")
+                                            tip: qsTr("Takes this time off the plan. The object stays on this night.")
                                             onTriggered: schedulerService.removeTime(modelData.id)
                                         }
                                     }
@@ -417,11 +435,10 @@ Item {
                                             plan.nightOffset = day
                                         }
                                         onCanceled: { edge = ""; block.from = modelData.startMs; block.to = modelData.endMs }
-                                        ToolTip.visible: containsMouse && edge === ""
-                                        ToolTip.delay: 600
-                                        ToolTip.text: calendar.fullTitleOf(modelData.object) + "\n"
+                                        property string tip: calendar.fullTitleOf(modelData.object) + "\n"
                                                       + (block.clashing ? qsTr("Overlaps with %1.").arg(modelData.clashes.map(calendar.titleOf).join(", ")) + "\n" : "")
-                                                      + qsTr("Drag to move it, or drag an end to change the time. Right-click it for a menu.")
+                                                      + (enabled ? qsTr("Drag to move it, or drag an end to change the time. Right-click it for a menu.") : qsTr("This night is over."))
+                                        Accessible.description: tip
                                     }
                                     Text {
                                         id: remove
@@ -434,15 +451,14 @@ Item {
                                         font.bold: true
                                         Accessible.role: Accessible.Button
                                         Accessible.name: qsTr("Remove this time")
+                                        property string tip: qsTr("Takes this time off the plan. The object stays on this night.")
+                                        Accessible.description: tip
                                         Accessible.onPressAction: schedulerService.removeTime(modelData.id)
                                         MouseArea {
                                             anchors { fill: parent; margins: -2 }
                                             hoverEnabled: true
                                             cursorShape: Qt.PointingHandCursor
                                             onClicked: schedulerService.removeTime(modelData.id)
-                                            ToolTip.visible: containsMouse
-                                            ToolTip.delay: 600
-                                            ToolTip.text: qsTr("Remove this time")
                                         }
                                     }
                                 }

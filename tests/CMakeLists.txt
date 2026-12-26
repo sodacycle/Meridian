@@ -37,6 +37,7 @@ qt_add_library(meridian_backend STATIC
     ${MERIDIAN_SRC}/solarsystem.h         ${MERIDIAN_SRC}/solarsystem.cpp
     ${MERIDIAN_SRC}/movingobjectsmodel.h  ${MERIDIAN_SRC}/movingobjectsmodel.cpp
     ${MERIDIAN_SRC}/objectpictures.h      ${MERIDIAN_SRC}/objectpictures.cpp
+    ${MERIDIAN_SRC}/librarypictures.h     ${MERIDIAN_SRC}/librarypictures.cpp
     ${MERIDIAN_SRC}/wikiservice.h         ${MERIDIAN_SRC}/wikiservice.cpp
     ${MERIDIAN_SRC}/locationservice.h     ${MERIDIAN_SRC}/locationservice.cpp
     ${MERIDIAN_SRC}/lightpollutionservice.h ${MERIDIAN_SRC}/lightpollutionservice.cpp
@@ -64,6 +65,7 @@ meridian_add_test(tst_imaging)
 meridian_add_test(tst_culling)
 meridian_add_test(tst_stacking)
 meridian_add_test(tst_finishing)
+meridian_add_test(tst_autolook)
 meridian_add_test(tst_fileorganizer)
 meridian_add_test(tst_intake)
 meridian_add_test(tst_frontdoor)
@@ -75,6 +77,18 @@ meridian_add_test(tst_moving)
 meridian_add_test(tst_updates)
 set_tests_properties(tst_features tst_stacking tst_worldwide PROPERTIES TIMEOUT 300)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_subdirectory(telescope)
+endif()
+
+target_compile_definitions(tst_autolook PRIVATE MERIDIAN_QML_DIR="${CMAKE_SOURCE_DIR}/qml")
+qt_add_resources(tst_autolook tst_autolook_catalog
+    PREFIX "/"
+    BASE "${CMAKE_SOURCE_DIR}"
+    FILES
+        "${MERIDIAN_SRC}/ngc-ic-messier-catalog.json"
+        "${MERIDIAN_SRC}/bright-stars.json"
+)
 target_compile_definitions(tst_features PRIVATE MERIDIAN_QM_DIR="${CMAKE_BINARY_DIR}/i18n")
 add_dependencies(tst_features Meridian)
 qt_add_resources(tst_features tst_features_catalog
@@ -144,7 +158,7 @@ qt_add_resources(tst_frontdoor tst_frontdoor_catalog
 
 set(MERIDIAN_WELCOME_QML)
 foreach(file
-    Theme SettingsPage SettingsView PrivacyView WelcomeView SectionTips UpdateDialog FileDetailsView
+    Theme SettingsPage SettingsView PrivacyView WelcomeView UpdateDialog FileDetailsView
     components/AppButton components/AppCard components/AppDialog components/Choice components/AppScrollBar components/AppText
     components/ChoiceCard components/FocusRing components/GlyphIcon components/ScreenHeader components/ScrollPage
     components/SectionHeading)
@@ -161,3 +175,7 @@ qt_add_qml_module(tst_welcome
     QML_FILES ${MERIDIAN_WELCOME_QML}
 )
 target_link_libraries(tst_welcome PRIVATE Qt6::Quick Qt6::QuickControls2)
+
+add_subdirectory(skypath)
+add_subdirectory(guides)
+add_subdirectory(tips)

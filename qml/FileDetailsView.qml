@@ -83,6 +83,35 @@ Rectangle {
         })[key] || key
     }
 
+    function columnTip(key) {
+        var says = ({
+            "Frame Type":            qsTr("What kind of photo it is. LIGHT is a photo of the sky. DARK, FLAT and BIAS are used to clean those up."),
+            "File":                  qsTr("The name of the file."),
+            "Target":                qsTr("What was photographed."),
+            "Start Time UTC":        qsTr("When the photo began, in world time (UTC)."),
+            "End Time UTC":          qsTr("When the photo ended, in world time (UTC)."),
+            "Exposure Time s":       qsTr("How long the camera collected light for one photo, in seconds."),
+            "Number of Subs":        qsTr("How many single photos were combined into this file."),
+            "Total Exposure Time s": qsTr("All the light in this file added up, in seconds."),
+            "Telescope":             qsTr("The telescope that took it."),
+            "Camera Model":          qsTr("The camera that took it."),
+            "Sensor Temperature C":  qsTr("How warm the camera chip was. A cooler chip gives cleaner photos."),
+            "RA":                    qsTr("Right ascension: how far east the telescope pointed on the map of the sky."),
+            "DEC":                   qsTr("Declination: how far north or south the telescope pointed on the map of the sky."),
+            "Latitude":              qsTr("How far north or south of the equator it was taken."),
+            "Longitude":             qsTr("How far east or west it was taken."),
+            "Binning":               qsTr("How many pixels were joined into one. 1 means none were."),
+            "Filter Used":           qsTr("The filter in front of the camera. It lets only some colours of light through."),
+            "Gain":                  qsTr("How strongly the camera boosted the light."),
+            "Focal Length mm":       qsTr("How strongly the telescope magnifies. Longer shows a smaller part of the sky, larger."),
+            "Aperture mm":           qsTr("How wide the front of the telescope is. Wider collects more light."),
+            "Focus Position":        qsTr("Where the focuser stood. Useful only to compare photos from the same telescope."),
+            "Image Type":            qsTr("What the file itself says it is."),
+            "Stacking Software":     qsTr("The program that combined the photos, if they were combined.")
+        })[key]
+        return (says ? says + " " : "") + qsTr("Click to sort by this. Click again to turn the order round.")
+    }
+
     property int displayCount: jpgMode ? jpgRows.length : metadataModel.count
 
     function setJpgRows(rows) {
@@ -149,11 +178,10 @@ Rectangle {
                 width: parent.width - showAllBtn.width - 8
             }
             Button {
-                id: showAllBtn; text: qsTr("Show All"); visible: false
+                id: showAllBtn; objectName: "showAllFiles"; text: qsTr("Show All"); visible: false
                 anchors.verticalCenter: parent.verticalCenter
-                ToolTip.visible: hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Clear the active filter and show\nall scanned FITS files.")
+                property string tip: qsTr("Shows every photo Meridian knows again, not only these.")
+                Accessible.description: tip
                 onClicked: root.showAll()
             }
         }
@@ -171,12 +199,14 @@ Rectangle {
 
             Item {
                 id: pane
+                objectName: "fileRows"
                 anchors.left: parent.left; anchors.right: parent.right
                 anchors.top: parent.top; anchors.bottom: hBar.top
                 clip: true
                 property real hOffset: hBar.position * root.totalW
 
                 Row {
+                    objectName: "fileHeadings"
                     x: -pane.hOffset; y: 0; spacing: 0; z: 2; height: 32
                     Repeater {
                         model: root.allColumns
@@ -184,6 +214,10 @@ Rectangle {
                             required property string modelData
                             required property int    index
                             width: root.colW[index]; height: 32
+                            property string tip: root.columnTip(modelData)
+                            Accessible.description: tip
+                            Accessible.role: Accessible.ColumnHeader
+                            Accessible.name: root.columnLabel(modelData)
                             color: root.sortCol === modelData
                                    ? Qt.rgba(window.sysPal.highlight.r, window.sysPal.highlight.g,
                                              window.sysPal.highlight.b, 0.22)
@@ -254,6 +288,8 @@ Rectangle {
                             required property var modelData
                             required property int index
                             readonly property var rowObj: modelData
+                            property string tip: (rowObj["File"] || "") + "\n" + qsTr("Click to open this photo larger.")
+                            Accessible.description: tip
                             width: detailsList.width; height: 30
 
                             readonly property bool isSelected: (rowObj["Path"] || "") === root.selectedFilePath
@@ -292,9 +328,6 @@ Rectangle {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                ToolTip.visible: containsMouse
-                                ToolTip.delay: 600
-                                ToolTip.text: qsTr("Click to select and open '%1' in the Image Viewer").arg(rowItem.rowObj["File"] || "")
                                 onClicked: {
                                     detailsList.currentIndex = rowItem.index
                                     detailsList.forceActiveFocus()

@@ -21,11 +21,14 @@ Row {
         height: 36
         glyph: "back"
         label: qsTr("The month before")
+        tip: picker.plan.nightOffset > 0 ? qsTr("Shows the month before this one.") : qsTr("This is the current month. Months that are over cannot be planned.")
         showLabel: false
         enabled: picker.plan.nightOffset > 0
         onClicked: picker.step(-1)
     }
     AppText {
+        property string tip: qsTr("The list is worked out for the middle of this month.")
+        Accessible.description: tip
         width: 132
         height: 36
         text: { picker.plan.clockRevision; return picker.shown.toLocaleDateString(Qt.locale(), qsTr("MMMM yyyy", "date format: month and year")) }
@@ -39,6 +42,7 @@ Row {
         height: 36
         glyph: "forward"
         label: qsTr("The next month")
+        tip: picker.ahead < 11 ? qsTr("Shows the month after this one.") : qsTr("Meridian looks up to a year ahead, so this is the last month.")
         showLabel: false
         enabled: picker.ahead < 11
         onClicked: picker.step(1)

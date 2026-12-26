@@ -8,6 +8,8 @@ Rectangle {
     color: Theme.background
 
     property bool standalone: false
+    property alias culling:  cullingSection
+    property alias stacking: stackingSection
     readonly property bool advanced: appSettings.advanced
 
     signal sectionRequested(int section)
@@ -24,6 +26,11 @@ Rectangle {
 
     property real stretchA:    0.1
     property real stretchP:    99.0
+    property bool byHand:      false
+    property real suitedA:     0.1
+    readonly property bool autoStretch: appSettings.autoStretch && !byHand
+    readonly property real shownA: autoStretch ? Math.max(stretchMin, Math.min(stretchMax, suitedA)) : stretchA
+    readonly property real shownP: autoStretch ? Math.max(clipMin, Math.min(clipMax, 99.9)) : stretchP
     property int  denoiseRadius: 0
     property real brightness:  0.0
     property real contrast:    1.0
@@ -38,12 +45,28 @@ Rectangle {
     property real trimMore: 0.0
 
     readonly property string look:
-        "a=" + stretchA.toFixed(3) + "&p=" + stretchP.toFixed(2) + "&d=" + denoiseRadius
+        (autoStretch ? "auto=1" : "a=" + stretchA.toFixed(3) + "&p=" + stretchP.toFixed(2)) + "&d=" + denoiseRadius
         + "&b=" + brightness.toFixed(3) + "&c=" + contrast.toFixed(3) + "&g=" + gamma.toFixed(3) + "&s=" + saturation.toFixed(3)
         + (finish ? "&f=1&fg=" + glow.toFixed(2) + "&fn=" + green.toFixed(2) + "&fs=" + skyLevel.toFixed(3) : "")
         + (trim ? "&t=1&tm=" + trimMore.toFixed(3) : "")
 
     onVisibleChanged: if (!visible) pictureService.forget()
+
+    function standardStretch() {
+        byHand = false
+        stretchA = Math.max(stretchMin, Math.min(stretchMax, 0.1))
+        stretchP = Math.max(clipMin, Math.min(clipMax, 99.0))
+    }
+    function stretchByHand(a, p) {
+        stretchA = a
+        stretchP = p
+        byHand = appSettings.autoStretch
+    }
+    function setAuto(on) {
+        if (on) standardStretch()
+        else byHand = false
+        appSettings.autoStretch = on
+    }
 
     property real stretchMin: appSettings.stretchMin
     property real stretchMax: appSettings.stretchMax
@@ -73,6 +96,8 @@ Rectangle {
     property var compatiblePaths: []
     property var compatibleCoords: ({})
     property string currentTarget: revision < 0 ? "" : metadataModel.targetOf(filePath)
+    readonly property string pictureObject: !advanced || filePath === "" || !onScreen ? "" : currentTarget !== "" ? currentTarget : libraryPictures.objectOf(filePath)
+    readonly property bool   isObjectPicture: pictureObject !== "" && libraryPictures.choices[pictureObject] === filePath
 
     // The Files tab mirrors the File-Level Details list (the metadata model's
     // current view), but it is not disturbed while a cull or stack is running —
@@ -127,6 +152,7 @@ Rectangle {
         if (path !== viewer.filePath) {
             viewer.finish = false
             viewer.trim = false
+            if (viewer.byHand) viewer.standardStretch()
             pictureService.clear()
             pictureService.forget()
         }
@@ -178,67 +204,82 @@ Rectangle {
                 color: Theme.surfaceHigh
 
                 Row {
+                    objectName: "viewerZoom"
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.left: parent.left; anchors.leftMargin: 10
                     spacing: 6
 
                     Button {
                         text: "−"; implicitWidth: 32; implicitHeight: 28
+                        Accessible.name: qsTr("Zoom out")
                         enabled: viewer.zoomLevel > 0.05
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Zoom out")
+                        property string tip: enabled ? qsTr("Makes the photo smaller on the screen.") : qsTr("The photo cannot get any smaller.")
+                        Accessible.description: tip
                         onClicked: viewer.zoomLevel = Math.max(0.05, viewer.zoomLevel - 0.25)
                     }
                     Text {
                         text: Math.round(viewer.zoomLevel * 100) + "%"
+                        property string tip: qsTr("How large the photo is shown. At 100% every dot of the photo is one dot of the screen.")
+                        Accessible.description: tip
                         color: Theme.text; font.pixelSize: 13; width: 48
                         horizontalAlignment: Text.AlignHCenter
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Button {
                         text: "+"; implicitWidth: 32; implicitHeight: 28
+                        Accessible.name: qsTr("Zoom in")
                         enabled: viewer.zoomLevel < 16.0
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Zoom in")
+                        property string tip: enabled ? qsTr("Makes the photo larger on the screen.") : qsTr("The photo cannot get any larger.")
+                        Accessible.description: tip
                         onClicked: viewer.zoomLevel = Math.min(16.0, viewer.zoomLevel + 0.25)
                     }
                     Button {
-                        text: qsTr("Fit", "zoom to fit the window"); implicitWidth: 44; implicitHeight: 28
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Fit image to window")
+                        text: qsTr("Fit", "zoom to fit the window"); implicitWidth: Math.max(44, implicitContentWidth + leftPadding + rightPadding); implicitHeight: 28
+                        property string tip: qsTr("Shows the whole photo, as large as it fits here.")
+                        Accessible.description: tip
                         onClicked: viewer.fitImage()
                     }
                     Button {
                         text: "1:1"; implicitWidth: 44; implicitHeight: 28
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Show at 100% (actual pixels)")
+                        property string tip: qsTr("Shows the photo at its real size: every dot of the photo is one dot of the screen.")
+                        Accessible.description: tip
                         onClicked: viewer.zoomLevel = 1.0
                     }
                 }
 
                 Row {
+                    objectName: "viewerStep"
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.right: parent.right; anchors.rightMargin: 10
                     spacing: 6
 
                     Button {
-                        text: qsTr("‹ Prev"); implicitWidth: 64; implicitHeight: 28
+                        text: qsTr("‹ Prev"); implicitWidth: Math.max(64, implicitContentWidth + leftPadding + rightPadding); implicitHeight: 28
                         enabled: viewer.fileIndex > 0
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Previous image  (←)")
+                        property string tip: enabled ? qsTr("Shows the photo before this one. The left arrow key does the same.") : qsTr("There is no photo before this one.")
+                        Accessible.description: tip
                         onClicked: viewer.requestPrevious()
                     }
                     Text {
                         text: viewer.fileCount > 0 ? (viewer.fileIndex + 1) + " / " + viewer.fileCount : ""
+                        property string tip: qsTr("Which photo this is, and how many there are in this list.")
+                        Accessible.description: tip
                         color: Theme.textSoft; font.pixelSize: 13; width: 52
                         horizontalAlignment: Text.AlignHCenter
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Button {
-                        text: qsTr("Next ›"); implicitWidth: 64; implicitHeight: 28
+                        text: qsTr("Next ›"); implicitWidth: Math.max(64, implicitContentWidth + leftPadding + rightPadding); implicitHeight: 28
                         enabled: viewer.fileIndex >= 0 && viewer.fileIndex < viewer.fileCount - 1
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Next image  (→)")
+                        property string tip: enabled ? qsTr("Shows the photo after this one. The right arrow key does the same.") : qsTr("There is no photo after this one.")
+                        Accessible.description: tip
                         onClicked: viewer.requestNext()
                     }
                     Button {
                         visible: viewer.standalone
-                        text: qsTr("Close"); implicitWidth: 58; implicitHeight: 28
-                        ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Close this photo")
+                        text: qsTr("Close"); implicitWidth: Math.max(58, implicitContentWidth + leftPadding + rightPadding); implicitHeight: 28
+                        property string tip: qsTr("Closes this photo. What you changed about its look is not kept.")
+                        Accessible.description: tip
                         onClicked: viewer.closeRequested()
                     }
                 }
@@ -272,8 +313,8 @@ Rectangle {
                         enabled: viewer.filePath !== ""
                         text: viewer.finish ? qsTr("Undo the finish") : qsTr("Finish the picture")
                         highlighted: !viewer.finish
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Removes leftover sky glow and green tint,\nthen brightens the picture so faint detail shows.")
+                        property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : viewer.finish ? qsTr("Shows the photo as it was before.") : qsTr("Removes leftover sky glow and green tint, then brightens the picture so faint detail shows. The file is not changed.")
+                        Accessible.description: tip
                         onClicked: viewer.finish = !viewer.finish
                     }
                     CheckBox {
@@ -282,20 +323,35 @@ Rectangle {
                         enabled: viewer.filePath !== ""
                         text: qsTr("Trim the edges")
                         checked: viewer.trim
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Cuts off the black, ragged border.")
+                        property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : qsTr("Cuts off the black, ragged border. The file is not changed.")
+                        Accessible.description: tip
                         onToggled: viewer.trim = checked
+                    }
+                    CheckBox {
+                        objectName: "autoStretch"
+                        width: parent.width
+                        enabled: viewer.filePath !== "" && !viewer.finish
+                        text: qsTr("Auto", "brightness that suits each photo")
+                        checked: viewer.autoStretch
+                        property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : viewer.finish ? qsTr("Finish the picture already chooses the brightness. Undo it to use this.") : qsTr("Shows each photo with the brightness that suits it. Turned off, every photo is shown with the same settings.")
+                        Accessible.description: tip
+                        onToggled: {
+                            viewer.setAuto(checked)
+                            checked = Qt.binding(function() { return viewer.autoStretch })
+                        }
                     }
                     Repeater {
                         model: [
-                            { key: "glow",     on: viewer.finish, label: qsTr("Remove sky glow"),   from: 0,    to: 1 },
-                            { key: "green",    on: viewer.finish, label: qsTr("Remove green tint"), from: 0,    to: 1 },
-                            { key: "skyLevel", on: viewer.finish, label: qsTr("Sky brightness"),    from: 0.04, to: 0.3 },
-                            { key: "trimMore", on: viewer.trim,   label: qsTr("Trim more"),         from: 0,    to: 0.25 }
+                            { key: "glow",     on: viewer.finish, label: qsTr("Remove sky glow"),   from: 0,    to: 1,    tip: qsTr("How much of the uneven glow from lights and the Moon is taken away.") },
+                            { key: "green",    on: viewer.finish, label: qsTr("Remove green tint"), from: 0,    to: 1,    tip: qsTr("How much of the green tint many cameras add is taken away.") },
+                            { key: "skyLevel", on: viewer.finish, label: qsTr("Sky brightness"),    from: 0.04, to: 0.3,  tip: qsTr("How bright the empty sky looks. Higher shows more faint detail, but also more grain.") },
+                            { key: "trimMore", on: viewer.trim,   label: qsTr("Trim more"),         from: 0,    to: 0.25, tip: qsTr("Cuts a wider strip off every side.") }
                         ]
                         Column {
                             required property var modelData
                             visible: viewer.advanced && modelData.on
+                            property string tip: modelData.tip
+                            Accessible.description: tip
                             width: controlsCol.width
                             Item {
                                 width: parent.width; height: 16
@@ -304,6 +360,9 @@ Rectangle {
                             }
                             Slider {
                                 objectName: modelData.key
+                                property string tip: modelData.tip
+                                Accessible.name: modelData.label
+                                Accessible.description: tip
                                 width: parent.width
                                 from: modelData.from; to: modelData.to; stepSize: 0.01
                                 value: viewer[modelData.key]
@@ -315,18 +374,17 @@ Rectangle {
                     Item { width: 1; height: 6 }
 
                     Item {
+                        property string tip: qsTr("How strongly faint light is brightened. Lower shows more faint detail and more grain, higher looks softer.")
+                        Accessible.description: tip
                         visible: viewer.advanced && !viewer.finish
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Stretch (a)"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: saLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("AsinhStretch knee.\nSmaller → more aggressive (faint detail, more noise).\nLarger → gentler, more linear.")
-                            MouseArea { id: saLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                            text: viewer.stretchA.toFixed(3)
+                            text: viewer.shownA.toFixed(3)
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
                         }
                     }
@@ -334,25 +392,28 @@ Rectangle {
                         visible: viewer.advanced && !viewer.finish
                         width: parent.width
                         from: viewer.stretchMin; to: viewer.stretchMax; stepSize: 0.01
-                        value: viewer.stretchA
-                        onMoved: viewer.stretchA = value
+                        objectName: "stretchSlider"
+                        value: viewer.shownA
+                        property string tip: qsTr("How strongly faint light is brightened. Lower shows more faint detail and more grain, higher looks softer.")
+                        Accessible.name: qsTr("Stretch (a)")
+                        Accessible.description: tip
+                        onMoved: viewer.stretchByHand(value, viewer.shownP)
                     }
 
                     Item { width: 1; height: 6; visible: viewer.advanced && !viewer.finish }
 
                     Item {
+                        property string tip: qsTr("How much of the photo keeps its detail. Lower turns more of the brightest parts plain white and the darkest plain black.")
+                        Accessible.description: tip
                         visible: viewer.advanced && !viewer.finish
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Clip (%)"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: clipLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("PercentileInterval clip level.\nLower → clips more bright outliers.\n99.0% = top/bottom 0.5% each.")
-                            MouseArea { id: clipLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                            text: viewer.stretchP.toFixed(1) + "%"
+                            text: viewer.shownP.toFixed(1) + "%"
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
                         }
                     }
@@ -360,21 +421,24 @@ Rectangle {
                         visible: viewer.advanced && !viewer.finish
                         width: parent.width
                         from: viewer.clipMin; to: viewer.clipMax; stepSize: 0.1
-                        value: viewer.stretchP
-                        onMoved: viewer.stretchP = value
+                        objectName: "clipSlider"
+                        value: viewer.shownP
+                        property string tip: qsTr("How much of the photo keeps its detail. Lower turns more of the brightest parts plain white and the darkest plain black.")
+                        Accessible.name: qsTr("Clip (%)")
+                        Accessible.description: tip
+                        onMoved: viewer.stretchByHand(viewer.shownA, value)
                     }
 
                     Item { width: 1; height: 6; visible: viewer.advanced && !viewer.finish }
 
                     Item {
+                        property string tip: qsTr("Smooths away grain. 0 is off. Higher also softens the stars.")
+                        Accessible.description: tip
                         visible: viewer.advanced
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Denoise"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: dnLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("Box blur radius applied after stretching.\n0 = off.  Higher values smooth noise\nbut also soften fine star detail.")
-                            MouseArea { id: dnLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -387,19 +451,21 @@ Rectangle {
                         width: parent.width
                         from: 0; to: viewer.denoiseMax; stepSize: 1
                         value: viewer.denoiseRadius
+                        property string tip: qsTr("Smooths away grain. 0 is off. Higher also softens the stars.")
+                        Accessible.name: qsTr("Denoise")
+                        Accessible.description: tip
                         onMoved: viewer.denoiseRadius = Math.round(value)
                     }
 
                     Item { width: 1; height: 6; visible: viewer.advanced }
 
                     Item {
+                        property string tip: qsTr("Makes everything lighter or darker. 0 leaves it as it is.")
+                        Accessible.description: tip
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Brightness"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: brLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("Shifts all tones lighter or darker after stretching.\n0 = unchanged.")
-                            MouseArea { id: brLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -408,22 +474,25 @@ Rectangle {
                         }
                     }
                     Slider {
+                        objectName: "brightness"
                         width: parent.width
                         from: -1.0; to: 1.0; stepSize: 0.01
                         value: viewer.brightness
+                        property string tip: qsTr("Makes everything lighter or darker. 0 leaves it as it is.")
+                        Accessible.name: qsTr("Brightness")
+                        Accessible.description: tip
                         onMoved: viewer.brightness = value
                     }
 
                     Item { width: 1; height: 6 }
 
                     Item {
+                        property string tip: qsTr("More makes light parts lighter and dark parts darker. 1.00 leaves it as it is.")
+                        Accessible.description: tip
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Contrast"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: coLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("Expands or compresses tones around mid-grey.\n1.00 = unchanged.")
-                            MouseArea { id: coLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -435,20 +504,22 @@ Rectangle {
                         width: parent.width
                         from: 0.2; to: 2.5; stepSize: 0.01
                         value: viewer.contrast
+                        property string tip: qsTr("More makes light parts lighter and dark parts darker. 1.00 leaves it as it is.")
+                        Accessible.name: qsTr("Contrast")
+                        Accessible.description: tip
                         onMoved: viewer.contrast = value
                     }
 
                     Item { width: 1; height: 6 }
 
                     Item {
+                        property string tip: qsTr("Makes only the middle tones lighter or darker. Black and white stay. 1.00 leaves it as it is.")
+                        Accessible.description: tip
                         visible: viewer.advanced
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Gamma"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: gaLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("Brightens or darkens the mid-tones only,\nleaving black and white fixed.  1.00 = unchanged.")
-                            MouseArea { id: gaLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -461,19 +532,21 @@ Rectangle {
                         width: parent.width
                         from: 0.2; to: 3.0; stepSize: 0.01
                         value: viewer.gamma
+                        property string tip: qsTr("Makes only the middle tones lighter or darker. Black and white stay. 1.00 leaves it as it is.")
+                        Accessible.name: qsTr("Gamma")
+                        Accessible.description: tip
                         onMoved: viewer.gamma = value
                     }
 
                     Item { width: 1; height: 6; visible: viewer.advanced }
 
                     Item {
+                        property string tip: qsTr("How strong the colours are. 0 is black and white, 1.00 leaves it as it is.")
+                        Accessible.description: tip
                         width: parent.width; height: 16
                         Text {
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                             text: qsTr("Saturation"); color: Theme.textSoft; font.pixelSize: 12
-                            ToolTip.visible: saturLbl.containsMouse; ToolTip.delay: 400
-                            ToolTip.text: qsTr("Colour intensity (colour images only).\n0 = greyscale, 1.00 = unchanged.")
-                            MouseArea { id: saturLbl; anchors.fill: parent; hoverEnabled: true }
                         }
                         Text {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -485,6 +558,9 @@ Rectangle {
                         width: parent.width
                         from: 0.0; to: 2.0; stepSize: 0.01
                         value: viewer.saturation
+                        property string tip: qsTr("How strong the colours are. 0 is black and white, 1.00 leaves it as it is.")
+                        Accessible.name: qsTr("Saturation")
+                        Accessible.description: tip
                         onMoved: viewer.saturation = value
                     }
 
@@ -492,11 +568,12 @@ Rectangle {
 
                     Button {
                         width: parent.width; implicitHeight: 28
+                        objectName: "resetLook"
                         text: qsTr("Reset")
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Reset all adjustments to defaults.")
+                        property string tip: qsTr("Undoes everything you changed about the look of this picture. Auto stays on or off, as you left it.")
+                        Accessible.description: tip
                         onClicked: {
-                            viewer.stretchA = 0.1; viewer.stretchP = 99.0; viewer.denoiseRadius = 0
+                            viewer.standardStretch(); viewer.denoiseRadius = 0
                             viewer.brightness = 0.0; viewer.contrast = 1.0
                             viewer.gamma = 1.0; viewer.saturation = 1.0
                             viewer.finish = false; viewer.trim = false
@@ -538,10 +615,14 @@ Rectangle {
                         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                         maximumLineCount: 5
                         elide: Text.ElideRight
+                        property string tip: pictureService.savedPath !== "" ? qsTr("Click to open the folder it is in.") : ""
+                        Accessible.description: tip
                         MouseArea { anchors.fill: parent; enabled: pictureService.savedPath !== ""; cursorShape: Qt.PointingHandCursor; onClicked: pictureService.showSaved() }
                     }
                     Button {
                         objectName: "stopSaving"
+                        property string tip: qsTr("Stops saving. No picture is made.")
+                        Accessible.description: tip
                         width: parent.width; implicitHeight: 32
                         visible: pictureService.saving
                         text: qsTr("Stop")
@@ -553,9 +634,22 @@ Rectangle {
                         visible: !viewer.isJpg
                         enabled: viewer.filePath !== "" && !pictureService.saving
                         text: qsTr("Save as a picture…")
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Save it as you see it now, as JPEG, PNG or TIFF.\nThe original photo is not changed.")
+                        property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : pictureService.saving ? qsTr("Wait until the picture before this one is saved, or stop it.") : qsTr("Saves it as you see it now, as JPEG, PNG or TIFF. The original photo is not changed.")
+                        Accessible.description: tip
                         onClicked: pictureService.chooseAndSave(viewer.filePath, viewer.look)
+                    }
+                    Button {
+                        objectName: "objectPicture"
+                        width: parent.width; implicitHeight: 32
+                        visible: viewer.pictureObject !== ""
+                        enabled: viewer.isObjectPicture || !viewer.isRejected
+                        text: viewer.isObjectPicture ? qsTr("Use automatic picture") : qsTr("Use as object's picture")
+                        property string tip: !enabled ? qsTr("This photo is rejected. Take the mark away to use it.")
+                                                   : viewer.isObjectPicture ? qsTr("Lets Meridian pick the picture for %1 again.").arg(viewer.pictureObject)
+                                                   : qsTr("Shows this picture for %1 in My Photos. The file is not changed.").arg(viewer.pictureObject)
+                        Accessible.description: tip
+                        onClicked: viewer.isObjectPicture ? libraryPictures.automatic(viewer.pictureObject)
+                                                          : libraryPictures.choose(viewer.pictureObject, viewer.filePath)
                     }
                     Button {
                         objectName: "viewerSiril"
@@ -563,48 +657,49 @@ Rectangle {
                         visible: !viewer.isJpg
                         enabled: viewer.filePath !== "" && !sirilService.opening
                         text: qsTr("Open in Siril")
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Starts Siril with this photo open.\nThe first time, Meridian may ask where Siril is.")
+                        property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : sirilService.opening ? qsTr("Siril is already being started.") : qsTr("Starts Siril with this photo open. The first time, Meridian may ask where Siril is.")
+                        Accessible.description: tip
                         onClicked: sirilService.openFiles([viewer.filePath], viewer.currentTarget)
                     }
 
                     Button {
+                        objectName: "viewerReject"
                         width: parent.width; implicitHeight: 32
                         visible: !viewer.isJpg
                         text: viewer.isRejected ? qsTr("Unreject") : qsTr("Reject")
                         highlighted: viewer.isRejected
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: viewer.isRejected
-                                     ? qsTr("Remove the rejected mark from this image.")
-                                     : qsTr("Mark this image as rejected.\nUse Move rejected to move all marked images.")
+                        property string tip: viewer.isRejected ? qsTr("Takes the rejected mark away, so the photo is used again.") : qsTr("Marks this photo as not good enough. It stays where it is, but is left out when you combine photos.")
+                        Accessible.description: tip
                         onClicked: viewer.requestToggleReject()
                     }
 
                     Button {
+                        objectName: "moveRejected"
                         width: parent.width; implicitHeight: 32
                         visible: !viewer.isJpg && (viewer.advanced || viewer.rejectedCount > 0)
                         text: viewer.rejectedCount > 0
                               ? qsTr("Move rejected (%1)").arg(viewer.rejectedCount)
                               : qsTr("Move rejected")
                         enabled: viewer.rejectedCount > 0 && !organizer.running
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Move all %1 rejected image(s) to the rejected folder.\nDoes not affect stretch or denoise settings.").arg(viewer.rejectedCount)
+                        property string tip: viewer.rejectedCount === 0 ? qsTr("No photo is rejected. Press Reject on a weak photo first.") : organizer.running ? qsTr("Wait until the other work with files is done.")
+                                                   : qsTr("Moves the photos you rejected into a folder called rejected, near where they are now. Asks first.")
+                        Accessible.description: tip
                         onClicked: { footerError.text = ""; finalizeDialog.open() }
                     }
 
                     Button {
                         width: parent.width; implicitHeight: 32
                         text: qsTr("Check photos")
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Find weak photos by comparing them with a good one.")
+                        property string tip: qsTr("Finds weak photos by comparing them with a good one. Nothing is moved or deleted.")
+                        Accessible.description: tip
                         onClicked: viewer.sectionRequested(2)
                     }
 
                     Button {
                         width: parent.width; implicitHeight: 32
                         text: qsTr("Delete")
-                        ToolTip.visible: hovered; ToolTip.delay: 400
-                        ToolTip.text: qsTr("Move this file to the system Trash.\nA confirmation prompt will appear first.")
+                        property string tip: qsTr("Moves this file to the Trash. Asks first.")
+                        Accessible.description: tip
                         onClicked: { footerError.text = ""; deleteDialog.open() }
                     }
                 }
@@ -637,6 +732,7 @@ Rectangle {
                             height: Math.max(1, sourceSize.height * viewer.zoomLevel)
                             fillMode: Image.Stretch
                             smooth: viewer.zoomLevel < 1.5
+                            mipmap: viewer.zoomLevel < 0.75
                             asynchronous: true
                             cache: false
                             source: viewer.filePath !== ""
@@ -645,7 +741,9 @@ Rectangle {
                                     : ""
 
                             onStatusChanged: {
-                                if (status === Image.Ready) viewer.fitImage()
+                                if (status !== Image.Ready) return
+                                viewer.fitImage()
+                                if (viewer.autoStretch) viewer.suitedA = pictureService.suitedStretch(viewer.filePath) || 0.1
                             }
                         }
 
@@ -751,6 +849,10 @@ Rectangle {
 
                         width: 72
                         height: thumbList.height - 8
+                        property string tip: modelData.split("/").pop() + "\n" + (viewer.rejectedSet[modelData] ? qsTr("Rejected, as the red dot shows. Click to open it.") : qsTr("Click to open it."))
+                        Accessible.description: tip
+                        Accessible.role: Accessible.Button
+                        Accessible.name: modelData.split("/").pop()
                         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                         radius: 3
                         clip: true
@@ -762,7 +864,8 @@ Rectangle {
                             anchors.fill: parent
                             anchors.margins: border.width
                             source: "image://fitsprovider/" + encodeURIComponent(modelData)
-                                    + "?a=0.1&p=99.0&d=0"
+                                    + (appSettings.autoStretch ? "?auto=1" : "?a=0.1&p=99.0&d=0")
+                            sourceSize: Qt.size(240, 240)
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             cache: true
@@ -788,9 +891,6 @@ Rectangle {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             onClicked: viewer.requestOpenPath(modelData)
-                            ToolTip.visible: containsMouse
-                            ToolTip.delay: 600
-                            ToolTip.text: modelData.split("/").pop()
                             hoverEnabled: true
                         }
                     }
@@ -814,10 +914,8 @@ Rectangle {
                         text: viewer.filePath
                         color: Theme.textSoft; font.pixelSize: 12
                         elide: Text.ElideMiddle
-                        ToolTip.visible: footerPathMouse.containsMouse
-                        ToolTip.delay: 500
-                        ToolTip.text: viewer.filePath
-                        MouseArea { id: footerPathMouse; anchors.fill: parent; hoverEnabled: true }
+                        property string tip: qsTr("Where this photo is on your computer.")
+                        Accessible.description: tip
                     }
                     Text {
                         id: footerError
@@ -848,6 +946,7 @@ Rectangle {
         }
 
         StackingView {
+            id: stackingSection
             anchors.fill: parent
             visible: viewer.activeSection === 3
             candidatePaths: viewer.fitsFilePaths
@@ -879,8 +978,8 @@ Rectangle {
             Row {
                 anchors.right: parent.right
                 spacing: Theme.spaceS
-                AppButton { text: qsTr("Cancel"); onClicked: finalizeDialog.reject() }
-                AppButton { text: qsTr("Move rejected"); primary: true; onClicked: finalizeDialog.accept() }
+                AppButton { text: qsTr("Cancel"); onClicked: finalizeDialog.reject(); tip: qsTr("Leaves every photo where it is.") }
+                AppButton { text: qsTr("Move rejected"); primary: true; tip: qsTr("Moves them now. Nothing is deleted."); onClicked: finalizeDialog.accept() }
             }
         }
 
@@ -911,8 +1010,8 @@ Rectangle {
             Row {
                 anchors.right: parent.right
                 spacing: Theme.spaceS
-                AppButton { text: qsTr("Cancel"); onClicked: deleteDialog.reject() }
-                AppButton { text: qsTr("Move to the Trash"); primary: true; onClicked: deleteDialog.accept() }
+                AppButton { text: qsTr("Cancel"); onClicked: deleteDialog.reject(); tip: qsTr("Keeps the photo.") }
+                AppButton { text: qsTr("Move to the Trash"); primary: true; tip: qsTr("Moves the photo to the Trash of your computer. You can get it back from there."); onClicked: deleteDialog.accept() }
             }
         }
 

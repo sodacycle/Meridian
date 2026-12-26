@@ -78,6 +78,7 @@ FocusScope {
                     glyph: "telescope"
                     text: qsTr("A smart telescope")
                     body: qsTr("Such as a Seestar. Copy its photos to this computer and get them sorted for stacking.")
+                    tip: qsTr("Opens Copy and sort, set to the telescope. Nothing is copied until you press the button there.")
                     KeyNavigation.right: photos
                     KeyNavigation.down: choices.columns === 1 ? photos : nothing
                     onClicked: welcome.choose("telescope")
@@ -89,6 +90,7 @@ FocusScope {
                     glyph: "photos"
                     text: qsTr("Photos on this computer")
                     body: qsTr("Show Meridian the folder they are in and get them sorted for stacking.")
+                    tip: qsTr("Opens Copy and sort, set to this computer. Nothing is moved until you press the button there.")
                     KeyNavigation.left: telescope
                     KeyNavigation.down: choices.columns === 1 ? nothing : experienced
                     onClicked: welcome.choose("photos")
@@ -100,6 +102,7 @@ FocusScope {
                     glyph: "tonight"
                     text: qsTr("Nothing yet")
                     body: qsTr("No telescope needed. Find out what is up in the sky tonight, and when to look.")
+                    tip: qsTr("Opens Best picks, a page with things worth looking at from where you are.")
                     KeyNavigation.right: experienced
                     KeyNavigation.up: choices.columns === 1 ? photos : telescope
                     KeyNavigation.down: choices.columns === 1 ? experienced : skipButton
@@ -112,6 +115,7 @@ FocusScope {
                     glyph: "tools"
                     text: qsTr("I already do astrophotography")
                     body: qsTr("Start with every tool and number showing. You can turn this off in the menu.")
+                    tip: qsTr("Turns on Advanced and opens Copy and sort.")
                     KeyNavigation.left: nothing
                     KeyNavigation.up: choices.columns === 1 ? nothing : photos
                     KeyNavigation.down: skipButton
@@ -124,6 +128,7 @@ FocusScope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 quiet: true
                 text: qsTr("Skip for now")
+                tip: qsTr("Goes straight to Meridian. Help brings this page back. Keyboard: Escape.")
                 KeyNavigation.up: choices.columns === 1 ? experienced : nothing
                 onClicked: welcome.skip()
             }

@@ -209,7 +209,7 @@ private slots:
                 p.write(m_settings.get(), before);
                 ++tried;
             }
-            QVERIFY(tried == 27);
+            QVERIFY(tried == 29);
             const bool advanced = m_settings->advanced();
             m_settings->resetViewerDefaults();
             QCOMPARE(m_settings->advanced(), advanced);

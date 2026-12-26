@@ -30,6 +30,8 @@ private slots:
     void settingsStartSimple();
     void settingsAreRemembered();
     void settingsAnnounceRealChangesOnly();
+    void theJpegChoiceIsRemembered();
+    void jpegsAreOfferedOnceUntilThereAreMore();
     void placeIsCheckedAndRemembered();
     void earlierConsentIsKept();
 
@@ -161,6 +163,36 @@ void TestFrontDoor::settingsAnnounceRealChangesOnly()
     QCOMPARE(advanced.count(), 1);
     QCOMPARE(welcome.count(), 1);
     QCOMPARE(screen.count(), 1);
+}
+
+void TestFrontDoor::theJpegChoiceIsRemembered()
+{
+    QCOMPARE(AppSettings().jpegChoice(), QString("separate"));
+    for (const char *choice : { "trash", "keep", "separate" }) {
+        AppSettings settings;
+        QSignalSpy changed(&settings, &AppSettings::jpegChoiceChanged);
+        settings.setJpegChoice(choice);
+        settings.setJpegChoice(choice);
+        settings.setJpegChoice("burn");
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(AppSettings().jpegChoice(), QString(choice));
+    }
+    QSettings().setValue("app/jpegChoice", "burn");
+    QCOMPARE(AppSettings().jpegChoice(), QString("separate"));
+}
+
+void TestFrontDoor::jpegsAreOfferedOnceUntilThereAreMore()
+{
+    AppSettings settings;
+    QVERIFY(!settings.offersJpegs("/a", 0));
+    QVERIFY(settings.offersJpegs("/a", 5));
+    settings.declineJpegs("/a", 5);
+    QVERIFY(!settings.offersJpegs("/a", 5));
+    QVERIFY(!AppSettings().offersJpegs("/a", 5));
+    QVERIFY(settings.offersJpegs("/a", 6));
+    QVERIFY(settings.offersJpegs("/b", 1));
+    QVERIFY(!settings.offersJpegs("/a", 2));
+    QVERIFY(settings.offersJpegs("/a", 3));
 }
 
 void TestFrontDoor::placeIsCheckedAndRemembered()

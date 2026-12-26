@@ -188,6 +188,16 @@ QString pictureKey(const QString &file)
     return info.absolutePath() + '/' + base;
 }
 
+bool fromTelescope(const QString &jpeg, const QString &object, const QHash<QString, QSet<QString>> &photos)
+{
+    const auto found = photos.constFind(object);
+    if (found == photos.cend()) return false;
+    const QString name = QFileInfo(jpeg).completeBaseName();
+    static const QStringList starts { "Light_", "Stacked_", "DSO_Stacked_" };
+    if (std::any_of(starts.begin(), starts.end(), [&](const QString &start) { return name.startsWith(start); })) return true;
+    return found->contains(name.endsWith(QLatin1String("_thn"), Qt::CaseInsensitive) ? name.chopped(4) : name);
+}
+
 QString jpegTarget(const QString &photosFolder, const QString &relative)
 {
     return QDir(PhotoIntake::jpegFolderFor(photosFolder)).filePath(relative);
@@ -224,10 +234,16 @@ bool isUnfinishedCopy(const QString &copy, const QString &source, const QAtomicI
     return a.error() == QFileDevice::NoError;
 }
 
+void unlock(const QString &copy, const QString &source)
+{
+    const QFileDevice::Permissions rights = QFile::permissions(source);
+    if (rights && !QFile::permissions(copy)) QFile::setPermissions(copy, rights | QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+}
+
 class Library
 {
 public:
-    Library(const QStringList &folders, const QAtomicInt &cancelled) : m_folders(folders), m_cancelled(cancelled) {}
+    Library(const QStringList &folders, const QAtomicInt &cancelled, bool unlocks = false) : m_folders(folders), m_cancelled(cancelled), m_unlocks(unlocks) {}
 
     QString find(const QString &file, const QString &target)
     {
@@ -243,14 +259,17 @@ public:
         places << QDir(QFileInfo(folder.absolutePath()).absolutePath()).filePath("rejected/" + name);
         for (const QString &place : std::as_const(places)) {
             const QFileInfo there(place);
-            if (there.isFile() && there.size() == size && (timed || PhotoIntake::sameStart(file, place))) return place;
+            if (!there.isFile() || there.size() != size) continue;
+            if (m_unlocks) unlock(place, file);
+            if (timed || PhotoIntake::sameStart(file, place)) return place;
         }
         const bool anywhere = isPhoto(name) || isJpeg(name);
         for (const QString &place : named(name)) {
             if (m_cancelled.loadRelaxed()) return {};
             const QFileInfo there(place);
-            if ((anywhere || there.absolutePath() == wanted.absolutePath())
-                    && there.isFile() && there.size() == size && PhotoIntake::sameStart(file, place)) return place;
+            if ((!anywhere && there.absolutePath() != wanted.absolutePath()) || !there.isFile() || there.size() != size) continue;
+            if (m_unlocks) unlock(place, file);
+            if (PhotoIntake::sameStart(file, place)) return place;
         }
         return {};
     }
@@ -275,9 +294,19 @@ private:
 
     QStringList m_folders;
     const QAtomicInt &m_cancelled;
+    bool m_unlocks;
     bool m_read = false;
     QHash<QString, QStringList> m_files;
 };
+
+void writeLog(const QString &photosFolder, const QStringList &log)
+{
+    if (log.isEmpty()) return;
+    QFile file(QDir(photosFolder).filePath("meridian-sort-log.txt"));
+    if (!file.open(QIODevice::Append | QIODevice::Text)) return;
+    file.write(QDateTime::currentDateTime().toString(Qt::ISODate).toUtf8() + '\n');
+    file.write(log.join('\n').toUtf8() + "\n\n");
+}
 
 bool isMark(const QString &file)
 {
@@ -431,7 +460,7 @@ bool PhotoIntake::settle(const QString &photosFolder, bool trash, const QAtomicI
 
 void PhotoIntake::settleCopies(const QString &photosFolder, bool trash)
 {
-    if (m_working || m_settling) return;
+    if (m_working || m_settling || m_trashing) return;
     m_settling = true;
     m_stopSettle = newStop();
     const Stop stop = m_stopSettle;
@@ -465,6 +494,9 @@ bool PhotoIntake::copyWhole(const QString &source, const QString &target, const 
 {
     const QString partial = target + QStringLiteral(".part");
     QFile::remove(partial);
+    std::error_code noDate;
+    const auto taken = std::filesystem::last_write_time(PathRules::nativePath(source), noDate);
+    const QFileDevice::Permissions rights = QFile::permissions(source);
     QFile from(source), to(partial);
     if (!from.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) return false;
     bool whole = to.open(QIODevice::WriteOnly | QIODevice::Unbuffered);
@@ -479,10 +511,8 @@ bool PhotoIntake::copyWhole(const QString &source, const QString &target, const 
     to.close();
     whole = whole && to.error() == QFileDevice::NoError && QFileInfo(partial).size() == QFileInfo(source).size();
     if (whole) {
-        std::error_code noDate;
-        const auto taken = std::filesystem::last_write_time(PathRules::nativePath(source), noDate);
         if (!noDate) std::filesystem::last_write_time(PathRules::nativePath(partial), taken, noDate);
-        QFile::setPermissions(partial, QFile::permissions(source));
+        if (rights) QFile::setPermissions(partial, rights | QFileDevice::ReadOwner | QFileDevice::WriteOwner);
         whole = PathRules::patiently([&] {
             std::error_code failure;
             std::filesystem::rename(PathRules::nativePath(partial), PathRules::nativePath(target), failure);
@@ -527,18 +557,18 @@ QVariantMap PhotoIntake::survey(const QString &source, const QString &photosFold
     if (cancelled.loadRelaxed()) return { { "cancelled", true } };
     const QSet<QString> telescope = telescopeFolders(files);
     const QDir root(from);
-    Library library({ photosFolder }, cancelled);
+    Library library({ photosFolder }, cancelled), withJpegs({ photosFolder, jpegFolderFor(photosFolder) }, cancelled);
 
     QSet<QString> objects;
-    int photos = 0, jpegs = 0, otherJpegs = 0, fresh = 0;
-    qint64 freshBytes = 0, jpegBytes = 0;
+    int photos = 0, jpegs = 0, otherJpegs = 0, fresh = 0, freshApart = 0, freshBeside = 0;
+    qint64 freshBytes = 0, jpegBytes = 0, freshApartBytes = 0, freshBesideBytes = 0;
     for (const QString &file : files) {
         if (cancelled.loadRelaxed()) return { { "cancelled", true } };
         const QFileInfo info(file);
         const bool jpeg = isJpeg(file);
         if (isPhoto(file)) {
             ++photos;
-            objects.insert(objectOf(info.absolutePath()));
+            objects.insert(plainName(objectOf(info.absolutePath())));
         } else if (jpeg) {
             if (!source.isEmpty() || telescope.contains(telescopeKey(info.absolutePath()))) {
                 ++jpegs;
@@ -547,8 +577,19 @@ QVariantMap PhotoIntake::survey(const QString &source, const QString &photosFold
                 ++otherJpegs;
             }
         }
-        if (!source.isEmpty() && !jpeg && !stillBeingWritten(info, restSeconds)) {
-            const QString target = QDir(photosFolder).filePath(root.relativeFilePath(file));
+        if (!source.isEmpty() && !stillBeingWritten(info, restSeconds)) {
+            const QString relative = root.relativeFilePath(file), target = QDir(photosFolder).filePath(relative);
+            if (jpeg) {
+                if (withJpegs.find(file, jpegTarget(photosFolder, relative)).isEmpty()) {
+                    ++freshApart;
+                    freshApartBytes += info.size();
+                }
+                if (library.find(file, target).isEmpty()) {
+                    ++freshBeside;
+                    freshBesideBytes += info.size();
+                }
+                continue;
+            }
             const bool here = isMark(file) ? markIsHere(library.find(file.chopped(4), target.chopped(4)))
                                            : !library.find(file, target).isEmpty();
             if (!here) {
@@ -560,6 +601,8 @@ QVariantMap PhotoIntake::survey(const QString &source, const QString &photosFold
     if (cancelled.loadRelaxed()) return { { "cancelled", true } };
     return { { "photos", photos }, { "objects", int(objects.size()) }, { "jpegs", jpegs }, { "otherJpegs", otherJpegs },
              { "jpegBytes", jpegBytes }, { "newFiles", fresh }, { "newBytes", freshBytes },
+             { "newJpegs", QVariantMap { { "separate", freshApart }, { "keep", freshBeside } } },
+             { "newJpegBytes", QVariantMap { { "separate", freshApartBytes }, { "keep", freshBesideBytes } } },
              { "source", source }, { "photosFolder", photosFolder } };
 }
 
@@ -591,13 +634,7 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
         return Placed::There;
     };
     const auto summary = [&](bool stopped, const QString &trouble) {
-        if (!log.isEmpty()) {
-            QFile file(QDir(photosFolder).filePath("meridian-sort-log.txt"));
-            if (file.open(QIODevice::Append | QIODevice::Text)) {
-                file.write(QDateTime::currentDateTime().toString(Qt::ISODate).toUtf8() + '\n');
-                file.write(log.join('\n').toUtf8() + "\n\n");
-            }
-        }
+        writeLog(photosFolder, log);
         return QVariantMap { { "copied", copied }, { "skipped", skipped }, { "sorted", sorted }, { "unsure", unsure },
                              { "stacks", stacks }, { "jpegsMoved", jpegsMoved }, { "jpegsTrashed", jpegsTrashed },
                              { "duplicates", duplicates }, { "waiting", waiting }, { "failed", failed }, { "cancelled", stopped }, { "problem", trouble },
@@ -610,14 +647,14 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
         QList<Job> jobs;
         qint64 needed = 0;
         Library library(jpegs == QLatin1String("separate") ? QStringList { photosFolder, jpegFolderFor(photosFolder) }
-                                                          : QStringList { photosFolder }, cancelled);
+                                                          : QStringList { photosFolder }, cancelled, true);
         QHash<QString, QString> landedAt;
         for (const QString &file : filesUnder(source, cancelled)) {
             if (cancelled.loadRelaxed()) return summary(true, {});
             const QString relative = root.relativeFilePath(file);
             QString target = QDir(photosFolder).filePath(relative);
             if (isJpeg(file)) {
-                if (jpegs == QLatin1String("trash")) continue;
+                if (jpegs == QLatin1String("trash") || jpegs == QLatin1String("skip")) continue;
                 if (jpegs == QLatin1String("separate")) target = jpegTarget(photosFolder, relative);
             }
             if (stillBeingWritten(QFileInfo(file), restSeconds)) {
@@ -779,7 +816,57 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
             else if (placed == Placed::Stopped) return summary(true, {});
         }
     }
-    return summary(false, {});
+    QVariantMap all = summary(false, {});
+    if (!source.isEmpty() && (jpegs == QLatin1String("trash") || jpegs == QLatin1String("skip"))) {
+        const QStringList left = leftJpegs(photosFolder, cancelled);
+        qint64 bytes = 0;
+        for (const QString &file : left) bytes += QFileInfo(file).size();
+        if (!cancelled.loadRelaxed()) all.insert({ { "jpegsLeft", left.size() }, { "jpegsLeftBytes", bytes }, { "leftJpegs", left } });
+    }
+    return all;
+}
+
+QStringList PhotoIntake::leftJpegs(const QString &photosFolder, const QAtomicInt &cancelled)
+{
+    const QStringList files = filesUnder(photosFolder, cancelled);
+    QHash<QString, QSet<QString>> photos;
+    for (const QString &file : files)
+        if (isPhoto(file)) photos[telescopeKey(QFileInfo(file).absolutePath())].insert(QFileInfo(file).completeBaseName());
+
+    QStringList left;
+    for (const QString &file : files)
+        if (isJpeg(file) && fromTelescope(file, telescopeKey(QFileInfo(file).absolutePath()), photos)) left << file;
+    const QString apart = jpegFolderFor(photosFolder);
+    const QDir from(apart), to(photosFolder);
+    for (const QString &file : filesUnder(apart, cancelled)) {
+        if (!isJpeg(file)) continue;
+        const QString beside = QDir::cleanPath(to.filePath(from.relativeFilePath(QFileInfo(file).absolutePath())));
+        if (fromTelescope(file, telescopeKey(beside), photos)) left << file;
+    }
+    return cancelled.loadRelaxed() ? QStringList() : left;
+}
+
+QVariantMap PhotoIntake::trash(const QStringList &jpegs, const QString &photosFolder, const QAtomicInt &cancelled)
+{
+    int moved = 0, failed = 0, left = 0;
+    qint64 leftBytes = 0;
+    QStringList log, rest;
+    const QStringList now = leftJpegs(photosFolder, cancelled);
+    const QSet<QString> still(now.begin(), now.end());
+    for (const QString &file : jpegs) {
+        if (cancelled.loadRelaxed()) {
+            if (!QFileInfo::exists(file)) continue;
+            rest << file;
+            ++left;
+            leftBytes += QFileInfo(file).size();
+        } else if (still.contains(file)) {
+            if (QFile::moveToTrash(file)) { ++moved; log << file + "  ->  Trash"; }
+            else ++failed;
+        }
+    }
+    writeLog(photosFolder, log);
+    return { { "moved", moved }, { "failed", failed }, { "jpegsLeft", left }, { "jpegsLeftBytes", leftBytes }, { "leftJpegs", rest },
+             { "cancelled", cancelled.loadRelaxed() != 0 }, { "photosFolder", photosFolder } };
 }
 
 QString PhotoIntake::telescopeProblem(const QString &photosFolder, const QString &telescope)
@@ -822,19 +909,19 @@ void PhotoIntake::start(const QString &source, const QString &photosFolder, cons
     begin(source, photosFolder, jpegs, sortForSiril, sortWhileCopying, leaveUnfinished ? kRestSeconds : 0);
 }
 
-void PhotoIntake::keepUp(const QString &source, const QString &photosFolder, bool sortWhileCopying)
+void PhotoIntake::keepUp(const QString &source, const QString &photosFolder, bool sortWhileCopying, const QString &choice)
 {
-    if (m_working || m_looking || m_checking || m_settling || source.isEmpty() || photosFolder.isEmpty()) return;
+    if (m_working || m_looking || m_checking || m_settling || m_trashing || source.isEmpty() || photosFolder.isEmpty()) return;
     m_checking = true;
     emit checkingChanged();
     m_stopCheck = newStop();
     const Stop stop = m_stopCheck;
     auto *watcher = new QFutureWatcher<QVariantMap>(this);
-    connect(watcher, &QFutureWatcher<QVariantMap>::finished, this, [this, watcher, source, photosFolder, sortWhileCopying, stop] {
+    connect(watcher, &QFutureWatcher<QVariantMap>::finished, this, [this, watcher, source, photosFolder, sortWhileCopying, choice, stop] {
         watcher->deleteLater();
         m_checking = false;
-        if (!stop->loadRelaxed() && !m_working && !m_looking && !m_settling && watcher->result().value("newFiles").toInt() > 0)
-            begin(source, photosFolder, QStringLiteral("separate"), true, sortWhileCopying, kRestSeconds);
+        if (!stop->loadRelaxed() && !m_working && !m_looking && !m_settling && !m_trashing && watcher->result().value("newFiles").toInt() > 0)
+            begin(source, photosFolder, choice == QLatin1String("trash") ? QStringLiteral("skip") : QStringLiteral("separate"), true, sortWhileCopying, kRestSeconds);
         emit checkingChanged();
     });
     const auto job = QtConcurrent::run(&Workers::jobs(), [source, photosFolder, stop] { return survey(source, photosFolder, *stop, kRestSeconds); });
@@ -845,7 +932,7 @@ void PhotoIntake::keepUp(const QString &source, const QString &photosFolder, boo
 void PhotoIntake::begin(const QString &source, const QString &photosFolder, const QString &jpegs,
                         bool sortForSiril, bool sortWhileCopying, int restSeconds)
 {
-    if (m_working || m_settling) return;
+    if (m_working || m_settling || m_trashing) return;
     ++m_lookId;
     if (m_stopLook) m_stopLook->storeRelaxed(1);
     if (m_stopCheck) m_stopCheck->storeRelaxed(1);
@@ -865,6 +952,8 @@ void PhotoIntake::begin(const QString &source, const QString &photosFolder, cons
         watcher->deleteLater();
         m_working = false;
         m_result = watcher->result();
+        m_leftJpegs = m_result.take("leftJpegs").toStringList();
+        m_leftIn = m_result.value("photosFolder").toString();
         emit stateChanged();
         emit finished(m_result);
     });
@@ -880,9 +969,34 @@ void PhotoIntake::begin(const QString &source, const QString &photosFolder, cons
     watcher->setFuture(job);
 }
 
+void PhotoIntake::trashJpegs(const QString &source)
+{
+    if (m_working || m_settling || m_trashing || m_leftJpegs.isEmpty()) return;
+    if (m_stopCheck) m_stopCheck->storeRelaxed(1);
+    m_trashing = true;
+    m_stopTrash = newStop();
+    const Stop stop = m_stopTrash;
+    auto *watcher = new QFutureWatcher<QVariantMap>(this);
+    connect(watcher, &QFutureWatcher<QVariantMap>::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        QVariantMap result = watcher->result();
+        m_leftJpegs = result.take("leftJpegs").toStringList();
+        m_trashing = false;
+        emit stateChanged();
+        emit jpegsTrashed(result);
+    });
+    const auto job = QtConcurrent::run(&Workers::jobs(), [source, jpegs = m_leftJpegs, photosFolder = m_leftIn, stop, telescope = m_telescope] {
+        if (!source.isEmpty() && !QFileInfo(source).isDir()) stop->storeRelaxed(1);
+        return telescopeProblem(photosFolder, telescope).isEmpty() ? trash(jpegs, photosFolder, *stop) : QVariantMap { { "photosFolder", photosFolder } };
+    });
+    m_jobs << Job { stop, QFuture<void>(job) };
+    watcher->setFuture(job);
+    emit stateChanged();
+}
+
 void PhotoIntake::cancel()
 {
-    for (const Stop &stop : { m_stopLook, m_stopCheck, m_stopWork, m_stopSettle })
+    for (const Stop &stop : { m_stopLook, m_stopCheck, m_stopWork, m_stopSettle, m_stopTrash })
         if (stop) stop->storeRelaxed(1);
     if (!m_looking) return;
     ++m_lookId;

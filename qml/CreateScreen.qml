@@ -34,6 +34,7 @@ Item {
         body: qsTr("A picture of the night sky is built from many photos of the same object. Bring yours in, then come back here.")
         AppButton {
             text: qsTr("Copy and sort photos")
+            tip: qsTr("Goes to three short questions. Nothing is copied or moved until you press the button there.")
             primary: true
             onClicked: create.shell.go("ready")
         }
@@ -47,6 +48,7 @@ Item {
 
         ListView {
             id: list
+            objectName: "createList"
             Layout.fillHeight: true
             Layout.preferredWidth: Math.max(270, Math.min(400, create.width * 0.34))
             clip: true
@@ -79,9 +81,10 @@ Item {
                 required property string targetName
                 required property int photoCount
                 required property string totalTime
-                required property string previewPath
 
                 objectName: "create-" + index
+                property string tip: qsTr("Click to choose this object. The steps on the right are then about its photos.")
+                Accessible.description: tip
                 width: list.width - 14
                 height: 84
                 Accessible.role: Accessible.RadioButton
@@ -101,7 +104,7 @@ Item {
                         id: thumb
                         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 7 }
                         width: 84
-                        path: cell.previewPath
+                        name: cell.targetName
                     }
                     Column {
                         anchors { left: thumb.right; right: parent.right; margins: 12; verticalCenter: parent.verticalCenter }
@@ -165,6 +168,7 @@ Item {
                 }
 
                 Column {
+                    objectName: "createSteps"
                     width: parent.width
                     visible: create.hasChosen
                     spacing: Theme.spaceM
@@ -191,12 +195,14 @@ Item {
                         visible: !create.advanced
                         enabled: create.usable >= 2 && !stackingService.stacking
                         text: qsTr("Continue to combining")
+                        tip: enabled ? qsTr("Opens Stacking, already set up for these photos. Combining starts when you press the button there.") : stackingService.stacking ? qsTr("Meridian is still combining other photos. Wait until that is finished, or stop it.") : qsTr("You need at least two photos that are not rejected.")
                         primary: true
                         onClicked: create.shell.viewerManager.openTarget(create.shell.currentTarget, 3)
                     }
 
                     SirilButton {
                         objectName: "createSiril"
+                        offTip: stackingService.stacking ? qsTr("Meridian is still combining photos. Wait until that is finished, or stop it.") : qsTr("This object has no photos that can be used.")
                         enabled: sirilService.opening || (create.usable >= 1 && !stackingService.stacking)
                         quiet: true
                         photos: function() { return create.shell.viewerManager.usablePaths(create.chosen.targetName) }
@@ -206,13 +212,17 @@ Item {
                     Repeater {
                         model: create.advanced ? [
                             { section: 0, title: qsTr("View the frames"), button: qsTr("Open viewer"),
-                              body: qsTr("Step through the frames, adjust the stretch, and reject or delete by hand.") },
+                              body: qsTr("Step through the frames, adjust the stretch, and reject or delete by hand."),
+                              tip: qsTr("Opens the photos of this object one by one.") },
                             { section: 1, title: qsTr("File list"), button: qsTr("Open file list"),
-                              body: qsTr("Every scanned file, with its rejected state.") },
+                              body: qsTr("Every scanned file, with its rejected state."),
+                              tip: qsTr("Shows only the files of this object in All files.") },
                             { section: 2, title: qsTr("Cull weak frames"), button: qsTr("Open culling"),
-                              body: qsTr("Star count, brightness, FWHM, eccentricity and noise against a control image, with your own thresholds.") },
+                              body: qsTr("Star count, brightness, FWHM, eccentricity and noise against a control image, with your own thresholds."),
+                              tip: qsTr("Opens Check photos with these photos. FWHM says how sharp the stars are, eccentricity how round they are.") },
                             { section: 3, title: qsTr("Stack"), button: qsTr("Open stacking"),
-                              body: qsTr("Alignment, average or sigma-clipped combine, output channels, calibration frames and mosaics.") }
+                              body: qsTr("Alignment, average or sigma-clipped combine, output channels, calibration frames and mosaics."),
+                              tip: qsTr("Opens Stacking with these photos. Nothing is combined until you press the button there.") }
                         ] : []
 
                         Rectangle {
@@ -235,6 +245,7 @@ Item {
                                 }
                                 AppButton {
                                     text: modelData.button
+                                    tip: modelData.tip
                                     onClicked: {
                                         if (modelData.section === 1) create.shell.openFiles(create.shell.currentTarget, "")
                                         else create.shell.viewerManager.openTarget(create.shell.currentTarget, modelData.section)
@@ -246,6 +257,7 @@ Item {
                 }
 
                 Rectangle {
+                    objectName: "createProgress"
                     width: parent.width
                     height: progress.height + 2 * Theme.spaceM
                     visible: stackingService.stacking || stackingService.resultPath !== "" || stackingService.lastError !== ""
@@ -270,7 +282,15 @@ Item {
                             objectName: "stopCombining"
                             visible: stackingService.stacking
                             text: qsTr("Stop")
+                            tip: qsTr("Stops combining. No picture is made, and your photos stay as they are.")
                             onClicked: stackingService.cancel()
+                        }
+                        AppText {
+                            objectName: "resultWarning"
+                            width: parent.width
+                            visible: stackingService.lastWarning !== "" && stackingService.resultPath !== "" && !stackingService.stacking
+                            color: Theme.caution
+                            text: stackingService.lastWarning
                         }
                         AppText {
                             width: parent.width
@@ -281,8 +301,10 @@ Item {
                             wrapMode: Text.WrapAnywhere
                         }
                         AppButton {
+                            objectName: "openPicture"
                             visible: stackingService.resultPath !== "" && !stackingService.stacking
                             text: qsTr("Open the picture")
+                            tip: qsTr("Opens the finished picture in the photo viewer, where you can brighten it and save it.")
                             onClicked: create.shell.viewerManager.openFile(stackingService.resultPath)
                         }
                     }

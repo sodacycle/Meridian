@@ -45,7 +45,7 @@ Column {
     }
 
     function suggestion(name) {
-        var entry = plan.selectedObj && plan.selectedObj.name === name ? plan.selectedObj : plannerService.objects.find(name)
+        var entry = plan.selectedObj && plan.selectedObj.name === name ? plan.selectedObj : plannerService.entryNamed(name)
         return schedulerService.suggest(date, entry && entry.fromMs > 0 ? entry.fromMs : 0, entry && entry.untilMs > 0 ? entry.untilMs : 0)
     }
     function add(name) {
@@ -93,6 +93,7 @@ Column {
         focusPolicy: Qt.NoFocus
         text: by < 0 ? "−" : "+"
         Accessible.name: by < 0 ? qsTr("One minute earlier") : qsTr("One minute later")
+        tip: !enabled ? qsTr("The Sun does not set that night, so no times can be planned.") : by < 0 ? qsTr("Makes it a minute earlier. Hold it down to go on.") : qsTr("Makes it a minute later. Hold it down to go on.")
         onDownChanged: {
             if (down === counted) return
             counted = down
@@ -105,6 +106,7 @@ Column {
         id: box
         property double ms: 0
         property string label: ""
+        property string tip: ""
         signal stepped(int minutes)
         property bool warned: false
         signal typed(string text)
@@ -124,6 +126,7 @@ Column {
             rightPadding: 6
             horizontalAlignment: TextInput.AlignHCenter
             Accessible.name: box.label
+            tip: box.enabled ? box.tip + " " + qsTr("Type a time, or use the up and down keys. Escape undoes what you typed.") : qsTr("The Sun does not set that night, so no times can be planned.")
             onEditingFinished: if (text !== box.shown) box.typed(text)
             onActiveFocusChanged: if (activeFocus) selectAll()
             Keys.onPressed: function(event) {
@@ -257,6 +260,8 @@ Column {
                         spacing: Theme.spaceS
                         Rectangle {
                             implicitWidth: 12; implicitHeight: 12; radius: 3
+                            property string tip: qsTr("The colour of its bar in the calendar when it shows three days.")
+                            Accessible.description: tip
                             color: times.plan.colorForObject(card.row.object)
                         }
                         Column {
@@ -294,6 +299,7 @@ Column {
                             onDropped: card.refused = null
                             ms: card.row.startMs
                             label: qsTr("Start time for %1").arg(card.title)
+                            tip: qsTr("When to begin. The end stays where it is, unless you go past it.")
                             onStepped: function(minutes) { card.move(true, card.row.startMs + minutes * 60000) }
                             onTyped: function(text) { card.type(true, text) }
                         }
@@ -313,12 +319,15 @@ Column {
                             onDropped: card.refused = null
                             ms: card.row.endMs
                             label: qsTr("End time for %1").arg(card.title)
+                            tip: qsTr("When to stop.")
                             onStepped: function(minutes) { card.move(false, card.row.endMs + minutes * 60000) }
                             onTyped: function(text) { card.type(false, text) }
                         }
                         AppText {
                             id: length
                             objectName: "length-" + card.key
+                            property string tip: card.timed ? qsTr("How long this time lasts.") : qsTr("It is on the plan for this night, but without a time.")
+                            Accessible.description: tip
                             width: card.timed ? Math.max(88, implicitWidth) : implicitWidth
                             height: Theme.controlHeight
                             verticalAlignment: Text.AlignVCenter
@@ -333,6 +342,7 @@ Column {
                             enabled: times.night.open
                             text: qsTr("Set a time")
                             Accessible.name: qsTr("Set a time for %1").arg(card.title)
+                            tip: enabled ? qsTr("Gives it a time on this night. You can change it afterwards.") : qsTr("The Sun does not set that night, so no times can be planned.")
                             onClicked: times.add(card.row.object)
                         }
                         AppButton {
@@ -341,6 +351,7 @@ Column {
                             quiet: true
                             text: qsTr("Remove")
                             Accessible.name: card.timed ? qsTr("Remove this time") : qsTr("Remove from plan")
+                            tip: card.timed ? qsTr("Takes this time off the plan. The object stays on this night.") : qsTr("Takes the object off this night.")
                             onClicked: card.timed ? schedulerService.removeTime(card.row.id) : schedulerService.toggleObject(times.date, card.row.object)
                         }
                     }
@@ -382,6 +393,7 @@ Column {
                     }
                     AppButton {
                         objectName: "use-" + card.key
+                        tip: qsTr("Uses the nearest time that is possible.")
                         visible: card.offers
                         text: {
                             times.plan.clockRevision
@@ -403,6 +415,7 @@ Column {
 
     AppButton {
         objectName: "add-time"
+        tip: enabled ? qsTr("Puts the object you chose on this night and gives it a time. You can change it afterwards.") : qsTr("The Sun does not set that night, so no times can be planned.")
         visible: times.plan.selectedObj !== null
         enabled: times.night.open
         text: times.plan.selectedObj ? qsTr("Set a time for %1").arg(times.titleOf(times.plan.selectedObj.name)) : ""

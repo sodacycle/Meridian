@@ -7,7 +7,9 @@
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTimeZone>
 #include <QtTest>
+#include <atomic>
 #include <chrono>
 #include <thread>
 
@@ -17,7 +19,16 @@ class TestIntake : public QObject
 
 private slots:
     void theBarCountsThePhotosBeingSorted();
-    void initTestCase() { QStandardPaths::setTestModeEnabled(true); }
+    void initTestCase()
+    {
+        QStandardPaths::setTestModeEnabled(true);
+        QVERIFY(QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)));
+    }
+    void cleanupTestCase()
+    {
+        const QString data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+        if (data.contains(QLatin1String("/.qttest/"))) QDir(data + "/Trash").removeRecursively();
+    }
     void init();
 
     void foldersAreNamedPlainly();
@@ -31,8 +42,17 @@ private slots:
     void rejectedPhotosAreNotCopiedAgain();
     void unwantedJpegsAreNotCopied();
     void jpegsCanStayWhereTheyAre();
+    void skippedJpegsAreOnlyCounted();
+    void copyingByItselfFollowsTheChoice_data();
+    void copyingByItselfFollowsTheChoice();
+    void leftJpegsGoToTheTrashWhenAsked();
+    void movingLeftJpegsCanStop();
     void sortsPhotosAlreadyHere();
     void familyPicturesAreLeftAlone();
+    void aVanishingTelescopeLeavesNoLockedPhotos();
+    void lockedPhotosOpenAgain_data();
+    void lockedPhotosOpenAgain();
+    void copiesCanAlwaysBeChanged();
     void nothingIsOverwritten();
     void rejectedMarksFollowThePhoto();
     void exactCopiesWaitForAnAnswer();
@@ -59,6 +79,8 @@ private slots:
     void stoppingCopiesLeavesTheRestWaiting();
     void countingStops();
     void aStopCountsForOneJobOnly();
+    void foldersLikeARealSeestar_data();
+    void foldersLikeARealSeestar();
 
 private:
     QScopedPointer<QTemporaryDir> m_dir;
@@ -249,6 +271,130 @@ void TestIntake::unwantedJpegsAreNotCopied()
     QCOMPARE(run(m_scope, "trash")["copied"].toInt(), 4);
     QVERIFY(!QFile::exists(m_jpegs));
     QVERIFY(tree(m_photos).filter(".jpg").isEmpty());
+}
+
+void TestIntake::skippedJpegsAreOnlyCounted()
+{
+    QVERIFY(run(m_scope, "skip")["copied"].toInt() == 4);
+    QCOMPARE(run(m_scope, "skip")["jpegsLeft"].toInt(), 0);
+    QVERIFY(tree(m_dir->filePath("computer")).filter(".jpg").isEmpty());
+
+    const QString apart = m_jpegs + "/M 42_sub/Light_M 42_10.0s_IRCUT_1.jpg", beside = m_photos + "/M 42_sub/Light_M 42_10.0s_IRCUT_2_thn.jpg";
+    QVERIFY(put(apart, "12345") && put(beside, "123"));
+    const QStringList others { m_photos + "/Holiday/beach.jpg", m_jpegs + "/Holiday/beach.jpg", m_photos + "/M 42_sub/me at the telescope.jpg",
+                               m_photos + "/cover.jpg", m_dir->filePath("computer/Light_M 42.jpg") };
+    for (const QString &other : others) QVERIFY(put(other, "family"));
+    const QStringList before = tree(m_dir->filePath("computer")), there = tree(m_scope);
+    const QVariantMap result = run(m_scope, "skip");
+    QCOMPARE(result["jpegsLeft"].toInt(), 2);
+    QCOMPARE(result["jpegsLeftBytes"].toLongLong(), 8);
+    QCOMPARE(result["jpegsTrashed"].toInt() + result["jpegsMoved"].toInt(), 0);
+    QStringList left = result["leftJpegs"].toStringList(), wanted { apart, beside };
+    left.sort();
+    wanted.sort();
+    QCOMPARE(left, wanted);
+    QCOMPARE(tree(m_dir->filePath("computer")), before);
+    QCOMPARE(tree(m_scope), there);
+    QVERIFY(!run(m_scope, "keep").contains("jpegsLeft"));
+    QVERIFY(!run(m_scope, "separate").contains("jpegsLeft"));
+}
+
+void TestIntake::copyingByItselfFollowsTheChoice_data()
+{
+    QTest::addColumn<QString>("choice");
+    QTest::addColumn<int>("jpegs");
+    QTest::newRow("separate") << "separate" << 3;
+    QTest::newRow("keep") << "keep" << 3;
+    QTest::newRow("trash") << "trash" << 0;
+}
+
+void TestIntake::copyingByItselfFollowsTheChoice()
+{
+    QFETCH(QString, choice);
+    QFETCH(int, jpegs);
+    for (const QString &file : tree(m_scope)) {
+        QFile old(m_scope + '/' + file);
+        QVERIFY(old.open(QIODevice::ReadWrite) && old.setFileTime(QDateTime::currentDateTime().addSecs(-600), QFileDevice::FileModificationTime));
+    }
+    const QString mine = m_photos + "/M 42_sub/Light_M 42_10.0s_IRCUT_9.jpg";
+    QVERIFY(put(mine, "mine"));
+    const QStringList there = tree(m_scope);
+    PhotoIntake intake;
+    QSignalSpy done(&intake, &PhotoIntake::finished);
+    intake.keepUp(m_scope, m_photos, false, choice);
+    QTRY_COMPARE(done.size(), 1);
+    QCOMPARE(intake.result()["failed"].toInt(), 0);
+    QCOMPARE(tree(m_photos).filter(".fit").size(), 4);
+    QCOMPARE(QFile::exists(mine), choice == "trash");
+    QCOMPARE(tree(m_jpegs).size(), jpegs + (choice == "trash" ? 0 : 1));
+    QCOMPARE(intake.result()["jpegsTrashed"].toInt(), 0);
+    QCOMPARE(intake.result()["jpegsLeft"].toInt(), choice == "trash" ? 1 : 0);
+    QVERIFY(!intake.result().contains("leftJpegs"));
+    QCOMPARE(tree(m_scope), there);
+}
+
+void TestIntake::leftJpegsGoToTheTrashWhenAsked()
+{
+    QStringList left;
+    for (int i = 0; i < 5; ++i) left << m_jpegs + QString("/M 42_sub/Light_M 42_10.0s_IRCUT_%1.jpg").arg(i);
+    const QString family = m_photos + "/M 42_sub/party.jpg";
+    for (const QString &file : left + QStringList { family }) QVERIFY(put(file, "picture"));
+    PhotoIntake intake;
+    QSignalSpy done(&intake, &PhotoIntake::finished), trashed(&intake, &PhotoIntake::jpegsTrashed);
+    intake.trashJpegs();
+    QVERIFY(!intake.trashing());
+    intake.start(m_scope, m_photos, "skip", true);
+    QTRY_COMPARE(done.size(), 1);
+    QCOMPARE(intake.result()["jpegsLeft"].toInt(), 5);
+    const QStringList there = tree(m_scope), photos = tree(m_photos);
+
+    intake.trashJpegs(m_dir->filePath("unplugged/MyWorks"));
+    QTRY_COMPARE(trashed.size(), 1);
+    QCOMPARE(trashed[0][0].toMap()["moved"].toInt(), 0);
+    QCOMPARE(trashed[0][0].toMap()["jpegsLeft"].toInt(), 5);
+    for (const QString &file : left) QVERIFY(QFile::exists(file));
+
+    QVERIFY(put(m_jpegs + "/M 42_sub/Light_later.jpg", "later"));
+    QVERIFY(QFile::remove(left.takeFirst()));
+    intake.trashJpegs(m_scope);
+    QVERIFY(intake.trashing());
+    intake.start(m_scope, m_photos, "separate", true);
+    QVERIFY(!intake.working());
+    QTRY_COMPARE(trashed.size(), 2);
+    QVERIFY(!intake.trashing());
+    QCOMPARE(trashed[1][0].toMap()["moved"].toInt(), 4);
+    QCOMPARE(trashed[1][0].toMap()["failed"].toInt(), 0);
+    QCOMPARE(trashed[1][0].toMap()["jpegsLeft"].toInt(), 0);
+    QCOMPARE(tree(m_jpegs), QStringList { "M 42_sub/Light_later.jpg" });
+    QCOMPARE(tree(m_photos), photos);
+    QCOMPARE(tree(m_scope), there);
+}
+
+void TestIntake::movingLeftJpegsCanStop()
+{
+    for (int i = 0; i < 120; ++i) QVERIFY(put(m_jpegs + QString("/M 42_sub/Light_%1.jpg").arg(i), "x"));
+    PhotoIntake intake;
+    QSignalSpy done(&intake, &PhotoIntake::finished), trashed(&intake, &PhotoIntake::jpegsTrashed);
+    intake.start(m_scope, m_photos, "skip", true);
+    QTRY_COMPARE(done.size(), 1);
+    int moved = 0, stops = 0;
+    for (int press = 0; press < 40 && !tree(m_jpegs).isEmpty(); ++press) {
+        intake.trashJpegs();
+        QVERIFY(intake.trashing());
+        if (press < 20) {
+            QTest::qWait(press % 8);
+            intake.cancel();
+        }
+        QTRY_COMPARE(trashed.size(), press + 1);
+        const QVariantMap result = trashed.last()[0].toMap();
+        moved += result["moved"].toInt();
+        stops += result["cancelled"].toBool();
+        QCOMPARE(result["failed"].toInt(), 0);
+        QCOMPARE(result["jpegsLeft"].toInt(), int(tree(m_jpegs).size()));
+        QCOMPARE(moved + int(tree(m_jpegs).size()), 120);
+    }
+    QVERIFY(stops > 0);
+    QCOMPARE(moved, 120);
 }
 
 void TestIntake::jpegsCanStayWhereTheyAre()
@@ -598,6 +744,72 @@ void TestIntake::aLargeCopyStopsAtOnce()
     QCOMPARE(QFileInfo(target).size(), 7);
 }
 
+void TestIntake::aVanishingTelescopeLeavesNoLockedPhotos()
+{
+#ifdef Q_OS_UNIX
+    const QString drive = m_dir->filePath("drive"), away = m_dir->filePath("gone"), source = drive + "/a.fit", target = m_dir->filePath("copy.fit");
+    const QDateTime taken = QDateTime::currentDateTime().addDays(-3);
+    QVERIFY(QDir().mkpath(drive) && put(source, "photo"));
+    QFile file(source);
+    QVERIFY(file.open(QIODevice::ReadWrite) && file.setFileTime(taken, QFileDevice::FileModificationTime));
+    file.close();
+    int whole = 0;
+    for (int i = 0; i < 20000; ++i) {
+        std::atomic_bool ready = false;
+        std::thread puller([&] {
+            ready = true;
+            const auto until = std::chrono::steady_clock::now() + std::chrono::microseconds(i % 200);
+            while (std::chrono::steady_clock::now() < until) { }
+            QDir().rename(drive, away);
+        });
+        while (!ready) { }
+        const bool copied = PhotoIntake::copyWhole(source, target);
+        puller.join();
+        QVERIFY(QDir().rename(away, drive));
+        QCOMPARE(QFile::exists(target), copied);
+        if (!copied) continue;
+        ++whole;
+        QVERIFY2(QFile::permissions(target) == QFile::permissions(source), qPrintable(QString("round %1").arg(i)));
+        QCOMPARE(QFileInfo(target).lastModified().toSecsSinceEpoch(), taken.toSecsSinceEpoch());
+        QVERIFY(QFile::remove(target));
+    }
+    QVERIFY(whole > 0);
+#endif
+}
+
+void TestIntake::copiesCanAlwaysBeChanged()
+{
+    const QString source = m_dir->filePath("fixed.fit"), target = m_dir->filePath("copy.fit");
+    QVERIFY(put(source, "photo") && QFile::setPermissions(source, QFileDevice::ReadOwner));
+    QVERIFY(PhotoIntake::copyWhole(source, target));
+    QVERIFY(QFileInfo(target).isReadable() && QFileInfo(target).isWritable());
+    QVERIFY(QFile::setPermissions(source, QFileDevice::ReadOwner | QFileDevice::WriteOwner));
+}
+
+void TestIntake::lockedPhotosOpenAgain_data()
+{
+    QTest::addColumn<QString>("name");
+    QTest::newRow("with a time") << "Light_M 42_10.0s_IRCUT_20260110-040103.fit";
+    QTest::newRow("without a time") << "Light_M 42_10.0s_IRCUT_77.fit";
+}
+
+void TestIntake::lockedPhotosOpenAgain()
+{
+#ifdef Q_OS_UNIX
+    QFETCH(QString, name);
+    QVERIFY(SyntheticFits::write(m_scope + "/M 42_sub/" + name, {}));
+    run(m_scope, "separate");
+    QDirIterator it(m_photos, { name }, QDir::Files, QDirIterator::Subdirectories);
+    QVERIFY(it.hasNext());
+    const QString photo = it.next();
+    const QFileDevice::Permissions before = QFile::permissions(photo);
+    QVERIFY(QFile::setPermissions(photo, {}));
+    QCOMPARE(run(m_scope, "separate").value("copied").toInt(), 0);
+    QCOMPARE(QFile::permissions(photo), before);
+    QVERIFY(QFileInfo(photo).isReadable());
+#endif
+}
+
 void TestIntake::movingToAnotherDiskCanStop()
 {
     QTemporaryDir other("/dev/shm/meridian-XXXXXX");
@@ -742,6 +954,87 @@ void TestIntake::aStopCountsForOneJobOnly()
     QTRY_COMPARE(done.size(), 3);
     disconnect(gap);
     QCOMPARE(intake.result()["copied"].toInt(), 1);
+}
+
+void TestIntake::foldersLikeARealSeestar_data()
+{
+    QTest::addColumn<QString>("jpegs");
+    QTest::addColumn<bool>("sortWhileCopying");
+    QTest::newRow("separate") << "separate" << false;
+    QTest::newRow("separate, sorted while copying") << "separate" << true;
+    QTest::newRow("trash") << "trash" << false;
+    QTest::newRow("keep") << "keep" << false;
+}
+
+void TestIntake::foldersLikeARealSeestar()
+{
+    QFETCH(QString, jpegs);
+    QFETCH(bool, sortWhileCopying);
+    QVERIFY(QDir(m_scope).removeRecursively());
+    const QString light = "M 42_sub/Light_M 42_10.0s_LP_20260110-201501", stack = "M 42/Stacked_5_M 42_10.0s_LP_20260110-203044",
+                  restacked = "M 42/DSO_Stacked_12_M 42_10.0s_20260111_091502",
+                  tile = "M 42_mosaic_sub/Light_mosaic_M 42_30.0s_IRCUT_20260112-220709", mosaic = "M 42_mosaic/Stacked_3_mosaic_M 42_30.0s_IRCUT_20260112-223010",
+                  named = "NGC 2244 Satellite Cluster_sub/Light_NGC 2244 Satellite Cluster_20.0s_LP_20260113-010203",
+                  video = "Planetary_video/2026-01-14-213000-Jupiter";
+    QStringList photos, pictures, others { video + "-RAW.avi", video + "-RAW.avi.txt", video + ".mp4" };
+    for (const QString &photo : { light, stack, restacked, tile, mosaic, named }) {
+        SyntheticFits::Frame frame;
+        frame.object = photo == named ? "NGC 2244 Satellite Cluster" : "M 42";
+        frame.noiseSeed = quint32(photos.size() + 1);
+        QVERIFY(SyntheticFits::write(m_scope + '/' + photo + ".fit", frame));
+        photos << photo + ".fit";
+        pictures << photo + ".jpg" << photo + "_thn.jpg";
+    }
+    pictures << video + "-RAW_thn.jpg" << video + "_thn.jpg";
+    for (const QString &file : pictures + others) QVERIFY(put(m_scope + '/' + file, file.toUtf8()));
+    for (const char *empty : { "/../.Trash-1000/files", "/../.Trash-1000/info", "/../batch_stack_tmp" }) QVERIFY(QDir().mkpath(m_scope + empty));
+    const QDateTime taken(QDate(2026, 1, 14), QTime(21, 30, 5, 970), QTimeZone::utc());
+    for (const QString &file : photos + pictures + others) {
+        QFile it(m_scope + '/' + file);
+        QVERIFY(it.open(QIODevice::ReadWrite) && it.setFileTime(taken, QFileDevice::FileModificationTime));
+    }
+    const QStringList before = tree(m_scope);
+
+    QVariantMap found = PhotoIntake::survey(m_scope, m_photos, m_go, 45);
+    QCOMPARE(found["photos"].toInt(), 6);
+    QCOMPARE(found["objects"].toInt(), 2);
+    QCOMPARE(found["jpegs"].toInt(), 14);
+    QCOMPARE(found["newFiles"].toInt(), 9);
+    QCOMPARE(found["newJpegs"].toMap()["separate"].toInt(), 14);
+    QCOMPARE(found["newJpegs"].toMap()["keep"].toInt(), 14);
+    QCOMPARE(found["newJpegBytes"].toMap()["separate"].toLongLong(), found["jpegBytes"].toLongLong());
+
+    const auto go = [&] { return PhotoIntake::run(m_scope, m_photos, jpegs, true, m_go, [](const QString &, const QString &, int, int) {}, sortWhileCopying, 45); };
+    QVariantMap result = go();
+    QCOMPARE(result["problem"].toString(), QString());
+    QCOMPARE(result["failed"].toInt(), 0);
+    QCOMPARE(result["unsure"].toInt(), 0);
+    QCOMPARE(result["copied"].toInt(), jpegs == "trash" ? 9 : 23);
+    QCOMPARE(result["sorted"].toInt(), 3);
+    QStringList here = others, apart;
+    for (const QString &photo : std::as_const(photos))
+        here << (photo.contains("_sub/") ? QString(photo).replace("_sub/", "_sub/lights/") : photo);
+    if (jpegs == "separate") apart = pictures;
+    if (jpegs == "keep") here << pictures;
+    here.sort();
+    apart.sort();
+    QCOMPARE(tree(m_photos), here);
+    QCOMPARE(tree(m_jpegs), apart);
+    QCOMPARE(tree(m_scope), before);
+    for (const QString &file : std::as_const(here)) {
+        const QString own = QString(file).remove("lights/");
+        QVERIFY2(PhotoIntake::sameContents(m_photos + '/' + file, m_scope + '/' + own), qPrintable(file));
+        QCOMPARE(QFileInfo(m_photos + '/' + file).lastModified(), QFileInfo(m_scope + '/' + own).lastModified());
+    }
+
+    found = PhotoIntake::survey(m_scope, m_photos, m_go, 45);
+    QCOMPARE(found["newFiles"].toInt(), 0);
+    if (jpegs != "trash") QCOMPARE(found["newJpegs"].toMap()[jpegs].toInt(), 0);
+    else QCOMPARE(found["newJpegs"].toMap()["separate"].toInt(), 14);
+    result = go();
+    QCOMPARE(result["copied"].toInt() + result["sorted"].toInt() + result["failed"].toInt() + result["jpegsMoved"].toInt(), 0);
+    QCOMPARE(result["skipped"].toInt(), jpegs == "trash" ? 9 : 23);
+    QCOMPARE(tree(m_photos), here);
 }
 
 void TestIntake::theBarCountsThePhotosBeingSorted()

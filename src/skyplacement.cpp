@@ -167,6 +167,27 @@ Pointing read(const QHash<QString, QVariant> &header, int width, int height)
     return p;
 }
 
+bool topRowFirst(const QHash<QString, QVariant> &header)
+{
+    const auto says = [&header](const QStringList &fields, const char *word) {
+        return std::any_of(fields.begin(), fields.end(), [&](const QString &field) {
+            return FitsScanner::anyField(header, { field }, "").contains(QLatin1String(word), Qt::CaseInsensitive);
+        });
+    };
+    if (says({ "ROWORDER" }, "TOP")) return true;
+    if (says({ "ROWORDER" }, "BOTTOM")) return false;
+
+    double width = 0.0, height = 0.0;
+    number(header, { "NAXIS1" }, width);
+    number(header, { "NAXIS2" }, height);
+    if (const Pointing sky = read(header, int(width), int(height)); sky.ok && sky.rotationKnown)
+        return sky.cd[0][0] * sky.cd[1][1] - sky.cd[0][1] * sky.cd[1][0] > 0.0;
+
+    if (says({ "PROGRAM", "CREATOR" }, "Siril")) return false;
+    if (says({ "INSTRUME", "TELESCOP", "CREATOR" }, "Seestar")) return true;
+    return says({ "CREATOR" }, "Meridian") && FitsScanner::anyField(header, { "INSTRUME", "TELESCOP" }, "").trimmed().isEmpty();
+}
+
 double separation(const Pointing &a, const Pointing &b)
 {
     const double sd = std::sin((b.dec - a.dec) * kRad / 2), sa = std::sin((b.ra - a.ra) * kRad / 2);
@@ -227,6 +248,20 @@ bool findRotation(const std::vector<Tie> &ties, double &degrees, bool &mirrored)
         }
     }
     return found;
+}
+
+bool find(const Pointing &p, double ra, double dec, double &x, double &y)
+{
+    return p.ok && toPixel(p, ra, dec, x, y);
+}
+
+void toJ2000(double &ra, double &dec, double year)
+{
+    const double years = year - 2000.0;
+    if (std::abs(dec) > 89.0) return;
+    const double r = ra * kRad, d = dec * kRad;
+    ra  -= (3.0750 + 1.3362 * std::sin(r) * std::tan(d)) * 15.0 * years / 3600.0;
+    dec -= 20.043 * std::cos(r) * years / 3600.0;
 }
 
 Map between(const Pointing &from, const Pointing &to, int width, int height)

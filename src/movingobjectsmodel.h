@@ -62,6 +62,7 @@ public:
     Q_INVOKABLE PlannerEntry entryAt(int row) const;
     Q_INVOKABLE void refresh();
 
+    static QList<SolarSystem::Comet> keptComets();
     static QList<Pick> choose(const QList<SolarSystem::Comet> &comets, double latitude, double longitude, qint64 nowMs, int nightOffset,
                               double faintest, const std::function<bool(double, double)> &inView, bool *dark = nullptr);
 

@@ -89,6 +89,7 @@ Rectangle {
 
         Grid {
             id: catalogGrid
+            objectName: "totalsByCatalog"
             width: parent.width
             visible: root.rowCount > 0
             readonly property int minChipW: 100
@@ -105,6 +106,10 @@ Rectangle {
                                         - (catalogGrid.columns - 1) * catalogGrid.gap)
                                        / catalogGrid.columns)
                     height: 36; radius: 6
+                    property string tip: qsTr("%1 of your objects are from this list of the sky. Click to see only their files.").arg(model.catalogCount || 0)
+                    Accessible.role: Accessible.Button
+                    Accessible.name: root.catalogLabel(model.catalogName || "")
+                    Accessible.description: tip
                     color: ma.containsMouse ? window.sysPal.highlight : window.sysPal.alternateBase
                     border.color: ma.containsMouse ? window.sysPal.highlight : window.sysPal.mid
                     border.width: 1
@@ -171,6 +176,8 @@ Rectangle {
                 Rectangle {
                     height: 20; radius: 10
                     width: catalogBadge.implicitWidth + 16
+                    property string tip: qsTr("The list of the sky this object is from.")
+                    Accessible.description: tip
                     color: window.sysPal.highlight
                     anchors.verticalCenter: parent.verticalCenter
                     Text {
@@ -201,6 +208,8 @@ Rectangle {
                         delegate: Rectangle {
                             required property var modelData
                             height: 22; radius: 4
+                            property string tip: qsTr("%1 photos of %2 each.").arg(modelData.count).arg(modelData.key)
+                            Accessible.description: tip
                             width: expLabel.implicitWidth + 16
                             color: window.sysPal.alternateBase
                             border.color: window.sysPal.mid; border.width: 1
@@ -232,6 +241,8 @@ Rectangle {
                 }
                 Text {
                     text: root.targetDetails ? root.targetDetails.lastDate : "—"
+                    property string tip: qsTr("The last night you photographed it.")
+                    Accessible.description: tip
                     font.pixelSize: 13; color: window.sysPal.windowText
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -242,6 +253,8 @@ Rectangle {
                     visible: root.targetDetails && root.targetDetails.lastSessionSecs > 0
                 }
                 Text {
+                    property string tip: qsTr("How long you photographed it that night.")
+                    Accessible.description: tip
                     text: root.targetDetails && root.targetDetails.lastSessionSecs > 0
                           ? qsTr("%1 observed").arg(root.fmtHMS(root.targetDetails.lastSessionSecs))
                           : ""

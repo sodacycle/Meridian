@@ -31,7 +31,7 @@ AppDialog {
 
         AppText {
             Layout.fillWidth: true
-            text: qsTr("Click the comet's bright head in both photos. The small window shows it closer up: click there to correct it.")
+            text: dialog.photos.length > 0 && dialog.firstIndex === dialog.lastIndex ? qsTr("Choose two different photos first.") : qsTr("Click the comet's bright head in both photos. The small window shows it closer up: click there to correct it.")
         }
 
         RowLayout {
@@ -69,9 +69,9 @@ AppDialog {
                     RowLayout {
                         Layout.fillWidth: true
                         AppText { Layout.fillWidth: true; font.weight: Font.DemiBold; text: side.early ? qsTr("Early in the night") : qsTr("Late in the night") }
-                        AppButton { quiet: true; text: "\u2039"; enabled: side.at > 0; Accessible.name: qsTr("Previous photo"); onClicked: side.step(-1) }
-                        AppText { text: (side.at + 1) + " / " + dialog.photos.length; soft: true; font.pixelSize: Theme.textS }
-                        AppButton { quiet: true; text: "\u203a"; enabled: side.at < dialog.photos.length - 1; Accessible.name: qsTr("Next photo"); onClicked: side.step(1) }
+                        AppButton { quiet: true; text: "\u2039"; enabled: side.at > 0; Accessible.name: qsTr("Previous photo"); tip: side.at > 0 ? qsTr("Shows the photo before this one. The mark in this one is removed.") : qsTr("This is the first photo."); onClicked: side.step(-1) }
+                        AppText { text: (side.at + 1) + " / " + dialog.photos.length; property string tip: qsTr("Which photo of the night this is, and how many there are."); Accessible.description: tip; soft: true; font.pixelSize: Theme.textS }
+                        AppButton { quiet: true; text: "\u203a"; enabled: side.at < dialog.photos.length - 1; Accessible.name: qsTr("Next photo"); tip: side.at < dialog.photos.length - 1 ? qsTr("Shows the photo after this one. The mark in this one is removed.") : qsTr("This is the last photo."); onClicked: side.step(1) }
                     }
 
                     Rectangle {
@@ -82,6 +82,8 @@ AppDialog {
                         Image {
                             id: photo
                             objectName: side.early ? "cometFirst" : "cometLast"
+                            property string tip: side.mark ? qsTr("Click elsewhere to move the mark.") : qsTr("Click the bright head of the comet.")
+                            Accessible.description: tip
                             anchors.fill: parent
                             source: side.source
                             fillMode: Image.PreserveAspectFit
@@ -108,6 +110,8 @@ AppDialog {
                         Rectangle {
                             id: loupe
                             readonly property real zoom: 5
+                            property string tip: qsTr("The same place, five times larger. Click here to put the mark exactly on the comet.")
+                            Accessible.description: tip
                             visible: side.mark !== null
                             anchors { right: side.mark && side.mark.x > 0.5 ? undefined : parent.right; left: side.mark && side.mark.x > 0.5 ? parent.left : undefined; bottom: parent.bottom; margins: 6 }
                             width: 150; height: 150
@@ -144,9 +148,11 @@ AppDialog {
         Row {
             Layout.alignment: Qt.AlignRight
             spacing: Theme.spaceS
-            AppButton { objectName: "cometCancel"; text: qsTr("Cancel"); onClicked: dialog.close() }
+            AppButton { objectName: "cometCancel"; tip: qsTr("Goes back without changing any marks."); text: qsTr("Cancel"); onClicked: dialog.close() }
             AppButton {
                 objectName: "cometDone"
+                tip: enabled ? qsTr("Keeps both marks. The photos are then lined up on the comet, not on the stars.")
+               : dialog.firstIndex === dialog.lastIndex ? qsTr("Choose two different photos first.") : qsTr("Click the comet in both photos first.")
                 text: qsTr("Follow the comet")
                 primary: true
                 enabled: dialog.ready

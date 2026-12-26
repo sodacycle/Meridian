@@ -6,6 +6,8 @@ T.Switch {
     id: control
 
     property bool pointedAt: false
+    readonly property string tip: checked ? qsTr("Hides the extra pages, choices and numbers again. Nothing you made is lost.")
+                                          : qsTr("Adds pages to the menu, and more choices and numbers to the pages you have. You can turn it off again at any time.")
 
     text: qsTr("Advanced")
     implicitWidth: label.implicitWidth + track.width + spacing + leftPadding + rightPadding
@@ -16,7 +18,7 @@ T.Switch {
     hoverEnabled: true
     font.pixelSize: Theme.textM
     Accessible.name: text
-    Accessible.description: qsTr("Adds more pages to the menu and more numbers to each page")
+    Accessible.description: tip
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()
 

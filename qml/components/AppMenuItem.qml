@@ -5,14 +5,14 @@ import Meridian
 Basic.MenuItem {
     id: item
 
+    property string tip: action && action.tip !== undefined ? action.tip : subMenu && subMenu.tip !== undefined ? subMenu.tip : ""
+
     implicitWidth: label.implicitWidth + keys.implicitWidth + 80
     implicitHeight: 34
     leftPadding: 32
     rightPadding: 14
     font.pixelSize: Theme.textS
-    Basic.ToolTip.visible: hovered && Basic.ToolTip.text.length > 0
-    Basic.ToolTip.delay: 500
-    Basic.ToolTip.text: (action && action.tip !== undefined) ? action.tip : ""
+    Accessible.description: tip
 
     contentItem: Item {
         Text {

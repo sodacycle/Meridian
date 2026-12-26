@@ -1,6 +1,8 @@
 #include "plannerservice.h"
+#include "movingobjectsmodel.h"
 #include "objectnames.h"
 #include <QDateTime>
+#include <QPointF>
 #include <algorithm>
 #include <cmath>
 
@@ -12,6 +14,14 @@ constexpr qint64 kStepMs        = 5 * 60000;
 constexpr double kLowestAlt     = 15.0;
 constexpr double kSunOnHorizon  = -0.833;
 constexpr double kDuskSunAlt    = -6.0;
+constexpr double kDarkSunAlt    = -18.0;
+constexpr double kCometSunAlt   = -12.0;
+constexpr double kBrightSunAlt  = -5.0;
+constexpr double kLowestMoving  = 10.0;
+constexpr double kBending       = 34.0 / 60.0;
+constexpr double kEarthRadiusAu = 6378.14 / 149597870.7;
+constexpr qint64 kPathStepMs    = 3 * 60000;
+constexpr double kNearMs        = 10 * 60000.0;
 
 double wrap360(double deg)
 {
@@ -39,6 +49,37 @@ double altitudeOf(double raH, double decDeg, double latDeg, double lstDeg)
     return std::asin(std::clamp(sinAlt, -1.0, 1.0)) / kDeg2Rad;
 }
 
+double azimuthOf(double raH, double decDeg, double latDeg, double lstDeg)
+{
+    const double haRad      = wrap360(lstDeg - raH * 15.0) * kDeg2Rad;
+    const double decRad     = decDeg * kDeg2Rad;
+    const double latRad     = latDeg * kDeg2Rad;
+    const double azSouthRad = std::atan2(std::sin(haRad) * std::cos(decRad),
+                                         std::cos(haRad) * std::sin(latRad) * std::cos(decRad) - std::sin(decRad) * std::cos(latRad));
+    return std::fmod(azSouthRad / kDeg2Rad + 540.0, 360.0);
+}
+
+using SolarSystem::Spot;
+
+bool moves(const PlannerEntry &object)
+{
+    return object.orbit || object.type == QLatin1String("Moon") || object.type == QLatin1String("Planet");
+}
+
+Spot spotOf(const PlannerEntry &object, double jd)
+{
+    if (object.orbit) return SolarSystem::comet(*object.orbit, jd);
+    if (object.type == QLatin1String("Moon")) return SolarSystem::moon(jd);
+    if (object.type == QLatin1String("Planet"))
+        if (const auto spot = SolarSystem::planet(object.name, jd)) return *spot;
+    Spot still;
+    still.raHours = object.raHours;
+    still.decDeg = object.decDeg;
+    still.mag = object.mag;
+    still.sizeArcmin = object.sizeArcmin;
+    return still;
+}
+
 struct Below { bool ever = false; double fromMs = 0.0; double untilMs = 0.0; };
 
 Below sunBelow(double limit, double lat, double lon, qint64 midnightMs)
@@ -63,6 +104,16 @@ Below sunBelow(double limit, double lat, double lon, qint64 midnightMs)
         return static_cast<double>(end);
     };
     return { true, edge(-1), edge(1) };
+}
+
+Below usableTime(const PlannerEntry &object, const NightTimes &night, double lat, double lon)
+{
+    const qint64 midnightMs = static_cast<qint64>(night.midnightMs);
+    if (object.orbit)
+        if (const Below deep = sunBelow(kCometSunAlt, lat, lon, midnightMs); deep.ever) return deep;
+    if (moves(object))
+        if (const Below dusk = sunBelow(kBrightSunAlt, lat, lon, midnightMs); dusk.ever) return dusk;
+    return { night.dark, night.duskMs, night.dawnMs };
 }
 
 }
@@ -269,6 +320,130 @@ void PlannerService::computeAt(double lat, double lon, int nightOffset, qint64 n
         doCompute();
 }
 
+PlannerEntry PlannerService::factsFor(const PlannerEntry &object, bool onlyView) const
+{
+    struct Place { double ms; double alt; bool up; };
+    const double lowest = moves(object) ? kLowestMoving : kLowestAlt;
+    const double floorDeg = onlyView ? std::max(lowest, m_viewMinAlt) : lowest;
+    const auto at = [&](double ms) {
+        const double jd = julianDay(ms), lst = siderealDeg(jd, m_lon);
+        const Spot spot = spotOf(object, jd);
+        const double alt = altitudeOf(spot.raHours, spot.decDeg, m_lat, lst);
+        const int sector = static_cast<int>(std::lround(azimuthOf(spot.raHours, spot.decDeg, m_lat, lst) / 45.0)) % 8;
+        return Place { ms, alt, alt >= floorDeg && (!onlyView || m_viewSectors.value(sector, true)) };
+    };
+    const auto edge = [&](double outside, double inside) {
+        while (std::abs(inside - outside) > 500.0) {
+            const double middle = (inside + outside) / 2.0;
+            (at(middle).up ? inside : outside) = middle;
+        }
+        return inside;
+    };
+
+    PlannerEntry facts = object;
+    facts.fromMs = facts.untilMs = facts.bestMs = facts.peakAlt = facts.windowH = 0.0;
+    facts.allNight = false;
+    facts.circumpolar = false;
+
+    const Below usable = usableTime(object, m_night, m_lat, m_lon);
+    if (usable.ever) {
+        const int steps = std::max(1, static_cast<int>(std::ceil((usable.untilMs - usable.fromMs) / kStepMs)));
+        const double stepMs = (usable.untilMs - usable.fromMs) / steps;
+        Place before { 0.0, 0.0, false }, top { 0.0, 0.0, false };
+        double from = 0.0;
+        const auto closeRun = [&](double until) {
+            if (facts.bestMs > 0.0 && until - from <= facts.untilMs - facts.fromMs) return;
+            double low = std::max(from, top.ms - stepMs), high = std::min(until, top.ms + stepMs);
+            while (high - low > 1000.0) {
+                const double third = (high - low) / 3.0;
+                if (at(low + third).alt < at(high - third).alt) low += third;
+                else high -= third;
+            }
+            const Place finest = at((low + high) / 2.0);
+            if (finest.up && finest.alt > top.alt) top = finest;
+            facts.fromMs = from;
+            facts.untilMs = until;
+            facts.bestMs = top.ms;
+            facts.peakAlt = top.alt;
+        };
+        for (int i = 0; i <= steps; ++i) {
+            const Place here = at(usable.fromMs + stepMs * i);
+            if (here.up && !before.up) {
+                from = i > 0 ? edge(before.ms, here.ms) : here.ms;
+                top = here;
+            }
+            if (here.up && here.alt > top.alt) top = here;
+            if (!here.up && before.up) closeRun(edge(here.ms, before.ms));
+            before = here;
+        }
+        if (before.up) closeRun(before.ms);
+        facts.windowH = (facts.untilMs - facts.fromMs) / 3600000.0;
+        facts.allNight = facts.bestMs > 0.0 && facts.untilMs - facts.fromMs >= usable.untilMs - usable.fromMs - 1000.0;
+    }
+
+    const Spot spot = spotOf(object, julianDay(facts.bestMs > 0.0 ? facts.bestMs : m_night.midnightMs));
+    facts.raHours = spot.raHours;
+    facts.decDeg = spot.decDeg;
+    facts.mag = spot.mag;
+    facts.sizeArcmin = spot.sizeArcmin;
+    facts.altAtMidnight = at(m_night.midnightMs).alt;
+    return facts;
+}
+
+PlannerEntry PlannerService::entryFor(const PlannerEntry &object) const
+{
+    if (object.name.isEmpty() || m_night.midnightMs == 0.0) return object;
+    if (!moves(object))
+        if (const PlannerEntry listed = m_model->find(object.name); !listed.name.isEmpty()) return listed;
+    return factsFor(object, m_viewFilter);
+}
+
+PlannerEntry PlannerService::entryNamed(const QString &name) const
+{
+    if (const PlannerEntry listed = m_model->find(name); !listed.name.isEmpty()) return listed;
+    PlannerEntry entry;
+    if (name == QLatin1String("Moon") || SolarSystem::planets().contains(name)) {
+        entry.name = entry.commonName = name;
+        entry.type = name == QLatin1String("Moon") ? name : QStringLiteral("Planet");
+        return entryFor(entry);
+    }
+    if (m_catalog) {
+        for (const CatalogEntry &ce : m_catalog->entries()) {
+            if (ce.name != name) continue;
+            entry.name          = ce.name;
+            entry.commonName    = ce.commonName;
+            entry.type          = ce.type;
+            entry.constellation = ce.constellation;
+            entry.mag           = ce.mag;
+            entry.sizeArcmin    = ce.sizeArcmin;
+            entry.raHours       = ce.raHours;
+            entry.decDeg        = ce.decDeg;
+            return entryFor(entry);
+        }
+    }
+    for (const SolarSystem::Comet &comet : MovingObjectsModel::keptComets()) {
+        if (comet.name != name) continue;
+        entry.name  = name;
+        entry.type  = QStringLiteral("Comet");
+        entry.orbit = std::make_shared<const SolarSystem::Comet>(comet);
+        return entryFor(entry);
+    }
+    return entry;
+}
+
+QString PlannerService::whyNotUp(const PlannerEntry &object) const
+{
+    if (object.name.isEmpty() || object.bestMs > 0.0 || m_night.midnightMs == 0.0) return {};
+    if (!m_night.dark) return QStringLiteral("bright");
+    return m_viewFilter && factsFor(object, false).bestMs > 0.0 ? QStringLiteral("view") : QStringLiteral("low");
+}
+
+QPointF PlannerService::placeAt(const PlannerEntry &object, double ms) const
+{
+    const Spot spot = spotOf(object, julianDay(ms));
+    return { spot.raHours, spot.decDeg };
+}
+
 double PlannerService::sunAltitude(qint64 ms, double lat, double lon)
 {
     const double jd     = julianDay(static_cast<double>(ms));
@@ -319,6 +494,150 @@ NightTimes PlannerService::nightFor(double lat, double lon, int nightOffset) con
     return nightTimes(lat, lon, QDateTime::currentMSecsSinceEpoch(), nightOffset);
 }
 
+SkyPath PlannerService::skyPathFor(const PlannerEntry &object, double lat, double lon, const QVariantList &sectors, int nightOffset) const
+{
+    return skyPath(object, lat, lon, sectors, QDateTime::currentMSecsSinceEpoch(), nightOffset);
+}
+
+SkyPath PlannerService::skyPath(const PlannerEntry &object, double lat, double lon, const QVariantList &sectors, qint64 nowMs, int nightOffset)
+{
+    struct Place { double ms; double alt; double az; double over; };
+    const auto at = [&](double ms) {
+        const double jd = julianDay(ms);
+        const Spot spot = spotOf(object, jd);
+        const double raHours = spot.raHours, decDeg = spot.decDeg;
+        double rim = -kBending;
+        if (object.type == QLatin1String("Moon"))
+            rim += std::asin(kEarthRadiusAu / spot.earthAu) / kDeg2Rad - spot.sizeArcmin / 120.0;
+        const double lst = siderealDeg(jd, lon);
+        const double alt = altitudeOf(raHours, decDeg, lat, lst);
+        return Place { ms, alt, azimuthOf(raHours, decDeg, lat, lst), alt - rim };
+    };
+    const auto open = [&](const Place &p) {
+        return sectors.size() != 8 || sectors.at(static_cast<int>(std::lround(p.az / 45.0)) % 8).toBool();
+    };
+    const auto sample = [&](double fromMs, double untilMs) {
+        QList<Place> places;
+        const int steps = std::max(1, static_cast<int>(std::ceil((untilMs - fromMs) / kPathStepMs)));
+        for (int i = 0; i <= steps; ++i) places << at(fromMs + (untilMs - fromMs) * i / steps);
+        return places;
+    };
+    const auto extreme = [&](double fromMs, double untilMs, int sign) {
+        while (untilMs - fromMs > 1000.0) {
+            const double third = (untilMs - fromMs) / 3.0;
+            if (sign * at(fromMs + third).alt < sign * at(untilMs - third).alt) fromMs += third;
+            else untilMs -= third;
+        }
+        return at((fromMs + untilMs) / 2.0);
+    };
+    const auto drawn = [](const QList<Place> &places) {
+        QVariantList points;
+        for (const Place &p : places) points << QPointF(p.az, p.over >= 0.0 ? std::max(0.0, p.alt) : p.alt);
+        return points;
+    };
+
+    SkyPath path;
+    path.night = nightTimes(lat, lon, nowMs, nightOffset);
+    const NightTimes &night = path.night;
+    const QList<Place> day = sample(night.midnightMs - kDayMs / 2, night.midnightMs + kDayMs / 2);
+    path.neverSets = std::all_of(day.cbegin(), day.cend(), [](const Place &p) { return p.over >= 0.0; });
+    path.wholeDay = drawn(day);
+    if (!night.dark) return path;
+
+    const Below deep = sunBelow(kDarkSunAlt, lat, lon, static_cast<qint64>(night.midnightMs));
+    path.fullyDark = deep.ever;
+    path.darkFromMs = deep.fromMs;
+    path.darkUntilMs = deep.untilMs;
+    path.darkAllDay = deep.ever && deep.untilMs - deep.fromMs >= kDayMs - 1000;
+
+    QList<Place> places = sample(night.sunsetMs, night.sunriseMs);
+    for (qsizetype i = places.size() - 2; i > 0; --i) {
+        const double before = places.at(i - 1).alt, here = places.at(i).alt, after = places.at(i + 1).alt;
+        const int sign = here >= before && here >= after ? 1 : here <= before && here <= after ? -1 : 0;
+        if (sign != 0 && std::abs(places.at(i).over) < 1.0)
+            places[i] = extreme(places.at(i - 1).ms, places.at(i + 1).ms, sign);
+    }
+    for (qsizetype i = 1; i < places.size(); ++i) {
+        const bool rises = places.at(i).over >= 0.0;
+        if (rises == (places.at(i - 1).over >= 0.0)) continue;
+        double &when = rises ? path.riseMs : path.setMs;
+        if (when > 0.0) continue;
+        double below = places.at(i - 1).ms, above = places.at(i).ms;
+        if (!rises) std::swap(below, above);
+        while (std::abs(above - below) > 500.0) {
+            const double middle = (above + below) / 2.0;
+            (at(middle).over >= 0.0 ? above : below) = middle;
+        }
+        when = above;
+    }
+
+    double east = 0.0, north = 0.0;
+    path.upAllNight = true;
+    for (const Place &p : std::as_const(places)) {
+        const bool up = p.over >= 0.0, seen = up && open(p);
+        const bool dark = path.fullyDark && p.ms >= path.darkFromMs && p.ms <= path.darkUntilMs;
+        path.up |= up;
+        path.upAllNight &= up;
+        path.upInDark |= up && dark;
+        path.inView |= seen;
+        path.inViewInDark |= seen && dark;
+        if (!seen) continue;
+        east += std::sin(p.az * kDeg2Rad);
+        north += std::cos(p.az * kDeg2Rad);
+    }
+    if (path.fullyDark) {
+        for (const double edge : { path.darkFromMs, path.darkUntilMs }) {
+            const Place p = at(edge);
+            path.upInDark |= p.over >= 0.0;
+            path.inViewInDark |= p.over >= 0.0 && open(p);
+        }
+    }
+    if (path.inView) path.middleAz = wrap360(std::atan2(east, north) / kDeg2Rad);
+
+    const auto highest = [&](double fromMs, double untilMs) {
+        const QList<Place> span = sample(fromMs, untilMs);
+        qsizetype best = -1;
+        for (qsizetype i = 0; i < span.size(); ++i)
+            if (span.at(i).over >= 0.0 && open(span.at(i)) && (best < 0 || span.at(i).alt > span.at(best).alt)) best = i;
+        if (best < 0) return Place { 0.0, 0.0, 0.0, 0.0 };
+        const Place &edgeBefore = span.at(std::max<qsizetype>(0, best - 1)), &edgeAfter = span.at(std::min(span.size() - 1, best + 1));
+        const Place top = extreme(edgeBefore.ms, edgeAfter.ms, 1);
+        return top.alt > span.at(best).alt && open(top) ? top : span.at(best);
+    };
+    const Below usable = usableTime(object, night, lat, lon);
+    Place best = highest(usable.fromMs, usable.untilMs);
+    if (best.ms == 0.0) best = highest(night.sunsetMs, night.sunriseMs);
+    path.bestMs = best.ms;
+
+    const auto mark = [&](const char *kind, double ms) {
+        if (ms <= 0.0) return;
+        const Place p = at(ms);
+        if (p.over < -0.05 || !open(p)) return;
+        path.marks << QVariantMap { { QStringLiteral("kind"), QString::fromLatin1(kind) }, { QStringLiteral("ms"), ms },
+                                    { QStringLiteral("alt"), std::max(0.0, p.alt) }, { QStringLiteral("az"), p.az } };
+    };
+    mark("best", path.bestMs);
+    if (path.fullyDark && !path.darkAllDay) {
+        mark("dark", path.darkFromMs);
+        mark("light", path.darkUntilMs);
+    }
+    mark("rise", path.riseMs);
+    mark("set", path.setMs);
+    if (!night.twilight && night.dawnMs - night.duskMs < kDayMs - 1000) {
+        if (std::abs(night.duskMs - path.bestMs) > kNearMs) mark("dusk", night.duskMs);
+        if (std::abs(night.dawnMs - path.bestMs) > kNearMs) mark("dawn", night.dawnMs);
+    }
+
+    if (path.fullyDark) {
+        if (path.darkFromMs > night.sunsetMs) path.evening = drawn(sample(night.sunsetMs, path.darkFromMs));
+        path.dark = drawn(sample(path.darkFromMs, path.darkUntilMs));
+        if (path.darkUntilMs < night.sunriseMs) path.morning = drawn(sample(path.darkUntilMs, night.sunriseMs));
+    } else {
+        path.evening = drawn(sample(night.sunsetMs, night.sunriseMs));
+    }
+    return path;
+}
+
 void PlannerService::setViewFilter(const QVariantList &sectors, double minAltDeg, bool enabled)
 {
     m_viewFilter = enabled;
@@ -348,13 +667,7 @@ double PlannerService::altitudeDeg(double raH, double decDeg, double latDeg, dou
 
 double PlannerService::azimuthDeg(double raH, double decDeg, double latDeg, double lstDeg) const
 {
-    const double haDeg      = std::fmod(std::fmod(lstDeg - raH * 15.0, 360.0) + 360.0, 360.0);
-    const double haRad      = haDeg  * kDeg2Rad;
-    const double decRad     = decDeg * kDeg2Rad;
-    const double latRad     = latDeg * kDeg2Rad;
-    const double azSouthRad = std::atan2(std::sin(haRad) * std::cos(decRad),
-                                         std::cos(haRad) * std::sin(latRad) * std::cos(decRad) - std::sin(decRad) * std::cos(latRad));
-    return std::fmod(azSouthRad / kDeg2Rad + 540.0, 360.0);
+    return azimuthOf(raH, decDeg, latDeg, lstDeg);
 }
 
 void PlannerService::doCompute()

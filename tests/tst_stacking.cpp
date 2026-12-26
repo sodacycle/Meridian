@@ -1,6 +1,8 @@
 #include "fitsparser.h"
 #include "fitspixelreader.h"
+#include "metadatamodel.h"
 #include "framecullingservice.h"
+#include "picturemaker.h"
 #include "sirilservice.h"
 #include "skymosaic.h"
 #include "skyplacement.h"
@@ -11,6 +13,7 @@
 #include <QCryptographicHash>
 #include <QElapsedTimer>
 #include <QSignalSpy>
+#include <QImage>
 #include <QTemporaryDir>
 #include <QtTest>
 #include <functional>
@@ -204,6 +207,46 @@ private:
     static double rowMiddle(const FitsColorData &d, int row)
     {
         return middleOf(std::vector<float>(d.luma.begin() + size_t(row) * d.width, d.luma.begin() + size_t(row + 1) * d.width));
+    }
+
+    struct CometSet { QStringList paths; std::vector<Star> heads; };
+
+    static CometSet cometSet(const QTemporaryDir &dir, const std::function<QByteArray(int, const QDateTime &)> &cards, const std::function<QString(int, const QDateTime &)> &name)
+    {
+        const auto stars = scatter(-20, -20, 440, 440, 70, 12, 40);
+        const QDateTime begin = QDateTime::fromString("2026-04-01T03:00:00Z", Qt::ISODate);
+        CometSet set;
+        for (int i = 0; i < 8; ++i) {
+            Shot s;
+            s.width = s.height = 420; s.stars = stars; s.noise = 6; s.seed = 160 + i; s.sigma = 1.8;
+            s.originX = i * 0.8; s.originY = -i * 0.5;
+            const double cx = 170 + 4.0 * i, cy = 230 - 2.5 * i;
+            s.sky = [cx, cy](double x, double y, int) { return 1000.0 + 2500.0 * std::exp(-((x - cx) * (x - cx) + (y - cy) * (y - cy)) / 40.0); };
+            const QDateTime when = begin.addSecs(180 * i);
+            s.cards = cards(i, when);
+            set.heads.push_back({ cx - s.originX, cy - s.originY, 0 });
+            set.paths << dir.filePath(name(i, when));
+            if (!take(set.paths.last(), s)) return {};
+        }
+        return set;
+    }
+    static QVariantMap cometMark(const CometSet &set, int i, bool topFirst = false)
+    {
+        const double down = (set.heads[size_t(i)].y + 0.5) / 420.0;
+        return { { "path", set.paths.at(i) }, { "x", (set.heads[size_t(i)].x + 0.5) / 420.0 }, { "y", topFirst ? down : 1.0 - down } };
+    }
+    static QByteArray startCard(const QDateTime &when) { return SyntheticFits::textCard("DATE-OBS", when.toString("yyyy-MM-ddTHH:mm:ss.zzz")); }
+
+    static double shadeAt(double x, double y) { return 1.0 - 0.35 * ((x - 160) * (x - 160) + (y - 160) * (y - 160)) / (2 * 160.0 * 160.0); }
+
+    static double cornerAgainstMiddle(const FitsColorData &d)
+    {
+        const auto level = [&](int x0, int y0) {
+            std::vector<float> v;
+            for (int y = y0; y < y0 + 40; ++y) for (int x = x0; x < x0 + 40; ++x) v.push_back(d.luma[size_t(y) * d.width + x]);
+            return middleOf(v);
+        };
+        return (level(4, 4) + level(276, 4) + level(4, 276) + level(276, 276)) / 4 / level(140, 140);
     }
 
 private slots:
@@ -706,17 +749,20 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
     {
         QTest::addColumn<QString>("mode");
         QTest::addColumn<QString>("bayer");
-        QTest::newRow("mono") << "mono" << "";
-        QTest::newRow("full colour") << "colorfull" << "GRBG";
-        QTest::newRow("half colour") << "color" << "GRBG";
+        QTest::addColumn<bool>("topFirst");
+        QTest::newRow("mono") << "mono" << "" << false;
+        QTest::newRow("full colour") << "colorfull" << "GRBG" << false;
+        QTest::newRow("half colour") << "color" << "GRBG" << false;
+        QTest::newRow("Seestar") << "mono" << "" << true;
+        QTest::newRow("Seestar, full colour") << "colorfull" << "GRBG" << true;
     }
 
     void cometFollowed()
     {
-        QFETCH(QString, mode); QFETCH(QString, bayer);
+        QFETCH(QString, mode); QFETCH(QString, bayer); QFETCH(bool, topFirst);
         QTemporaryDir dir;
         const auto stars = scatter(-20, -20, 440, 440, 70, 12, 40);
-        const double perPhoto[2] = { 4.0, -2.5 }, start[2] = { 170, 230 };
+        const double perPhoto[2] = { 4.0, -2.5 }, start[2] = { 170, 130 };
         QStringList paths;
         QVariantMap marks[2];
         for (int i = 0; i < 12; ++i) {
@@ -726,10 +772,16 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
             const double cx = start[0] + perPhoto[0] * i, cy = start[1] + perPhoto[1] * i;
             s.sky = [cx, cy](double x, double y, int) { return 1000.0 + 2500.0 * std::exp(-((x - cx) * (x - cx) + (y - cy) * (y - cy)) / 40.0); };
             s.cards = SyntheticFits::textCard("DATE-OBS", QString("2025-01-05T22:%1:30.123456").arg(i * 3, 2, 10, QChar('0')));
+            if (topFirst) s.cards += SyntheticFits::textCard("INSTRUME", "Seestar S30");
             paths << dir.filePath(QString("c%1.fit").arg(i));
             QVERIFY(take(paths.last(), s));
             if (i == 0 || i == 11)
-                marks[i ? 1 : 0] = { { "path", paths.last() }, { "x", (cx - s.originX + 3.0) / 420.0 }, { "y", 1.0 - (cy - s.originY - 2.5) / 420.0 } };
+                marks[i ? 1 : 0] = { { "path", paths.last() }, { "x", (cx - s.originX + 3.0) / 420.0 }, { "y", topFirst ? (cy - s.originY - 2.5) / 420.0 : 1.0 - (cy - s.originY - 2.5) / 420.0 } };
+        }
+        for (const QVariantMap &mark : marks) {
+            const QImage shown = PictureMaker::make(mark["path"].toString(), PictureMaker::Look::from("d=3")).convertToFormat(QImage::Format_Grayscale8);
+            const auto light = [&](double down) { return qGray(shown.pixel(int(mark["x"].toDouble() * shown.width()), int(down * shown.height()))); };
+            QVERIFY2(light(mark["y"].toDouble()) > light(1.0 - mark["y"].toDouble()) + 60, "the marked spot is not where the comet is shown");
         }
         const QVariantMap options { { "comet", QVariantMap { { "first", marks[0] }, { "last", marks[1] } } } };
         const Outcome o = stack(paths, mode, "average", true, options);
@@ -747,6 +799,34 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
         same["last"] = same["first"];
         const Outcome bad = stack(paths, mode, "average", true, { { "comet", same } });
         QVERIFY(!bad.ok && !bad.error.isEmpty());
+    }
+
+    void stacksComeOutTheSameWayRound()
+    {
+        using namespace SyntheticFits;
+        const QByteArray position = numberCard("CRVAL1", "270.0") + numberCard("CRVAL2", "10.0") + numberCard("CRPIX1", "150.5") + numberCard("CRPIX2", "140.5")
+                                  + numberCard("CD1_1", "-0.001") + numberCard("CD2_2", "-0.001");
+        const QByteArray seestar = textCard("CREATOR", "ZWO Seestar S30") + textCard("INSTRUME", "Seestar S30");
+        const QByteArray camera = textCard("INSTRUME", "ZWO ASI533MC"), top = textCard("ROWORDER", "TOP-DOWN");
+        for (const QByteArray &cards : { seestar, seestar + position, QByteArray(), camera, camera + top, camera + position, seestar + textCard("PROGRAM", "Siril 1.2.6") })
+            for (const bool mosaic : { false, true }) {
+                QTemporaryDir dir;
+                const auto stars = scatter(-20, -20, 480, 320, 90, 12, 40);
+                QStringList paths;
+                QVariantList panels;
+                for (int i = 0; i < 6; ++i) {
+                    Shot s;
+                    s.width = 300; s.height = 280; s.stars = stars; s.noise = 5; s.seed = 90 + i; s.originX = mosaic && i > 2 ? 120 : i; s.cards = cards;
+                    paths << dir.filePath(QString("w%1.fit").arg(i));
+                    panels << (mosaic && i > 2 ? 1 : 0);
+                    QVERIFY(take(paths.last(), s));
+                }
+                const Outcome o = stack(paths, "mono", "average", true, {}, {}, mosaic ? panels : QVariantList());
+                QVERIFY2(o.ok, qPrintable(o.error));
+                const bool photo = SkyPlacement::topRowFirst(FitsParser::parseHeader(paths.first())), made = SkyPlacement::topRowFirst(FitsParser::parseHeader(o.path));
+                QVERIFY(photo || !cards.startsWith(seestar) || cards.contains("Siril"));
+                QVERIFY2(photo == made, qPrintable(QString("photo %1, stack %2, %3").arg(photo).arg(made).arg(QString::fromLatin1(cards).simplified())));
+            }
     }
 
     void libraryMatching()
@@ -929,7 +1009,7 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
     {
         QFETCH(double, middle);
         QFile page(QFINDTESTDATA("../qml/StackingView.qml"));
-        QVERIFY(page.open(QIODevice::ReadOnly));
+        QVERIFY(page.open(QIODevice::ReadOnly | QIODevice::Text));
         const QString text = QString::fromUtf8(page.readAll());
         QString code;
         for (const char *name : { "angSep", "clusterIds" }) {
@@ -1258,6 +1338,209 @@ QTest::newRow("g sigma true") << QString("g") << QString("sigma") << true << QBy
         QVERIFY2(std::abs(middleOf(band) - middleOf(beside)) < 2, qPrintable(QString::number(middleOf(band) - middleOf(beside))));
         QVERIFY(!o.warning.contains("exposure"));
         QVERIFY(stack(lights.mid(3), "mono", "average", true, {}, { { "darks", darks.mid(0, 3) } }).warning.contains("exposure"));
+    }
+
+    void cometWithMissingTimes_data()
+    {
+        QTest::addColumn<QString>("kind");
+        QTest::addColumn<int>("lands");
+        QTest::addColumn<int>("used");
+        QTest::addColumn<QString>("says");
+        QTest::newRow("all have times") << "full" << 0 << 8 << "";
+        QTest::newRow("reference without") << "reference" << 2 << 7 << "lined up to another photo";
+        QTest::newRow("reference without, time in its name") << "reference named" << 0 << 8 << "file name";
+        QTest::newRow("others without") << "others" << 0 << 6 << "2 of 8 photos were left out";
+        QTest::newRow("others without, times in their names") << "others named" << 0 << 8 << "file name";
+        QTest::newRow("names that do not fit") << "wrong names" << 2 << 7 << "lined up to another photo";
+        QTest::newRow("names from another hour") << "shifted names" << 2 << 7 << "lined up to another photo";
+        QTest::newRow("Seestar, reference without") << "reference seestar" << 2 << 7 << "lined up to another photo";
+        QTest::newRow("Seestar, others without") << "others seestar" << 0 << 6 << "2 of 8 photos were left out";
+        QTest::newRow("only a day") << "day" << 2 << 7 << "lined up to another photo";
+        QTest::newRow("day and time apart") << "apart" << 0 << 8 << "";
+        QTest::newRow("only times in names") << "all named" << 0 << 8 << "file name";
+        QTest::newRow("marked photo without") << "marked" << -1 << 0 << "no time";
+        QTest::newRow("none at all") << "none" << -1 << 0 << "no time";
+    }
+
+    void cometWithMissingTimes()
+    {
+        QFETCH(QString, kind); QFETCH(int, lands); QFETCH(int, used); QFETCH(QString, says);
+        QTemporaryDir dir;
+        const bool named = kind.contains("name");
+        const auto missing = [&](int i) {
+            return kind == "none" || kind == "all named" || (kind.startsWith("reference") && i == 0) || (kind.endsWith(" names") && i == 0)
+                || (kind.startsWith("others") && (i == 3 || i == 5)) || (kind == "marked" && i == 7);
+        };
+        const bool seestar = kind.contains("seestar");
+        const CometSet set = cometSet(dir, [&](int i, const QDateTime &when) {
+            if (seestar) return SyntheticFits::textCard("INSTRUME", "Seestar S30") + (missing(i) ? QByteArray() : startCard(when));
+            if (kind == "day" && i == 0) return SyntheticFits::textCard("DATE-OBS", when.toString("yyyy-MM-dd"));
+            if (kind == "apart") return SyntheticFits::textCard("DATE-OBS", when.toString("yyyy-MM-dd")) + SyntheticFits::textCard("TIME-OBS", when.toString("HH:mm:ss"));
+            return missing(i) ? QByteArray() : startCard(when);
+        }, [&](int i, const QDateTime &when) {
+            if (!named) return QString("c%1.fit").arg(i);
+            const QDateTime clock = when.addSecs((kind == "shifted names" ? -14000 : -14388) + (kind == "wrong names" ? i * i * 40 : i % 3));
+            return QString("Light_C 2026 A1_10.0s_LP_%1.fit").arg(clock.toString("yyyyMMdd-HHmmss"));
+        });
+        QVERIFY(!set.paths.isEmpty());
+        const QVariantMap options { { "comet", QVariantMap { { "first", cometMark(set, 2, seestar) }, { "last", cometMark(set, 7, seestar) } } } };
+        const Outcome o = stack(set.paths, "mono", "average", true, options);
+        if (lands < 0) {
+            QVERIFY(!o.ok);
+            QVERIFY2(o.error.contains(says), qPrintable(o.error));
+            QVERIFY(QDir(dir.path()).entryList(QDir::Dirs | QDir::NoDotAndDotDot).isEmpty());
+            return;
+        }
+        QVERIFY2(o.ok, qPrintable(o.error));
+        const Star &wanted = set.heads[size_t(lands)];
+        const Spot head = measure(o.data.luma, 420, wanted.x, wanted.y, 14, 1000);
+        const Spot asked = measure(o.data.luma, 420, set.heads[0].x, set.heads[0].y, 14, 1000);
+        qInfo("off by %.2f px, from the reference photo's place %.2f px, used %d, says \"%s\"", std::hypot(head.x - wanted.x, head.y - wanted.y),
+              std::hypot(asked.x - set.heads[0].x, asked.y - set.heads[0].y), o.used, qPrintable(o.warning));
+        QVERIFY(std::hypot(head.x - wanted.x, head.y - wanted.y) < 0.8);
+        QCOMPARE(o.used, used);
+        QCOMPARE(SkyPlacement::topRowFirst(FitsParser::parseHeader(o.path)), seestar);
+        if (says.isEmpty()) QCOMPARE(o.warning, QString());
+        else QVERIFY2(o.warning.contains(says), qPrintable(o.warning));
+    }
+
+    void tooBrightDarks_data()
+    {
+        QTest::addColumn<double>("dark");
+        QTest::addColumn<QString>("mode");
+        QTest::addColumn<bool>("balance");
+        QTest::addColumn<bool>("bias");
+        QTest::addColumn<bool>("saysDarks");
+        QTest::addColumn<bool>("saysBalance");
+        QTest::newRow("good darks") << 300.0 << "colorfull" << true << false << false << false;
+        QTest::newRow("one colour below") << 900.0 << "colorfull" << true << false << true << true;
+        QTest::newRow("all colours below") << 2000.0 << "colorfull" << true << false << true << true;
+        QTest::newRow("half size") << 900.0 << "color" << true << false << true << true;
+        QTest::newRow("balance off") << 900.0 << "colorfull" << false << false << true << false;
+        QTest::newRow("mono") << 2000.0 << "mono" << true << false << true << false;
+        QTest::newRow("bias frames") << 900.0 << "colorfull" << true << true << true << true;
+    }
+
+    void tooBrightDarks()
+    {
+        QFETCH(double, dark); QFETCH(QString, mode); QFETCH(bool, balance); QFETCH(bool, bias); QFETCH(bool, saysDarks); QFETCH(bool, saysBalance);
+        QTemporaryDir dir;
+        const QStringList lights = shots(dir, 4, [](Shot &s, int) { s.bayer = "GRBG"; s.sky = [](double, double, int c) { return c == 1 ? 700.0 : c == 3 ? 1100.0 : 1500.0; }; });
+        const QStringList darks = shots(dir, 3, [&](Shot &s, int) { s.stars.clear(); s.bayer = "GRBG"; s.sky = [dark](double, double, int) { return dark; }; }, "darks");
+        const Outcome o = stack(lights, mode, "average", true, {}, { { bias ? "bias" : "darks", darks } }, {}, balance);
+        QVERIFY2(o.ok, qPrintable(o.error));
+        qInfo("level %.0f, says \"%s\"", middleOf(o.data.luma), qPrintable(o.warning));
+        QCOMPARE(o.warning.contains("as bright as the photos"), saysDarks);
+        QCOMPARE(o.warning.contains("Auto colour balance was skipped"), saysBalance);
+    }
+
+    void flatsWithoutBias_data()
+    {
+        QTest::addColumn<QString>("with");
+        QTest::addColumn<double>("least");
+        QTest::addColumn<double>("most");
+        QTest::addColumn<QString>("says");
+        QTest::newRow("bias") << "bias" << 0.985 << 1.015 << "";
+        QTest::newRow("nothing") << "" << 1.05 << 1.30 << "too bright";
+        QTest::newRow("short darks") << "short" << 0.985 << 1.015 << "";
+        QTest::newRow("long darks only") << "long" << 0.97 << 1.03 << "";
+        QTest::newRow("long and short darks") << "long short" << 0.985 << 1.015 << "";
+        QTest::newRow("short darks at another gain") << "gain" << 1.05 << 1.30 << "too bright";
+        QTest::newRow("photos without a level") << "clean" << 0.97 << 1.03 << "too bright";
+    }
+
+    void flatsWithoutBias()
+    {
+        using SyntheticFits::numberCard, SyntheticFits::textCard;
+        QFETCH(QString, with); QFETCH(double, least); QFETCH(double, most); QFETCH(QString, says);
+        QTemporaryDir dir;
+        const double level = with == "clean" ? 0 : 500;
+        const auto cards = [](const char *kind, double seconds, int gain) {
+            return numberCard("EXPTIME", QString::number(seconds)) + textCard("IMAGETYP", kind) + numberCard("GAIN", QString::number(gain));
+        };
+        const auto frames = [&](const char *kind, double seconds, int gain, const QString &folder, const std::function<double(double, double)> &sky) {
+            return shots(dir, 4, [&](Shot &s, int i) {
+                if (folder != "lights") s.stars.clear();
+                s.noise = 4; s.seed = 400 + i + uint(seconds * 10); s.cards = cards(kind, seconds, gain);
+                s.sky = [sky](double x, double y, int) { return sky(x, y); };
+            }, folder);
+        };
+        const QStringList lights = frames("Light", 10, 80, "lights", [&](double x, double y) { return level + 1000 * shadeAt(x, y); });
+        const QStringList flats = frames("Flat", 0.02, 80, "flats", [&](double x, double y) { return level + 20000 * shadeAt(x, y); });
+        QStringList darks, bias;
+        if (with == "bias") bias = frames("Bias", 0, 80, "bias", [&](double, double) { return level; });
+        if (with.contains("long")) darks += frames("Dark", 10, 80, "long", [&](double, double) { return level + 20; });
+        if (with.contains("short")) darks += frames("Dark", 0.02, 80, "short", [&](double, double) { return level; });
+        if (with == "gain") darks += frames("Dark", 0.02, 200, "short", [&](double, double) { return level + 300; });
+        const Outcome o = stack(lights, "mono", "average", true, {}, { { "darks", with.contains("long") ? darks : QStringList() }, { "flats", flats }, { "bias", bias }, { "flatDarks", with.contains("long") ? QStringList() : darks } });
+        QVERIFY2(o.ok, qPrintable(o.error));
+        const double ratio = cornerAgainstMiddle(o.data);
+        qInfo("corners against middle %.3f, says \"%s\"", ratio, qPrintable(o.warning));
+        QVERIFY2(ratio > least && ratio < most, qPrintable(QString::number(ratio)));
+        if (says.isEmpty()) QCOMPARE(o.warning, QString());
+        else QVERIFY2(o.warning.contains(says), qPrintable(o.warning));
+    }
+
+    void findsShortDarksForFlats()
+    {
+        using SyntheticFits::numberCard, SyntheticFits::textCard;
+        QTemporaryDir dir;
+        const auto make = [&](const QString &name, const char *kind, double seconds, int gain) {
+            Shot s;
+            s.width = s.height = 40;
+            s.cards = numberCard("EXPTIME", QString::number(seconds)) + textCard("IMAGETYP", kind) + numberCard("GAIN", QString::number(gain));
+            return take(dir.filePath(name), s) ? dir.filePath(name) : QString();
+        };
+        const QString light = make("M 1/lights/l.fit", "Light", 10, 80);
+        QStringList library { make("cal/long.fit", "Dark", 10, 80), make("cal/short.fit", "Dark", 2, 80), make("cal/gain.fit", "Dark", 2, 200) };
+        const auto found = [&] { return StackingService().autoMatchCalibration({ light }, library); };
+        QCOMPARE(found()["flatDarks"].toStringList(), QStringList());
+        make("M 1/flats/a.fit", "Flat", 2, 80);
+        QCOMPARE(found()["flatDarks"].toStringList(), QStringList(library[1]));
+        QCOMPARE(found()["darks"].toStringList(), QStringList(library[0]));
+        const QString beside = make("M 1/Dark Flats/d.fit", "Dark", 2, 80);
+        QCOMPARE(found()["flatDarks"].toStringList(), QStringList(beside));
+        make("M 1/flats/b.fit", "Flat", 6, 80);
+        QCOMPARE(found()["flatDarks"].toStringList(), QStringList());
+        const QString six = make("M 1/darks/six.fit", "Dark", 6, 80);
+        QStringList both { beside, six };
+        both.sort(Qt::CaseInsensitive);
+        QCOMPARE(found()["flatDarks"].toStringList(), both);
+        QVERIFY(found()["darks"].toStringList() == QStringList(library[0]));
+        library << make("cal/bias.fit", "Bias", 0, 80);
+        QCOMPARE(found()["flatDarks"].toStringList(), QStringList());
+        QCOMPARE(found()["bias"].toStringList(), QStringList(library.last()));
+    }
+
+    void cometTimesCanBeStopped()
+    {
+        QTemporaryDir dir;
+        const CometSet set = cometSet(dir, [](int i, const QDateTime &when) { return i == 0 ? QByteArray() : startCard(when); },
+                                      [](int i, const QDateTime &) { return QString("c%1.fit").arg(i); });
+        const QVariantMap options { { "comet", QVariantMap { { "first", cometMark(set, 2) }, { "last", cometMark(set, 7) } } } };
+        for (const int wait : { 0, 1, 3, 10, 30, 60 }) {
+            StackingService service;
+            QSignalSpy done(&service, &StackingService::finished);
+            service.integrate(set.paths, set.paths.first(), "Test", true, "sigma", "mono", false, {}, {}, false, options);
+            if (wait) QTest::qSleep(wait);
+            service.cancel();
+            QVERIFY(done.size() == 1 || done.wait(10000));
+            QVERIFY(service.stopped() && service.resultPath().isEmpty() && service.lastWarning().isEmpty());
+            QVERIFY(QDir(dir.path()).entryList(QDir::Dirs | QDir::NoDotAndDotDot).isEmpty());
+        }
+    }
+
+    void nightKeepsPhotosWithoutTime()
+    {
+        MetadataTableModel model;
+        const auto row = [](const QString &path, const QString &start) { return QVariant(QVariantMap { { "Path", path }, { "Start Time UTC", start }, { "Frame Type", "LIGHT" } }); };
+        const QString a = "/p/Light_X_20260331-230110.fit", b = "/p/Light_X_20260331-230510.fit", c = "/p/Light_X_20260331-230310.fit", d = "/p/plain.fit", e = "/p/Light_X_20260420-230310.fit";
+        const QStringList all { a, b, c, d, e };
+        model.setData({ row(a, "2026-04-01 03:01:00"), row(b, "2026-04-01 03:05:00"), row(c, "Unknown"), row(d, "Unknown"), row(e, "Unknown") }, { "Path", "Start Time UTC", "Frame Type" });
+        QCOMPARE(model.nightAround(all, a), QStringList({ a, c, b }));
+        QCOMPARE(model.nightAround(all, c), QStringList({ a, c, b }));
+        QCOMPARE(model.withoutTime(all), QStringList(d));
+        QCOMPARE(model.withoutTime({ a, b }), QStringList());
     }
 
     void emptyFlatsAreMentioned()

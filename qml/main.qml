@@ -18,6 +18,7 @@ ApplicationWindow {
 
     property string seestarAutoAddedPath: ""
     property bool   seestarImportPrompted: false
+    readonly property string lastTelescope: telescopeSettings.folder
 
     readonly property QtObject photoScanner:  scanner
     readonly property QtObject objectCatalog: catalogService
@@ -30,6 +31,10 @@ ApplicationWindow {
     readonly property int  privacyVersion: 3
     readonly property bool agreed: consentSettings.consentAccepted && consentSettings.consentVersion >= privacyVersion
 
+    function rememberTelescope(path) {
+        window.seestarAutoAddedPath = path
+        telescopeSettings.folder = path
+    }
     function openWelcome() { appSettings.welcomePending = true }
     function openPrivacy() { window.page = "privacy" }
 
@@ -84,6 +89,12 @@ ApplicationWindow {
         category: "firstRun"
         property bool consentAccepted: false
         property int  consentVersion: 0
+    }
+
+    Settings {
+        id: telescopeSettings
+        category: "telescope"
+        property string folder: ""
     }
 
     Component.onCompleted: {
@@ -157,12 +168,14 @@ ApplicationWindow {
                 body: qsTr("Meridian needs access to the folders you choose, or it cannot find and sort your photos. The internet features are optional, but the app cannot start until you agree to the terms. Nothing has been changed on your computer.")
                 AppButton {
                     text: qsTr("Go back")
+                    tip: qsTr("Shows the privacy page again, so you can still agree.")
                     primary: true
                     focus: true
                     onClicked: window.page = "privacy"
                 }
                 AppButton {
                     text: qsTr("Close Meridian")
+                    tip: qsTr("Closes the program. Nothing on your computer has been changed.")
                     onClicked: Qt.quit()
                 }
             }

@@ -5,6 +5,7 @@
 #include <QHash>
 #include <QNetworkAccessManager>
 #include <QObject>
+#include <QPointF>
 #include <QSet>
 #include <QStringList>
 #include <QVariantMap>
@@ -12,6 +13,8 @@
 #include <optional>
 
 class CatalogService;
+
+namespace PictureMaker { struct Look; }
 
 class ObjectPictures : public QObject
 {
@@ -29,6 +32,15 @@ public:
         qint64  size = 0;
     };
 
+    struct Place {
+        double ra = 0.0, dec = 0.0, radius = 0.0;
+    };
+    struct Small {
+        QString source;
+        QPointF focus { 0.5, 0.5 };
+        QVariantMap map() const { return { { "source", source }, { "focusX", focus.x() }, { "focusY", focus.y() } }; }
+    };
+
     explicit ObjectPictures(CatalogService *catalog, QObject *parent = nullptr);
     ~ObjectPictures() override;
 
@@ -42,8 +54,18 @@ public:
     Q_INVOKABLE void want(const QStringList &names);
     Q_INVOKABLE void stop();
 
+    void readStacks();
+    bool stacksKnown() const { return m_indexed; }
+    std::optional<Stack> bestStack(const QString &name) const;
+    QStringList stacksNamed(const QString &fileName) const { return m_places.value(fileName); }
+    bool sameObject(const QString &name, const QString &other) const;
+
     static std::optional<Stack> stackAt(const QString &path);
-    static QHash<QString, Stack> findStacks(const QStringList &folders, const QAtomicInt &stopped);
+    static QHash<QString, Stack> findStacks(const QStringList &folders, const QAtomicInt &stopped, QHash<QString, QStringList> *places = nullptr);
+    std::optional<Place> placeOf(const QString &name) const;
+    static std::optional<QPointF> whereIs(const std::optional<Place> &place, const QString &path);
+    static Small smallPicture(const QString &path, const PictureMaker::Look &look, const QString &file, const QAtomicInt *stop, const std::optional<Place> &place);
+    static std::optional<Small> kept(const QString &file);
     static QString titleFor(const QStringList &names);
     static QString plain(const QString &html);
     static QString credit(const QVariantMap &about);
@@ -56,8 +78,14 @@ signals:
     void picturesChanged();
     void choiceChanged();
     void readingChanged();
+    void stacksRead();
+    void stacksOutdated();
 
 private:
+    struct Index {
+        QHash<QString, Stack> best;
+        QHash<QString, QStringList> places;
+    };
     static void weigh(Stack &stack);
     struct Found {
         QString file;
@@ -87,8 +115,10 @@ private:
     QStringList m_folders;
     QStringList m_wanted;
     QVariantMap m_pictures;
+    mutable QHash<QString, Place> m_positions;
     QHash<QString, Stack> m_stacks;
-    QHash<QString, QString> m_mine;
+    QHash<QString, QStringList> m_places;
+    QHash<QString, Small> m_mine;
     QHash<QString, QString> m_mineFrom;
     QHash<QString, Found> m_web;
     QSet<QString> m_asking;

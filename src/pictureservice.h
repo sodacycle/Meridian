@@ -31,6 +31,7 @@ public:
     Q_INVOKABLE void showSaved();
     Q_INVOKABLE void clear();
     Q_INVOKABLE void forget();
+    Q_INVOKABLE double suitedStretch(const QString &photo) const;
 
 signals:
     void changed();

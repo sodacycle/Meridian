@@ -104,11 +104,17 @@ Rectangle {
 
         Canvas {
             id: skyCanvas
+            objectName: "skyPathsDrawing"
             width: parent.width
             height: 200
             visible: root.hasLocation && root.targets.length > 0
 
             property var    watchTargets: root.targets
+            property string tip: qsTr("How high the objects you photographed stand tonight, from six hours before to six hours after midnight. The bottom is the horizon and the top is straight up. Times are world time (UTC).")
+                                 + (root.selectedTarget !== "" ? " " + qsTr("Click to show all of them again.") : "")
+            Accessible.role: Accessible.Graphic
+            Accessible.name: qsTr("Paths of your objects tonight")
+            Accessible.description: tip
             property string watchSel:     root.selectedTarget
             property real   watchLat:      root.latitude
             property real   watchLon:      root.longitude
@@ -246,6 +252,7 @@ Rectangle {
         }
 
         Flow {
+            objectName: "skyPathNames"
             width: parent.width
             spacing: 6
             visible: root.hasLocation && root.targets.length > 0
@@ -256,6 +263,10 @@ Rectangle {
                     required property var modelData
                     readonly property bool sel: root.selectedTarget === modelData.name
                     readonly property bool dim: root.selectedTarget !== "" && !sel
+                    property string tip: sel ? qsTr("Shows all the paths again.") : qsTr("Shows only the path of %1.").arg(modelData.name)
+                    Accessible.description: tip
+                    Accessible.role: Accessible.Button
+                    Accessible.name: modelData.name
                     height: 24; radius: 4
                     width: swatch.width + label.width + 18
                     color: sel ? Qt.rgba(modelData.color.r, modelData.color.g, modelData.color.b, 0.22)

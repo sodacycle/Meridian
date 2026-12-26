@@ -5,6 +5,7 @@ import Meridian
 
 Item {
     id: culling
+    objectName: "cullingPage"
 
     Settings {
         category: "culling"
@@ -33,7 +34,11 @@ Item {
     readonly property var places: mosaicMode ? candidateCoords : ({})
 
     onCandidateCoordsChanged: culling.refreshMosaic()
-    onVisibleChanged: if (visible) culling.refreshMosaic()
+    onVisibleChanged: {
+        if (visible) culling.refreshMosaic()
+        else culling.justApplied = false
+    }
+    onStepChanged: if (step === 2 || step === 3) justApplied = false
 
     function angSep(a, b) {
         var dRa = Math.abs(a.ra - b.ra)
@@ -148,6 +153,7 @@ Item {
 
     property bool hasApplied: false
     property bool applying: false
+    property bool justApplied: false
     property int  appliedCount: 0
 
     property int custStarOk:       15
@@ -200,6 +206,7 @@ Item {
             if (cancelled || rejected.length + unrejected.length === 0) return
             culling.appliedCount = rejected.length
             culling.hasApplied = true
+            culling.justApplied = true
             resetTimer.restart()
         }
     }
@@ -254,6 +261,19 @@ Item {
     readonly property color okBorder:      Theme.caution
     readonly property color badBorder:     Theme.problem
 
+    function explain(what) {
+        switch (what) {
+        case "stars":  return qsTr("How many stars were found. Few stars often mean clouds or haze.")
+        case "usable": return qsTr("How many of the stars are clear enough to measure.")
+        case "fwhm":   return qsTr("How wide a star looks, in dots of the photo. The smaller, the sharper the photo.")
+        case "flux":   return qsTr("How bright the stars look. Low means clouds, haze or dew.")
+        case "round":  return qsTr("How stretched the stars are. 0 is perfectly round. High means the telescope moved.")
+        case "noise":  return qsTr("How grainy the empty sky is. Lower is cleaner.")
+        }
+        return ""
+    }
+    readonly property var measures: ({ "FWHM": "fwhm", "Star Count": "stars", "Brightness": "flux", "Eccentricity": "round", "Noise": "noise" })
+
     function metric(value, digits) {
         return value.toFixed(digits === undefined ? 2 : digits)
     }
@@ -289,6 +309,11 @@ Item {
 
                     Item {
                         width: Math.min(130, (stepperBar.width - 8) / 4 - (stepperBar.width < 640 ? 0 : 34)); height: 60
+                        property string tip: [qsTr("Choose one good photo to compare the others with."), qsTr("Choose what to look at and how strict to be."),
+                                                           qsTr("See which photos are weak, and why. You decide."), qsTr("Marks the weak photos as rejected.")][modelData.n - 1]
+                        Accessible.description: tip
+                        Accessible.role: Accessible.Button
+                        Accessible.name: modelData.label
 
                         MouseArea {
                             anchors.fill: parent
@@ -407,11 +432,16 @@ Item {
                                 text: qsTr("No control image selected")
                                 color: culling.textMuted; font.pixelSize: 13
                             }
-                            Row {
+                            Grid {
                                 anchors.horizontalCenter: parent.horizontalCenter
+                                columns: chooseFirstBtn.implicitWidth + recFirstBtn.implicitWidth + spacing <= parent.width ? 2 : 1
+                                horizontalItemAlignment: Grid.AlignHCenter
                                 spacing: 8
                                 Button {
+                                    id: chooseFirstBtn
                                     text: qsTr("Choose Control Image…")
+                                    property string tip: cullingService.analyzing || cullingService.recommending ? qsTr("Wait until the photos are measured, or stop it.") : qsTr("Lets you pick a good photo yourself. The others are compared with it.")
+                                    Accessible.description: tip
                                     enabled: !cullingService.analyzing
                                     onClicked: {
                                         var path = cullingService.selectControlImage()
@@ -419,7 +449,11 @@ Item {
                                     }
                                 }
                                 Button {
+                                    id: recFirstBtn
+                                    objectName: "recommendFirst"
                                     text: qsTr("Recommend for Me")
+                                    property string tip: cullingService.analyzing || cullingService.recommending ? qsTr("Wait until the photos are measured, or stop it.") : culling.candidatePaths.length < 2 ? qsTr("This needs more than one photo of the same kind.") : qsTr("Looks at some of your photos and picks a sharp, clean one. This can take a minute.")
+                                    Accessible.description: tip
                                     enabled: !cullingService.analyzing && !cullingService.recommending && culling.candidatePaths.length > 1
                                     onClicked: {
                                         if (culling.candidatePaths.length > 1)
@@ -457,7 +491,7 @@ Item {
                             spacing: 10
                             visible: cullingService.analyzing
                             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48; running: cullingService.analyzing }
-                            AppButton { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Stop"); onClicked: cullingService.cancel() }
+                            AppButton { objectName: "stopControl"; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Stop"); onClicked: cullingService.cancel(); tip: qsTr("Stops measuring. Nothing has been changed.") }
                         }
 
                         Rectangle {
@@ -486,6 +520,7 @@ Item {
                                 }
                                 AppButton {
                                     objectName: "stopRecommend"
+                                    tip: qsTr("Stops looking. Nothing has been changed.")
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     text: qsTr("Stop")
                                     onClicked: cullingService.cancel()
@@ -515,17 +550,19 @@ Item {
 
                             Repeater {
                                 model: [
-                                    { label: qsTr("Stars"),            value: cullingService.controlValid ? cullingService.controlStarCount : "—" },
-                                    { label: qsTr("Usable stars"),     value: cullingService.controlValid ? cullingService.controlUsableStarCount : "—" },
-                                    { label: qsTr("Median FWHM"),      value: cullingService.controlValid ? culling.metric(cullingService.controlFwhm) + " px" : "—" },
-                                    { label: qsTr("Median star flux"), value: cullingService.controlValid ? culling.metric(cullingService.controlFlux, 1) + " ADU" : "—" },
-                                    { label: qsTr("Eccentricity"),     value: cullingService.controlValid ? culling.metric(cullingService.controlEccentricity, 3) : "—" },
-                                    { label: qsTr("Background noise"), value: cullingService.controlValid ? culling.metric(cullingService.controlBackgroundNoise, 1) + " ADU" : "—" }
+                                    { what: "stars", label: qsTr("Stars"),            value: cullingService.controlValid ? cullingService.controlStarCount : "—" },
+                                    { what: "usable", label: qsTr("Usable stars"),     value: cullingService.controlValid ? cullingService.controlUsableStarCount : "—" },
+                                    { what: "fwhm", label: qsTr("Median FWHM"),      value: cullingService.controlValid ? culling.metric(cullingService.controlFwhm) + " px" : "—" },
+                                    { what: "flux", label: qsTr("Median star flux"), value: cullingService.controlValid ? culling.metric(cullingService.controlFlux, 1) + " ADU" : "—" },
+                                    { what: "round", label: qsTr("Eccentricity"),     value: cullingService.controlValid ? culling.metric(cullingService.controlEccentricity, 3) : "—" },
+                                    { what: "noise", label: qsTr("Background noise"), value: cullingService.controlValid ? culling.metric(cullingService.controlBackgroundNoise, 1) + " ADU" : "—" }
                                 ]
                                 delegate: Row {
                                     width: parent.width
                                     height: 26
                                     required property var modelData
+                                    property string tip: culling.explain(modelData.what)
+                                    Accessible.description: tip
                                     Text {
                                         width: parent.width * 0.6
                                         anchors.verticalCenter: parent.verticalCenter
@@ -601,6 +638,8 @@ Item {
                         id: chooseAnotherBtn
                         visible: cullingService.controlPath !== ""
                         text: qsTr("Choose Another…")
+                        property string tip: cullingService.analyzing || cullingService.recommending ? qsTr("Wait until the photos are measured, or stop it.") : qsTr("Lets you pick another photo to compare with.")
+                        Accessible.description: tip
                         enabled: !cullingService.analyzing && !cullingService.recommending
                         onClicked: {
                             var p = cullingService.selectControlImage()
@@ -609,8 +648,11 @@ Item {
                     }
                     Button {
                         id: recAgainBtn
+                        objectName: "recommendAgain"
                         visible: cullingService.controlPath !== ""
                         text: qsTr("Recommend for Me")
+                        property string tip: cullingService.analyzing || cullingService.recommending ? qsTr("Wait until the photos are measured, or stop it.") : culling.candidatePaths.length < 2 ? qsTr("This needs more than one photo of the same kind.") : qsTr("Looks at some of your photos and picks a sharp, clean one. This can take a minute.")
+                        Accessible.description: tip
                         enabled: !cullingService.analyzing && !cullingService.recommending && culling.candidatePaths.length > 1
                         onClicked: {
                             if (culling.candidatePaths.length > 1)
@@ -624,6 +666,9 @@ Item {
                     }
                     Button {
                         id: nextBtn
+                        objectName: "useControl"
+                        property string tip: enabled ? qsTr("Compares the others with this photo. Goes on to the settings.") : qsTr("Choose a good photo first.")
+                        Accessible.description: tip
                         text: qsTr("Use This Image →")
                         highlighted: true
                         enabled: cullingService.controlValid
@@ -668,25 +713,25 @@ Item {
                             anchors.margins: 16
                             spacing: 10
 
-                            Text { text: qsTr("Metrics to Analyze"); font.pixelSize: 14; font.bold: true; color: culling.textPrimary }
+                            Text { objectName: "checkMetrics"; text: qsTr("Metrics to Analyze"); font.pixelSize: 14; font.bold: true; color: culling.textPrimary }
 
-                            CheckBox { text: qsTr("Star Count");        checked: culling.mStarcount;    onToggled: culling.mStarcount = checked;    font.pixelSize: 13 }
-                            CheckBox { text: qsTr("Star Brightness");   checked: culling.mBrightness;   onToggled: culling.mBrightness = checked;   font.pixelSize: 13 }
-                            CheckBox { text: qsTr("FWHM");              checked: culling.mFwhm;         onToggled: culling.mFwhm = checked;         font.pixelSize: 13 }
-                            CheckBox { text: qsTr("Star Eccentricity"); checked: culling.mEccentricity; onToggled: culling.mEccentricity = checked; font.pixelSize: 13 }
-                            CheckBox { text: qsTr("Background Noise");  checked: culling.mNoise;        onToggled: culling.mNoise = checked;        font.pixelSize: 13 }
+                            CheckBox { text: qsTr("Star Count"); property string tip: culling.explain("stars") + " " + qsTr("Turned off, it is not looked at."); Accessible.description: tip;        checked: culling.mStarcount;    onToggled: culling.mStarcount = checked;    font.pixelSize: 13 }
+                            CheckBox { text: qsTr("Star Brightness"); property string tip: culling.explain("flux") + " " + qsTr("Turned off, it is not looked at."); Accessible.description: tip;   checked: culling.mBrightness;   onToggled: culling.mBrightness = checked;   font.pixelSize: 13 }
+                            CheckBox { text: qsTr("FWHM"); property string tip: culling.explain("fwhm") + " " + qsTr("Turned off, it is not looked at."); Accessible.description: tip;              checked: culling.mFwhm;         onToggled: culling.mFwhm = checked;         font.pixelSize: 13 }
+                            CheckBox { text: qsTr("Star Eccentricity"); property string tip: culling.explain("round") + " " + qsTr("Turned off, it is not looked at."); Accessible.description: tip; checked: culling.mEccentricity; onToggled: culling.mEccentricity = checked; font.pixelSize: 13 }
+                            CheckBox { text: qsTr("Background Noise"); property string tip: culling.explain("noise") + " " + qsTr("Turned off, it is not looked at."); Accessible.description: tip;  checked: culling.mNoise;        onToggled: culling.mNoise = checked;        font.pixelSize: 13 }
 
                             Rectangle { width: parent.width; height: 1; color: culling.divider; visible: culling.detectedPanels >= 2 }
 
                             CheckBox {
+                                objectName: "checkMosaic"
                                 visible: culling.detectedPanels >= 2
                                 text: qsTr("This is a mosaic: compare each photo with its neighbours")
                                 checked: culling.mosaicMode
                                 onToggled: culling.setMosaicMode(checked)
                                 font.pixelSize: 13
-                                ToolTip.visible: hovered
-                                ToolTip.delay: 500
-                                ToolTip.text: qsTr("Parts of a mosaic show different stars. Star count, brightness and noise are compared\nwith photos of the same part of the sky, sharpness and roundness with the control image.\nTurned off, good photos of parts with few stars are rejected.")
+                                property string tip: qsTr("Parts of a mosaic show different stars. Star count, brightness and noise are compared with photos of the same part of the sky, sharpness and roundness with the good photo. Turned off, good photos of parts with few stars are rejected.")
+                                Accessible.description: tip
                             }
 
                             Rectangle { width: parent.width; height: 1; color: culling.divider }
@@ -694,11 +739,12 @@ Item {
                             Text { text: qsTr("Culling Sensitivity"); font.pixelSize: 14; font.bold: true; color: culling.textPrimary }
 
                             Column {
+                                objectName: "checkStrictness"
                                 spacing: 4
-                                RadioButton { text: qsTr("Conservative"); checked: culling.sensitivity === "conservative"; onToggled: if (checked) culling.sensitivity = "conservative"; font.pixelSize: 13 }
-                                RadioButton { text: qsTr("Balanced");     checked: culling.sensitivity === "balanced";     onToggled: if (checked) culling.sensitivity = "balanced"; font.pixelSize: 13 }
-                                RadioButton { text: qsTr("Aggressive");   checked: culling.sensitivity === "aggressive";   onToggled: if (checked) culling.sensitivity = "aggressive"; font.pixelSize: 13 }
-                                RadioButton { text: qsTr("Custom");       checked: culling.sensitivity === "custom";       onToggled: if (checked) { culling.sensitivity = "custom"; culling.pushCustomThresholds() } font.pixelSize: 13 }
+                                RadioButton { text: qsTr("Conservative"); property string tip: qsTr("Rejects only clearly bad photos."); Accessible.description: tip; checked: culling.sensitivity === "conservative"; onToggled: if (checked) culling.sensitivity = "conservative"; font.pixelSize: 13 }
+                                RadioButton { text: qsTr("Balanced"); property string tip: qsTr("Rejects photos that are clearly weaker than the good one. Suits most people."); Accessible.description: tip;     checked: culling.sensitivity === "balanced";     onToggled: if (checked) culling.sensitivity = "balanced"; font.pixelSize: 13 }
+                                RadioButton { text: qsTr("Aggressive"); property string tip: qsTr("Rejects anything a little weaker than the good one."); Accessible.description: tip;   checked: culling.sensitivity === "aggressive";   onToggled: if (checked) culling.sensitivity = "aggressive"; font.pixelSize: 13 }
+                                RadioButton { text: qsTr("Custom"); property string tip: qsTr("Uses your own limits. You can change them on the right."); Accessible.description: tip;       checked: culling.sensitivity === "custom";       onToggled: if (checked) { culling.sensitivity = "custom"; culling.pushCustomThresholds() } font.pixelSize: 13 }
                             }
                             Text {
                                 width: parent.width - 8; wrapMode: Text.WordWrap
@@ -734,15 +780,17 @@ Item {
 
                                 Repeater {
                                     model: [
-                                        { label: qsTr("Stars"),            value: cullingService.controlValid ? cullingService.controlStarCount : "1,247" },
-                                        { label: qsTr("Star Flux"),        value: cullingService.controlValid ? culling.metric(cullingService.controlFlux, 0) + " ADU" : "18,420 ADU" },
-                                        { label: qsTr("FWHM"),             value: cullingService.controlValid ? culling.metric(cullingService.controlFwhm) + " px" : "2.31 px" },
-                                        { label: qsTr("Eccentricity"),     value: cullingService.controlValid ? culling.metric(cullingService.controlEccentricity, 2) : "0.17" },
-                                        { label: qsTr("Background Noise"), value: cullingService.controlValid ? culling.metric(cullingService.controlBackgroundNoise, 1) + " ADU" : "38.2 ADU" }
+                                        { what: "stars", label: qsTr("Stars"),            value: cullingService.controlValid ? cullingService.controlStarCount : "1,247" },
+                                        { what: "flux", label: qsTr("Star Flux"),        value: cullingService.controlValid ? culling.metric(cullingService.controlFlux, 0) + " ADU" : "18,420 ADU" },
+                                        { what: "fwhm", label: qsTr("FWHM"),             value: cullingService.controlValid ? culling.metric(cullingService.controlFwhm) + " px" : "2.31 px" },
+                                        { what: "round", label: qsTr("Eccentricity"),     value: cullingService.controlValid ? culling.metric(cullingService.controlEccentricity, 2) : "0.17" },
+                                        { what: "noise", label: qsTr("Background Noise"), value: cullingService.controlValid ? culling.metric(cullingService.controlBackgroundNoise, 1) + " ADU" : "38.2 ADU" }
                                     ]
                                     delegate: Row {
                                         width: parent.width; height: 24
                                         required property var modelData
+                                        property string tip: culling.explain(modelData.what)
+                                        Accessible.description: tip
                                         Text { width: parent.width * 0.6; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
                                     }
@@ -769,6 +817,8 @@ Item {
                                     delegate: Row {
                                         width: parent.width; height: 22
                                         required property var modelData
+                                        property string tip: qsTr("The first number is still good, compared with the good photo. Beyond the second one a photo is rejected. In between it is borderline.")
+                                        Accessible.description: tip
                                         Text { width: parent.width * 0.4; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
                                         Text { width: parent.width * 0.25; anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.reject; color: culling.textMuted; font.pixelSize: 12 }
@@ -798,20 +848,26 @@ Item {
                                             width: parent.width; height: 32; spacing: 6
                                             required property var modelData
                                             Text { width: parent.width * 0.30; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
-                                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("OK ≤"); color: culling.textMuted; font.pixelSize: 12 }
+                                            Text { property string tip: qsTr("Still good, up to this many percent worse than the good photo."); Accessible.description: tip; anchors.verticalCenter: parent.verticalCenter; text: qsTr("OK ≤"); color: culling.textMuted; font.pixelSize: 12 }
                                             SpinBox {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 implicitWidth: 88; height: 28
                                                 from: 0; to: 100
                                                 value: culling[modelData.okKey]
+                                                property string tip: qsTr("%1: up to this many percent worse than the good photo still counts as good.").arg(modelData.label)
+                                                Accessible.description: tip
+                                                Accessible.name: modelData.label
                                                 onValueModified: { culling[modelData.okKey] = value; culling.pushCustomThresholds() }
                                             }
-                                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("% · Rej >"); color: culling.textMuted; font.pixelSize: 12 }
+                                            Text { property string tip: qsTr("Rejected, when it is more than this many percent worse than the good photo."); Accessible.description: tip; anchors.verticalCenter: parent.verticalCenter; text: qsTr("% · Rej >"); color: culling.textMuted; font.pixelSize: 12 }
                                             SpinBox {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 implicitWidth: 88; height: 28
                                                 from: 0; to: 200
                                                 value: culling[modelData.rejKey]
+                                                property string tip: qsTr("%1: more than this many percent worse than the good photo is rejected.").arg(modelData.label)
+                                                Accessible.description: tip
+                                                Accessible.name: modelData.label
                                                 onValueModified: { culling[modelData.rejKey] = value; culling.pushCustomThresholds() }
                                             }
                                             Text { anchors.verticalCenter: parent.verticalCenter; text: "%"; color: culling.textMuted; font.pixelSize: 12 }
@@ -842,6 +898,10 @@ Item {
                     Item { width: Math.max(0, parent.width - analyzeBtn.width - foundText.width); height: 1 }
                     Button {
                         id: analyzeBtn
+                        objectName: "analyzePhotos"
+                        property string tip: enabled ? qsTr("Measures every photo. This can take several minutes. Nothing is rejected yet.") : !cullingService.controlValid ? qsTr("Choose a good photo in the first step.")
+                                             : culling.candidatePaths.length === 0 ? qsTr("There are no photos to compare.") : cullingService.batchAnalyzing ? qsTr("The photos are being measured.") : qsTr("Turn on at least one check above.")
+                        Accessible.description: tip
                         text: qsTr("Analyze Frames →")
                         highlighted: true
                         enabled: cullingService.controlValid && culling.candidatePaths.length > 0 && !cullingService.batchAnalyzing
@@ -885,7 +945,7 @@ Item {
                         anchors.centerIn: parent; spacing: 10
                         BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: cullingService.batchAnalyzing; width: 40; height: 40 }
                         Text { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Analyzing %1 / %2 frames…").arg(cullingService.batchDone).arg(cullingService.batchTotal); color: culling.textSecondary; font.pixelSize: 13 }
-                        AppButton { objectName: "stopAnalysis"; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Stop"); onClicked: cullingService.cancel() }
+                        AppButton { objectName: "stopAnalysis"; tip: qsTr("Stops and goes back to the settings. Nothing has been changed."); anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Stop"); onClicked: cullingService.cancel() }
                     }
                 }
 
@@ -895,23 +955,26 @@ Item {
                     spacing: 10
                     Text { text: qsTr("No analysis yet."); color: culling.textSecondary; font.pixelSize: 14 }
                     Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Go back to Analyze and run the batch analyzer to classify the compatible frames against your control image."); color: culling.textMuted; font.pixelSize: 13 }
-                    Button { text: qsTr("← Back to Analyze"); onClicked: culling.step = 2 }
+                    Button { text: qsTr("← Back to Analyze"); property string tip: qsTr("Goes back to the settings, where you can start."); Accessible.description: tip; onClicked: culling.step = 2 }
                 }
 
                 Row {
+                    objectName: "checkTally"
                     visible: !cullingService.batchAnalyzing && total > 0
                     width: parent.width - 48
                     spacing: 14
 
                     Repeater {
                         model: [
-                            { label: qsTr("Pass", "photos good enough to keep"),       count: cullingService.passCount,       fg: culling.goodColor, bg: culling.goodBg, bd: culling.goodBorder, glyph: "✓" },
-                            { label: qsTr("Borderline"), count: cullingService.borderlineCount, fg: culling.okColor,   bg: culling.okBg,   bd: culling.okBorder,   glyph: "⚠" },
-                            { label: qsTr("Reject"),     count: cullingService.rejectCount,     fg: culling.badColor,  bg: culling.badBg,  bd: culling.badBorder,  glyph: "✕" }
+                            { label: qsTr("Pass", "photos good enough to keep"),       tip: qsTr("Good enough to keep."), count: cullingService.passCount,       fg: culling.goodColor, bg: culling.goodBg, bd: culling.goodBorder, glyph: "✓" },
+                            { label: qsTr("Borderline"), tip: qsTr("Somewhat weaker than the good photo. They are kept unless you reject them."), count: cullingService.borderlineCount, fg: culling.okColor,   bg: culling.okBg,   bd: culling.okBorder,   glyph: "⚠" },
+                            { label: qsTr("Reject"),     tip: qsTr("Much weaker than the good photo. They are rejected when you apply, unless you keep them."), count: cullingService.rejectCount,     fg: culling.badColor,  bg: culling.badBg,  bd: culling.badBorder,  glyph: "✕" }
                         ]
                         delegate: Rectangle {
                             required property var modelData
                             width: (culling.width - 48 - 28) / 3
+                            property string tip: modelData.tip
+                            Accessible.description: tip
                             height: 92
                             color: modelData.bg; border.color: modelData.bd; border.width: 1; radius: 8
 
@@ -957,6 +1020,8 @@ Item {
                 CheckBox {
                     visible: !cullingService.batchAnalyzing && cullingService.insufficientCount > 0
                     text: qsTr("Reject these photos too")
+                    property string tip: qsTr("They could not be judged. Turned on, they are rejected with the others when you apply.")
+                    Accessible.description: tip
                     checked: cullingService.rejectUnclear
                     onToggled: cullingService.rejectUnclear = checked
                 }
@@ -979,6 +1044,8 @@ Item {
                             model: cullingService.rejectionReasons
                             delegate: Row {
                                 width: parent.width; height: 22; spacing: 10
+                                property string tip: qsTr("How many photos were rejected mainly for this.")
+                                Accessible.description: tip
                                 required property var modelData
                                 Text { width: parent.width * 0.35; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
                                 Item {
@@ -1000,11 +1067,14 @@ Item {
                     visible: !cullingService.batchAnalyzing && total > 0
                     width: parent.width - 48
                     spacing: 10
-                    Button { id: revRejBtn; text: qsTr("Review Rejected (%1)").arg(cullingService.rejectCount); enabled: cullingService.rejectCount > 0; onClicked: culling.reviewMode = "rejected" }
-                    Button { id: revBorBtn; text: qsTr("Review Borderline (%1)").arg(cullingService.borderlineCount); enabled: cullingService.borderlineCount > 0; onClicked: culling.reviewMode = "borderline" }
+                    Button { objectName: "reviewRejected"; id: revRejBtn; property string tip: enabled ? qsTr("Shows them one by one, so you can keep the ones you like.") : qsTr("No photo was found weak enough to reject."); Accessible.description: tip; text: qsTr("Review Rejected (%1)").arg(cullingService.rejectCount); enabled: cullingService.rejectCount > 0; onClicked: culling.reviewMode = "rejected" }
+                    Button { objectName: "reviewBorderline"; id: revBorBtn; property string tip: enabled ? qsTr("Shows them one by one, so you can reject the ones you do not like.") : qsTr("No photo is borderline."); Accessible.description: tip; text: qsTr("Review Borderline (%1)").arg(cullingService.borderlineCount); enabled: cullingService.borderlineCount > 0; onClicked: culling.reviewMode = "borderline" }
                     Item { width: Math.max(0, parent.width - revRejBtn.width - revBorBtn.width - contBtn.width - 30); height: 1 }
                     Button {
                         id: contBtn
+                        objectName: "continueToApply"
+                        property string tip: qsTr("Goes on to the last step. Nothing is rejected yet.")
+                        Accessible.description: tip
                         text: qsTr("Continue to Apply →")
                         highlighted: true
                         onClicked: culling.step = 4
@@ -1044,7 +1114,7 @@ Item {
                         font.pixelSize: Theme.textL; font.weight: Font.DemiBold; color: culling.textPrimary
                     }
                     Item { width: Math.max(0, parent.width - revTitle.width - backBtn.width); height: 1 }
-                    Button { id: backBtn; text: qsTr("← Back to Results"); onClicked: culling.reviewMode = "" }
+                    Button { id: backBtn; property string tip: qsTr("Back to the numbers. What you decided is kept."); Accessible.description: tip; text: qsTr("← Back to Results"); onClicked: culling.reviewMode = "" }
                 }
 
                 Text {
@@ -1093,6 +1163,8 @@ Item {
                                 spacing: 8
                                 Rectangle {
                                     width: badge.implicitWidth + 20; height: badge.implicitHeight + 10; radius: 4
+                                    property string tip: isReject ? qsTr("Much weaker than the good photo. It is rejected when you apply, unless you keep it.") : qsTr("Somewhat weaker than the good photo. It is kept unless you reject it.")
+                                    Accessible.description: tip
                                     color: isReject ? culling.badBg : culling.okBg
                                     border.color: isReject ? culling.badBorder : culling.okBorder; border.width: 1
                                     Text {
@@ -1106,6 +1178,8 @@ Item {
                                 Rectangle {
                                     visible: decision !== "auto"
                                     width: ovr.implicitWidth + 20; height: ovr.implicitHeight + 10; radius: 4
+                                    property string tip: qsTr("You decided this one yourself.")
+                                    Accessible.description: tip
                                     color: Theme.accentTint; border.color: Theme.accent; border.width: 1
                                     Text { id: ovr; anchors.centerIn: parent; text: decision === "keep" ? qsTr("◆ Kept") : qsTr("◆ Rejected"); color: Theme.accent; font.pixelSize: 13; font.bold: true }
                                 }
@@ -1118,6 +1192,8 @@ Item {
                                 delegate: Row {
                                     width: parent.width; height: 26; spacing: 8
                                     required property var modelData
+                                    property string tip: culling.explain(culling.measures[modelData.source]) + " " + qsTr("The percentage is the difference from the good photo.")
+                                    Accessible.description: tip
                                     readonly property color sc: modelData.status === "bad" ? culling.badColor
                                                                : modelData.status === "ok" ? culling.okColor : culling.goodColor
                                     Text { width: parent.width * 0.34; anchors.verticalCenter: parent.verticalCenter; text: modelData.key; color: culling.textSecondary; font.pixelSize: 13 }
@@ -1141,32 +1217,39 @@ Item {
                 Item {
                     visible: frameCount > 0
                     width: parent.width - 48
-                    height: keepRow.height
+                    readonly property real beside: (width - 16) * 0.55 + 16
+                    readonly property bool narrow: beside + moveRow.implicitWidth > width || keepRow.implicitWidth + 10 > beside
+                    height: narrow ? keepRow.height + 10 + moveRow.height : keepRow.height
 
                     Row {
+                        objectName: "keepOrReject"
                         id: keepRow
                         anchors.left: parent.left
                         spacing: 10
                         Button {
                             text: qsTr("✓ Keep")
+                            property string tip: qsTr("Keeps this photo, whatever the numbers say.")
+                            Accessible.description: tip
                             highlighted: decision === "keep"
                             onClicked: if (entry) cullingService.setFrameDecision(entry.gi, "keep")
                         }
                         Button {
                             text: qsTr("✕ Reject")
+                            property string tip: qsTr("Rejects this photo when you apply. It is not moved or deleted.")
+                            Accessible.description: tip
                             highlighted: decision === "reject"
                             onClicked: if (entry) cullingService.setFrameDecision(entry.gi, "reject")
                         }
                     }
 
                     Row {
-                        anchors.left: parent.left
-                        anchors.leftMargin: (parent.width - 16) * 0.55 + 16
-                        anchors.verticalCenter: keepRow.verticalCenter
+                        id: moveRow
+                        x: parent.narrow ? 0 : parent.beside
+                        y: parent.narrow ? keepRow.height + 10 : (keepRow.height - height) / 2
                         spacing: 10
-                        Button { text: qsTr("‹ Previous"); enabled: culling.reviewIndex > 0; onClicked: culling.reviewIndex = Math.max(0, culling.reviewIndex - 1) }
-                        Button { text: qsTr("Next ›"); enabled: culling.reviewIndex < frameCount - 1; onClicked: culling.reviewIndex = Math.min(frameCount - 1, culling.reviewIndex + 1) }
-                        Button { text: qsTr("Finish Review"); highlighted: true; onClicked: culling.reviewMode = "" }
+                        Button { text: qsTr("‹ Previous"); enabled: culling.reviewIndex > 0; property string tip: enabled ? qsTr("Shows the photo before this one.") : qsTr("This is the first one."); Accessible.description: tip; onClicked: culling.reviewIndex = Math.max(0, culling.reviewIndex - 1) }
+                        Button { text: qsTr("Next ›"); enabled: culling.reviewIndex < frameCount - 1; property string tip: enabled ? qsTr("Shows the photo after this one.") : qsTr("This is the last one."); Accessible.description: tip; onClicked: culling.reviewIndex = Math.min(frameCount - 1, culling.reviewIndex + 1) }
+                        Button { objectName: "finishReview"; text: qsTr("Finish Review"); property string tip: qsTr("Back to the numbers. What you decided is kept."); Accessible.description: tip; highlighted: true; onClicked: culling.reviewMode = "" }
                     }
                 }
             }
@@ -1214,8 +1297,12 @@ Item {
                 }
 
                 Button {
+                    objectName: "applyRejections"
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: culling.hasApplied ? qsTr("Applied") : qsTr("Apply %1 Rejections").arg(cullingService.rejectionCount)
+                    property string tip: enabled ? qsTr("Puts a small mark file beside each of these photos. They are left out when you combine photos, but not moved or deleted. You can take the mark away again.")
+                                         : culling.hasApplied ? qsTr("This is done.") : organizer.running ? qsTr("Wait until the other work with files is done.") : qsTr("There is nothing to reject.")
+                    Accessible.description: tip
                     highlighted: true
                     enabled: !culling.hasApplied
                              && !organizer.running && (cullingService.rejectionCount > 0 || cullingService.unrejectionPaths().length > 0)

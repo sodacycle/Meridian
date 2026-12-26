@@ -21,6 +21,8 @@ Item {
             spacing: 8
 
             ProgressBar {
+                property string tip: qsTr("Moves for as long as Meridian is working on your files.")
+                Accessible.description: tip
                 Layout.fillWidth: true
                 indeterminate: root.scannerRunning || root.organizerRunning
                 value: 0

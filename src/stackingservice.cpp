@@ -189,6 +189,40 @@ bool sameExposure(double wanted, double got)
     return std::abs(wanted - got) <= std::max(0.5, 0.05 * wanted);
 }
 
+QStringList darksForFlats(const QStringList &flats, const QStringList &darks, const Check &check)
+{
+    struct Kind { double seconds; QString camera, binning, gain; bool met = false; };
+    const auto kindOf = [](const QString &path) {
+        const QHash<QString, QVariant> h = FitsParser::parseHeader(path);
+        return Kind { FitsScanner::anyField(h, { "EXPTIME", "EXPOSURE", "EXPOSURE_TIME" }, "0").toDouble(),
+                      FitsScanner::anyField(h, { "INSTRUME", "CAMERA", "CAM" }, "").trimmed(),
+                      FitsScanner::anyField(h, { "XBINNING", "BINNING", "CCDXBIN" }, "").trimmed(),
+                      FitsScanner::anyField(h, { "GAIN" }, "").trimmed() };
+    };
+    const auto agree = [](const QString &a, const QString &b) { return a.isEmpty() || b.isEmpty() || a.compare(b, Qt::CaseInsensitive) == 0; };
+    if (flats.isEmpty() || darks.isEmpty()) return {};
+    std::vector<Kind> wanted;
+    for (const QString &path : flats) {
+        check();
+        const Kind flat = kindOf(path);
+        if (flat.seconds <= 0.0) return {};
+        if (std::none_of(wanted.begin(), wanted.end(), [&](const Kind &k) {
+                return sameExposure(k.seconds, flat.seconds) && k.camera == flat.camera && k.binning == flat.binning && k.gain == flat.gain; }))
+            wanted.push_back(flat);
+    }
+    QStringList found;
+    for (const QString &path : darks) {
+        check();
+        const Kind dark = kindOf(path);
+        if (dark.seconds <= 0.0 || found.contains(path)) continue;
+        bool fits = false;
+        for (Kind &k : wanted)
+            if (sameExposure(k.seconds, dark.seconds) && agree(k.camera, dark.camera) && agree(k.binning, dark.binning) && agree(k.gain, dark.gain)) fits = k.met = true;
+        if (fits) found << path;
+    }
+    return std::all_of(wanted.begin(), wanted.end(), [](const Kind &k) { return k.met; }) ? found : QStringList();
+}
+
 QString addLine(const QString &text, const QString &line)
 {
     return text.isEmpty() ? line : text + QLatin1Char('\n') + line;
@@ -287,6 +321,54 @@ QDateTime takenAt(const QString &path)
     QString text = FitsScanner::anyField(FitsParser::parseHeader(path), { "DATE-OBS", "DATEOBS" }, "").trimmed();
     if (const qsizetype dot = text.indexOf(QLatin1Char('.')); dot > 0) text.truncate(dot + 4);
     return PhotoTime::fromUtcText(text, Qt::ISODateWithMs);
+}
+
+QDateTime exactTime(const QHash<QString, QVariant> &header)
+{
+    QString text = FitsScanner::anyField(header, { "DATE-OBS", "DATEOBS", "DATE_OBS" }, "").trimmed();
+    if (!text.contains(QLatin1Char(':'))) {
+        const QString clock = FitsScanner::anyField(header, { "TIME-OBS", "TIMEOBS", "TIME_OBS" }, "").trimmed();
+        if (text.size() != 10 || !clock.contains(QLatin1Char(':'))) return {};
+        text += QLatin1Char('T') + clock;
+    }
+    if (const qsizetype dot = text.indexOf(QLatin1Char('.')); dot > 0) text.truncate(dot + 4);
+    return PhotoTime::fromUtcText(text, Qt::ISODateWithMs);
+}
+
+struct Moments { std::vector<QDateTime> when; int fromNames = 0, unknown = 0; };
+
+Moments momentsOf(const QStringList &paths, const Check &check)
+{
+    constexpr qint64 kSteady = 30 * 1000, kZoneStep = 15 * 60 * 1000, kZoneMost = 14 * 3600 * 1000, kDelay = 2 * 60 * 1000;
+    Moments result;
+    std::vector<QDateTime> named;
+    qint64 least = std::numeric_limits<qint64>::max(), most = std::numeric_limits<qint64>::min();
+    bool anyExact = false;
+    for (const QString &path : paths) {
+        check();
+        result.when.push_back(exactTime(FitsParser::parseHeader(path)));
+        named.push_back(PhotoTime::inName(path));
+        const QDateTime &exact = result.when.back(), &name = named.back();
+        anyExact = anyExact || exact.isValid();
+        if (!exact.isValid() || !name.isValid()) continue;
+        least = std::min(least, name.msecsTo(exact));
+        most = std::max(most, name.msecsTo(exact));
+    }
+    const auto likeZone = [&](qint64 apart) {
+        const qint64 rest = std::abs(apart) % kZoneStep;
+        return std::abs(apart) <= kZoneMost + kDelay && std::min(rest, kZoneStep - rest) <= kDelay;
+    };
+    const bool steady = !anyExact || (least <= most && most - least <= kSteady && likeZone(least + (most - least) / 2));
+    for (size_t i = 0; i < named.size(); ++i) {
+        if (result.when[i].isValid()) continue;
+        if (steady && named[i].isValid()) {
+            result.when[i] = anyExact ? named[i].addMSecs(least + (most - least) / 2) : named[i];
+            ++result.fromNames;
+        } else {
+            ++result.unknown;
+        }
+    }
+    return result;
 }
 
 void settleOnHead(const FitsPixelData &d, double &x, double &y)
@@ -406,6 +488,10 @@ QByteArray describePhotos(const QStringList &used, const QString &reference, dou
         copy("RA", { "RA" });
         copy("DEC", { "DEC" });
     }
+    const bool topFirst = SkyPlacement::topRowFirst(header);
+    if (SkyPlacement::topRowFirst({ { "CREATOR", "Meridian" }, { "INSTRUME", FitsScanner::anyField(header, { "INSTRUME", "CAMERA", "CAM" }, "") },
+                                    { "TELESCOP", FitsScanner::anyField(header, { "TELESCOP", "TELESCOPE" }, "") } }) != topFirst)
+        cards += fitsString("ROWORDER", topFirst ? "TOP-DOWN" : "BOTTOM-UP");
     return cards;
 }
 
@@ -606,7 +692,7 @@ QVariantMap StackingService::matchCalibration(const QStringList &lightPaths, con
 
     // Candidate calibration folders: darks/flats/bias sitting beside the lights
     // (sibling folders, and one directory up — e.g. a lights/ folder's parent).
-    QSet<QString> darkDirs, flatDirs, biasDirs;
+    QSet<QString> darkDirs, flatDirs, biasDirs, flatDarkDirs;
     auto addCandidates = [&](const QString &base) {
         const QDir d(base);
         const QStringList subs = d.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
@@ -616,6 +702,7 @@ QVariantMap StackingService::matchCalibration(const QStringList &lightPaths, con
             if (low == "darks" || low == "dark")        darkDirs.insert(abs);
             else if (low == "flats" || low == "flat")   flatDirs.insert(abs);
             else if (low == "bias" || low == "biases")  biasDirs.insert(abs);
+            else if (low.contains("dark") && low.contains("flat")) flatDarkDirs.insert(abs);
         }
     };
     QSet<QString> lightDirs;
@@ -695,12 +782,45 @@ QVariantMap StackingService::matchCalibration(const QStringList &lightPaths, con
     gather(biasDirs, library, "bias", bias, biasFrom);
     if (stop.loadAcquire()) return {};
 
+    QStringList flatDarks;
+    if (!flats.isEmpty() && bias.isEmpty()) {
+        const auto fits = [&](const QString &path) {
+            const QHash<QString, QVariant> h = FitsParser::parseHeader(path);
+            return FitsScanner::anyField(h, {"NAXIS1"}, "0").toInt() == lw && FitsScanner::anyField(h, {"NAXIS2"}, "0").toInt() == lh;
+        };
+        const Check check = [&stop] { if (stop.loadAcquire()) throw Stopped(); };
+        try {
+            QStringList beside, elsewhere;
+            for (const QString &dir : flatDarkDirs + darkDirs) {
+                QDirIterator files(dir, filters, QDir::Files);
+                while (files.hasNext()) {
+                    check();
+                    const QString path = QFileInfo(files.next()).absoluteFilePath();
+                    if (fits(path)) beside << path;
+                }
+            }
+            flatDarks = darksForFlats(flats, beside, check);
+            if (flatDarks.isEmpty()) {
+                for (const QString &path : library) {
+                    check();
+                    if (FitsScanner::detectFrameType(FitsParser::parseHeader(path), QFileInfo(path).fileName()).frameType == QLatin1String("DARK") && fits(path))
+                        elsewhere << QFileInfo(path).absoluteFilePath();
+                }
+                flatDarks = darksForFlats(flats, elsewhere, check);
+            }
+        } catch (const Stopped &) {
+            return {};
+        }
+        flatDarks.sort(Qt::CaseInsensitive);
+    }
+
     darks.sort(Qt::CaseInsensitive);
     flats.sort(Qt::CaseInsensitive);
     bias.sort(Qt::CaseInsensitive);
     result["darks"] = darks;
     result["flats"] = flats;
     result["bias"]  = bias;
+    result["flatDarks"] = flatDarks;
     result["darksFrom"] = darkFrom;
     result["flatsFrom"] = flatFrom;
     result["biasFrom"] = biasFrom;
@@ -769,7 +889,8 @@ void StackingService::integrate(const QStringList &paths,
 
     const QStringList darkPaths = calibration.value("darks").toStringList();
     const QStringList flatPaths = calibration.value("flats").toStringList();
-    const QStringList biasPaths = calibration.value("bias").toStringList();
+    const QStringList givenBias = calibration.value("bias").toStringList();
+    const QStringList flatDarks = calibration.value("flatDarks").toStringList();
 
     m_cancel.storeRelease(0);
     m_stacking = true;
@@ -800,8 +921,8 @@ void StackingService::integrate(const QStringList &paths,
     const QString object = targetName;
 
     QFuture<StackResult> future = QtConcurrent::run(&Workers::jobs(),
-        [this, frames, reference, object, telescope = m_telescope, align, sigmaClip, wantColor, fullRes, balance, sel, modeTag,
-         darkPaths, flatPaths, biasPaths, mosaicRun, options, drizzle, dropSize,
+        [this, frames, chosenReference = reference, object, telescope = m_telescope, align, sigmaClip, wantColor, fullRes, balance, sel, modeTag,
+         darkPaths, flatPaths, givenBias, flatDarks, mosaicRun, options, drizzle, dropSize,
          feather, gradients, placeByPointing, favourBest, keepBest, comet, cometRun]() -> StackResult
     {
         const auto work = [&]() -> StackResult {
@@ -815,6 +936,29 @@ void StackingService::integrate(const QStringList &paths,
         };
         auto canceled = [this]() { return m_cancel.loadAcquire() != 0; };
         const Check check = [this] { if (m_cancel.loadAcquire()) throw Stopped(); };
+
+        QString reference = chosenReference;
+        Moments moments;
+        if (cometRun) {
+            moments = momentsOf(frames, check);
+            const auto known = [&](const QString &path) {
+                const qsizetype at = frames.indexOf(path);
+                return at >= 0 && moments.when[(size_t)at].isValid();
+            };
+            const QString first = comet.value("first").toMap().value("path").toString();
+            if (!known(first) || !known(comet.value("last").toMap().value("path").toString())) {
+                res.error = tr("The comet could not be followed, because at least one of the two marked photos has no time in it. Mark the comet in two other photos.");
+                return res;
+            }
+            if (!known(reference)) {
+                reference = first;
+                res.warning = tr("The photos were lined up to another photo, because the one you chose has no time in it.");
+            }
+            if (moments.fromNames > 0)
+                res.warning = addLine(res.warning, tr("%1 of %2 photos have no time in them, so the time in the file name was used.").arg(moments.fromNames).arg(frames.size()));
+            if (moments.unknown > 0)
+                res.warning = addLine(res.warning, tr("%1 of %2 photos were left out. They have no time in them, so the comet's place is not known.").arg(moments.unknown).arg(frames.size()));
+        }
 
         auto lumaOf = [](const FitsColorData &c) -> FitsPixelData {
             FitsPixelData p;
@@ -1002,8 +1146,9 @@ void StackingService::integrate(const QStringList &paths,
             }
             for (int &group : darkFor) group = masterOf[(size_t)group];
             if (wrongTime)
-                res.warning = tr("Some darks have a different exposure time than the photos, so noise may remain.");
+                res.warning = addLine(res.warning, tr("Some darks have a different exposure time than the photos, so noise may remain."));
         }
+        const QStringList biasPaths = givenBias.isEmpty() ? darksForFlats(flatPaths, flatDarks + darkPaths, check) : givenBias;
         FitsColorData mBias = buildMaster(biasPaths, tr("Master bias"), biasMatched);
         check();
         FitsColorData mFlat = buildMaster(flatPaths, tr("Master flat"), flatMatched);
@@ -1027,6 +1172,7 @@ void StackingService::integrate(const QStringList &paths,
         // Correct the flat (subtract bias) and normalise each plane to mean 1,
         // clamped away from zero so vignetted corners can't blow up on division.
         check();
+        const double flatLevel = mFlat.valid ? channelLevels({ &mFlat.luma }).front() : 0.0;
         if (mFlat.valid) {
             auto normalizePlane = [&](std::vector<float> &fl, const std::vector<float> *bias) {
                 double sum = 0.0;
@@ -1055,6 +1201,12 @@ void StackingService::integrate(const QStringList &paths,
 
         const bool haveDark = std::any_of(darkMasters.begin(), darkMasters.end(), [](const FitsColorData &d) { return d.valid; });
         const bool calibrating = haveDark || mBias.valid || mFlat.valid;
+        if (mFlat.valid && !mBias.valid) {
+            if (!haveDark)
+                res.warning = addLine(res.warning, tr("The flats were used without bias frames, so the corners of the picture may be too bright."));
+            else if (channelLevels({ &darkMasters.front().luma }).front() > 0.05 * flatLevel)
+                res.warning = addLine(res.warning, tr("The flats were used without bias frames, so the corners of the picture may be too dark."));
+        }
 
         // (light - dark[or bias]) / normalised-flat, applied per plane in place.
         auto applyCalibration = [&](FitsColorData &L, int frame) {
@@ -1240,17 +1392,19 @@ void StackingService::integrate(const QStringList &paths,
                 if (i < 0 || !F[(size_t)i].ok || !F[(size_t)i].inverse(back)) return s;
                 FitsColorData d = FitsPixelReader::readColor(frames.at(i), wantColor, fullRes);
                 if (!d.valid || d.width != W || d.height != H) return s;
-                double x = mark.value("x").toDouble() * W - 0.5, y = (1.0 - mark.value("y").toDouble()) * H - 0.5;
+                const double down = mark.value("y").toDouble();
+                double x = mark.value("x").toDouble() * W - 0.5;
+                double y = (SkyPlacement::topRowFirst(FitsParser::parseHeader(frames.at(i))) ? down : 1.0 - down) * H - 0.5;
                 settleOnHead(lumaOf(d), x, y);
                 back.at(x, y, s.x, s.y);
-                s.when = takenAt(frames.at(i));
+                s.when = moments.when[(size_t)i];
                 s.ok = s.when.isValid();
                 return s;
             };
             check();
             const Sighting first = look(comet.value("first").toMap()), last = look(comet.value("last").toMap());
             if (!first.ok || !last.ok) {
-                res.error = tr("The comet could not be followed, because one of the two marked photos has no time or could not be lined up. Mark it in two other photos.");
+                res.error = tr("The comet could not be followed, because one of the two marked photos could not be lined up. Mark it in two other photos.");
                 return res;
             }
             const double span = first.when.msecsTo(last.when);
@@ -1259,16 +1413,25 @@ void StackingService::integrate(const QStringList &paths,
                 return res;
             }
             const double perX = (last.x - first.x) / span, perY = (last.y - first.y) / span;
-            const QDateTime middle = takenAt(reference).isValid() ? takenAt(reference) : first.when;
+            const QDateTime middle = moments.when[(size_t)refIndex];
             for (int i = 0; i < frames.size(); ++i) {
                 SkyMosaic::View &view = F[(size_t)i];
                 if (!view.ok) continue;
                 check();
-                const QDateTime when = takenAt(frames.at(i));
+                const QDateTime when = moments.when[(size_t)i];
                 if (!when.isValid()) { view.ok = false; continue; }
                 const double sx = perX * middle.msecsTo(when), sy = perY * middle.msecsTo(when);
                 for (int row = 0; row < 3; ++row) view.m[row * 3 + 2] += view.m[row * 3] * sx + view.m[row * 3 + 1] * sy;
             }
+        }
+
+        if (haveDark || mBias.valid) {
+            skyLevels.push_back(levelsOf(refData));
+            const bool tooBright = std::any_of(skyLevels.begin(), skyLevels.end(), [](const std::vector<float> &levels) {
+                return std::any_of(levels.begin(), levels.end(), [](float level) { return level <= 0.0f; }); });
+            skyLevels.pop_back();
+            if (tooBright)
+                res.warning = addLine(res.warning, tr("The darks or bias frames are as bright as the photos, or brighter. They may not belong to these photos, and the picture may come out too dark."));
         }
 
         int setAside = 0;
@@ -1467,10 +1630,8 @@ void StackingService::integrate(const QStringList &paths,
         std::vector<double>().swap(mean);
         std::vector<double>().swap(weights);
 
-        if (const int missing = int(frames.size()) - used - setAside; !mosaicRun && missing > 0)
-            res.warning = addLine(res.warning, (cometRun
-                ? tr("%1 of %2 photos could not be used. They may be damaged, have another size or no time, or not line up.")
-                : tr("%1 of %2 photos could not be used. They may be damaged, have another size, or not line up.")).arg(missing).arg(frames.size()));
+        if (const int missing = int(frames.size()) - used - setAside - moments.unknown; !mosaicRun && missing > 0)
+            res.warning = addLine(res.warning, tr("%1 of %2 photos could not be used. They may be damaged, have another size, or not line up.").arg(missing).arg(frames.size()));
 
         int Wo = Wc, Ho = Hc;
         if (drizzle > 1.0) {
@@ -1614,6 +1775,8 @@ void StackingService::integrate(const QStringList &paths,
                         for (size_t p = begin; p < end; ++p) out[p] *= f;
                     });
                 }
+            } else {
+                res.warning = addLine(res.warning, tr("Auto colour balance was skipped, because at least one colour has no usable brightness."));
             }
         }
 
@@ -1623,7 +1786,7 @@ void StackingService::integrate(const QStringList &paths,
         QString baseName = resultName(object);
         if (baseName.isEmpty()) baseName = "stack";
 
-        QDir refDir = PathRules::resultHome(reference, telescope, object);
+        QDir refDir = PathRules::resultHome(chosenReference, telescope, object);
         const bool sorted = refDir.dirName().compare(QLatin1String("lights"), Qt::CaseInsensitive) == 0 && refDir.cdUp();
         const QString place = sorted ? QStringLiteral("Stacked") : QStringLiteral("stacked");
         QDir outDir(refDir.absoluteFilePath(place));

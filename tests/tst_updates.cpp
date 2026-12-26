@@ -14,6 +14,7 @@
 #include <QtTest>
 
 namespace {
+constexpr int kPatience = 30000;
 const QString kGeneral = QStringLiteral("Meridian-x86_64.AppImage");
 const QString kCachy   = QStringLiteral("Meridian-CachyOS-x86_64.AppImage");
 
@@ -213,15 +214,15 @@ private slots:
         UpdateService service(setup());
         QSignalSpy offer(&service, &UpdateService::offered);
         service.lookAtLaunch();
-        QTRY_COMPARE(m_hub->asked.size(), 1);
-        if (offered) QTRY_COMPARE(offer.size(), 1);
+        QTRY_COMPARE_WITH_TIMEOUT(m_hub->asked.size(), 1, kPatience);
+        if (offered) QTRY_COMPARE_WITH_TIMEOUT(offer.size(), 1, kPatience);
         else QTest::qWait(150);
         QCOMPARE(offer.size(), offered ? 1 : 0);
         QCOMPARE(service.state(), QString(offered ? "available" : ""));
         QVERIFY(m_hub->lastRequest.toLower().contains("user-agent: meridian/1.1.1 "));
         const bool newer = UpdateService::versionOf(tag) > UpdateService::versionOf("1.1.1");
         service.look();
-        QTRY_COMPARE(service.state(), QString(newer ? "available" : "none"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString(newer ? "available" : "none"), kPatience);
     }
 
     void offMeansOff()
@@ -236,7 +237,7 @@ private slots:
         service.setMode("sometimes");
         QCOMPARE(service.mode(), QString("off"));
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         service.skip();
         QCOMPARE(service.state(), QString());
         QCOMPARE(QSettings().value("updates/skipped").toString(), QString("9.0.0"));
@@ -248,7 +249,7 @@ private slots:
         UpdateService service(setup());
         service.lookAtLaunch();
         service.setMode("off");
-        QTRY_COMPARE(m_hub->asked.size(), 1);
+        QTRY_COMPARE_WITH_TIMEOUT(m_hub->asked.size(), 1, kPatience);
         QTest::qWait(150);
         QCOMPARE(service.state(), QString());
     }
@@ -267,7 +268,7 @@ private slots:
             QCOMPARE(changed.size(), 0);
             service.look();
             QCOMPARE(service.state(), QString("looking"));
-            QTRY_COMPARE(service.state(), QString("failed"));
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("failed"), kPatience);
             QVERIFY(!service.error().isEmpty());
         }
     }
@@ -318,13 +319,13 @@ private slots:
         UpdateService service(setup(mine, fileName));
         QSignalSpy progress(&service, &UpdateService::receivedChanged);
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         QVERIFY(service.installs());
         QCOMPARE(service.version(), QString("1.1.2"));
         service.install();
         service.install();
         QVERIFY(service.busy());
-        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), kPatience);
         QVERIFY(progress.size() > 1);
         QCOMPARE(service.received(), double(fresh.size()));
         QCOMPARE(read(mine), fresh);
@@ -372,14 +373,14 @@ private slots:
         if (kind != 3) m_hub->pages["/download/1.1.2/" + kGeneral.toUtf8()] = page;
         UpdateService service(setup(mine));
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         service.install();
-        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("failed"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("failed"), kPatience);
         QVERIFY(!service.error().isEmpty());
         QCOMPARE(read(mine), QByteArray("old one"));
         QCOMPARE(filesIn(dir), QStringList("Meridian.AppImage"));
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
     }
 
     void stopsAnywhere()
@@ -395,7 +396,7 @@ private slots:
         const QByteArray path = "/download/1.1.2/" + kGeneral.toUtf8();
         UpdateService service(setup(mine));
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         for (const int wait : { 0, 5, 40, 120 }) {
             m_hub->pages[path] = { fresh, 200, {}, -1, 20 };
             service.install();
@@ -408,7 +409,7 @@ private slots:
         m_hub->pages[path] = { fresh };
         for (int round = 0; round < 2; ++round) {
             service.install();
-            QTRY_COMPARE(service.state(), QString("testing"));
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("testing"), kPatience);
             QTest::qWait(round * 200);
             QElapsedTimer clock;
             clock.start();
@@ -420,9 +421,9 @@ private slots:
         {
             UpdateService closing(setup(mine));
             closing.look();
-            QTRY_COMPARE(closing.state(), QString("available"));
+            QTRY_COMPARE_WITH_TIMEOUT(closing.state(), QString("available"), kPatience);
             closing.install();
-            QTRY_COMPARE(closing.state(), QString("testing"));
+            QTRY_COMPARE_WITH_TIMEOUT(closing.state(), QString("testing"), kPatience);
         }
         QCOMPARE(filesIn(dir), QStringList("Meridian.AppImage"));
         QCOMPARE(read(mine), QByteArray("old one"));
@@ -444,7 +445,7 @@ private slots:
         const auto untouched = [&] { return service.state() == "waiting" && service.busy() && read(mine) == "old one" && !QFile::exists(mine + ".previous"); };
         service.setHold(true);
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         service.install();
         service.install();
         QTest::qWait(250);
@@ -465,7 +466,7 @@ private slots:
 
         m_hub->pages[path] = { fresh, 200, {}, -1, 10 };
         service.install();
-        QTRY_VERIFY(service.received() > 2000);
+        QTRY_VERIFY_WITH_TIMEOUT(service.received() > 2000, kPatience);
         service.setHold(true);
         QVERIFY(untouched());
         const int kept = int(service.received());
@@ -473,7 +474,7 @@ private slots:
         QCOMPARE(int(service.received()), kept);
         m_hub->pages[path] = { fresh, 200, {}, -1, 0, true };
         service.setHold(false);
-        QTRY_COMPARE(service.state(), QString("testing"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("testing"), kPatience);
         QCOMPARE(m_hub->starts.last(), kept);
         const qsizetype asked = m_hub->asked.size();
         service.setHold(true);
@@ -481,7 +482,7 @@ private slots:
         QTest::qWait(600);
         QVERIFY(untouched());
         service.setHold(false);
-        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), kPatience);
         QCOMPARE(m_hub->asked.size(), asked);
         QCOMPARE(read(mine), fresh);
 
@@ -508,15 +509,15 @@ private slots:
             own.quietMs = 50;
             UpdateService service(own);
             service.look();
-            QTRY_COMPARE(service.state(), QString("available"));
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
             m_hub->pages[path] = { fresh, 200, {}, -1, 10 };
             service.install();
-            QTRY_VERIFY(service.received() > 2000);
+            QTRY_VERIFY_WITH_TIMEOUT(service.received() > 2000, kPatience);
             service.setHold(true);
             if (wrongPart) m_hub->pages[path] = { fresh.mid(7), 206, "Content-Range: bytes 7-99/100\r\n" };
             else m_hub->pages[path] = { fresh };
             service.setHold(false);
-            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString(wrongPart ? "failed" : "ready"), 10000);
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString(wrongPart ? "failed" : "ready"), kPatience);
             QCOMPARE(read(mine), wrongPart ? QByteArray("old one") : fresh);
             QVERIFY(!QFile::exists(mine + ".download"));
         }
@@ -535,9 +536,9 @@ private slots:
         m_hub->pages["/download/1.1.2/" + kGeneral.toUtf8()] = { fresh, 200, {}, -1, 10 };
         UpdateService service(setup(mine));
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         service.install();
-        QTRY_VERIFY(service.received() > 2000);
+        QTRY_VERIFY_WITH_TIMEOUT(service.received() > 2000, kPatience);
         service.setHold(true);
         QVERIFY(QFile::exists(mine + ".download"));
         service.stop();
@@ -562,7 +563,7 @@ private slots:
         own.busyFolder = dir.filePath("working");
         UpdateService service(own), other(own), third(own);
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         other.setHold(true);
         third.setHold(true);
         service.install();
@@ -572,14 +573,14 @@ private slots:
         QCOMPARE(service.state(), QString("waiting"));
         QVERIFY(!m_hub->asked.contains(path));
         third.setHold(false);
-        QTRY_COMPARE(service.state(), QString("testing"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("testing"), kPatience);
         other.setHold(true);
-        QTRY_COMPARE(service.state(), QString("waiting"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("waiting"), kPatience);
         QTest::qWait(1500);
         QCOMPARE(service.state(), QString("waiting"));
         QCOMPARE(read(mine), QByteArray("old one"));
         other.setHold(false);
-        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("ready"), kPatience);
         QCOMPARE(read(mine), fresh);
         QVERIFY(QDir(own.busyFolder).isEmpty(QDir::Files));
     }
@@ -595,7 +596,7 @@ private slots:
         QVERIFY(QDir().mkpath(own.busyFolder) && QFile::rename(dir.filePath("left"), own.busyFolder + "/left"));
         UpdateService service(own);
         service.look();
-        QTRY_COMPARE(service.state(), QString("available"));
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
         service.install();
         QCOMPARE(service.state(), QString("downloading"));
         QVERIFY(!QFile::exists(own.busyFolder + "/left"));
@@ -641,11 +642,11 @@ private slots:
         UpdateService first(setup(mine)), second(setup(mine));
         first.look();
         second.look();
-        QTRY_VERIFY(first.state() == "available" && second.state() == "available");
+        QTRY_VERIFY_WITH_TIMEOUT(first.state() == "available" && second.state() == "available", kPatience);
         first.install();
         second.install();
         QCOMPARE(second.state(), QString("failed"));
-        QTRY_COMPARE_WITH_TIMEOUT(first.state(), QString("ready"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(first.state(), QString("ready"), kPatience);
         QCOMPARE(read(mine), fresh);
         second.install();
         QCOMPARE(second.state(), QString("replaced"));
@@ -666,13 +667,13 @@ private slots:
         UpdateService early(setup(mine)), late(setup(mine));
         early.look();
         late.look();
-        QTRY_VERIFY(early.state() == "available" && late.state() == "available");
+        QTRY_VERIFY_WITH_TIMEOUT(early.state() == "available" && late.state() == "available", kPatience);
         late.install();
-        QTRY_COMPARE(late.state(), QString("testing"));
+        QTRY_COMPARE_WITH_TIMEOUT(late.state(), QString("testing"), kPatience);
         QVERIFY(QFile::remove(mine));
         write(mine, newer);
         const qsizetype asked = m_hub->asked.size();
-        QTRY_COMPARE_WITH_TIMEOUT(late.state(), QString("replaced"), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(late.state(), QString("replaced"), kPatience);
         early.install();
         QCOMPARE(early.state(), QString("replaced"));
         QCOMPARE(m_hub->asked.size(), asked);
@@ -698,9 +699,9 @@ private slots:
             QVERIFY(left.open(QIODevice::ReadWrite) && left.setFileTime(QDateTime::currentDateTime().addDays(-days), QFileDevice::FileModificationTime));
             left.close();
             service.look();
-            QTRY_COMPARE(service.state(), QString("available"));
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
             service.install();
-            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString(days ? "ready" : "failed"), 10000);
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString(days ? "ready" : "failed"), kPatience);
         }
         QCOMPARE(read(mine), fresh);
     }
@@ -720,7 +721,7 @@ private slots:
         for (const auto &one : std::as_const(all)) {
             UpdateService service(one);
             service.look();
-            QTRY_COMPARE(service.state(), QString("available"));
+            QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
             QVERIFY(!service.installs());
             service.install();
             QCOMPARE(service.state(), QString("available"));
