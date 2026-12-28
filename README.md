@@ -16,21 +16,7 @@ See how the brightness of a star changes: measure it with Photometry in the Sees
 
 Meridian is now available for Windows, with an installer. It is the first Windows version, so please tell us how it goes. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.2)
 
-## New in 1.2.1
-
-Small fixes: buttons and guides fit when your system uses a wide font, and a damaged photo no longer closes Meridian. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.1)
-
-## New in 1.2.0
-
-Photos look right as soon as they open, without touching a slider. **My Photos** shows your best combined picture of each object. An object's path across the sky tells you when it is fully dark and when the object rises and sets. Seestar photos are no longer mirrored. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.0)
-
-## New in 1.1.1
-
-Meridian can keep itself up to date. When it opens, it looks for a new version and asks whether you want it. You choose whether to hear about all updates, only the big ones, or none. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.1)
-
-## New in 1.1.0
-
-Meridian has been reworked from the ground up to be simple to use. The separate windows are gone: everything now lives in one redesigned window with a clear menu, plain words, and a guide on every page. Copying and sorting your photos comes first and takes one button. Nothing was taken away, because every in-depth tool is still there behind the **Advanced** switch. [See everything that changed](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.1.0).
+Older versions are in the [release notes](https://github.com/sodacycle/Meridian/wiki), and what comes next is on the [Roadmap](https://github.com/sodacycle/Meridian/wiki/Roadmap).
 
 ## What it does
 
