@@ -4,9 +4,13 @@
 
 Meridian is a free desktop app for astrophotography. It takes the photos off a Seestar, sorts them into the folders [Siril](https://siril.org/) expects, combines them, and shows what is worth photographing tonight. You do not need to be an expert: every page starts simple, and one **Advanced** switch shows everything else.
 
-![Meridian's photo viewer showing the North America Nebula](resources/images/photo-viewer.webp)
+![Meridian's photo viewer showing the Andromeda Galaxy](resources/images/photo-viewer.webp)
 
-[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.2) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.0) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+
+## New in 1.3.0
+
+See how the brightness of a star changes: measure it with Photometry in the Seestar app, and Meridian shows its light curve. Sort your objects by date, number of photos, disk space, brightness and more. On Windows, Meridian can now update itself. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.0)
 
 ## New in 1.2.2
 
@@ -49,8 +53,8 @@ One card per object with your best picture of it, a calendar of your nights, and
 - **Finish** the picture with one press, then save it as JPEG, PNG or TIFF.
 - **Prefer Siril?** Open your photos in it, or let it do the combining from inside Meridian.
 
-![2,952 photos combined, before and after Finish the picture](resources/images/before-after.webp)
-*2,952 photos of the North America Nebula, combined by Meridian (left) and finished with one press (right).*
+![1,594 photos combined, before and after Finish the picture](resources/images/before-after.webp)
+*1,594 photos of the Andromeda Galaxy, combined by Meridian (left) and finished with one press (right).*
 
 ### Know what is up tonight
 
@@ -64,7 +68,7 @@ Works anywhere in the world, in English, Spanish, French, German, Brazilian Port
 
 ## Download
 
-The current release is **1.2.2**, for Windows and Linux.
+The current release is **1.3.0**, for Windows and Linux.
 
 ### Windows
 
@@ -72,8 +76,8 @@ For Windows 10 (version 1809 or newer) and Windows 11, 64-bit. Tested on Windows
 
 | Download | What it is |
 |---|---|
-| [Meridian-1.2.2-Windows-Setup.exe](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-1.2.2-Windows-Setup.exe) | **The installer.** Adds Meridian to the Start menu |
-| [Meridian-1.2.2-Windows.zip](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-1.2.2-Windows.zip) | Without installing: unpack it and start `Meridian.exe` in the `bin` folder |
+| [Meridian-1.3.0-Windows-Setup.exe](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-1.3.0-Windows-Setup.exe) | **The installer.** Adds Meridian to the Start menu |
+| [Meridian-1.3.0-Windows.zip](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-1.3.0-Windows.zip) | Without installing: unpack it and start `Meridian.exe` in the `bin` folder |
 
 Not sure? Take the installer. Windows may warn that it does not know this program: [what to do](https://github.com/sodacycle/Meridian/wiki/Installation#windows).
 
@@ -83,8 +87,8 @@ There are two files. They look and work the same:
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 
@@ -95,7 +99,7 @@ chmod +x Meridian-x86_64.AppImage
 ./Meridian-x86_64.AppImage
 ```
 
-After that, the Linux version can [update itself](https://github.com/sodacycle/Meridian/wiki/Installation#updating-and-removing), and always asks first. On Windows, Meridian tells you about a new version and opens the download page.
+After that, Meridian can [update itself](https://github.com/sodacycle/Meridian/wiki/Installation#updating-and-removing), and always asks first. On Windows this works if you used the installer. With the .zip, Meridian opens the download page.
 
 [Which AppImage to use](https://github.com/sodacycle/Meridian/wiki/Installation#which-appimage-to-use) has the details. Meridian is also written for macOS, but it still needs testing and some fixes there, so there is no download for it yet. If you want to try it anyway, build it as shown below.
 

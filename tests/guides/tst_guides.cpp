@@ -1,4 +1,5 @@
 #include "guidesapp.h"
+#include "../madeupstars.h"
 #include "../syntheticfits.h"
 
 #include <QDirIterator>
@@ -74,6 +75,7 @@ private:
     QString key(QObject *tips) const { return tips->property("step").toMap().value(QStringLiteral("key")).toString(); }
     void press(QObject *tips, const char *name);
     void addPhotos();
+    void addStars();
     void openStacking(const QString &object);
     QString at() { return js("shell.tips.step ? shell.tips.step.key : ''").toString(); }
     QStringList walk();
@@ -99,8 +101,10 @@ void TestGuides::initTestCase()
     qRegisterMetaType<NightTimes>();
     qRegisterMetaType<SkyPath>();
     qmlRegisterType<PhotoGalleryModel>("Meridian", 1, 0, "PhotoGalleryModel");
+    qmlRegisterType<ObjectOrder>("Meridian", 1, 0, "ObjectOrder");
     qmlRegisterType<TonightPicksModel>("Meridian", 1, 0, "TonightPicksModel");
     qmlRegisterType<MovingObjectsModel>("Meridian", 1, 0, "MovingObjectsModel");
+    qmlRegisterType<LightCurveView>("Meridian", 1, 0, "LightCurveView");
 }
 
 void TestGuides::init()
@@ -467,6 +471,12 @@ void TestGuides::addPhotos()
     QTRY_VERIFY(!js("scanner.running").toBool());
 }
 
+void TestGuides::addStars()
+{
+    m_app->lightCurves.setFiles(MadeUpStars::writeTwoStars(m_dir.filePath("stars")));
+    QTRY_COMPARE_WITH_TIMEOUT(m_app->lightCurves.stars().size(), 2, 20000);
+}
+
 void TestGuides::openStacking(const QString &object)
 {
     js(QStringLiteral("shell.viewerManager.openTarget('%1', 1); shell.go('stack')").arg(object));
@@ -509,6 +519,7 @@ void TestGuides::everyPageHasAGuide()
     QFETCH(bool, advanced);
     startApp(advanced, { "guides-off" });
     addPhotos();
+    addStars();
     js("shell.viewerManager.openTarget('M 42', 0)");
     const auto guides = js("shell.tips.guides.map(function(g) { return g.pages.join(' ') })").toStringList();
     const QStringList with = guides.join(' ').split(' ', Qt::SkipEmptyParts);
@@ -549,7 +560,7 @@ void TestGuides::everyNameExists()
 void TestGuides::withoutPhotosItLeadsOn()
 {
     startApp(true);
-    for (const QString page : { "objects", "nights", "viewer", "files", "totals", "calibration", "paths", "picture", "stack", "blink", "check" }) {
+    for (const QString page : { "objects", "nights", "viewer", "files", "totals", "calibration", "paths", "lightcurves", "picture", "stack", "blink", "check" }) {
         js(QStringLiteral("shell.go('%1')").arg(page));
         QTRY_COMPARE(at(), QString("empty"));
         QCOMPARE(js("shell.tips.step.next").toString(), QString("ready"));
@@ -956,6 +967,7 @@ void TestGuides::fitsEverywhere()
     const WiderText wide(112);
     startApp(true);
     addPhotos();
+    addStars();
     m_app->appSettings.setLanguage(language);
     js("shell.viewerManager.openTarget('M 42', 0)");
     const QStringList pages = js("shell.tips.guides.reduce(function(all, g) { return all.concat(g.pages) }, [])").toStringList();

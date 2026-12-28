@@ -145,6 +145,13 @@ void PhotoGalleryModel::load(const QVariantList &files, const QVariantList &targ
         if (start > item.lastStart)
             item.lastStart = start;
         if (!path.isEmpty()) item.photos.append({ start, path });
+        item.bytes += map.value(QStringLiteral("File Size")).toLongLong();
+        if (!item.place) {
+            bool okRa = false, okDec = false;
+            const double ra  = map.value(QStringLiteral("RA")).toString().toDouble(&okRa);
+            const double dec = map.value(QStringLiteral("DEC")).toString().toDouble(&okDec);
+            if (okRa && okDec) item.place = QPointF(ra, dec);
+        }
         const bool rejected = map.value(QStringLiteral("Rejected")).toBool();
         if (!rejected && !path.isEmpty() && (item.previewPath.isEmpty() || start > item.previewStart)) {
             item.previewPath  = path;

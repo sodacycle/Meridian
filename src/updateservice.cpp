@@ -21,6 +21,12 @@
 #ifdef Q_OS_UNIX
 #include <unistd.h>
 #endif
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 namespace {
 constexpr qint64 kLargestList = 8LL * 1024 * 1024;
@@ -29,6 +35,7 @@ constexpr int    kTrialMs     = 60000;
 constexpr int    kOldLockMs   = 24 * 60 * 60 * 1000;
 
 const QString kProject = QStringLiteral("https://github.com/sodacycle/Meridian/releases");
+const QString kInstaller = QStringLiteral("Meridian-%1-Windows-Setup.exe");
 
 std::filesystem::path pathOf(const QString &path)
 {
@@ -63,6 +70,16 @@ UpdateService::Setup UpdateService::ownSetup()
     setup.page      = kProject;
     setup.busyFolder = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/working");
 
+#ifdef Q_OS_WIN
+    setup.ending = QStringLiteral("-Windows-Setup.exe");
+    const QSettings installed(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B5B0F0C2-6D0B-4E0C-9B63-6E2F3B0C7A11}_is1"), QSettings::NativeFormat);
+    setup.program = installedProgram(installed.value(QStringLiteral("InstallLocation")).toString(), QCoreApplication::applicationFilePath());
+    if (setup.program.isEmpty()) return setup;
+    setup.fileName = kInstaller;
+    setup.installerFolder = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/updates");
+    return setup;
+#endif
+
     const QString bundle  = qEnvironmentVariable("MERIDIAN_BUNDLE");
     const QString mounted = qEnvironmentVariable("APPDIR");
     const QString program = QFileInfo(qEnvironmentVariable("APPIMAGE")).canonicalFilePath();
@@ -72,6 +89,13 @@ UpdateService::Setup UpdateService::ownSetup()
     setup.fileName = QString::fromUtf8(mark.read(200)).trimmed();
     setup.program  = program;
     return setup;
+}
+
+QString UpdateService::installedProgram(const QString &place, const QString &running)
+{
+    if (place.isEmpty() || running.isEmpty()) return {};
+    const QString program = QFileInfo(QDir(QDir::fromNativeSeparators(place)).filePath(QStringLiteral("bin/Meridian.exe"))).canonicalFilePath();
+    return !program.isEmpty() && program == QFileInfo(running).canonicalFilePath() ? program : QString();
 }
 
 UpdateService::UpdateService(QObject *parent)
@@ -122,6 +146,16 @@ bool UpdateService::isBig(const QVersionNumber &from, const QVersionNumber &to)
     return QVersionNumber(to.majorVersion(), to.minorVersion()) > QVersionNumber(from.majorVersion(), from.minorVersion());
 }
 
+bool UpdateService::isWanted(const QString &name, const QString &wanted, const QVersionNumber &version)
+{
+    if (wanted.isEmpty()) return false;
+    const qsizetype at = wanted.indexOf(QLatin1String("%1"));
+    if (at < 0) return name == wanted;
+    const QString head = wanted.left(at), tail = wanted.mid(at + 2);
+    return name.size() > head.size() + tail.size() && name.startsWith(head) && name.endsWith(tail)
+        && versionOf(name.mid(head.size(), name.size() - head.size() - tail.size())) == version;
+}
+
 UpdateService::Release UpdateService::newest(const QByteArray &list, const Setup &setup)
 {
     Release best;
@@ -139,9 +173,9 @@ UpdateService::Release UpdateService::newest(const QByteArray &list, const Setup
         for (const QJsonValue &entry : files) {
             const QJsonObject file = entry.toObject();
             const QString name = file.value(QLatin1String("name")).toString();
-            if (!name.endsWith(QLatin1String(".AppImage"))) continue;
+            if (!name.endsWith(setup.ending)) continue;
             hasProgram = true;
-            if (setup.fileName.isEmpty() || name != setup.fileName) continue;
+            if (!isWanted(name, setup.fileName, found.version)) continue;
             const QString address = file.value(QLatin1String("browser_download_url")).toString();
             const QString digest  = file.value(QLatin1String("digest")).toString().toLower();
             static const QRegularExpression sum(QStringLiteral("^sha256:([0-9a-f]{64})$"));
@@ -242,6 +276,13 @@ QString UpdateService::offlineText() const
 
 void UpdateService::lookAtLaunch()
 {
+    QSettings settings;
+    const QVersionNumber tried = versionOf(settings.value(QStringLiteral("updates/trying")).toString());
+    settings.remove(QStringLiteral("updates/trying"));
+    if (byInstaller() && tried > versionOf(m_setup.current)) {
+        setState(QStringLiteral("failed"), tr("The new version was not installed. You still have Meridian %1.").arg(m_setup.current));
+        return;
+    }
     if (m_mode != QLatin1String("off")) ask(false);
 }
 
@@ -295,6 +336,7 @@ void UpdateService::skip()
 {
     if (m_release.version.isNull()) return;
     QSettings().setValue(QStringLiteral("updates/skipped"), m_release.version.toString());
+    if (byInstaller()) QFile::remove(target());
     setState({});
 }
 
@@ -313,7 +355,8 @@ void UpdateService::install()
         else fetch();
         return;
     }
-    const QString target = m_setup.program + QStringLiteral(".download");
+    const QString target = this->target();
+    if (byInstaller()) QDir().mkpath(m_setup.installerFolder);
     m_received = 0;
     emit receivedChanged();
 
@@ -331,10 +374,17 @@ void UpdateService::install()
         setState(QStringLiteral("replaced"));
         return;
     }
+    if (byInstaller() && alreadyHere()) {
+        m_received = m_release.bytes;
+        m_lock.reset();
+        setState(QStringLiteral("ready"));
+        return;
+    }
     QFile::remove(target);
+    const qint64 needed = m_release.bytes * (byInstaller() ? 6 : 1) + kSpareRoom;
     const qint64 room = QStorageInfo(QFileInfo(target).absolutePath()).bytesAvailable();
-    if (room >= 0 && room < m_release.bytes + kSpareRoom) {
-        fail(tr("There is not enough free space for the update. It needs %1 MB.").arg((m_release.bytes + kSpareRoom) / 1000000 + 1));
+    if (room >= 0 && room < needed) {
+        fail(tr("There is not enough free space for the update. It needs %1 MB.").arg(needed / 1000000 + 1));
         return;
     }
     m_file.setFileName(target);
@@ -419,7 +469,26 @@ void UpdateService::check()
         fail(tr("The update could not be saved. The drive may be full."));
         return;
     }
+    if (byInstaller()) {
+        m_lock.reset();
+        setState(QStringLiteral("ready"));
+        return;
+    }
     tryOut();
+}
+
+QString UpdateService::target() const
+{
+    if (byInstaller()) return m_setup.installerFolder + QLatin1Char('/') + kInstaller.arg(version());
+    return m_setup.program + QStringLiteral(".download");
+}
+
+bool UpdateService::alreadyHere() const
+{
+    QFile file(target());
+    if (file.size() != m_release.bytes || !file.open(QIODevice::ReadOnly)) return false;
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    return hash.addData(&file) && QString::fromLatin1(hash.result().toHex()) == m_release.sha256;
 }
 
 void UpdateService::tryOut()
@@ -521,7 +590,7 @@ void UpdateService::dropDownload()
     endTrial();
     if (m_file.isOpen()) m_file.close();
     if (m_lock) {
-        QFile::remove(m_setup.program + QStringLiteral(".download"));
+        QFile::remove(target());
         m_lock.reset();
     }
 }
@@ -543,11 +612,53 @@ void UpdateService::stop()
 void UpdateService::restart()
 {
     if (m_state != QLatin1String("ready") || m_hold) return;
+    if (byInstaller()) {
+        runInstaller();
+        return;
+    }
     if (m_relauncher) m_relauncher->program = m_setup.program;
     QSettings settings;
     settings.setValue(QStringLiteral("updates/resume"), true);
     settings.sync();
     QCoreApplication::quit();
+}
+
+void UpdateService::runInstaller()
+{
+    if (othersWork()) {
+        fail(tr("Another Meridian window is still working. Let it finish, then try again."));
+        return;
+    }
+    if (!alreadyHere()) {
+        QFile::remove(target());
+        fail(tr("The download was damaged, so nothing was changed. Try again later."));
+        return;
+    }
+    QStringList arguments { QStringLiteral("/SILENT"), QStringLiteral("/SUPPRESSMSGBOXES"), QStringLiteral("/NORESTART"), QStringLiteral("/NOCANCEL"), QStringLiteral("/CURRENTUSER"),
+                            QStringLiteral("/reopen=") + QDir::toNativeSeparators(m_setup.program) };
+#ifdef Q_OS_WIN
+    const QString sign = QStringLiteral("Meridian-") + QUuid::createUuid().toString(QUuid::Id128);
+    const HANDLE open = CreateMutexW(nullptr, FALSE, reinterpret_cast<LPCWSTR>(sign.utf16()));
+    if (!open) {
+        fail(tr("This computer did not let the new version be installed. Get it from the download page instead."));
+        return;
+    }
+    arguments << QStringLiteral("/waitfor=") + sign;
+#endif
+    QSettings settings;
+    settings.setValue(QStringLiteral("updates/trying"), version());
+    settings.setValue(QStringLiteral("updates/resume"), true);
+    settings.sync();
+    if (QProcess::startDetached(target(), arguments, m_setup.installerFolder)) {
+        QCoreApplication::quit();
+        return;
+    }
+#ifdef Q_OS_WIN
+    CloseHandle(open);
+#endif
+    settings.remove(QStringLiteral("updates/trying"));
+    settings.remove(QStringLiteral("updates/resume"));
+    fail(tr("This computer did not let the new version be installed. Get it from the download page instead."));
 }
 
 UpdateService::Relauncher::~Relauncher()
@@ -571,6 +682,14 @@ bool UpdateService::takeResume()
 
 void UpdateService::settle()
 {
+    if (byInstaller()) {
+        const QFileInfoList files = QDir(m_setup.installerFolder).entryInfoList({ kInstaller.arg(QLatin1Char('*')) }, QDir::Files);
+        for (const QFileInfo &file : files) {
+            const QVersionNumber held = versionOf(file.fileName().section(QLatin1Char('-'), 1, 1));
+            if (!held.isNull() && held <= versionOf(m_setup.current)) QFile::remove(file.absoluteFilePath());
+        }
+        return;
+    }
     if (const QString left = m_setup.program + QStringLiteral(".download"); !m_setup.program.isEmpty() && !m_lock && QFileInfo(left).isFile()) {
         QLockFile lock(left + QStringLiteral(".lock"));
         lock.setStaleLockTime(kOldLockMs);

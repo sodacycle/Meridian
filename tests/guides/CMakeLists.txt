@@ -10,7 +10,7 @@ set_source_files_properties("${CMAKE_SOURCE_DIR}/qml/Theme.qml" PROPERTIES QT_QM
 
 file(GLOB MERIDIAN_GUIDE_STYLE CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/qml/style/*.qml" "${CMAKE_SOURCE_DIR}/qml/style/qmldir")
 
-foreach(test tst_guides tst_pageguides)
+foreach(test tst_guides tst_pageguides tst_curvepage)
     if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test}.cpp")
         continue()
     endif()

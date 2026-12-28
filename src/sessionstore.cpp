@@ -50,6 +50,7 @@ void SessionStore::ensureSchema()
     q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)"));
 
     q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS skipped (path TEXT PRIMARY KEY, mtime INTEGER, size INTEGER)"));
+    q.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS measurements (path TEXT PRIMARY KEY)"));
 
     int savedVersion = 0;
     if (q.exec(QStringLiteral("PRAGMA user_version")) && q.next())
@@ -352,7 +353,7 @@ bool SessionStore::forgetOutside(const QStringList &folders)
     if (!m_ready) return false;
     int removed = 0;
     m_db.transaction();
-    for (const QString &table : { QStringLiteral("files"), QStringLiteral("skipped") }) {
+    for (const QString &table : { QStringLiteral("files"), QStringLiteral("skipped"), QStringLiteral("measurements") }) {
         QStringList outside;
         QSqlQuery all(m_db);
         if (all.exec(QStringLiteral("SELECT path FROM ") + table)) {
@@ -375,6 +376,32 @@ bool SessionStore::forgetOutside(const QStringList &folders)
     return removed > 0;
 }
 
+QStringList SessionStore::measurementFiles() const
+{
+    QStringList files;
+    if (!m_ready) return files;
+    QSqlQuery q(m_db);
+    if (q.exec(QStringLiteral("SELECT path FROM measurements")))
+        while (q.next())
+            files << q.value(0).toString();
+    files.sort();
+    return files;
+}
+
+void SessionStore::setMeasurementFiles(const QStringList &files)
+{
+    if (!m_ready || files == measurementFiles()) return;
+    m_db.transaction();
+    QSqlQuery q(m_db);
+    q.exec(QStringLiteral("DELETE FROM measurements"));
+    q.prepare(QStringLiteral("INSERT OR REPLACE INTO measurements (path) VALUES (:path)"));
+    for (const QString &file : files) {
+        q.bindValue(QStringLiteral(":path"), file);
+        q.exec();
+    }
+    m_db.commit();
+}
+
 void SessionStore::startFresh()
 {
     if (!m_ready) return;
@@ -382,8 +409,10 @@ void SessionStore::startFresh()
     QSqlQuery q(m_db);
     q.exec(QStringLiteral("DELETE FROM files"));
     q.exec(QStringLiteral("DELETE FROM skipped"));
+    q.exec(QStringLiteral("DELETE FROM measurements"));
     q.exec(QStringLiteral("DELETE FROM scan_dirs"));
     q.exec(QStringLiteral("DELETE FROM meta"));
     m_db.commit();
     emit changed();
+    emit startedFresh();
 }

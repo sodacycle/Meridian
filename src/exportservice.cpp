@@ -41,7 +41,7 @@ static QString csvField(const QString &value)
     return field;
 }
 
-static QString csvRow(const QStringList &fields)
+QString ExportService::csvRow(const QStringList &fields)
 {
     QStringList out;
     out.reserve(fields.size());
@@ -73,12 +73,17 @@ QString ExportService::writeFile(const QString &path, const QString &contents)
     if (path.isEmpty())
         return QString();
 
+    const bool written = writeText(path, contents);
+    emit exportFinished(written, path);
+    return written ? path : QString();
+}
+
+bool ExportService::writeText(const QString &path, const QString &contents)
+{
     QSaveFile file(path);
     file.setDirectWriteFallback(true);
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        emit exportFinished(false, path);
-        return QString();
-    }
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+        return false;
     QTextStream out(&file);
     out.setEncoding(QStringConverter::Utf8);
 #ifdef Q_OS_WIN
@@ -86,12 +91,7 @@ QString ExportService::writeFile(const QString &path, const QString &contents)
 #endif
     out << contents;
     out.flush();
-    if (out.status() != QTextStream::Ok || !file.commit()) {
-        emit exportFinished(false, path);
-        return QString();
-    }
-    emit exportFinished(true, path);
-    return path;
+    return out.status() == QTextStream::Ok && file.commit();
 }
 
 QString ExportService::exportTargetSummaryCsv()

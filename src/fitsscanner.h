@@ -85,6 +85,7 @@ struct ScanResult {
     QList<MetadataEntry> metadataList;
     QList<SkippedFile> skipped;
     QStringList damaged;
+    QStringList measurements;
     QList<TargetSummaryEntry> targetSummary;
     QList<CalibrationSummaryEntry> calibrationSummary;
     ScanLists lists;
@@ -118,6 +119,7 @@ public:
     QString currentFile() const;
     QStringList directories() const;
     QString currentScanDirectory() const;
+    QStringList measurementFiles() const;
 
     Q_INVOKABLE QString selectDirectory();
     Q_INVOKABLE void addDirectory(const QString &path);
@@ -158,8 +160,11 @@ signals:
     void progressChanged();
     void directoriesChanged();
     void currentScanDirectoryChanged();
+    void measurementFilesChanged();
 
 private:
+    void keepMeasurements(const ScanResult &result, const QStringList &readFolders);
+    void showMeasurements(const QStringList &files, bool always = false);
     void forgetRemoved();
     void showWithoutGone();
     QStringList m_gone;
@@ -180,7 +185,7 @@ private:
 
     void scan(const QStringList &paths);
     ScanResult readFolders(const QStringList &paths);
-    void listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen);
+    void listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QStringList &measurements);
     void showProgress(int done, int total, const QString &file);
     void keepProgress(const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped);
     static QString plainTarget(const QString &name);
@@ -204,6 +209,7 @@ private:
     QHash<QString, MetadataEntry> m_known;
     QHash<QString, SkippedFile> m_knownSkipped;
     QStringList m_lastScanRoots;
+    QStringList m_measurements;
 };
 
 #endif

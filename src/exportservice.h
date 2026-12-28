@@ -24,6 +24,9 @@ public:
     Q_INVOKABLE QString exportSessionHistoryCsv(const QVariantList &metadata);
     Q_INVOKABLE QString exportReportHtml(const QVariantList &metadata);
 
+    static QString csvRow(const QStringList &fields);
+    static bool writeText(const QString &path, const QString &contents);
+
 signals:
     void dataChanged();
     void exportFinished(bool success, const QString &path);

@@ -1,9 +1,11 @@
 #pragma once
 #include <QAbstractListModel>
 #include <QList>
+#include <QPointF>
 #include <QString>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
+#include <optional>
 
 class PhotoGalleryModel : public QAbstractListModel
 {
@@ -36,6 +38,9 @@ public:
     Q_INVOKABLE int rowOf(const QString &targetName) const;
     Q_INVOKABLE QVariantMap get(int row) const;
     QString nameAt(int row) const { return m_items.value(row).name; }
+    int photosAt(int row) const { return m_items.value(row).photoCount; }
+    qint64 bytesAt(int row) const { return m_items.value(row).bytes; }
+    std::optional<QPointF> placeAt(int row) const { return m_items.value(row).place; }
     QStringList photosOf(const QString &targetName) const;
 
     static QString plainDuration(double seconds);
@@ -54,6 +59,8 @@ private:
         QString name;
         int     photoCount = 0;
         double  seconds = 0.0;
+        qint64  bytes = 0;
+        std::optional<QPointF> place;
         QString lastStart;
         QString previewStart;
         QString previewPath;

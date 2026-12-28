@@ -63,7 +63,8 @@ QVariantMap MetadataEntry::toVariantMap() const
         {QStringLiteral("Focus Position"), focusPosition},
         {QStringLiteral("Image Type"), imageType},
         {QStringLiteral("Stacking Software"), stackingSoftware},
-        {QStringLiteral("Rejected"), rejected}
+        {QStringLiteral("Rejected"), rejected},
+        {QStringLiteral("File Size"), fileSize}
     };
 }
 
@@ -246,7 +247,7 @@ QString FitsScanner::plainTarget(const QString &name)
     return normalized.isEmpty() ? name : normalized;
 }
 
-void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen)
+void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QStringList &measurements)
 {
     if (m_canceled.loadRelaxed()) return;
 
@@ -272,12 +273,14 @@ void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<Q
             file.mtime = info.lastModified().toSecsSinceEpoch();
             file.size  = info.size();
             files.append(file);
+        } else if (name.endsWith(QLatin1String(".csv"), Qt::CaseInsensitive)) {
+            measurements << info.absoluteFilePath();
         }
     }
     for (qsizetype i = first; i < files.size(); ++i)
         files[i].rejected = marks.contains(files.at(i).path);
     for (const QString &folder : std::as_const(folders))
-        listPhotos(folder, files, seen);
+        listPhotos(folder, files, seen, measurements);
 }
 
 std::optional<MetadataEntry> FitsScanner::guessFromName(const PhotoFile &file)
@@ -434,12 +437,13 @@ ScanResult FitsScanner::readFolders(const QStringList &paths)
 {
     QList<PhotoFile> files;
     QSet<QString> seen;
+    QStringList measurements;
     for (const QString &path : paths) {
         QMetaObject::invokeMethod(this, [this, path] {
             m_currentScanDirectory = path;
             emit currentScanDirectoryChanged();
         }, Qt::QueuedConnection);
-        listPhotos(path, files, seen);
+        listPhotos(path, files, seen, measurements);
     }
     if (m_canceled.loadRelaxed())
         for (const MetadataEntry &known : std::as_const(m_known)) {
@@ -548,6 +552,7 @@ ScanResult FitsScanner::readFolders(const QStringList &paths)
         if (file.damaged) result.damaged << file.path;
     }
     result.canceled = canceled;
+    result.measurements = measurements;
     result.lists = toLists(result);
     return result;
 }
@@ -561,6 +566,29 @@ void FitsScanner::keepProgress(const QList<MetadataEntry> &entries, const QList<
 }
 
 QStringList FitsScanner::directories() const { return m_directories; }
+QStringList FitsScanner::measurementFiles() const { return m_measurements; }
+
+void FitsScanner::keepMeasurements(const ScanResult &result, const QStringList &readFolders)
+{
+    QStringList files = m_measurements;
+    if (m_store) files += m_store->measurementFiles();
+    if (!result.canceled)
+        files.removeIf([&](const QString &file) {
+            return std::any_of(readFolders.cbegin(), readFolders.cend(), [&](const QString &folder) { return PathRules::isWithin(file, QDir::cleanPath(folder)); });
+        });
+    files += result.measurements;
+    files.sort();
+    files.removeDuplicates();
+    if (m_store) m_store->setMeasurementFiles(files);
+    showMeasurements(files, true);
+}
+
+void FitsScanner::showMeasurements(const QStringList &files, bool always)
+{
+    if (!always && files == m_measurements) return;
+    m_measurements = files;
+    emit measurementFilesChanged();
+}
 
 void FitsScanner::collectFitsFiles(const QString &dir, QStringList &out) const
 {
@@ -640,8 +668,13 @@ void FitsScanner::removeDirectory(int index)
 void FitsScanner::forgetRemoved()
 {
     m_forgetLater = false;
-    if (!m_store || !m_store->forgetOutside(m_directories)) return;
-    showSaved();
+    QStringList files = m_measurements;
+    files.removeIf([this](const QString &file) {
+        return std::none_of(m_directories.cbegin(), m_directories.cend(), [&](const QString &folder) { return PathRules::isWithin(file, folder); });
+    });
+    const bool fewer = m_store && m_store->forgetOutside(m_directories);
+    showMeasurements(files);
+    if (fewer) showSaved();
 }
 
 void FitsScanner::forgetPhotos(const QStringList &paths)
@@ -771,20 +804,19 @@ void FitsScanner::scan(const QStringList &paths)
 void FitsScanner::onScanFinished(QFutureWatcher<ScanResult> *watcher)
 {
     const ScanResult result = watcher->result();
+    QStringList reachableRoots;
+    for (const QString &root : std::as_const(m_lastScanRoots)) {
+        const QFileInfo info(root);
+        if (info.isDir() && info.isReadable())
+            reachableRoots.append(root);
+    }
     if (m_store) {
-        if (!result.canceled) {
-            QStringList reachableRoots;
-            for (const QString &root : m_lastScanRoots) {
-                const QFileInfo info(root);
-                if (info.isDir() && info.isReadable())
-                    reachableRoots.append(root);
-            }
-            m_store->syncScan(reachableRoots, result.metadataList, result.skipped);
-        }
+        if (!result.canceled) m_store->syncScan(reachableRoots, result.metadataList, result.skipped);
         m_store->setDirectories(m_directories);
         m_store->setUnfinished(false);
     }
     m_running = false;
+    keepMeasurements(result, reachableRoots);
     emit scanCompleted(result.lists.metadata, result.lists.targets, result.lists.calibration);
     emit photosReady(int(result.lists.metadata.size()), true);
     if (!result.damaged.isEmpty()) emit photosDamaged(result.damaged);
@@ -803,6 +835,7 @@ void FitsScanner::cancel()
 void FitsScanner::setSessionStore(SessionStore *store)
 {
     m_store = store;
+    if (m_store) connect(m_store, &SessionStore::startedFresh, this, [this] { showMeasurements({}); });
 }
 
 void FitsScanner::loadSession()
@@ -825,5 +858,6 @@ void FitsScanner::loadSession()
 
     emit scanCompleted(lists.metadata, lists.targets, lists.calibration);
     emit photosReady(int(lists.metadata.size()), true);
+    showMeasurements(m_store->measurementFiles());
     if (m_store->unfinished()) scanDirectories();
 }

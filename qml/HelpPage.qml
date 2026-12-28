@@ -75,16 +75,23 @@ Rectangle {
             section: qsTr("Start here"),
             title: qsTr("Updates"),
             body: qsTr("<p>Each time it opens, Meridian looks on GitHub for a new version. It always asks before it changes anything.</p><ul><li><b>Update now</b> gets the new version, checks that it starts on your computer, and then puts it in place of the old one. Your settings and photos stay as they are.</li><li><b>Later</b> asks again the next time you open Meridian. <b>Skip this version</b> waits for the one after it.</li><li>Meridian is never updated while it is busy with your photos. The update waits until everything is finished.</li><li><b>Settings ▸ Updates</b> lets you hear only about big updates, or turns this off. <b>Check now</b> always works.</li></ul><p>If this copy of Meridian cannot replace itself, the download page opens instead.</p><p>Until the new version has started, the old one is kept in the same folder, with <b>.previous</b> at the end of its name. If the new version does not open, delete it and take that ending off the old one.</p>")
+                  + qsTr("<p>On Windows it works a little differently. When you press <b>Restart now</b>, Meridian closes, installs the new version and opens again. No old version is kept.</p>")
         },
         {
             section: qsTr("My Photos"),
             title: qsTr("Looking at photos"),
-            body: qsTr("<p>Pick an object and press <b>Look at the photos</b>. The controls only change how a photo looks on screen. The file is never changed.</p><ul><li>The left and right arrow keys step through the photos.</li><li><b>Reject</b> marks a weak photo so it is left out of the picture. <b>Move rejected</b> puts marked photos in a folder called rejected.</li><li>Advanced adds <b>Stretch</b> (lower shows fainter detail), <b>Clip</b> (how much of the brightest and darkest parts is cut), <b>Denoise</b> and <b>Gamma</b>.</li></ul>")
+            body: qsTr("<p><b>Sort</b> at the top of Objects chooses which objects come first: the newest, those with the most photos or the most disk space, the best ones tonight, the best known or the brightest.</p>")
+                  + qsTr("<p>Pick an object and press <b>Look at the photos</b>. The controls only change how a photo looks on screen. The file is never changed.</p><ul><li>The left and right arrow keys step through the photos.</li><li><b>Reject</b> marks a weak photo so it is left out of the picture. <b>Move rejected</b> puts marked photos in a folder called rejected.</li><li>Advanced adds <b>Stretch</b> (lower shows fainter detail), <b>Clip</b> (how much of the brightest and darkest parts is cut), <b>Denoise</b> and <b>Gamma</b>.</li></ul>")
         },
         {
             section: qsTr("My Photos"),
             title: qsTr("Calendar"),
             body: qsTr("<p>Shows what you photographed each night, with the weather and the Moon. Switch between a month, a week and three days. Click a name to list its files. Photos taken after midnight belong to the evening before.</p>")
+        },
+        {
+            section: qsTr("My Photos"),
+            title: qsTr("Light curves"),
+            body: qsTr("<p>Shows how the brightness of a star changed while your Seestar measured it. The page is in the menu once you have measurements. In Advanced it is always there.</p><ul><li><b>To measure a star</b>, open <b>Stargazing</b> in the Seestar app, choose <b>Photometry</b>, pick a star and press <b>Start Logging</b>. Let it run for an hour or more. <b>Copy and sort</b> then brings the measurements with your photos.</li><li><b>Brighter is up.</b> The numbers are magnitudes: the smaller the number, the brighter the star.</li><li><b>Open circles</b> are less reliable. Rest the mouse on one to see why.</li><li><b>The sentence under the graph</b> says what changed. No clear change means that the differences are not larger than the measuring error.</li><li><b>Advanced</b> adds a table, how far the star moved on the photos, error bars and averages, and saving as a picture, for a spreadsheet or for VStar.</li></ul><p>Clouds, haze and the comparison stars can look like a change too, also from one night to the next. Measure the star again before you rely on it. Meridian only reads the measurements and never changes them.</p>")
         },
         {
             section: qsTr("My Photos"),

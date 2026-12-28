@@ -734,6 +734,12 @@ private slots:
 
     void findsItsOwnFile()
     {
+        QVERIFY(UpdateService::ownSetup().releases.toString().startsWith("https://api.github.com/repos/sodacycle/Meridian/"));
+#ifdef Q_OS_WIN
+        QVERIFY(UpdateService::ownSetup().program.isEmpty());
+        QCOMPARE(UpdateService::ownSetup().ending, QString("-Windows-Setup.exe"));
+        QSKIP("The rest is about AppImage files");
+#endif
         QTemporaryDir dir;
         QVERIFY(QDir().mkpath(dir.filePath("mount/usr/share/meridian")) && QDir().mkpath(dir.filePath("other")));
         write(dir.filePath("mount/usr/share/meridian/release-file"), kCachy.toUtf8() + "\n");
@@ -752,7 +758,152 @@ private slots:
         QVERIFY(with("mine.AppImage", "other").program.isEmpty());
         QVERIFY(with("plain", "mount").program.isEmpty());
         QVERIFY(with("missing", "mount").program.isEmpty());
-        QVERIFY(UpdateService::ownSetup().releases.toString().startsWith("https://api.github.com/repos/sodacycle/Meridian/"));
+    }
+
+    void windowsTakesItsInstaller()
+    {
+        const QString one = "Meridian-1.1.2-Windows-Setup.exe", two = "Meridian-1.1.3-Windows-Setup.exe";
+        auto mine = setup("x", "Meridian-%1-Windows-Setup.exe");
+        mine.ending = "-Windows-Setup.exe";
+        const auto best = [&](const QJsonArray &list) { return UpdateService::newest(QJsonDocument(list).toJson(), mine); };
+        const auto found = best({ release("1.1.2", "x", { one, kGeneral, "Meridian-1.1.2-Windows.zip" }), release("1.1.3") });
+        QCOMPARE(found.tag, QString("1.1.2"));
+        QVERIFY(found.file.toString().endsWith("/download/1.1.2/" + one));
+        QVERIFY(best({ release("1.1.3", "x", { one, kGeneral }) }).file.isEmpty());
+        QVERIFY(best({ release("v1.1.3", "x", { two, kGeneral }) }).file.toString().endsWith(two));
+        QVERIFY(best({ release("1.4", "x", { "Meridian-1.4-Windows-Setup.exe" }) }).file.toString().endsWith("/1.4/Meridian-1.4-Windows-Setup.exe"));
+        QVERIFY(best({ release("1.4", "x", { "Meridian-1.4.0-Windows-Setup.exe" }) }).file.isValid());
+        QVERIFY(best({ release("1.4.0", "x", { "Meridian-1.4-Windows-Setup.exe" }) }).file.isValid());
+        for (const char *wrong : { "Meridian-1.4.1-Windows-Setup.exe", "Meridian--Windows-Setup.exe", "Meridian-Windows-Setup.exe", "Other-1.4-Windows-Setup.exe", "Meridian-1.4-beta-Windows-Setup.exe" })
+            QVERIFY2(best({ release("1.4", "x", { wrong }) }).file.isEmpty(), wrong);
+        mine.fileName.clear();
+        QCOMPARE(best({ release("1.1.3", "x", { two }) }).tag, QString("1.1.3"));
+        QVERIFY(best({ release("1.1.3", "x", { two }) }).file.isEmpty());
+    }
+
+    void windowsKnowsItsPlace()
+    {
+        QTemporaryDir dir;
+        QVERIFY(QDir().mkpath(dir.filePath("My Meridian/bin")) && QDir().mkpath(dir.filePath("copy/bin")));
+        const QString mine = dir.filePath("My Meridian/bin/Meridian.exe"), other = dir.filePath("copy/bin/Meridian.exe");
+        write(mine, "x");
+        write(other, "x");
+        const QString place = dir.filePath("My Meridian") + '/';
+        QCOMPARE(UpdateService::installedProgram(place, mine), QFileInfo(mine).canonicalFilePath());
+        QCOMPARE(UpdateService::installedProgram(place, other), QString());
+        QCOMPARE(UpdateService::installedProgram({}, mine), QString());
+        QCOMPARE(UpdateService::installedProgram(dir.filePath("gone"), mine), QString());
+    }
+
+    void windowsInstalls_data()
+    {
+        QTest::addColumn<QByteArray>("trouble");
+        for (const char *trouble : { "", "later", "blocked", "damaged", "others" }) QTest::newRow(*trouble ? trouble : "fine") << QByteArray(trouble);
+    }
+    void windowsInstalls()
+    {
+#ifdef Q_OS_WIN
+        QSKIP("Uses a shell script");
+#endif
+        QFETCH(QByteArray, trouble);
+        QTemporaryDir dir;
+        QVERIFY(QDir().mkpath(dir.filePath("bin")) && QDir().mkpath(dir.filePath("working")));
+        const QString mine = dir.filePath("bin/Meridian.exe"), folder = dir.filePath("updates"), name = "Meridian-1.1.2-Windows-Setup.exe";
+        const QString log = dir.filePath("log"), got = folder + '/' + name;
+        write(mine, "old one");
+        const QByteArray fresh = script("for a in \"$@\"; do echo \"$a\"; done > '" + log.toUtf8() + ".part'; mv '" + log.toUtf8() + ".part' '" + log.toUtf8() + "'");
+        const QByteArray path = "/download/1.1.2/" + name.toUtf8();
+        publish({ release("1.1.2", fresh, { name }) });
+        m_hub->pages[path] = { fresh };
+        auto how = setup(mine, "Meridian-%1-Windows-Setup.exe");
+        how.ending = "-Windows-Setup.exe";
+        how.installerFolder = folder;
+        how.busyFolder = dir.filePath("working");
+        auto service = std::make_unique<UpdateService>(how);
+        const auto get = [&] {
+            service->look();
+            QTRY_COMPARE_WITH_TIMEOUT(service->state(), QString("available"), kPatience);
+            QVERIFY(service->installs() && service->byInstaller());
+            service->install();
+            QTRY_COMPARE_WITH_TIMEOUT(service->state(), QString("ready"), kPatience);
+        };
+        get();
+        QCOMPARE(read(mine), QByteArray("old one"));
+        QCOMPARE(read(got), fresh);
+        QCOMPARE(QDir(folder).entryList(QDir::Files | QDir::Hidden), QStringList(name));
+        QVERIFY(!QFile::exists(log));
+        service->settle();
+        QVERIFY(QFile::exists(got));
+
+        if (trouble == "later") {
+            service = std::make_unique<UpdateService>(how);
+            get();
+            QCOMPARE(m_hub->asked.count(path), 1);
+            write(got, QByteArray(fresh.size(), 'x'));
+            service = std::make_unique<UpdateService>(how);
+            get();
+            QCOMPARE(m_hub->asked.count(path), 2);
+            QCOMPARE(read(got), fresh);
+        }
+        std::unique_ptr<QLockFile> other;
+        if (trouble == "blocked") QFile::setPermissions(got, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+        if (trouble == "damaged") write(got, "half");
+        if (trouble == "others") {
+            other = std::make_unique<QLockFile>(dir.filePath("working/other"));
+            QVERIFY(other->tryLock(0));
+        }
+        service->restart();
+        if (trouble == "blocked" || trouble == "damaged" || trouble == "others") {
+            QCOMPARE(service->state(), QString("failed"));
+            QVERIFY(!service->error().isEmpty());
+            QVERIFY(!service->takeResume());
+            QVERIFY(!QSettings().contains("updates/trying"));
+            QCOMPARE(QFile::exists(got), trouble != "damaged");
+            QTest::qWait(200);
+            QVERIFY(!QFile::exists(log));
+            return;
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), kPatience);
+        const QList<QByteArray> said = read(log).trimmed().split('\n');
+        for (const QByteArray &one : { QByteArray("/SILENT"), QByteArray("/SUPPRESSMSGBOXES"), QByteArray("/NORESTART"), QByteArray("/NOCANCEL"), QByteArray("/CURRENTUSER"), "/reopen=" + mine.toUtf8() })
+            QVERIFY2(said.contains(one), one);
+
+        publish({});
+        UpdateService same(how);
+        QVERIFY(same.takeResume());
+        same.lookAtLaunch();
+        QCOMPARE(same.state(), QString("failed"));
+        QVERIFY(same.error().contains("1.1.1"));
+        QVERIFY(!QSettings().contains("updates/trying"));
+        same.settle();
+        QVERIFY(QFile::exists(got));
+
+        QSettings().setValue("updates/trying", "1.1.2");
+        write(folder + "/Meridian-1.1.3-Windows-Setup.exe", "newer");
+        how.current = "1.1.2";
+        UpdateService updated(how);
+        updated.lookAtLaunch();
+        QCOMPARE(updated.state(), QString());
+        updated.settle();
+        QCOMPARE(QDir(folder).entryList(QDir::Files), QStringList("Meridian-1.1.3-Windows-Setup.exe"));
+    }
+
+    void windowsForgetsSkippedOnes()
+    {
+        QTemporaryDir dir;
+        QVERIFY(QDir().mkpath(dir.filePath("bin")) && QDir().mkpath(dir.filePath("updates")));
+        const QString mine = dir.filePath("bin/Meridian.exe"), name = "Meridian-1.1.2-Windows-Setup.exe";
+        write(mine, "x");
+        write(dir.filePath("updates/" + name), "x");
+        publish({ release("1.1.2", "x", { name }) });
+        auto how = setup(mine, "Meridian-%1-Windows-Setup.exe");
+        how.ending = "-Windows-Setup.exe";
+        how.installerFolder = dir.filePath("updates");
+        UpdateService service(how);
+        service.look();
+        QTRY_COMPARE_WITH_TIMEOUT(service.state(), QString("available"), kPatience);
+        service.skip();
+        QVERIFY(!QFile::exists(dir.filePath("updates/" + name)));
     }
 
     void resumesOnce()

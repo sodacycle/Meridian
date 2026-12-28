@@ -23,14 +23,14 @@ QJsonObject readWeather(const std::optional<QByteArray> &answer)
 qint64 freshFor(const QDate &last)
 {
     const qint64 settled = last.isValid() ? last.addDays(10).startOfDay().secsTo(QDateTime::currentDateTime()) : 0;
-    return std::max<qint64>(3600, settled);
+    return std::max<qint64>(last.isValid() ? 6 * 3600 : 3600, settled);
 }
 
 }
 
-WeatherService::WeatherService(QObject *parent)
+WeatherService::WeatherService(QObject *parent, QNetworkAccessManager *network)
     : QObject(parent)
-    , m_network(new QNetworkAccessManager(this))
+    , m_network(network ? network : new QNetworkAccessManager(this))
 {
     QSettings settings;
     m_celsius = settings.value("weather/useCelsius", true).toBool();
@@ -47,6 +47,7 @@ void WeatherService::setLocation(double lat, double lon)
     if (lat != m_latitude || lon != m_longitude) {
         m_weatherCache.clear();
         m_asked.clear();
+        m_shown.clear();
         ++m_place;
     }
     m_latitude = lat;
@@ -112,14 +113,18 @@ void WeatherService::request(QUrl url, const QDate &last, const QList<std::pair<
     const QString key = whole.toString();
     if (m_asked.contains(key)) return;
     m_asked.insert(key);
-    if (const QJsonObject known = readWeather(WebStore::find(key, freshFor(last))); !known.isEmpty()) {
-        QTimer::singleShot(0, this, [this, known, key, place = m_place] {
+    const bool fresh = WebStore::find(key, freshFor(last)).has_value();
+    const QJsonObject known = fresh || !m_shown.contains(key) ? readWeather(WebStore::findAny(key)) : QJsonObject();
+    const bool done = (fresh && !known.isEmpty()) || !WebStore::mayAsk(url);
+    m_shown.insert(key);
+    if (done || !known.isEmpty()) {
+        QTimer::singleShot(0, this, [this, known, key, done, place = m_place] {
             if (place != m_place) return;
-            m_asked.remove(key);
+            if (done) m_asked.remove(key);
             parseWeatherResponse(known);
             emit weatherUpdated();
         });
-        return;
+        if (done) return;
     }
     QNetworkRequest ask(url);
     ask.setTransferTimeout(20000);
@@ -129,6 +134,7 @@ void WeatherService::request(QUrl url, const QDate &last, const QList<std::pair<
         reply->deleteLater();
         if (place != m_place) return;
         m_asked.remove(key);
+        WebStore::listen(reply);
         const QByteArray answer = reply->readAll();
         QJsonObject read = reply->error() == QNetworkReply::NoError ? readWeather(answer) : QJsonObject();
         if (!read.isEmpty()) WebStore::keep(key, answer);

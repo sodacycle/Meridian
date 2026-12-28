@@ -6,6 +6,7 @@
 #include <QFuture>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QStringList>
 #include <QVariantMap>
 #include <memory>
@@ -64,6 +65,7 @@ private:
     QVariantMap m_pictures;
     QVariantMap m_choices;
     QHash<QString, int> m_wanted;
+    QSet<QString> m_checked;
     QHash<QString, State> m_states;
     QHash<QString, Made> m_made;
     QList<QFuture<Made>> m_jobs;

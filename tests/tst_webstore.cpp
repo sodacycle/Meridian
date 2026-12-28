@@ -1,5 +1,7 @@
 #include "lightpollutionservice.h"
 #include "objectpictures.h"
+#include "movingobjectsmodel.h"
+#include "solarsystem.h"
 #include "weatherservice.h"
 #include "webstore.h"
 #include "wikiservice.h"
@@ -10,7 +12,11 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QBuffer>
+#include <QImage>
+#include <QNetworkAccessManager>
 #include <QNetworkProxy>
+#include <QNetworkReply>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QStandardPaths>
@@ -74,6 +80,46 @@ void put(const QString &path, const QByteArray &data)
     if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size()) qFatal("cannot write");
 }
 
+struct Answer { int status = 200; QByteArray body; QList<std::pair<QByteArray, QByteArray>> headers; };
+
+class Reply : public QNetworkReply
+{
+public:
+    Reply(const QNetworkRequest &request, const Answer &answer, QObject *parent) : QNetworkReply(parent)
+    {
+        setRequest(request);
+        setUrl(request.url());
+        setAttribute(QNetworkRequest::HttpStatusCodeAttribute, answer.status);
+        for (const auto &[name, value] : answer.headers) setRawHeader(name, value);
+        m_body.setData(answer.body);
+        m_body.open(QIODevice::ReadOnly);
+        open(QIODevice::ReadOnly);
+        if (answer.status >= 400) setError(UnknownContentError, "refused");
+        QTimer::singleShot(20, this, [this] { setFinished(true); emit finished(); });
+    }
+    void abort() override {}
+    qint64 bytesAvailable() const override { return m_body.bytesAvailable() + QNetworkReply::bytesAvailable(); }
+    qint64 readData(char *data, qint64 most) override { return m_body.read(data, most); }
+private:
+    QBuffer m_body;
+};
+
+class Net : public QNetworkAccessManager
+{
+public:
+    std::function<Answer(const QNetworkRequest &)> answers;
+    QList<QNetworkRequest> asked;
+protected:
+    QNetworkReply *createRequest(Operation, const QNetworkRequest &request, QIODevice *) override
+    {
+        asked << request;
+        return new Reply(request, answers(request), this);
+    }
+};
+
+const QString kComets = QStringLiteral("https://www.minorplanetcenter.net/iau/Ephemerides/Comets/Soft00Cmt.txt");
+const QByteArray kComet = "0002P         2027 02 10.2272  0.338583  0.847330  187.2887  334.0197   11.3479  20261223  14.7  4.0  2P/Encke\n";
+
 }
 
 class TestWebStore : public QObject
@@ -102,6 +148,14 @@ private slots:
     void weatherWorksOffline_data();
     void weatherWorksOffline();
     void brokenWeatherIsNotUsed();
+    void onlyNewerIsAsked();
+    void damagedCopiesAreAskedInFull();
+    void busyServersAreLeftAlone_data();
+    void busyServersAreLeftAlone();
+    void oldDescriptionsShowWhileChecking();
+    void oldWeatherShowsWhileChecking();
+    void cometsAreCheckedNotLoadedAgain();
+    void samePictureIsNotLoadedAgain();
     void clearingForgetsPictures();
     void pictureChoiceIsRemembered();
 
@@ -416,6 +470,201 @@ void TestWebStore::brokenWeatherIsNotUsed()
         QVERIFY(updated.wait());
         QVERIFY(!service.weatherForDate(date).valid);
     }
+}
+
+void TestWebStore::onlyNewerIsAsked()
+{
+    Net net;
+    net.answers = [](const QNetworkRequest &) { return Answer { 200, "first", { { "ETag", "\"a\"" }, { "Last-Modified", "Mon, 28 Dec 2026 16:15:23 GMT" } } }; };
+    std::unique_ptr<QNetworkReply> reply(net.get(QNetworkRequest(QUrl("https://a.test/"))));
+    WebStore::keep("one", "first", reply.get());
+    QNetworkRequest ask;
+    WebStore::askForNewer(ask, "one");
+    QCOMPARE(ask.rawHeader("If-None-Match"), QByteArray("\"a\""));
+    QCOMPARE(ask.rawHeader("If-Modified-Since"), QByteArray("Mon, 28 Dec 2026 16:15:23 GMT"));
+    makeOld(3600);
+    QVERIFY(!WebStore::find("one", 60));
+    WebStore::touch("one");
+    QCOMPARE(WebStore::find("one", 60).value_or(""), QByteArray("first"));
+    WebStore::keep("one", "second");
+    QNetworkRequest plain;
+    WebStore::askForNewer(plain, "one");
+    QVERIFY(plain.rawHeaderList().isEmpty());
+}
+
+void TestWebStore::damagedCopiesAreAskedInFull()
+{
+    Net net;
+    net.answers = [](const QNetworkRequest &) { return Answer { 200, "first", { { "ETag", "\"a\"" } } }; };
+    std::unique_ptr<QNetworkReply> reply(net.get(QNetworkRequest(QUrl("https://a.test/"))));
+    WebStore::keep("one", "first", reply.get());
+    for (const QString &path : kept()) if (!path.endsWith(".mark")) put(path, "fir");
+    QNetworkRequest ask;
+    WebStore::askForNewer(ask, "one");
+    QVERIFY(ask.rawHeaderList().isEmpty());
+    for (const QString &path : kept()) if (!path.endsWith(".mark")) QVERIFY(QFile::remove(path));
+    WebStore::askForNewer(ask, "one");
+    QVERIFY(ask.rawHeaderList().isEmpty());
+}
+
+void TestWebStore::busyServersAreLeftAlone_data()
+{
+    QTest::addColumn<int>("status");
+    QTest::addColumn<QByteArray>("after");
+    QTest::addColumn<bool>("pause");
+    QTest::newRow("too many") << 429 << QByteArray("31") << true;
+    QTest::newRow("no time given") << 429 << QByteArray() << true;
+    QTest::newRow("date") << 503 << QLocale::c().toString(QDateTime::currentDateTimeUtc().addSecs(300), "ddd, dd MMM yyyy hh:mm:ss").toLatin1() + " GMT" << true;
+    QTest::newRow("nonsense") << 503 << QByteArray("soon") << true;
+    QTest::newRow("not found") << 404 << QByteArray("31") << false;
+}
+
+void TestWebStore::busyServersAreLeftAlone()
+{
+    QFETCH(int, status);
+    QFETCH(QByteArray, after);
+    QFETCH(bool, pause);
+    const QUrl url(QStringLiteral("https://%1.test/").arg(QString::fromLatin1(QTest::currentDataTag()).remove(' ')));
+    Net net;
+    net.answers = [&](const QNetworkRequest &) { return Answer { status, "", { { "Retry-After", after } } }; };
+    std::unique_ptr<QNetworkReply> reply(net.get(QNetworkRequest(url)));
+    QVERIFY(WebStore::mayAsk(url));
+    WebStore::listen(reply.get());
+    QCOMPARE(WebStore::mayAsk(url), !pause);
+    QVERIFY(WebStore::mayAsk(QUrl("https://other.test/")));
+}
+
+void TestWebStore::oldDescriptionsShowWhileChecking()
+{
+    Net net;
+    QByteArray now = article("A nebula in Cygnus.");
+    net.answers = [&](const QNetworkRequest &) { return Answer { 200, now, {} }; };
+    WikiService wiki(nullptr, &net);
+    QSignalSpy ready(&wiki, &WikiService::infoboxReady), failed(&wiki, &WikiService::lookupFailed);
+    WebStore::keep(kWiki, now);
+    wiki.lookup("NGC7000");
+    QVERIFY(ready.wait());
+    QTest::qWait(60);
+    QCOMPARE(net.asked.size(), 0);
+
+    makeOld(90LL * 24 * 3600);
+    wiki.lookup("NGC7000");
+    QVERIFY(ready.wait());
+    QTest::qWait(60);
+    QCOMPARE(net.asked.size(), 1);
+    QCOMPARE(ready.count(), 2);
+    QVERIFY(WebStore::find(kWiki, 60));
+
+    makeOld(90LL * 24 * 3600);
+    now = article("Better words.");
+    wiki.lookup("NGC7000");
+    QTRY_COMPARE(ready.count(), 4);
+    QCOMPARE(ready.at(2).at(0).toMap().value("extract").toString(), QString("A nebula in Cygnus."));
+    QCOMPARE(ready.at(3).at(0).toMap().value("extract").toString(), QString("Better words."));
+    QCOMPARE(WebStore::find(kWiki, 60).value_or(""), now);
+    QCOMPARE(failed.count(), 0);
+}
+
+void TestWebStore::oldWeatherShowsWhileChecking()
+{
+    const QDate day = QDate::currentDate().addDays(-20);
+    const QString date = day.toString(Qt::ISODate);
+    Net net;
+    net.answers = [&](const QNetworkRequest &) { return Answer { 200, weather(day, 80), {} }; };
+    WebStore::keep(weatherKey(day, day), weather(day, 37));
+    makeOld(18LL * 24 * 3600);
+    WeatherService service(nullptr, &net);
+    service.setLocation(52, 5);
+    QSignalSpy updated(&service, &WeatherService::weatherUpdated);
+    service.fetchWeatherForDateRange(date, date);
+    QVERIFY(updated.wait());
+    QCOMPARE(service.weatherForDate(date).avgCloud, 37.0);
+    QVERIFY(updated.wait());
+    QCOMPARE(service.weatherForDate(date).avgCloud, 80.0);
+    QCOMPARE(net.asked.size(), 1);
+    service.fetchWeatherForDateRange(date, date);
+    QVERIFY(updated.wait());
+    QCOMPARE(net.asked.size(), 1);
+}
+
+void TestWebStore::cometsAreCheckedNotLoadedAgain()
+{
+    QVERIFY(!SolarSystem::readComets(kComet).isEmpty());
+    Net net;
+    net.answers = [](const QNetworkRequest &request) {
+        return request.hasRawHeader("If-None-Match") ? Answer { 304, "", {} } : Answer { 200, kComet, { { "ETag", "\"a\"" } } };
+    };
+    const auto open = [&] {
+        MovingObjectsModel model(nullptr, &net);
+        model.setActive(true);
+        QTest::qWait(150);
+        return !model.noComets();
+    };
+    QVERIFY(open());
+    QCOMPARE(net.asked.size(), 1);
+    QVERIFY(open());
+    QCOMPARE(net.asked.size(), 1);
+    makeOld(4LL * 24 * 3600);
+    QVERIFY(open());
+    QCOMPARE(net.asked.size(), 2);
+    QCOMPARE(net.asked.last().rawHeader("If-None-Match"), QByteArray("\"a\""));
+    QCOMPARE(WebStore::find(kComets, 60).value_or(""), kComet);
+    QVERIFY(open());
+    QCOMPARE(net.asked.size(), 2);
+}
+
+void TestWebStore::samePictureIsNotLoadedAgain()
+{
+    QImage image(40, 30, QImage::Format_RGB32);
+    image.fill(Qt::darkBlue);
+    QByteArray jpeg;
+    QBuffer out(&jpeg);
+    QVERIFY(out.open(QIODevice::WriteOnly) && image.save(&out, "JPG"));
+    QByteArray version = "abc", who = "Someone";
+    int loads = 0;
+    Net net;
+    net.answers = [&](const QNetworkRequest &request) {
+        const QString what = request.url().toString();
+        if (request.url().host() == "upload.wikimedia.org") {
+            ++loads;
+            return Answer { 200, jpeg, {} };
+        }
+        if (what.contains("pageimages"))
+            return Answer { 200, "{\"query\":{\"pages\":[{\"title\":\"Messier 31\",\"pageimage\":\"M31.jpg\"}]}}", {} };
+        return Answer { 200, "{\"query\":{\"pages\":[{\"title\":\"File:M31.jpg\",\"imageinfo\":[{\"sha1\":\"" + version
+            + "\",\"thumburl\":\"https://upload.wikimedia.org/a.jpg\",\"descriptionurl\":\"https://en.wikipedia.org/wiki/File:M31.jpg\",\"extmetadata\":{\"Artist\":{\"value\":\"" + who
+            + "\"},\"LicenseShortName\":{\"value\":\"CC BY 4.0\"}}}]}]}}", {} };
+    };
+    const auto open = [&] {
+        ObjectPictures pictures(nullptr, nullptr, &net);
+        pictures.setChoice("web");
+        pictures.want({ "M 31" });
+        for (int k = 0; k < 40 && (pictures.busy() || k < 3); ++k) QTest::qWait(20);
+        return pictures.pictures().value("M 31").toMap().value("credit").toString();
+    };
+    const auto age = [] {
+        const QString list = WebStore::picturesFolder() + "/list.json";
+        QFile file(list);
+        if (!file.open(QIODevice::ReadOnly)) qFatal("no list");
+        QJsonObject all = QJsonDocument::fromJson(file.readAll()).object(), one = all["M 31"].toObject();
+        one["asked"] = 1000;
+        all["M 31"] = one;
+        file.close();
+        put(list, QJsonDocument(all).toJson());
+    };
+    QCOMPARE(open(), QString("Someone, CC BY 4.0"));
+    QCOMPARE(loads, 1);
+    QCOMPARE(net.asked.size(), 3);
+    QVERIFY(!open().isEmpty());
+    QCOMPARE(net.asked.size(), 3);
+    age();
+    who = "Someone else";
+    QCOMPARE(open(), QString("Someone else, CC BY 4.0"));
+    QCOMPARE(loads, 1);
+    age();
+    version = "def";
+    QVERIFY(!open().isEmpty());
+    QCOMPARE(loads, 2);
 }
 
 void TestWebStore::clearingForgetsPictures()

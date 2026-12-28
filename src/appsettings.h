@@ -47,6 +47,7 @@ class AppSettings : public QObject
     Q_PROPERTY(bool desktopThemeActive READ desktopThemeActive CONSTANT)
 
     Q_PROPERTY(QString lastScreen     READ lastScreen     WRITE setLastScreen     NOTIFY lastScreenChanged)
+    Q_PROPERTY(QString objectOrder    READ objectOrder    WRITE setObjectOrder    NOTIFY objectOrderChanged)
     Q_PROPERTY(bool    welcomePending READ welcomePending WRITE setWelcomePending NOTIFY welcomePendingChanged)
     Q_PROPERTY(bool tooltips READ tooltips WRITE setTooltips NOTIFY tooltipsChanged)
     Q_PROPERTY(QStringList tipsSeen READ tipsSeen WRITE setTipsSeen NOTIFY tipsSeenChanged)
@@ -99,6 +100,7 @@ public:
     bool desktopThemeActive() const { return m_desktopThemeActive; }
 
     QString lastScreen()     const { return m_lastScreen; }
+    QString objectOrder()    const { return m_objectOrder; }
     bool    welcomePending() const { return m_welcomePending; }
     bool tooltips() const { return m_tooltips; }
     QStringList tipsSeen()   const { return m_tipsSeen; }
@@ -143,6 +145,7 @@ public:
 
     void setFollowDesktopTheme(bool v);
     void setLastScreen(const QString &v);
+    void setObjectOrder(const QString &v);
     void setWelcomePending(bool v);
     void setTooltips(bool v);
     void setTipsSeen(const QStringList &v);
@@ -187,6 +190,7 @@ signals:
     void advancedChanged();
     void followDesktopThemeChanged();
     void lastScreenChanged();
+    void objectOrderChanged();
     void welcomePendingChanged();
     void tooltipsChanged();
     void tipsSeenChanged();
@@ -227,6 +231,7 @@ private:
     bool m_desktopThemeActive;
 
     QString m_lastScreen;
+    QString m_objectOrder;
     bool    m_welcomePending;
     bool m_tooltips;
     QStringList m_tipsSeen;

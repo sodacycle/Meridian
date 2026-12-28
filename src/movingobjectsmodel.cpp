@@ -21,9 +21,9 @@ double julian(double ms) { return ms / 86400000.0 + 2440587.5; }
 
 }
 
-MovingObjectsModel::MovingObjectsModel(QObject *parent)
+MovingObjectsModel::MovingObjectsModel(QObject *parent, QNetworkAccessManager *network)
     : QAbstractListModel(parent)
-    , m_network(new QNetworkAccessManager(this))
+    , m_network(network ? network : new QNetworkAccessManager(this))
 {
     if (Language *language = Language::instance())
         connect(language, &Language::changed, this, &MovingObjectsModel::refresh);
@@ -199,24 +199,28 @@ void MovingObjectsModel::fetchComets()
     const qint64 now = QDateTime::currentSecsSinceEpoch();
     if (m_fetching || now - m_cometsAsked < (m_comets.isEmpty() ? kAskAgain : kCometsFreshFor)) return;
     m_cometsAsked = now;
-    if (const auto known = WebStore::find(kComets, kCometsFreshFor)) {
-        useComets(*known);
-        if (!m_comets.isEmpty()) return;
-    }
+    const auto kept = WebStore::findAny(kComets);
+    if (kept) useComets(*kept);
+    const bool usable = kept && !SolarSystem::readComets(*kept).isEmpty();
+    if ((usable && WebStore::find(kComets, kCometsFreshFor)) || !WebStore::mayAsk(QUrl(kComets))) return;
     m_fetching = true;
     QNetworkRequest request { QUrl(kComets) };
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Meridian/%1 (https://github.com/sodacycle/Meridian)").arg(QCoreApplication::applicationVersion()));
     request.setTransferTimeout(20000);
+    if (usable) WebStore::askForNewer(request, kComets);
     QNetworkReply *reply = m_network->get(request);
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
         m_fetching = false;
+        WebStore::listen(reply);
+        if (WebStore::unchanged(reply)) {
+            WebStore::touch(kComets);
+            return;
+        }
         const QByteArray file = reply->readAll();
         if (reply->error() == QNetworkReply::NoError && !SolarSystem::readComets(file).isEmpty()) {
-            WebStore::keep(kComets, file);
+            WebStore::keep(kComets, file, reply);
             useComets(file);
-        } else if (const auto old = WebStore::findAny(kComets)) {
-            useComets(*old);
         }
         refresh();
     });

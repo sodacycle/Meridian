@@ -780,6 +780,16 @@ private slots:
         QVERIFY(pictures.pictures().size() < 12);
         pictures.refresh();
         QTRY_COMPARE_WITH_TIMEOUT(pictures.pictures().size(), 40, 30000);
+        QTRY_VERIFY(!pictures.reading());
+        for (int i = 0; i < 40; ++i) pictures.leave(QString("Field %1").arg(i));
+        for (int i = 0; i < 40; ++i) pictures.want(QString("Field %1").arg(i));
+        QVERIFY(!pictures.reading());
+        QCOMPARE(pictures.pictures().size(), 40);
+        for (int i = 0; i < 40; ++i) pictures.leave(QString("Field %1").arg(i));
+        pictures.refresh();
+        pictures.want("Field 5");
+        QVERIFY(pictures.reading());
+        QTRY_VERIFY(!pictures.reading());
     }
 };
 

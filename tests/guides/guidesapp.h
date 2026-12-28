@@ -9,11 +9,14 @@
 #include "framecullingservice.h"
 #include "language.h"
 #include "librarypictures.h"
+#include "lightcurves.h"
+#include "lightcurveview.h"
 #include "lightpollutionservice.h"
 #include "locationservice.h"
 #include "metadatamodel.h"
 #include "movingobjectsmodel.h"
 #include "objectpictures.h"
+#include "objectorder.h"
 #include "photogallerymodel.h"
 #include "photointake.h"
 #include "pictureservice.h"
@@ -94,6 +97,7 @@ struct GuidesApp
     SessionStore            sessionStore;
     WorldClock              worldClock;
     UpdateService           updateService;
+    LightCurves             lightCurves;
     QQmlApplicationEngine   engine;
 
     explicit GuidesApp(const QString &telescope = {}) : seestarService(telescope)
@@ -115,7 +119,8 @@ struct GuidesApp
             { "webStore", &webStore }, { "objectPictures", &objectPictures }, { "libraryPictures", &libraryPictures }, { "seestarService", &seestarService },
             { "photoIntake", &photoIntake }, { "cullingService", &cullingService }, { "stackingService", &stackingService }, { "sirilService", &sirilService },
             { "pictureService", &pictureService }, { "exportService", &exportService }, { "sessionStore", &sessionStore }, { "appSettings", &appSettings },
-            { "worldClock", &worldClock }, { "language", &language }, { "updateService", &updateService } };
+            { "worldClock", &worldClock }, { "language", &language }, { "updateService", &updateService },
+            { "lightCurves", &lightCurves } };
         for (const auto &[name, service] : services) engine.rootContext()->setContextProperty(QString::fromLatin1(name), service);
         engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Meridian/qml/main.qml")));
         if (!window()) return;

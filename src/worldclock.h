@@ -6,6 +6,7 @@
 #include <QString>
 #include <QStringList>
 #include <QTimeZone>
+#include <functional>
 
 class WorldClock : public QObject
 {
@@ -30,6 +31,7 @@ public:
     static QTimeZone zoneFor(const QString &choice, bool placed, double longitude,
                              const QTimeZone &computer, qint64 ms);
     static QTimeZone zoneAt(qint64 ms);
+    static std::function<QTimeZone(qint64)> zoneReader();
     static QString nightOf(const QString &utc);
 
 signals:

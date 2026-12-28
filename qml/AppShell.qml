@@ -53,6 +53,7 @@ Item {
         { key: "folders",     section: "ready",   label: qsTr("Folders"), tip: qsTr("The folders Meridian looks in for photos. Add one, or take one off the list.") },
         { key: "objects",     section: "photos",  label: qsTr("Objects"), tip: qsTr("Everything you have photographed, one card for each object.") },
         { key: "nights",      section: "photos",  label: qsTr("Calendar"), tip: qsTr("What you photographed each night, with the weather and the Moon.") },
+        { key: "lightcurves", section: "photos",  label: qsTr("Light curves"), advanced: !lightCurves.hasStars, tip: qsTr("How the brightness of the stars you measured with the Seestar changed.") },
         { key: "viewer",      section: "photos",  label: qsTr("Photo viewer"), tip: qsTr("Look closely at the photos of one object, and leave weak ones out.") },
         { key: "files",       section: "photos",  label: qsTr("All files"),          advanced: true, tip: qsTr("Every photo in one list, with the details stored in it.") },
         { key: "totals",      section: "photos",  label: qsTr("Totals"),             advanced: true, tip: qsTr("How long you have photographed each object, and how much of each catalog you have.") },
@@ -618,6 +619,7 @@ Item {
             }
         }
 
+        PageSlot { owner: shell; page: "lightcurves"; LightCurvesPage { anchors.fill: parent; shell: shell } }
         PageSlot { owner: shell; page: "picture"; CreateScreen { anchors.fill: parent; shell: shell } }
         PageSlot { owner: shell; page: "blink"; BlinkPage { id: blinkPage; anchors.fill: parent; shell: shell } }
 

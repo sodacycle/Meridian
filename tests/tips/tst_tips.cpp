@@ -1,5 +1,8 @@
 #include "appsettings.h"
+#include "lightcurveview.h"
+#include "madeupstars.h"
 #include "movingobjectsmodel.h"
+#include "objectorder.h"
 #include "photogallerymodel.h"
 #include "syntheticfits.h"
 #include "tips.h"
@@ -47,9 +50,12 @@ const Excused notShownHere[] = {
     { "PictureCredit.qml",     "", "only appears with a picture from the internet" },
 };
 
+const char *const ownBubble = "curveGraph";
+
 const Excused noTipNeeded[] = {
     { "components/AppMenu.qml",   "AppMenuItem",        "takes the tip of the action it shows" },
     { "PlanCalendar.qml",         "AppMenu",            "opens at the pointer and has no button of its own" },
+    { "LightCurvesPage.qml",      "AppMenu",            "opens from the Save button, which has the tip" },
     { "PrivacyView.qml",          "MouseArea",          "covers the page behind it, does nothing" },
     { "style/",                   "",                   "the look of a control, not a control" },
 };
@@ -249,6 +255,7 @@ private slots:
     void shortenedTextIsShownInFull();
     void menusShowTipsBesideThem();
     void secondWindowShowsTips();
+    void lightCurveToolsShowTips();
     void tipsCanBeTurnedOff();
     void guidesAndTipsAreSeparate();
     void tipsStayOffTheGuide();
@@ -263,6 +270,7 @@ private:
     QQuickItem *named(const QString &name, QQuickWindow *window = nullptr) const;
     QQuickItem *labelled(const QString &text) const;
     QQuickItem *bubble() const;
+    QQuickItem *curvesPage() const;
     void hover(QQuickItem *item, QPointF at = QPointF(-1, -1));
     void away();
     void visit(const QString &page);
@@ -299,6 +307,13 @@ QQuickItem *TestTips::labelled(const QString &text) const
     each(m_window->contentItem(), [&](QQuickItem *item) {
         if (!found && isControl(item) && plain(item->property("text").toString()) == plain(text)) found = item;
     });
+    return found;
+}
+
+QQuickItem *TestTips::curvesPage() const
+{
+    QQuickItem *found = nullptr;
+    each(m_window->contentItem(), [&](QQuickItem *item) { if (typeOf(item) == "LightCurvesPage") found = item; });
     return found;
 }
 
@@ -400,7 +415,7 @@ void TestTips::look(const QString &where)
             } else if ((area || hasHandler(item)) && !outer && item->width() > 0 && item->height() > 0) {
                 const Tips::Found found = Tips::of(item);
                 if (found.item) m_tips.insert(found.text, placeOf(item));
-                else wrong("can be pressed, but has no tip");
+                else if (item->parentItem()->objectName() != ownBubble) wrong("can be pressed, but has no tip");
             } else if (item->inherits("QQuickText")) {
                 const QString text = item->property("text").toString();
                 static const QRegularExpression word("\\p{L}{3,}");
@@ -527,9 +542,42 @@ void TestTips::greyedOutControlsSayWhy()
 
 void TestTips::everyScreenIsCovered()
 {
-    const QStringList simple { "ready", "folders", "objects", "nights", "viewer", "picture", "blink", "best", "moving", "all", "plan", "reports", "settings", "help" };
+    const QStringList simple { "ready", "folders", "objects", "nights", "lightcurves", "viewer", "picture", "blink", "best", "moving", "all", "plan", "reports", "settings", "help" };
     const QStringList extra { "files", "totals", "calibration", "paths", "check", "stack", "view", "sky", "filetools", "activity" };
     const QString today = QDate::currentDate().toString(Qt::ISODate);
+
+    js("shell.setAdvanced(true)");
+    visit("lightcurves");
+    QCOMPARE(js("shell.page").toString(), QStringLiteral("lightcurves"));
+    QVERIFY(named("curvesCopy"));
+    look("lightcurves");
+    eachStep("lightcurves", [&](const QString &) { look("guide"); });
+    QCOMPARE(MadeUpStars::writeTwoStars(home->filePath("photos/Photometry")).size(), 2);
+    js("scanner.scanDirectories()");
+    QTRY_COMPARE_WITH_TIMEOUT(js("lightCurves.stars.length").toInt(), 2, 60000);
+    QTRY_VERIFY_WITH_TIMEOUT(!js("scanner.running").toBool(), 60000);
+    visit("lightcurves");
+    QQuickItem *second = named("curveStar-1");
+    QVERIFY(second);
+    QTest::mouseClick(m_window, Qt::LeftButton, {}, second->mapToScene(QPointF(40, 90)).toPoint());
+    QTRY_VERIFY(named("curveNight"));
+    look("lightcurves");
+    for (const int view : { 1, 2, 0 }) {
+        curvesPage()->setProperty("view", view);
+        settle(150);
+        QCOMPARE(named("curveTable") != nullptr, view == 1);
+        look("lightcurves");
+        QMetaObject::invokeMethod(named("curveSave"), "clicked");
+        QTRY_VERIFY(m_window->findChild<QObject *>("curveSaveMenu")->property("opened").toBool());
+        look("menu");
+        closeDialogs();
+    }
+    curvesPage()->setProperty("note", "Saved: here");
+    QMetaObject::invokeMethod(named("curveAdjust"), "clicked");
+    QTRY_VERIFY(m_window->findChild<QObject *>("curveOptions")->property("opened").toBool());
+    for (const char *name : { "curveMinutes", "curveBars", "curveHide", "curveSignal", "curveError", "curveNote" }) QVERIFY2(named(name), name);
+    look("lightcurves");
+    closeDialogs();
 
     for (const char *page : { "privacy", "declined", "welcome" }) {
         js(QStringLiteral("window.page = '%1'").arg(page));
@@ -880,6 +928,43 @@ void TestTips::secondWindowShowsTips()
     away();
 }
 
+void TestTips::lightCurveToolsShowTips()
+{
+    js("shell.setAdvanced(true)");
+    visit("lightcurves");
+    const auto beside = [&](QQuickItem *item, const QString &tip) {
+        away();
+        hover(item);
+        QTRY_VERIFY_WITH_TIMEOUT(bubble(), 1500);
+        QCOMPARE(bubble()->property("text").toString(), tip);
+        QVERIFY(!bubble()->mapRectToScene(bubble()->boundingRect()).intersects(item->mapRectToScene(item->boundingRect())));
+    };
+    for (const char *name : { "curveView", "curveAdjust", "curveSave" }) beside(named(name), named(name)->property("tip").toString());
+
+    QMetaObject::invokeMethod(named("curveAdjust"), "clicked");
+    QObject *panel = m_window->findChild<QObject *>("curveOptions");
+    QTRY_VERIFY(panel && panel->property("opened").toBool());
+    for (const char *name : { "curveMinutes", "curveBars", "curveHide", "curveSignal", "curveError" }) beside(named(name), named(name)->property("tip").toString());
+    away();
+    closeDialogs();
+
+    curvesPage()->setProperty("view", 1);
+    QMetaObject::invokeMethod(named("curveSave"), "clicked");
+    QObject *menu = m_window->findChild<QObject *>("curveSaveMenu");
+    QTRY_VERIFY(menu && menu->property("opened").toBool());
+    for (int n = 0; n < 3; ++n) {
+        QQuickItem *entry = nullptr;
+        QMetaObject::invokeMethod(menu, "itemAt", Q_RETURN_ARG(QQuickItem *, entry), Q_ARG(int, n));
+        QVERIFY(entry);
+        QCOMPARE(entry->isEnabled(), n > 0);
+        beside(entry, entry->property("tip").toString());
+        if (n == 0) QVERIFY(entry->property("tip").toString().contains("first"));
+    }
+    away();
+    closeDialogs();
+    curvesPage()->setProperty("view", 0);
+}
+
 void TestTips::tipsCanBeTurnedOff()
 {
     const auto stored = [] { AppSettings again; return again.tooltips(); };
@@ -1051,7 +1136,7 @@ void TestTips::tipsStayOffTheGuide()
     auto *paper = qobject_cast<QQuickItem *>(made.get());
     QVERIFY2(paper, qPrintable(component.errorString()));
     js("shell.setAdvanced(true); shell.currentTarget = 'M 51'");
-    const QStringList pages { "ready", "folders", "objects", "nights", "files", "totals", "calibration", "paths", "viewer", "picture", "blink", "check", "stack",
+    const QStringList pages { "ready", "folders", "objects", "nights", "files", "totals", "calibration", "paths", "lightcurves", "viewer", "picture", "blink", "check", "stack",
                               "best", "moving", "all", "plan", "view", "sky", "reports", "filetools", "activity", "settings" };
     QStringList wrong;
     int placed = 0, outlined = 0, insideOutline = 0;
@@ -1106,7 +1191,7 @@ void TestTips::everyTipFitsInEveryLanguage()
     QVERIFY2(paper, qPrintable(component.errorString()));
     paper->setProperty("room", 788);
     js("shell.setAdvanced(true); shell.currentTarget = 'M 51'");
-    const QStringList pages { "ready", "folders", "objects", "nights", "files", "totals", "calibration", "viewer", "picture", "blink", "check", "stack", "best", "moving", "all", "plan", "view", "sky", "reports", "filetools", "settings", "help" };
+    const QStringList pages { "ready", "folders", "objects", "nights", "files", "totals", "calibration", "lightcurves", "viewer", "picture", "blink", "check", "stack", "best", "moving", "all", "plan", "view", "sky", "reports", "filetools", "settings", "help" };
     QStringList wrong;
     int placed = 0, shortened = 0;
     for (const QString &code : QStringList { "en" } + QStringLiteral(MERIDIAN_LANGUAGES).split(',', Qt::SkipEmptyParts)) {
@@ -1118,7 +1203,7 @@ void TestTips::everyTipFitsInEveryLanguage()
             settle(280);
             js("if (shell.tips.shown && shell.tips.opening) shell.tips.begin()");
             settle(280);
-            each(m_window->contentItem(), [&](QQuickItem *item) {
+            const auto placeAll = [&] { each(m_window->contentItem(), [&](QQuickItem *item) {
                 if (item->property("tip").toString().isEmpty() || item->width() <= 0 || item->height() <= 0) return;
                 QRectF seen = item->mapRectToScene(item->boundingRect()).intersected(QRectF(0, 0, 800, 600));
                 for (QQuickItem *up = item->parentItem(); up; up = up->parentItem())
@@ -1141,7 +1226,15 @@ void TestTips::everyTipFitsInEveryLanguage()
                     if (from && area.contains(*from)) wrong << line + " under the pointer";
                     if (isControl(item) && area.intersects(seen)) wrong << line + " on top of the control";
                 }
-            });
+            }); };
+            placeAll();
+            if (page != "lightcurves") continue;
+            for (const auto &[button, popup] : { std::pair("curveAdjust", "curveOptions"), std::pair("curveSave", "curveSaveMenu") }) {
+                QMetaObject::invokeMethod(named(button), "clicked");
+                QTRY_VERIFY(m_window->findChild<QObject *>(popup)->property("opened").toBool());
+                placeAll();
+                closeDialogs();
+            }
         }
     }
     qInfo("%d tips placed, %d with a shortened text", placed, shortened);
@@ -1165,7 +1258,9 @@ static void startWhenShown()
 {
     qmlRegisterType<TonightPicksModel>("Meridian", 1, 0, "TonightPicksModel");
     qmlRegisterType<PhotoGalleryModel>("Meridian", 1, 0, "PhotoGalleryModel");
+    qmlRegisterType<ObjectOrder>("Meridian", 1, 0, "ObjectOrder");
     qmlRegisterType<MovingObjectsModel>("Meridian", 1, 0, "MovingObjectsModel");
+    qmlRegisterType<LightCurveView>("Meridian", 1, 0, "LightCurveView");
     QTimer::singleShot(0, qApp, [] {
         static bool started = false;
         if (std::exchange(started, true)) return;
@@ -1191,6 +1286,9 @@ static const bool prepared = [] {
     QCoreApplication::setApplicationName("Meridian");
     QCoreApplication::setOrganizationName("Meridian");
     QCoreApplication::setOrganizationDomain("meridian.app");
+    const QString saved = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (!saved.startsWith(home->path()) && !saved.contains("/qttest/")) return false;
+    for (const char *name : { "session.db", "session.db-wal", "session.db-shm" }) QFile::remove(QDir(saved).filePath(name));
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, home->filePath("config"));
     QSettings settings;

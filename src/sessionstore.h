@@ -40,11 +40,14 @@ public:
     void setDirectories(const QStringList &dirs);
     void forgetPhotos(const QStringList &paths);
     bool forgetOutside(const QStringList &folders);
+    QStringList measurementFiles() const;
+    void setMeasurementFiles(const QStringList &files);
 
     Q_INVOKABLE void startFresh();
 
 signals:
     void changed();
+    void startedFresh();
 
 private:
     void writePhotos(const QList<MetadataEntry> &entries);

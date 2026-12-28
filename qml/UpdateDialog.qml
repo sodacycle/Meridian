@@ -42,7 +42,10 @@ AppDialog {
                 : root.stage === "waiting" ? qsTr("Meridian is never updated while it is busy with your photos. The update starts by itself afterwards.")
                 : root.stage === "testing" ? qsTr("Meridian makes sure it starts on this computer before replacing anything.")
                 : root.stage === "ready"
-                    ? (root.othersWorking ? qsTr("Meridian is still working on something. The new version opens the next time you start Meridian.")
+                    ? (updateService.byInstaller
+                         ? (root.othersWorking ? qsTr("Meridian is still working on something. The new version can be installed when it has finished.")
+                                               : qsTr("Restart now, or carry on and do it later. Meridian closes, installs the new version and opens again."))
+                         : root.othersWorking ? qsTr("Meridian is still working on something. The new version opens the next time you start Meridian.")
                                           : qsTr("Restart now, or carry on. The new version opens the next time you start Meridian."))
                 : root.stage === "replaced" ? qsTr("The new version opens the next time you start Meridian.")
                 : root.stage === "failed" ? updateService.error
@@ -112,6 +115,7 @@ AppDialog {
                     : root.stage === "looking" ? qsTr("Stop") : qsTr("Close")
                     tip: root.stage === "available" ? qsTr("Closes this window. Meridian offers the update again another time.")
                    : root.stage === "downloading" || root.stage === "waiting" ? qsTr("Hides this window. The update carries on.")
+                   : root.stage === "ready" && !root.othersWorking && updateService.byInstaller ? qsTr("Carry on working. Meridian offers the new version again the next time it starts.")
                    : root.stage === "ready" && !root.othersWorking ? qsTr("Carry on working. The new version opens the next time you start Meridian.")
                    : root.stage === "looking" ? qsTr("Stops looking for a new version.") : qsTr("Closes this window. Keyboard: Escape.")
                 onClicked: root.close()

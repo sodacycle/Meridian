@@ -79,6 +79,16 @@ QTimeZone WorldClock::zoneAt(qint64 ms)
     return s_active ? zoneFor(s_active->m_choice, s_active->m_placed, s_active->m_longitude, computer, ms) : computer;
 }
 
+std::function<QTimeZone(qint64)> WorldClock::zoneReader()
+{
+    const QTimeZone computer = QTimeZone::systemTimeZone();
+    if (!s_active) return [computer](qint64) { return computer; };
+    if (s_active->m_zone.isValid()) return [zone = s_active->m_zone](qint64) { return zone; };
+    return [computer, choice = s_active->m_choice, placed = s_active->m_placed, longitude = s_active->m_longitude](qint64 ms) {
+        return zoneFor(choice, placed, longitude, computer, ms);
+    };
+}
+
 QString WorldClock::nightOf(const QString &utc)
 {
     const QString key = utc.left(15);

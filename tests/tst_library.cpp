@@ -42,8 +42,18 @@ private slots:
     void foldersInsideEachOtherCountOnce();
     void stackedFilesAreReadOnlyOnce();
     void readsRealTelescopeFiles();
+    void measurementFilesAreFound();
+    void measurementFilesComeBackWithTheSession();
+    void oneFolderRefreshesOnlyItsMeasurements();
+    void unpluggedFolderKeepsItsMeasurements();
+    void forgottenFoldersTakeTheirMeasurementsAlong();
+    void stoppingKeepsTheMeasurements();
+    void anOlderSessionOpensWithoutMeasurements();
+    void measurementsWorkWithoutASession();
 
 private:
+    static bool write(const QString &path, const QByteArray &bytes = "Name,Type\n");
+    static bool scanOnly(FitsScanner &scanner, const QString &dir);
     QVariantList scan(FitsScanner &scanner, const QString &dir);
 };
 
@@ -540,6 +550,256 @@ void TestLibrary::readsRealTelescopeFiles()
         const bool hasFilter = FitsParser::parseHeader(row.value("Path").toString()).contains("FILTER");
         QCOMPARE(row.value("Filter Used").toString() != "Unknown", hasFilter);
     }
+}
+
+bool TestLibrary::write(const QString &path, const QByteArray &bytes)
+{
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QFile file(path);
+    return file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size();
+}
+
+bool TestLibrary::scanOnly(FitsScanner &scanner, const QString &dir)
+{
+    QSignalSpy done(&scanner, &FitsScanner::scanCompleted);
+    scanner.scanDirectory(dir);
+    return !done.isEmpty() || done.wait(20000);
+}
+
+void TestLibrary::measurementFilesAreFound()
+{
+    QTemporaryDir dir;
+    QVERIFY(SyntheticFits::write(dir.filePath("M 42_sub/a.fit"), {}));
+    for (const char *name : { "Photometry/RR Lyr.csv", "M 42_sub/M 42.CSV", "M 42/lights/b.Csv", "Stacked/no.csv", "process/no.csv",
+                              "M 42/rejected/no.csv", "notes.txt", "csv", "table.csv.part" })
+        QVERIFY(write(dir.filePath(name)));
+    QVERIFY(QDir().mkpath(dir.filePath("Photometry Duplicates")) && write(dir.filePath("Photometry Duplicates/no.csv")));
+    QVERIFY(QDir().mkpath(dir.filePath("folder.csv")));
+
+    FitsScanner scanner;
+    scanner.addDirectory(dir.path());
+    scanner.addDirectory(dir.filePath("Photometry"));
+    QSignalSpy done(&scanner, &FitsScanner::scanCompleted), changed(&scanner, &FitsScanner::measurementFilesChanged);
+    QVERIFY(scanner.measurementFiles().isEmpty());
+    scanner.scanDirectories();
+    QVERIFY(done.wait(20000));
+    QCOMPARE(done.last().at(0).toList().size(), 1);
+    QCOMPARE(scanner.filesTotal(), 1);
+    const QStringList found { dir.filePath("M 42/lights/b.Csv"), dir.filePath("M 42_sub/M 42.CSV"), dir.filePath("Photometry/RR Lyr.csv") };
+    QCOMPARE(scanner.measurementFiles(), found);
+    QCOMPARE(changed.size(), 1);
+
+    scanner.scanDirectories();
+    QVERIFY(done.wait(20000));
+    QCOMPARE(scanner.measurementFiles(), found);
+    QCOMPARE(changed.size(), 2);
+}
+
+void TestLibrary::measurementFilesComeBackWithTheSession()
+{
+    QTemporaryDir dir;
+    const QString log = dir.filePath("Photometry/RR Lyr's #1.csv");
+    QVERIFY(SyntheticFits::write(dir.filePath("a.fit"), {}) && write(log));
+    SessionStore store;
+    QVERIFY(store.open());
+    store.startFresh();
+    {
+        FitsScanner scanner;
+        scanner.setSessionStore(&store);
+        QCOMPARE(scan(scanner, dir.path()).size(), 1);
+        QCOMPARE(scanner.measurementFiles(), QStringList { log });
+    }
+    QCOMPARE(store.fileCount(), 1);
+    QVERIFY(QFile::remove(log));
+    FitsScanner later;
+    later.setSessionStore(&store);
+    QSignalSpy changed(&later, &FitsScanner::measurementFilesChanged);
+    later.loadSession();
+    QVERIFY(!later.isRunning());
+    QCOMPARE(later.measurementFiles(), QStringList { log });
+    QCOMPARE(changed.size(), 1);
+    later.loadSession();
+    QCOMPARE(changed.size(), 1);
+    QCOMPARE(scan(later, dir.path()).size(), 1);
+    QVERIFY(later.measurementFiles().isEmpty());
+    QVERIFY(store.measurementFiles().isEmpty());
+    store.startFresh();
+}
+
+void TestLibrary::oneFolderRefreshesOnlyItsMeasurements()
+{
+    QTemporaryDir dir;
+    const QString one = dir.filePath("M 1/a.csv"), beside = dir.filePath("M 1 more/b.csv"), added = dir.filePath("M 1/deep/c.csv");
+    QVERIFY(write(one) && write(beside));
+    SessionStore store;
+    QVERIFY(store.open());
+    store.startFresh();
+    FitsScanner scanner;
+    scanner.setSessionStore(&store);
+    scan(scanner, dir.path());
+    QCOMPARE(scanner.measurementFiles(), QStringList({ beside, one }));
+
+    QVERIFY(QFile::remove(one) && QFile::remove(beside) && write(added));
+    FitsScanner other;
+    other.setSessionStore(&store);
+    for (FitsScanner *each : { &scanner, &other }) {
+        QVERIFY(scanOnly(*each, dir.filePath("M 1/")));
+        QCOMPARE(each->measurementFiles(), QStringList({ beside, added }));
+        QCOMPARE(store.measurementFiles(), QStringList({ beside, added }));
+    }
+    store.startFresh();
+}
+
+void TestLibrary::unpluggedFolderKeepsItsMeasurements()
+{
+    QTemporaryDir dir;
+    const QString drive = dir.filePath("drive"), here = dir.filePath("here");
+    QVERIFY(write(drive + "/a.csv") && write(drive + "/b.csv") && write(here + "/c.csv"));
+    SessionStore store;
+    QVERIFY(store.open());
+    store.startFresh();
+    FitsScanner scanner;
+    scanner.setSessionStore(&store);
+    scanner.addDirectory(drive);
+    scanner.addDirectory(here);
+    const auto again = [&] {
+        QSignalSpy done(&scanner, &FitsScanner::scanCompleted);
+        scanner.scanDirectories();
+        return done.wait(20000);
+    };
+    QVERIFY(again());
+    QVERIFY(QDir().rename(drive, dir.filePath("away")) && QFile::remove(here + "/c.csv"));
+    QVERIFY(again());
+    QCOMPARE(scanner.measurementFiles(), QStringList({ drive + "/a.csv", drive + "/b.csv" }));
+    QCOMPARE(store.measurementFiles(), scanner.measurementFiles());
+    QVERIFY(QDir().rename(dir.filePath("away"), drive) && QFile::remove(drive + "/b.csv"));
+    QVERIFY(again());
+    QCOMPARE(scanner.measurementFiles(), QStringList { drive + "/a.csv" });
+    store.startFresh();
+}
+
+void TestLibrary::forgottenFoldersTakeTheirMeasurementsAlong()
+{
+    QTemporaryDir dir;
+    const QString kept = dir.filePath("kept"), dropped = dir.filePath("dropped");
+    QVERIFY(write(kept + "/a.csv") && write(kept + "/deep/b.csv") && write(dropped + "/c.csv"));
+    SessionStore store;
+    QVERIFY(store.open());
+    store.startFresh();
+    FitsScanner scanner;
+    scanner.setSessionStore(&store);
+    scanner.addDirectory(kept);
+    scanner.addDirectory(kept + "/deep");
+    scanner.addDirectory(dropped);
+    QSignalSpy done(&scanner, &FitsScanner::scanCompleted), changed(&scanner, &FitsScanner::measurementFilesChanged);
+    scanner.scanDirectories();
+    QVERIFY(done.wait(20000));
+    QCOMPARE(scanner.measurementFiles().size(), 3);
+
+    changed.clear();
+    scanner.removeDirectory(1);
+    QCOMPARE(scanner.measurementFiles().size(), 3);
+    QCOMPARE(changed.size(), 0);
+    scanner.removeDirectory(1);
+    const QStringList left { kept + "/a.csv", kept + "/deep/b.csv" };
+    QCOMPARE(scanner.measurementFiles(), left);
+    QCOMPARE(store.measurementFiles(), left);
+    QCOMPARE(changed.size(), 1);
+
+    scanner.addDirectory(dropped);
+    scanner.scanDirectories();
+    scanner.removeDirectory(1);
+    QTRY_VERIFY_WITH_TIMEOUT(!scanner.isRunning(), 20000);
+    QCOMPARE(scanner.measurementFiles(), left);
+    QCOMPARE(store.measurementFiles(), left);
+
+    changed.clear();
+    store.startFresh();
+    QVERIFY(scanner.measurementFiles().isEmpty());
+    QVERIFY(store.measurementFiles().isEmpty());
+    QCOMPARE(changed.size(), 1);
+    QVERIFY(QFileInfo::exists(dropped + "/c.csv"));
+}
+
+void TestLibrary::stoppingKeepsTheMeasurements()
+{
+    QTemporaryDir dir;
+    QStringList logs;
+    for (int i = 0; i < 1200; ++i) {
+        logs << dir.filePath(QString("folder %1/%2.csv").arg(i % 60).arg(i));
+        QVERIFY(write(logs.last()));
+    }
+    logs.sort();
+    SessionStore store;
+    QVERIFY(store.open());
+    store.startFresh();
+    FitsScanner scanner;
+    scanner.setSessionStore(&store);
+    QElapsedTimer clock;
+    clock.start();
+    scan(scanner, dir.path());
+    const int whole = int(clock.nsecsElapsed() / 1000);
+    QCOMPARE(scanner.measurementFiles(), logs);
+    QVERIFY(write(dir.filePath("folder 59/new.csv")));
+    QSignalSpy done(&scanner, &FitsScanner::scanCompleted), changed(&scanner, &FitsScanner::measurementFilesChanged);
+    for (int round = 0; round < 30; ++round) {
+        done.clear();
+        changed.clear();
+        scanner.scanDirectory(dir.path());
+        std::this_thread::sleep_for(std::chrono::microseconds(whole * round / 30));
+        scanner.cancel();
+        QVERIFY(done.wait(20000));
+        QCOMPARE(changed.size(), 1);
+        QStringList now = scanner.measurementFiles();
+        QCOMPARE(store.measurementFiles(), now);
+        now.removeAll(dir.filePath("folder 59/new.csv"));
+        QCOMPARE(now, logs);
+    }
+    QVERIFY(scanOnly(scanner, dir.path()));
+    QCOMPARE(scanner.measurementFiles().size(), logs.size() + 1);
+    store.startFresh();
+}
+
+void TestLibrary::anOlderSessionOpensWithoutMeasurements()
+{
+    QTemporaryDir dir;
+    QVERIFY(SyntheticFits::write(dir.filePath("a.fit"), {}) && write(dir.filePath("a.csv")));
+    {
+        SessionStore store;
+        QVERIFY(store.open());
+        store.startFresh();
+        FitsScanner scanner;
+        scanner.setSessionStore(&store);
+        QCOMPARE(scan(scanner, dir.path()).size(), 1);
+        QSqlQuery q(QSqlDatabase::database());
+        QVERIFY(q.exec("DROP TABLE measurements"));
+    }
+    SessionStore store;
+    QVERIFY(store.open());
+    QCOMPARE(store.fileCount(), 1);
+    QVERIFY(store.measurementFiles().isEmpty());
+    FitsScanner scanner;
+    scanner.setSessionStore(&store);
+    scanner.loadSession();
+    QVERIFY(scanner.measurementFiles().isEmpty());
+    QCOMPARE(scan(scanner, dir.path()).size(), 1);
+    QCOMPARE(store.measurementFiles(), QStringList { dir.filePath("a.csv") });
+    store.startFresh();
+}
+
+void TestLibrary::measurementsWorkWithoutASession()
+{
+    QTemporaryDir dir;
+    const QString one = dir.filePath("one"), two = dir.filePath("two");
+    QVERIFY(write(one + "/a.csv") && write(two + "/b.csv"));
+    FitsScanner scanner;
+    scanner.addDirectory(one);
+    scanner.addDirectory(two);
+    QVERIFY(scanOnly(scanner, one));
+    QVERIFY(scanOnly(scanner, two));
+    QCOMPARE(scanner.measurementFiles(), QStringList({ one + "/a.csv", two + "/b.csv" }));
+    scanner.removeDirectory(0);
+    QCOMPARE(scanner.measurementFiles(), QStringList { two + "/b.csv" });
 }
 
 QTEST_MAIN(TestLibrary)

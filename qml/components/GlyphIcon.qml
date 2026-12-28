@@ -142,6 +142,9 @@ Canvas {
             path([7, 21, 17, 21], false)
             c.beginPath(); c.arc(12, 17, 4.6, Math.PI, 0, false); c.stroke()
             path([12, 6.5, 12, 9], false); path([4.6, 9.6, 6.4, 11.4], false); path([19.4, 9.6, 17.6, 11.4], false)
+        } else if (name === "curve") {
+            path([3.5, 3.5, 3.5, 20.5, 20.5, 20.5], false)
+            c.beginPath(); c.moveTo(6, 8); c.bezierCurveTo(11, 8, 10, 16.5, 13, 16.5); c.bezierCurveTo(16, 16.5, 15, 8, 20.5, 8); c.stroke()
         } else if (name === "help") {
             c.beginPath(); c.arc(12, 12, 9, 0, Math.PI * 2); c.stroke()
             c.beginPath()

@@ -6,6 +6,10 @@
 #include <atomic>
 #include <optional>
 
+class QNetworkReply;
+class QNetworkRequest;
+class QUrl;
+
 class WebStore : public QObject
 {
     Q_OBJECT
@@ -27,7 +31,12 @@ public:
     static QString picturesFolder();
     static std::optional<QByteArray> find(const QString &key, qint64 seconds);
     static std::optional<QByteArray> findAny(const QString &key);
-    static void keep(const QString &key, const QByteArray &data);
+    static void keep(const QString &key, const QByteArray &data, const QNetworkReply *reply = nullptr);
+    static void touch(const QString &key);
+    static void askForNewer(QNetworkRequest &request, const QString &key);
+    static bool unchanged(const QNetworkReply *reply);
+    static bool mayAsk(const QUrl &url);
+    static void listen(const QNetworkReply *reply);
 
 signals:
     void enabledChanged();
@@ -37,6 +46,7 @@ signals:
 private:
     static QString folder();
     static QString fileFor(const QString &key);
+    static QString markFor(const QString &key);
     void trim();
 
     bool   m_enabled = true;

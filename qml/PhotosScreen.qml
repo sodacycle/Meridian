@@ -14,13 +14,68 @@ Item {
     readonly property bool hasChosen: chosen.targetName !== undefined
     readonly property bool lookedInVain: gallery.hasResult && scanner.directories.length > 0
 
+    readonly property bool needsPlace: appSettings.objectOrder === "tonight" && !shell.hasLocation
+    readonly property var orders: [
+        { value: "newest",  label: qsTr("Newest first"),    tip: qsTr("The objects you photographed last come first.") },
+        { value: "photos",  label: qsTr("Most photos"),     tip: qsTr("The objects with the most photos come first.") },
+        { value: "space",   label: qsTr("Most disk space"), tip: qsTr("The objects whose photos take up the most space come first. JPEGs and combined pictures are not counted.") },
+        { value: "tonight", label: qsTr("Best tonight"),    tip: qsTr("The objects that climb highest tonight come first.") },
+        { value: "known",   label: qsTr("Best known"),      tip: qsTr("Famous objects come first, such as the Andromeda Galaxy.") },
+        { value: "bright",  label: qsTr("Brightest"),       tip: qsTr("The objects that look brightest in the sky come first. A smaller magnitude is brighter.") }
+    ]
+
+    ObjectOrder {
+        id: sorted
+        objectName: "objectOrder"
+        gallery: photos.gallery
+        catalog: catalogService
+        order: appSettings.objectOrder
+        latitude: weatherService.latitude
+        longitude: weatherService.longitude
+        viewSectors: photos.shell.plan.viewSectors
+        viewMinAltitude: photos.shell.plan.viewMinAlt
+        viewFilterEnabled: photos.shell.plan.viewFilterEnabled
+        onOrderChanged: { grid.currentIndex = -1; grid.positionViewAtBeginning() }
+    }
+    onVisibleChanged: if (visible) sorted.refresh()
+    Timer {
+        interval: 600000
+        repeat: true
+        running: photos.visible && appSettings.objectOrder === "tonight"
+        onTriggered: sorted.refresh()
+    }
+
     ScreenHeader {
         id: header
         anchors { left: parent.left; right: parent.right; top: parent.top }
         title: qsTr("Objects")
         subtitle: photos.gallery.count > 0
-                  ? (photos.gallery.count === 1 ? qsTr("%1 object, newest first") : qsTr("%1 objects, newest first")).arg(photos.gallery.count)
+                  ? needsPlace ? qsTr("Set your location first to see what is best tonight.")
+                  : (photos.gallery.count === 1 ? qsTr("%1 object") : qsTr("%1 objects")).arg(photos.gallery.count)
                   : qsTr("Everything you have photographed, by object")
+        ComboBox {
+            id: orderChoice
+            objectName: "objectSort"
+            readonly property int wanted: Math.max(0, photos.orders.findIndex(function(one) { return one.value === appSettings.objectOrder }))
+            readonly property string tip: photos.orders[wanted].tip
+            visible: photos.gallery.count > 1
+            implicitWidth: 220
+            Layout.fillWidth: true
+            Layout.minimumWidth: 130
+            Layout.maximumWidth: implicitWidth
+            implicitHeight: 40
+            model: photos.orders.map(function(one) { return one.label })
+            displayText: qsTr("Sort: %1").arg(photos.orders[wanted].label)
+            onWantedChanged: currentIndex = wanted
+            onModelChanged: Qt.callLater(function() { orderChoice.currentIndex = orderChoice.wanted })
+            Component.onCompleted: currentIndex = wanted
+            Accessible.name: qsTr("Sort the objects")
+            Accessible.description: tip
+            onActivated: function(row) {
+                appSettings.objectOrder = photos.orders[row].value
+                if (photos.needsPlace) photos.shell.askLocation()
+            }
+        }
         AppButton {
             objectName: "lookForNew"
             visible: scanner.directories.length > 0
@@ -125,7 +180,7 @@ Item {
             readonly property int columns: Math.max(1, Math.floor((width - 12) / 270))
             cellWidth: Math.floor((width - 14) / columns)
             cellHeight: 262
-            model: photos.gallery
+            model: sorted
             currentIndex: -1
             ScrollBar.vertical: AppScrollBar { policy: ScrollBar.AsNeeded }
             onActiveFocusChanged: if (activeFocus && currentIndex < 0) currentIndex = 0
@@ -144,7 +199,7 @@ Item {
                 required property string targetName
                 required property int photoCount
                 required property string totalTime
-                required property string lastNight
+                required property string fact
 
                 objectName: "photo-" + index
                 property string tip: qsTr("Click to choose this object. Double-click to look at its photos. Photos marked as rejected are counted too.")
@@ -190,7 +245,7 @@ Item {
                         }
                         AppText {
                             width: parent.width
-                            text: cell.lastNight !== "" ? qsTr("Last on %1").arg(cell.lastNight) : ""
+                            text: cell.fact
                             soft: true
                             font.pixelSize: Theme.textS
                             wrapMode: Text.NoWrap

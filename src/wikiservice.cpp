@@ -46,9 +46,9 @@ const QHash<QString, QString> &WikiService::constellationMap()
     return map;
 }
 
-WikiService::WikiService(QObject *parent)
+WikiService::WikiService(QObject *parent, QNetworkAccessManager *network)
     : QObject(parent)
-    , m_network(new QNetworkAccessManager(this))
+    , m_network(network ? network : new QNetworkAccessManager(this))
 {}
 
 QString WikiService::fullConstellation(const QString &abbr) const
@@ -57,6 +57,8 @@ QString WikiService::fullConstellation(const QString &abbr) const
     const QString name = constellationMap().value(abbr);
     return name.isEmpty() ? abbr : tr(name.toUtf8().constData());
 }
+
+static constexpr qint64 kFreshFor = 30LL * 24 * 3600;
 
 static QString articleTitle(const QString &objectName)
 {
@@ -100,25 +102,34 @@ void WikiService::lookup(const QString &objectName)
                   QStringLiteral("Meridian/%1 (https://github.com/sodacycle/Meridian)").arg(QCoreApplication::applicationVersion()));
     req.setTransferTimeout(20000);
     const QString key = url.toString();
-    if (const auto known = WebStore::find(key, 30LL * 24 * 3600); readable(known)) {
-        QTimer::singleShot(0, this, [this, known, objectName] { tell(*known, objectName); });
+    const auto kept = WebStore::findAny(key);
+    const bool shown = readable(kept);
+    if (shown) QTimer::singleShot(0, this, [this, kept, objectName] { tell(*kept, objectName); });
+    if (shown && WebStore::find(key, kFreshFor)) return;
+    if (!WebStore::mayAsk(url)) {
+        if (!shown) QTimer::singleShot(0, this, [this, objectName] { emit lookupFailed(objectName, tr("Wikipedia is busy. Try again in a few minutes.")); });
         return;
     }
     QNetworkReply *reply = m_network->get(req);
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, objectName, key]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, objectName, key, kept, shown]() {
         reply->deleteLater();
+        WebStore::listen(reply);
         const QByteArray answer = reply->readAll();
         const bool arrived = reply->error() == QNetworkReply::NoError;
         if (arrived && readable(answer)) {
+            if (shown && answer == *kept) {
+                WebStore::touch(key);
+                return;
+            }
             WebStore::keep(key, answer);
             tell(answer, objectName);
-        } else if (const auto old = WebStore::findAny(key); readable(old)) {
-            tell(*old, objectName);
+        } else if (shown) {
+            return;
         } else if (arrived) {
             tell(answer, objectName);
         } else {
-            emit lookupFailed(objectName, reply->errorString());
+            emit lookupFailed(objectName, WebStore::mayAsk(reply->url()) ? reply->errorString() : tr("Wikipedia is busy. Try again in a few minutes."));
         }
     });
 }

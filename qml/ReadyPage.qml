@@ -137,6 +137,7 @@ AppPage {
         body: {
             var r = ready.result, lines = [qsTr("Photos: %1").arg(r.photosFolder)]
             if (ready.jpegs === "separate") lines.push(qsTr("JPEGs: %1").arg(r.jpegFolder))
+            if (r.measurements > 0) lines.push(ready.countOf(r.measurements, qsTr("%1 star measurement was copied."), qsTr("%1 star measurements were copied.")))
             if (r.unsure > 0) lines.push(ready.countOf(r.unsure, qsTr("%1 file was left alone because Meridian could not tell what kind of photo it is."),
                                                                  qsTr("%1 files were left alone because Meridian could not tell what kind of photo it is.")))
             if (r.waiting > 0) lines.push(ready.countOf(r.waiting, qsTr("%1 photo is still being saved by the telescope. Start again in a minute to copy it."),

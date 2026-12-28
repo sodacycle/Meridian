@@ -31,7 +31,7 @@ public:
         double litPercent = 0.0;
     };
 
-    explicit MovingObjectsModel(QObject *parent = nullptr);
+    explicit MovingObjectsModel(QObject *parent = nullptr, QNetworkAccessManager *network = nullptr);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;

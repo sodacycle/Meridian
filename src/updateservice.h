@@ -24,6 +24,7 @@ class UpdateService : public QObject
     Q_PROPERTY(bool busy READ busy NOTIFY stateChanged)
     Q_PROPERTY(bool hold READ hold WRITE setHold NOTIFY holdChanged)
     Q_PROPERTY(bool installs READ installs NOTIFY stateChanged)
+    Q_PROPERTY(bool byInstaller READ byInstaller CONSTANT)
     Q_PROPERTY(QString current READ current CONSTANT)
     Q_PROPERTY(QString version READ version NOTIFY stateChanged)
     Q_PROPERTY(QString error READ error NOTIFY stateChanged)
@@ -40,6 +41,8 @@ public:
         QString fileName;
         QString busyFolder;
         int     quietMs = 3000;
+        QString ending = QStringLiteral(".AppImage");
+        QString installerFolder = {};
     };
     struct Release {
         QVersionNumber version;
@@ -58,6 +61,8 @@ public:
     static QVersionNumber saidVersion(const QByteArray &output);
     static bool isBig(const QVersionNumber &from, const QVersionNumber &to);
     static Release newest(const QByteArray &list, const Setup &setup);
+    static bool isWanted(const QString &name, const QString &wanted, const QVersionNumber &version);
+    static QString installedProgram(const QString &place, const QString &running);
 
     QString mode() const { return m_mode; }
     void setMode(const QString &mode);
@@ -66,6 +71,7 @@ public:
     bool hold() const { return m_hold; }
     void setHold(bool hold);
     bool installs() const;
+    bool byInstaller() const { return !m_setup.installerFolder.isEmpty(); }
     QString current() const { return m_setup.current; }
     QString version() const { return m_release.version.toString(); }
     QString error() const { return m_error; }
@@ -111,6 +117,9 @@ private:
     void tryOut();
     void triedOut(bool starts);
     void putInPlace();
+    void runInstaller();
+    bool alreadyHere() const;
+    QString target() const;
     void dropDownload();
     void endTrial();
     void fail(const QString &error);

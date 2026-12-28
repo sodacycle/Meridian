@@ -28,6 +28,7 @@ const QSet<QString> kLeaveAlone  = { "lights", "darks", "flats", "biases", "bias
 constexpr qint64 kSpareBytes = 200LL * 1024 * 1024;
 
 constexpr int kRestSeconds = 45;
+constexpr int kDateSlackSeconds = 2;
 
 bool stopped(const QAtomicInt *cancelled)
 {
@@ -60,6 +61,11 @@ bool isJpeg(const QString &name)
 {
     return name.endsWith(QLatin1String(".jpg"), Qt::CaseInsensitive)
         || name.endsWith(QLatin1String(".jpeg"), Qt::CaseInsensitive);
+}
+
+bool isMeasurement(const QString &name)
+{
+    return name.endsWith(QLatin1String(".csv"), Qt::CaseInsensitive);
 }
 
 bool inSetAside(const QString &folder, const QString &file)
@@ -234,6 +240,15 @@ bool isUnfinishedCopy(const QString &copy, const QString &source, const QAtomicI
     return a.error() == QFileDevice::NoError;
 }
 
+bool sameFile(const QString &file, const QString &copy, const QAtomicInt &cancelled)
+{
+    if (isPhoto(file) || isJpeg(file)) return PhotoIntake::sameStart(file, copy);
+    if (!isMeasurement(file)
+            && qAbs(QFileInfo(file).lastModified().secsTo(QFileInfo(copy).lastModified())) <= kDateSlackSeconds)
+        return PhotoIntake::sameStart(file, copy);
+    return PhotoIntake::sameContents(file, copy, &cancelled);
+}
+
 void unlock(const QString &copy, const QString &source)
 {
     const QFileDevice::Permissions rights = QFile::permissions(source);
@@ -261,7 +276,7 @@ public:
             const QFileInfo there(place);
             if (!there.isFile() || there.size() != size) continue;
             if (m_unlocks) unlock(place, file);
-            if (timed || PhotoIntake::sameStart(file, place)) return place;
+            if (timed || sameFile(file, place, m_cancelled)) return place;
         }
         const bool anywhere = isPhoto(name) || isJpeg(name);
         for (const QString &place : named(name)) {
@@ -269,9 +284,24 @@ public:
             const QFileInfo there(place);
             if ((!anywhere && there.absolutePath() != wanted.absolutePath()) || !there.isFile() || there.size() != size) continue;
             if (m_unlocks) unlock(place, file);
-            if (PhotoIntake::sameStart(file, place)) return place;
+            if (sameFile(file, place, m_cancelled)) return place;
         }
         return {};
+    }
+
+    QString shorterCopy(const QString &file, const QString &target)
+    {
+        const QFileInfo wanted(target);
+        if (!isMeasurement(target) || !wanted.exists()) return {};
+        const QDir telescope = QFileInfo(file).dir();
+        QString longest;
+        for (const QString &place : named(wanted.fileName())) {
+            const QFileInfo there(place);
+            if (there.absolutePath() != wanted.absolutePath() || telescope.exists(there.fileName())
+                    || (!longest.isEmpty() && there.size() <= QFileInfo(longest).size())) continue;
+            if (isUnfinishedCopy(place, file, m_cancelled)) longest = place;
+        }
+        return longest;
     }
 
 private:
@@ -613,7 +643,7 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
     const QString problem = problemWith(source, photosFolder);
     if (!problem.isEmpty()) return { { "problem", problem } };
 
-    int copied = 0, skipped = 0, sorted = 0, unsure = 0, stacks = 0, jpegsMoved = 0, jpegsTrashed = 0, failed = 0, duplicates = 0, waiting = 0;
+    int copied = 0, skipped = 0, sorted = 0, unsure = 0, stacks = 0, jpegsMoved = 0, jpegsTrashed = 0, failed = 0, duplicates = 0, waiting = 0, measurements = 0;
     QStringList log;
     QSet<QString> sortedFrom;
     enum class Placed { There, Aside, Not, Stopped };
@@ -637,7 +667,7 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
         writeLog(photosFolder, log);
         return QVariantMap { { "copied", copied }, { "skipped", skipped }, { "sorted", sorted }, { "unsure", unsure },
                              { "stacks", stacks }, { "jpegsMoved", jpegsMoved }, { "jpegsTrashed", jpegsTrashed },
-                             { "duplicates", duplicates }, { "waiting", waiting }, { "failed", failed }, { "cancelled", stopped }, { "problem", trouble },
+                             { "duplicates", duplicates }, { "waiting", waiting }, { "measurements", measurements }, { "failed", failed }, { "cancelled", stopped }, { "problem", trouble },
                              { "photosFolder", photosFolder }, { "jpegFolder", jpegFolderFor(photosFolder) } };
     };
 
@@ -689,15 +719,16 @@ QVariantMap PhotoIntake::run(const QString &source, const QString &photosFolder,
                 if (const QString photo = landedAt.value(target.chopped(4)); !photo.isEmpty())
                     target = photo + QStringLiteral(".mrj");
             } else {
-                const bool unfinished = isUnfinishedCopy(target, jobs[i].from, cancelled);
+                const QString shorter = isUnfinishedCopy(target, jobs[i].from, cancelled) ? target : library.shorterCopy(jobs[i].from, target);
                 if (cancelled.loadRelaxed()) return summary(true, {});
-                if (!unfinished) target = freeName(target);
+                target = shorter.isEmpty() ? freeName(target) : shorter;
                 dropOldMark(target);
             }
             const QString folder = QFileInfo(target).absolutePath();
             QDir().mkpath(folder);
             if (copyWhole(jobs[i].from, target, &cancelled)) {
                 ++copied;
+                if (isMeasurement(target)) ++measurements;
                 if (isPhoto(target)) landedAt.insert(jobs[i].to, target);
                 if (sortNow && isPhoto(target) && !isSettled(photosRoot.relativeFilePath(folder))) {
                     const Frame frame = frameAt(target);

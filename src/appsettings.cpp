@@ -43,6 +43,7 @@ AppSettings::AppSettings(QObject *parent)
     m_desktopThemeActive = m_followDesktopTheme;
 
     m_lastScreen     = m_settings.value("app/lastScreen", QString()).toString();
+    m_objectOrder    = m_settings.value("app/objectOrder", QStringLiteral("newest")).toString();
     m_welcomePending = m_settings.value("app/welcomePending", false).toBool();
     m_tooltips       = m_settings.value("app/tooltips", true).toBool();
     m_tipsSeen       = m_settings.value("app/tipsSeen").toStringList();
@@ -255,6 +256,14 @@ void AppSettings::setFollowDesktopTheme(bool v)
     m_followDesktopTheme = v;
     m_settings.setValue("app/followDesktopTheme", v);
     emit followDesktopThemeChanged();
+}
+
+void AppSettings::setObjectOrder(const QString &v)
+{
+    if (m_objectOrder == v) return;
+    m_objectOrder = v;
+    m_settings.setValue("app/objectOrder", v);
+    emit objectOrderChanged();
 }
 
 void AppSettings::setLastScreen(const QString &v)

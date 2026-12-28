@@ -37,7 +37,10 @@ LibraryPictures::LibraryPictures(ObjectPictures *stacks, QObject *parent)
     , m_choices(QJsonDocument::fromJson(QSettings().value(kChoices).toByteArray()).object().toVariantMap())
 {
     connect(m_stacks, &ObjectPictures::stacksRead, this, qOverload<>(&LibraryPictures::refresh));
-    connect(m_stacks, &ObjectPictures::stacksOutdated, this, [this] { if (!m_wanted.isEmpty()) m_stacks->readStacks(); });
+    connect(m_stacks, &ObjectPictures::stacksOutdated, this, [this] {
+        m_checked.clear();
+        if (!m_wanted.isEmpty()) m_stacks->readStacks();
+    });
 }
 
 LibraryPictures::~LibraryPictures()
@@ -65,7 +68,7 @@ void LibraryPictures::want(const QString &name)
 {
     if (name.isEmpty()) return;
     ++m_wanted[name];
-    refresh(name);
+    if (!m_checked.contains(name)) refresh(name);
 }
 
 void LibraryPictures::leave(const QString &name)
@@ -79,6 +82,7 @@ void LibraryPictures::leave(const QString &name)
 void LibraryPictures::choose(const QString &name, const QString &path)
 {
     if (name.isEmpty() || path.isEmpty()) return;
+    m_checked.remove(name);
     m_choices[name] = path;
     save();
     emit choicesChanged();
@@ -88,6 +92,7 @@ void LibraryPictures::choose(const QString &name, const QString &path)
 void LibraryPictures::automatic(const QString &name)
 {
     if (m_choices.remove(name) == 0) return;
+    m_checked.remove(name);
     save();
     emit choicesChanged();
     refresh(name);
@@ -113,6 +118,7 @@ void LibraryPictures::stop()
 
 void LibraryPictures::refresh()
 {
+    m_checked.clear();
     const QStringList names = m_wanted.keys();
     for (const QString &name : names) refresh(name);
 }
@@ -125,6 +131,7 @@ void LibraryPictures::refresh(const QString &name)
         return;
     }
     if (const State before = m_states.take(name)) before->storeRelaxed(PictureMaker::Stopped);
+    m_checked.remove(name);
     const State state = std::make_shared<QAtomicInt>(PictureMaker::Running);
     m_states[name] = state;
 
@@ -147,6 +154,7 @@ void LibraryPictures::refresh(const QString &name)
             emit choicesChanged();
         }
         m_made[name] = made;
+        if (!made.small.source.isEmpty()) m_checked.insert(name);
         QVariantMap now;
         if (!made.small.source.isEmpty()) {
             now = made.small.map();

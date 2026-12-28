@@ -5,7 +5,7 @@ QtObject {
 
     property var shell
 
-    readonly property var pages: ["objects", "nights", "viewer", "files", "totals", "calibration", "paths"]
+    readonly property var pages: ["objects", "nights", "lightcurves", "viewer", "files", "totals", "calibration", "paths"]
     readonly property var viewer: shell && shell.viewerManager.hasFile ? shell.viewerManager.reusedViewer : null
 
     readonly property bool combined: viewer !== null && (viewer.filePath === stackingService.resultPath || viewer.filePath === sirilService.resultPath
@@ -14,6 +14,7 @@ QtObject {
     function goal(page) {
         return page === "objects" ? qsTr("At the end, you can open the photos of any object and start a picture from them.")
              : page === "nights"  ? qsTr("At the end, you can find any night and open the photos you took then.")
+             : page === "lightcurves" ? qsTr("At the end, you can read how the brightness of a star changed, and how sure that is.")
              : page === "viewer" && combined ? qsTr("At the end, your picture is finished and saved, ready to share.")
              : page === "viewer"  ? qsTr("At the end, you have looked closely at a photo, left it out if it is weak, or saved it as a picture to share.")
              : page === "files"   ? qsTr("At the end, you can find and open any single photo.")
@@ -23,6 +24,7 @@ QtObject {
     }
 
     function steps(page) {
+        if (page === "lightcurves") return curves()
         if (shell.gallery.count === 0 && !(page === "viewer" && viewer)) return nothingYet()
         return page === "objects" ? objects() : page === "nights" ? nights() : page === "viewer" ? photo()
              : page === "files" ? files() : page === "totals" ? totals() : page === "calibration" ? calibration() : paths()
@@ -43,7 +45,9 @@ QtObject {
         var choose = qsTr("Choose an object"), more = qsTr("More on this page")
         return [
             { key: "choose", part: choose, title: qsTr("Choose an object"), point: "photoGrid", done: chosen,
-              body: qsTr("Every card is one object you photographed, newest first. Click a card to choose it.") },
+              body: qsTr("Every card is one object you photographed. Click a card to choose it.") },
+            { key: "sort", part: choose, title: qsTr("Put them in another order"), point: "objectSort", when: shell.gallery.count > 1,
+              body: qsTr("At the top, Sort puts the newest objects first, or those with the most photos, those that are best tonight, and more.") },
             { key: "look", part: choose, title: qsTr("Look at its photos"), point: "lookAtPhotos", when: chosen,
               body: qsTr("At the bottom, press Look at the photos. They open one by one in the Photo viewer, where you can leave out weak ones.") },
             { key: "picture", part: choose, title: qsTr("Turn them into one picture"), point: "makeOnePicture", when: chosen,
@@ -81,6 +85,42 @@ QtObject {
             { key: "end", part: open, title: qsTr("That is the calendar"), next: "objects",
               body: qsTr("You can find any night and its photos here. To see all photos of one object, go to Objects.") }
         ]
+    }
+
+    function curves() {
+        if (!lightCurves.hasStars) {
+            return [
+                { key: "reading", title: qsTr("Reading your measurements"), busy: lightCurves.reading, when: lightCurves.reading, lead: true,
+                  body: qsTr("Meridian is reading the files with your measurements. This does not change them.") },
+                { key: "empty", title: qsTr("First, measure a star"), point: "curvesCopy", next: "ready", when: !lightCurves.reading, lead: true,
+                  body: qsTr("In the Seestar app, choose Stargazing, then Photometry, and press Start Logging. Afterwards, Copy and sort brings the measurements here with your photos.") }
+            ]
+        }
+        var read = qsTr("Read the graph"), sure = qsTr("How sure is it?"), more = qsTr("More tools")
+        return [
+            { key: "choose", part: read, title: qsTr("Choose a star"), point: "curveStars",
+              body: qsTr("On the left are the stars you measured, the newest first. Click one to see its graph.") },
+            { key: "night", part: read, title: qsTr("All nights or one"), point: "curveNight",
+              body: qsTr("You measured this star on several nights, and each has its own colour. At the top right, choose one night to see it larger.") },
+            { key: "graph", part: read, title: qsTr("Brighter is up"), point: "curveGraph",
+              body: qsTr("Every dot is one measurement, and time runs from left to right. When the line goes up, the star became brighter. When it goes down, it became fainter.") },
+            { key: "magnitude", part: read, title: qsTr("What the numbers mean"), point: "curveGraph",
+              body: qsTr("The numbers on the left are magnitudes. A smaller number is a brighter star: 7 is brighter than 8. Rest the mouse on a dot to see its time and magnitude.") },
+            { key: "sentence", part: sure, title: qsTr("The same in words"), point: "curveSentence",
+              body: qsTr("Under the graph, Meridian says what changed and by how much. It only speaks of a change that is clearly larger than the measuring error.") },
+            { key: "weak", part: sure, title: qsTr("Open circles"), point: "curveGraph",
+              body: qsTr("An open circle is a less reliable measurement. Rest the mouse on it to see why. The line leaves these out.") },
+            { key: "clouds", part: sure, title: qsTr("Is it really the star?"), point: "curveGraph",
+              body: qsTr("Clouds and haze can look like a change. If other stars from the same time dip as well, it was probably the sky. Measure the star again on a clear night.") }
+        ].concat(appSettings.advanced ? [
+            { key: "views", part: more, title: qsTr("Look more closely"), point: "curveView",
+              body: qsTr("This list shows the graph, a table, or how far the star moved on the photos. Adjust, beside it, sets the averages and what counts as less reliable.") },
+            { key: "save", part: more, title: qsTr("Save it"), point: "curveSave",
+              body: qsTr("Save keeps the graph as a picture, or the numbers for a spreadsheet or for VStar, a free program for variable stars.") }
+        ] : [], [
+            { key: "end", part: appSettings.advanced ? more : sure, title: qsTr("That is a light curve"), next: "ready",
+              body: qsTr("When you have measured the star again, Copy and sort adds the new night to its graph.") }
+        ])
     }
 
     function photo() {

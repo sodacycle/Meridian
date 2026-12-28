@@ -8,7 +8,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
         "Or use the provided build.sh script.")
 endif()
 
-project(Meridian VERSION 1.2.2 LANGUAGES CXX)
+project(Meridian VERSION 1.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -66,6 +66,7 @@ qt_add_executable(Meridian WIN32
     src/sessionstore.h            src/sessionstore.cpp
     src/appsettings.h             src/appsettings.cpp
     src/photogallerymodel.h       src/photogallerymodel.cpp
+    src/objectorder.h             src/objectorder.cpp
     src/appearance.h              src/appearance.cpp
     src/coarselocation.h
     src/bundlepaths.h
@@ -77,6 +78,9 @@ qt_add_executable(Meridian WIN32
     src/updateservice.h           src/updateservice.cpp
     src/solarsystem.h             src/solarsystem.cpp
     src/movingobjectsmodel.h      src/movingobjectsmodel.cpp
+    src/lightcurvereader.h        src/lightcurvereader.cpp
+    src/lightcurves.h             src/lightcurves.cpp
+    src/lightcurveview.h          src/lightcurveview.cpp
     src/phototime.h
     src/objectnames.h
     src/worldclock.h              src/worldclock.cpp
@@ -139,6 +143,7 @@ qt_add_qml_module(Meridian
         qml/HelpPage.qml
         qml/HorizonPage.qml
         qml/ImagingCalendar.qml
+        qml/LightCurvesPage.qml
         qml/LocationDialog.qml
         qml/MainMenu.qml
         qml/ObjectDetail.qml

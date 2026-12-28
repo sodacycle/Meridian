@@ -1,3 +1,4 @@
+#include "../madeupstars.h"
 #include "../syntheticfits.h"
 #include "guidesapp.h"
 
@@ -9,7 +10,7 @@
 
 namespace {
 
-const QStringList simplePages { "ready", "folders", "best", "moving", "all", "plan", "reports", "settings" };
+const QStringList simplePages { "ready", "folders", "best", "moving", "all", "plan", "reports", "settings", "lightcurves" };
 const QStringList advancedPages { "view", "sky", "filetools", "activity" };
 
 void walk(QQuickItem *root, bool onlyVisible, const std::function<void(QQuickItem *)> &visit)
@@ -46,8 +47,10 @@ private slots:
     void everyPageHasAGuide();
     void everyControlIsThere_data();
     void everyControlIsThere();
+    void objectsInAnotherOrder();
     void copyFromTheTelescope();
     void sortOnThisComputer();
+    void copiedMeasurementsAreShown();
     void photosStillBeingSaved();
     void stopAndCarryOn();
     void foldersFromStartToFinish();
@@ -59,6 +62,10 @@ private slots:
     void planNeedsAPlace();
     void myViewAndSkyMap();
     void toolsFollowWhatIsThere();
+    void lightCurvesFromStartToFinish();
+    void lightCurvesWithoutMeasurements();
+    void lightCurvesOfOneNight();
+    void lightCurvesInAdvanced();
     void guidesFit_data();
     void guidesFit();
 
@@ -81,6 +88,7 @@ private:
     QString telescopeFolder() const { return m_dir.filePath("telescope"); }
     void telescope(int photos, bool old = true);
     void photos(const QString &folder, const QString &object, int count, bool old = true);
+    void stars(int count = 2);
     void picture(const QString &name);
 };
 
@@ -107,8 +115,10 @@ void TestPageGuides::initTestCase()
     qRegisterMetaType<NightTimes>();
     qRegisterMetaType<SkyPath>();
     qmlRegisterType<PhotoGalleryModel>("Meridian", 1, 0, "PhotoGalleryModel");
+    qmlRegisterType<ObjectOrder>("Meridian", 1, 0, "ObjectOrder");
     qmlRegisterType<TonightPicksModel>("Meridian", 1, 0, "TonightPicksModel");
     qmlRegisterType<MovingObjectsModel>("Meridian", 1, 0, "MovingObjectsModel");
+    qmlRegisterType<LightCurveView>("Meridian", 1, 0, "LightCurveView");
 }
 
 void TestPageGuides::init()
@@ -214,6 +224,12 @@ void TestPageGuides::telescope(int count, bool old)
     photos(telescopeFolder() + "/MyWorks/M 42_sub", "M 42", count, old);
 }
 
+void TestPageGuides::stars(int count)
+{
+    m_app->lightCurves.setFiles(MadeUpStars::writeTwoStars(m_work->filePath("stars")).mid(0, count));
+    QTRY_COMPARE_WITH_TIMEOUT(m_app->lightCurves.stars().size(), count, 20000);
+}
+
 void TestPageGuides::picture(const QString &name)
 {
     const QString folder = qEnvironmentVariable("MERIDIAN_PICTURES");
@@ -233,6 +249,7 @@ void TestPageGuides::everyPageHasAGuide()
 {
     QFETCH(bool, advanced);
     startApp(advanced);
+    stars();
     for (const QString &page : simplePages + (advanced ? advancedPages : QStringList())) {
         go(page, false);
         if (tips()->property("opening").toBool())
@@ -265,6 +282,7 @@ void TestPageGuides::everyControlIsThere()
     QFETCH(bool, advanced);
     photos(m_work->filePath("MyWorks/M 42/lights"), "M 42", 3);
     startApp(advanced);
+    stars();
     m_app->scanner.addDirectory(m_work->filePath("MyWorks"));
     m_app->scanner.scanDirectories();
     QTRY_COMPARE(js("shell.gallery.count").toInt(), 1);
@@ -272,6 +290,9 @@ void TestPageGuides::everyControlIsThere()
     js("shell.plan.choose(plannerService.objects.entryAt(0)); shell.plan.togglePlanned()");
     js("(function() { var d = shell.plan.currentNightDateStr, n = schedulerService.nightOf(d);"
        "schedulerService.addTime(d, shell.plan.selectedObj.name, n.fromMs + 3600000, n.fromMs + 7200000) })()");
+    js("shell.go('lightcurves')");
+    QTRY_VERIFY(control("curveStar-1"));
+    QTest::mouseClick(m_app->window(), Qt::LeftButton, {}, control("curveStar-1")->mapToScene({ 40, 90 }).toPoint());
     for (const QString &page : simplePages + (advanced ? advancedPages : QStringList())) {
         go(page);
         QTRY_VERIFY2(this->page(), qPrintable(page));
@@ -282,6 +303,49 @@ void TestPageGuides::everyControlIsThere()
             if (!point.isEmpty()) QVERIFY2(control(point, false), qPrintable(page + ": " + point));
         }
     }
+}
+
+void TestPageGuides::objectsInAnotherOrder()
+{
+    photos(m_work->filePath("MyWorks/M 42/lights"), "M 42", 2);
+    photos(m_work->filePath("MyWorks/M 108/lights"), "M 108", 5);
+    photos(m_work->filePath("MyWorks/M 31/lights"), "M 31", 3);
+    startApp(false, false);
+    m_app->scanner.addDirectory(m_work->filePath("MyWorks"));
+    m_app->scanner.scanDirectories();
+    QTRY_COMPARE(js("shell.gallery.count").toInt(), 3);
+    js("shell.go('objects')");
+    QTRY_VERIFY(control("objectSort"));
+    const auto first = [this] { auto *card = control("photo-0"); return card ? card->property("targetName").toString() : QString(); };
+    const auto sortBy = [this](int row) { QMetaObject::invokeMethod(control("objectSort"), "activated", Q_ARG(int, row)); };
+    js("shell.choosePhotosTarget('M 42')");
+    sortBy(1);
+    QTRY_COMPARE(first(), QString("M 108"));
+    QCOMPARE(control("objectSort")->property("currentIndex").toInt(), 1);
+    QCOMPARE(js("shell.currentTarget").toString(), QString("M 42"));
+    sortBy(4);
+    QTRY_COMPARE(first(), QString("M 31"));
+    QCOMPARE(m_app->appSettings.objectOrder(), QString("known"));
+    QCOMPARE(js("shell.currentTarget").toString(), QString("M 42"));
+    QTest::mouseClick(m_app->window(), Qt::LeftButton, {}, control("photo-0")->mapToScene({ 40, 90 }).toPoint());
+    QTRY_COMPARE(js("shell.currentTarget").toString(), QString("M 31"));
+    startApp(false, false);
+    m_app->scanner.addDirectory(m_work->filePath("MyWorks"));
+    m_app->scanner.scanDirectories();
+    QTRY_COMPARE(js("shell.gallery.count").toInt(), 3);
+    js("shell.go('objects')");
+    QTRY_COMPARE(first(), QString("M 31"));
+    QCOMPARE(control("objectSort")->property("currentIndex").toInt(), 4);
+    sortBy(3);
+    QCOMPARE(m_app->appSettings.objectOrder(), QString("tonight"));
+    QVERIFY(control("photo-0")->property("fact").toString().startsWith("Last on"));
+    bool explained = false;
+    walk(page(), true, [&](QQuickItem *item) { explained |= item->property("text").toString().startsWith("Set your location first"); });
+    QVERIFY(explained);
+    bool asked = false;
+    for (QObject *one : m_app->window()->findChildren<QObject *>())
+        asked |= one->property("searching").isValid() && one->property("opened").isValid() && one->property("visible").toBool();
+    QVERIFY(asked);
 }
 
 void TestPageGuides::copyFromTheTelescope()
@@ -351,6 +415,51 @@ void TestPageGuides::sortOnThisComputer()
     QTRY_VERIFY(js("shell.readyPage.canStart").toBool());
     press("startIntake");
     STEP("result");
+}
+
+void TestPageGuides::copiedMeasurementsAreShown()
+{
+    const auto measure = [this](const QString &star, double hours) {
+        MadeUpStars::Night night;
+        night.name = star;
+        night.hours = hours;
+        const QByteArray text = MadeUpStars::file(night);
+        QFile file(telescopeFolder() + "/MyWorks/Photometry/" + star + ".csv");
+        return QDir().mkpath(QFileInfo(file).path()) && file.open(QIODevice::WriteOnly) && file.write(text) == text.size() && file.flush()
+            && file.setFileTime(QDateTime::currentDateTime().addDays(-1), QFileDevice::FileModificationTime);
+    };
+    const auto copy = [this](int files) {
+        QTRY_VERIFY(js("shell.readyPage.canStart").toBool());
+        js("shell.readyPage.start()");
+        QTRY_VERIFY(!m_app->photoIntake.property("working").toBool() && js("shell.readyPage.finished").toBool());
+        QCOMPARE(js("photoIntake.result.copied").toInt(), files);
+        QTRY_VERIFY(control("readyResult"));
+    };
+    const auto said = [this] { return control("readyResult")->property("body").toString(); };
+
+    telescope(3);
+    startApp(false);
+    QTRY_VERIFY(m_app->seestarService.property("mountPath").toString().startsWith(m_dir.path()));
+    js("shell.go('ready')");
+    js(QStringLiteral("shell.readyPage.from = 'telescope'; shell.readyPage.destination = '%1'").arg(m_work->filePath("MyWorks")));
+    copy(3);
+    if (QTest::currentTestFailed()) return;
+    QVERIFY2(!said().contains("measurement"), qPrintable(said()));
+
+    QVERIFY(measure("Algol", 1) && measure("RR Lyr", 1));
+    copy(2);
+    if (QTest::currentTestFailed()) return;
+    QVERIFY2(said().contains("2 star measurements were copied."), qPrintable(said()));
+    picture("ready-measurements");
+
+    QVERIFY(measure("Algol", 2));
+    copy(1);
+    if (QTest::currentTestFailed()) return;
+    QVERIFY2(said().contains("1 star measurement was copied."), qPrintable(said()));
+
+    copy(0);
+    if (QTest::currentTestFailed()) return;
+    QVERIFY2(!said().contains("measurement"), qPrintable(said()));
 }
 
 void TestPageGuides::photosStillBeingSaved()
@@ -604,6 +713,90 @@ void TestPageGuides::toolsFollowWhatIsThere()
     QCOMPARE(contents(m_work->path()), before);
 }
 
+void TestPageGuides::lightCurvesFromStartToFinish()
+{
+    startApp(false);
+    stars();
+    go("lightcurves", false);
+    QTRY_VERIFY(tips()->property("opening").toBool());
+    picture("curves-opening");
+    press("tipsBegin");
+    STEP("choose");
+    QTRY_VERIFY(outlined("curveStars"));
+    QTRY_VERIFY(control("curveStar-1"));
+    QTest::mouseClick(m_app->window(), Qt::LeftButton, {}, control("curveStar-1")->mapToScene({ 40, 90 }).toPoint());
+    QTRY_VERIFY(control("curveNight"));
+    QTRY_COMPARE(tips()->property("usable").toList().size(), 8);
+    picture("curves-choose");
+    next();
+    const std::pair<const char *, const char *> steps[] = { { "night", "curveNight" }, { "graph", "curveGraph" }, { "magnitude", "curveGraph" },
+                                                             { "sentence", "curveSentence" }, { "weak", "curveGraph" }, { "clouds", "curveGraph" } };
+    for (const auto &[step, point] : steps) {
+        STEP(step);
+        QTRY_VERIFY2(outlined(point), step);
+        picture(QStringLiteral("curves-") + step);
+        next();
+    }
+    STEP("end");
+    picture("curves-end");
+    press("tipsShow");
+    QCOMPARE(js("shell.page").toString(), QString("ready"));
+    QVERIFY(m_app->appSettings.tipsSeen().contains("done-lightcurves"));
+}
+
+void TestPageGuides::lightCurvesWithoutMeasurements()
+{
+    startApp(true);
+    go("lightcurves");
+    STEP("empty");
+    QTRY_VERIFY(outlined("curvesCopy"));
+    picture("curves-empty");
+    next();
+    QVERIFY(!tips()->property("shown").toBool());
+    QVERIFY(!m_app->appSettings.tipsSeen().contains("guide-lightcurves"));
+    stars();
+    QTRY_VERIFY(!control("curvesCopy"));
+    go("ready", false);
+    go("lightcurves");
+    STEP("choose");
+    QTRY_VERIFY(outlined("curveStars"));
+}
+
+void TestPageGuides::lightCurvesOfOneNight()
+{
+    startApp(false);
+    stars(1);
+    go("lightcurves");
+    STEP("choose");
+    QTRY_VERIFY(!control("curveNight"));
+    QTRY_COMPARE(tips()->property("usable").toList().size(), 7);
+    next();
+    STEP("graph");
+}
+
+void TestPageGuides::lightCurvesInAdvanced()
+{
+    startApp(true);
+    stars(1);
+    go("lightcurves");
+    for (const char *step : { "choose", "graph", "magnitude", "sentence", "weak", "clouds" }) {
+        STEP(step);
+        next();
+    }
+    STEP("views");
+    QTRY_VERIFY(outlined("curveView"));
+    picture("curves-views");
+    next();
+    STEP("save");
+    QTRY_VERIFY(outlined("curveSave"));
+    picture("curves-save");
+    next();
+    STEP("end");
+    m_app->appSettings.setAdvanced(false);
+    QTRY_COMPARE(tips()->property("parts").toStringList().size(), 2);
+    STEP("end");
+}
+
 void TestPageGuides::guidesFit_data()
 {
     QTest::addColumn<QString>("language");
@@ -625,6 +818,15 @@ void TestPageGuides::guidesFit()
     js("shell.plan.choose(plannerService.objects.entryAt(0)); shell.plan.togglePlanned()");
     js("(function() { var d = shell.plan.currentNightDateStr, n = schedulerService.nightOf(d);"
        "schedulerService.addTime(d, shell.plan.selectedObj.name, n.fromMs + 3600000, n.fromMs + 7200000) })()");
+    go("lightcurves", false);
+    QCOMPARE(key(), QString("empty"));
+    QTRY_VERIFY2_WITH_TIMEOUT(tips()->property("implicitHeight").toReal() <= 190, qPrintable(QString::number(tips()->property("implicitHeight").toReal())), 1000);
+    stars();
+    js("shell.go('lightcurves')");
+    QTRY_VERIFY(control("curveStars"));
+    control("curveStars")->forceActiveFocus();
+    QTest::keyClick(m_app->window(), Qt::Key_Down);
+    QTRY_VERIFY(control("curveNight"));
     for (const QString &page : simplePages + advancedPages) {
         go(page, false);
         QTest::qWait(400);

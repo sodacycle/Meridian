@@ -90,10 +90,10 @@ bool isFits(const QString &path)
 
 }
 
-ObjectPictures::ObjectPictures(CatalogService *catalog, QObject *parent)
+ObjectPictures::ObjectPictures(CatalogService *catalog, QObject *parent, QNetworkAccessManager *network)
     : QObject(parent)
     , m_catalog(catalog)
-    , m_network(new QNetworkAccessManager(this))
+    , m_network(network ? network : new QNetworkAccessManager(this))
     , m_home(WebStore::picturesFolder())
     , m_choice(QSettings().value(QStringLiteral("tonight/pictures"), kMine).toString())
     , m_stop(std::make_shared<QAtomicInt>(0))
@@ -499,13 +499,14 @@ QString ObjectPictures::titleFor(const QStringList &names)
 
 void ObjectPictures::askWeb(const QStringList &names)
 {
+    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
+    if (!WebStore::mayAsk(url)) return;
     QHash<QString, QString> titles;
     for (const QString &name : names) {
         titles[name] = titleFor((m_catalog ? m_catalog->otherNames(name) : QStringList()) + QStringList { name });
         m_asking.insert(name);
     }
 
-    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
     QUrlQuery query;
     query.setQueryItems({ { "action", "query" }, { "format", "json" }, { "formatversion", "2" }, { "redirects", "1" },
                           { "prop", "pageimages" }, { "piprop", "name" }, { "pilicense", "free" }, { "pilimit", "50" },
@@ -514,6 +515,7 @@ void ObjectPictures::askWeb(const QStringList &names)
     QNetworkReply *reply = get(url);
     connect(reply, &QNetworkReply::finished, this, [this, reply, names, titles] {
         reply->deleteLater();
+        WebStore::listen(reply);
         for (const QString &name : names) m_asking.remove(name);
         const QJsonObject answer = QJsonDocument::fromJson(reply->readAll()).object().value("query").toObject();
         if (reply->error() != QNetworkReply::NoError || answer.isEmpty()) return;
@@ -542,20 +544,22 @@ void ObjectPictures::askWeb(const QStringList &names)
 
 void ObjectPictures::askCredits(const QHash<QString, QStringList> &byFile)
 {
+    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
+    if (!WebStore::mayAsk(url)) return;
     QStringList names;
     for (const QStringList &some : byFile) names << some;
     for (const QString &name : std::as_const(names)) m_asking.insert(name);
 
-    QUrl url(QStringLiteral("https://en.wikipedia.org/w/api.php"));
     QUrlQuery query;
     query.setQueryItems({ { "action", "query" }, { "format", "json" }, { "formatversion", "2" }, { "prop", "imageinfo" },
-                          { "iiprop", "url|extmetadata" }, { "iiurlwidth", "500" },
+                          { "iiprop", "url|sha1|extmetadata" }, { "iiurlwidth", "500" },
                           { "iiextmetadatafilter", "Artist|Attribution|LicenseShortName" },
                           { "titles", QString::fromLatin1(QUrl::toPercentEncoding(QStringList(byFile.keys()).join('|'))) } });
     url.setQuery(query);
     QNetworkReply *reply = get(url);
     connect(reply, &QNetworkReply::finished, this, [this, reply, names, byFile] {
         reply->deleteLater();
+        WebStore::listen(reply);
         for (const QString &name : names) m_asking.remove(name);
         const QJsonArray pages = QJsonDocument::fromJson(reply->readAll()).object().value("query").toObject().value("pages").toArray();
         if (reply->error() != QNetworkReply::NoError) return;
@@ -571,23 +575,39 @@ void ObjectPictures::askCredits(const QHash<QString, QStringList> &byFile)
             }
             QString source = info["descriptionurl"].toString();
             if (!source.startsWith(QLatin1String("https://"))) source.clear();
-            download(small.toString(QUrl::FullyEncoded), some, who, source);
+            const QString version = info["sha1"].toString();
+            QStringList newer;
+            for (const QString &name : some) {
+                Found kept = m_web.value(name);
+                QFile file(m_home + '/' + kept.file);
+                if (version.isEmpty() || kept.version != version || kept.file.isEmpty() || !file.open(QIODevice::ReadWrite)) {
+                    newer << name;
+                    continue;
+                }
+                file.setFileTime(QDateTime::currentDateTime(), QFileDevice::FileModificationTime);
+                kept.credit = who;
+                kept.page = source;
+                remember({ name }, kept);
+            }
+            if (!newer.isEmpty()) download(small.toString(QUrl::FullyEncoded), newer, who, source, version);
         }
     });
 }
 
-void ObjectPictures::download(const QString &url, const QStringList &names, const QString &credit, const QString &page)
+void ObjectPictures::download(const QString &url, const QStringList &names, const QString &credit, const QString &page, const QString &version)
 {
+    if (!WebStore::mayAsk(QUrl(url))) return;
     for (const QString &name : names) m_asking.insert(name);
     QNetworkReply *reply = get(QUrl(url, QUrl::StrictMode));
     connect(reply, &QNetworkReply::downloadProgress, reply, [reply](qint64 done, qint64) { if (done > kBiggest) reply->abort(); });
-    connect(reply, &QNetworkReply::finished, this, [this, reply, names, credit, page, url] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, names, credit, page, url, version] {
         reply->deleteLater();
+        WebStore::listen(reply);
         for (const QString &name : names) m_asking.remove(name);
         if (reply->error() != QNetworkReply::NoError) return;
         const QByteArray bytes = asJpeg(QImage::fromData(reply->readAll()));
         if (bytes.isEmpty()) return;
-        Found found { QStringLiteral("web-") + nameFor(url) + QStringLiteral(".jpg"), {}, credit, page, 0 };
+        Found found { QStringLiteral("web-") + nameFor(url) + QStringLiteral(".jpg"), {}, credit, page, 0, version };
         if (!WebStore::keeps() || !write(m_home + '/' + found.file, bytes)) {
             found.file.clear();
             found.data = inline64(bytes);
@@ -620,7 +640,7 @@ void ObjectPictures::load()
     for (auto it = all.begin(); it != all.end(); ++it) {
         const QJsonObject kept = it.value().toObject();
         Found one { QFileInfo(kept["file"].toString()).fileName(), {}, kept["credit"].toString(), kept["page"].toString(),
-                    qint64(kept["asked"].toDouble()) };
+                    qint64(kept["asked"].toDouble()), kept["version"].toString() };
         if (!one.file.isEmpty() && (one.credit.isEmpty() || !QFile::exists(m_home + '/' + one.file))) continue;
         m_web[it.key()] = one;
     }
@@ -631,6 +651,6 @@ void ObjectPictures::save() const
     if (!WebStore::keeps()) return;
     QJsonObject all;
     for (auto it = m_web.cbegin(); it != m_web.cend(); ++it)
-        if (it->data.isEmpty()) all[it.key()] = QJsonObject { { "file", it->file }, { "credit", it->credit }, { "page", it->page }, { "asked", double(it->asked) } };
+        if (it->data.isEmpty()) all[it.key()] = QJsonObject { { "file", it->file }, { "credit", it->credit }, { "page", it->page }, { "asked", double(it->asked) }, { "version", it->version } };
     write(m_home + QStringLiteral("/list.json"), QJsonDocument(all).toJson(QJsonDocument::Compact));
 }

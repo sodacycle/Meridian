@@ -49,7 +49,7 @@ class WeatherService : public QObject
     Q_PROPERTY(double longitude READ longitude NOTIFY locationChanged)
 
 public:
-    explicit WeatherService(QObject *parent = nullptr);
+    explicit WeatherService(QObject *parent = nullptr, QNetworkAccessManager *network = nullptr);
 
     bool isCelsius() const;
     double latitude() const;
@@ -77,7 +77,7 @@ private:
     double m_latitude = 0;
     double m_longitude = 0;
     bool m_celsius = true;
-    QSet<QString> m_asked;
+    QSet<QString> m_asked, m_shown;
     int m_place = 0;
 };
 

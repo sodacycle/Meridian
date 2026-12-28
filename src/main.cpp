@@ -24,6 +24,7 @@
 #include "wikiservice.h"
 #include "objectpictures.h"
 #include "librarypictures.h"
+#include "lightcurves.h"
 #include "webstore.h"
 #include "seestarservice.h"
 #include "sirilservice.h"
@@ -130,6 +131,7 @@ int main(int argc, char *argv[])
     SessionStore            sessionStore;
     WorldClock              worldClock;
     UpdateService           updateService;
+    LightCurves             lightCurves;
 
     Appearance::apply(appSettings.desktopThemeActive());
     Appearance::chooseRenderer();
@@ -149,6 +151,7 @@ int main(int argc, char *argv[])
         stackingService.setTelescope(seestarService.mountPath());
         sirilService.setTelescope(seestarService.mountPath());
         pictureService.setTelescope(seestarService.mountPath());
+        lightCurves.setTelescope(seestarService.mountPath());
     };
     QObject::connect(&seestarService, &SeestarService::connectedChanged, &app, protectTelescope);
     protectTelescope();
@@ -167,6 +170,9 @@ int main(int argc, char *argv[])
     QObject::connect(&language, &Language::changed, &locationService, &LocationService::retranslate);
     QObject::connect(&language, &Language::changed, &lightPollutionService, &LightPollutionService::dataChanged);
     QObject::connect(&language, &Language::changed, &frameCullingService, &FrameCullingService::retranslate);
+    QObject::connect(&language, &Language::changed, &lightCurves, &LightCurves::retranslate);
+    QObject::connect(&worldClock, &WorldClock::changed, &lightCurves, &LightCurves::retranslate);
+    QObject::connect(&scanner, &FitsScanner::measurementFilesChanged, &lightCurves, [&] { lightCurves.setFiles(scanner.measurementFiles()); });
 
     engine.addImageProvider(QStringLiteral("fitsprovider"), new FitsImageProvider());
 
@@ -198,6 +204,7 @@ int main(int argc, char *argv[])
     ctx->setContextProperty("appSettings",             &appSettings);
     ctx->setContextProperty("worldClock",              &worldClock);
     ctx->setContextProperty("language",                &language);
+    ctx->setContextProperty("lightCurves",             &lightCurves);
     updateService.setRelauncher(&relauncher);
     ctx->setContextProperty("updateService",           &updateService);
 

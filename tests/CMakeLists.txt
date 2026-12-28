@@ -26,6 +26,7 @@ qt_add_library(meridian_backend STATIC
     ${MERIDIAN_SRC}/appsettings.h         ${MERIDIAN_SRC}/appsettings.cpp
     ${MERIDIAN_SRC}/tonightpicksmodel.h   ${MERIDIAN_SRC}/tonightpicksmodel.cpp
     ${MERIDIAN_SRC}/photogallerymodel.h   ${MERIDIAN_SRC}/photogallerymodel.cpp
+    ${MERIDIAN_SRC}/objectorder.h         ${MERIDIAN_SRC}/objectorder.cpp
     ${MERIDIAN_SRC}/worldclock.h          ${MERIDIAN_SRC}/worldclock.cpp
     ${MERIDIAN_SRC}/language.h            ${MERIDIAN_SRC}/language.cpp
     ${MERIDIAN_SRC}/sirilservice.h        ${MERIDIAN_SRC}/sirilservice.cpp
@@ -36,6 +37,9 @@ qt_add_library(meridian_backend STATIC
     ${MERIDIAN_SRC}/updateservice.h       ${MERIDIAN_SRC}/updateservice.cpp
     ${MERIDIAN_SRC}/solarsystem.h         ${MERIDIAN_SRC}/solarsystem.cpp
     ${MERIDIAN_SRC}/movingobjectsmodel.h  ${MERIDIAN_SRC}/movingobjectsmodel.cpp
+    ${MERIDIAN_SRC}/lightcurvereader.h    ${MERIDIAN_SRC}/lightcurvereader.cpp
+    ${MERIDIAN_SRC}/lightcurves.h         ${MERIDIAN_SRC}/lightcurves.cpp
+    ${MERIDIAN_SRC}/lightcurveview.h      ${MERIDIAN_SRC}/lightcurveview.cpp
     ${MERIDIAN_SRC}/objectpictures.h      ${MERIDIAN_SRC}/objectpictures.cpp
     ${MERIDIAN_SRC}/librarypictures.h     ${MERIDIAN_SRC}/librarypictures.cpp
     ${MERIDIAN_SRC}/wikiservice.h         ${MERIDIAN_SRC}/wikiservice.cpp
@@ -73,12 +77,14 @@ meridian_add_test(tst_autolook)
 meridian_add_test(tst_fileorganizer)
 meridian_add_test(tst_intake)
 meridian_add_test(tst_frontdoor)
+meridian_add_test(tst_objectorder)
 meridian_add_test(tst_welcome)
 meridian_add_test(tst_language)
 meridian_add_test(tst_features)
 meridian_add_test(tst_webstore)
 meridian_add_test(tst_moving)
 meridian_add_test(tst_updates)
+meridian_add_test(tst_lightcurves)
 set_tests_properties(tst_features tst_stacking tst_worldwide PROPERTIES TIMEOUT 300)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -154,6 +160,13 @@ qt_add_resources(tst_pictures tst_pictures_catalog
 )
 
 qt_add_resources(tst_frontdoor tst_frontdoor_catalog
+    PREFIX "/"
+    BASE "${CMAKE_SOURCE_DIR}"
+    FILES
+        "${MERIDIAN_SRC}/ngc-ic-messier-catalog.json"
+)
+
+qt_add_resources(tst_objectorder tst_objectorder_catalog
     PREFIX "/"
     BASE "${CMAKE_SOURCE_DIR}"
     FILES

@@ -12,6 +12,10 @@
 #include <atomic>
 #include <chrono>
 #include <thread>
+#ifdef Q_OS_UNIX
+#include <csignal>
+#include <sys/resource.h>
+#endif
 
 #ifdef Q_OS_WIN
 constexpr int kStopLimit = 5000;
@@ -87,6 +91,22 @@ private slots:
     void aStopCountsForOneJobOnly();
     void foldersLikeARealSeestar_data();
     void foldersLikeARealSeestar();
+    void aLogIsCopiedOnce();
+    void aGrownLogStaysOneFile_data();
+    void aGrownLogStaysOneFile();
+    void aChangedLogLandsBesideTheOld_data();
+    void aChangedLogLandsBesideTheOld();
+    void aLateChangeInALogIsNoticed();
+    void otherFilesAreComparedWhole();
+    void aLogGoneFromTheTelescopeStaysHere();
+    void aNumberedLogKeepsGrowing_data();
+    void aNumberedLogKeepsGrowing();
+    void aNumberedLogOfAnotherStarIsLeftAlone();
+    void aStoppedLogIsWhole();
+    void aFailedLogKeepsTheOldOne();
+    void aLogBeingWrittenIsLeftForLater();
+    void countingAndCopyingAgreeAboutLogs();
+    void measurementsAreCounted();
 
 private:
     QScopedPointer<QTemporaryDir> m_dir;
@@ -97,6 +117,10 @@ private:
     static QStringList tree(const QString &folder);
     QVariantMap run(const QString &source, const QString &jpegs, bool sort = true);
     bool telescope();
+    static QByteArray lines(int from, int to);
+    static QByteArray read(const QString &path);
+    static bool age(const QString &path, int seconds);
+    QVariantMap bring(bool during = false, int restSeconds = 0);
 };
 
 bool TestIntake::put(const QString &path, const QByteArray &bytes)
@@ -1061,6 +1085,283 @@ void TestIntake::theBarCountsThePhotosBeingSorted()
     QCOMPARE(steps, (QList<int> { 0, 1, 2, 3, 4 }));
     QCOMPARE(totals, QList<int>(5, 5));
     QDir(PathRules::waitingCopiesFor(dir.path())).removeRecursively();
+}
+
+static const QString kLog = QStringLiteral("/Photometry/RR Lyr.csv");
+static const QString kSecondLog = QStringLiteral("/Photometry/RR Lyr_2.csv");
+
+QByteArray TestIntake::lines(int from, int to)
+{
+    QByteArray out;
+    if (from == 0) out = "Name,Type,RA,DEC,Mag(obs),Mag(err),EXP,EXP start\n";
+    for (int i = from; i < to; ++i)
+        out += "RR Lyr,VAR,291.36,42.78,7." + QByteArray::number(1000 + i % 900) + ",0.02,10.0s," + QByteArray::number(20261019000000 + i) + '\n';
+    return out;
+}
+
+QByteArray TestIntake::read(const QString &path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray("missing");
+}
+
+bool TestIntake::age(const QString &path, int seconds)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadWrite) && file.setFileTime(QDateTime::currentDateTime().addSecs(-seconds), QFileDevice::FileModificationTime);
+}
+
+QVariantMap TestIntake::bring(bool during, int restSeconds)
+{
+    return PhotoIntake::run(m_scope, m_photos, "separate", true, m_go, [](const QString &, const QString &, int, int) {}, during, restSeconds);
+}
+
+void TestIntake::aLogIsCopiedOnce()
+{
+    const QString among = "/M 42_sub/M 42.CSV";
+    QVERIFY(put(m_scope + kLog, lines(0, 50)) && put(m_scope + among, lines(0, 3000)));
+    QCOMPARE(bring()["copied"].toInt(), 9);
+    QCOMPARE(read(m_photos + kLog), lines(0, 50));
+    QCOMPARE(read(m_photos + among), lines(0, 3000));
+    const QStringList after = tree(m_dir->path());
+    for (const bool during : { false, true }) QCOMPARE(bring(during)["copied"].toInt(), 0);
+    QCOMPARE(tree(m_dir->path()), after);
+}
+
+void TestIntake::aGrownLogStaysOneFile_data()
+{
+    QTest::addColumn<bool>("during");
+    QTest::newRow("sorting afterwards") << false;
+    QTest::newRow("sorting while copying") << true;
+}
+
+void TestIntake::aGrownLogStaysOneFile()
+{
+    QFETCH(bool, during);
+    const QString among = "/M 42_sub/M 42.csv";
+    for (const int count : { 20, 40, 3000, 6000 }) {
+        QVERIFY(put(m_scope + kLog, lines(0, count)) && put(m_scope + among, lines(0, count + 1)));
+        QCOMPARE(bring(during)["failed"].toInt(), 0);
+        QCOMPARE(tree(m_photos).filter(".csv"), QStringList({ "M 42_sub/M 42.csv", "Photometry/RR Lyr.csv" }));
+        QCOMPARE(read(m_photos + kLog), lines(0, count));
+        QCOMPARE(read(m_photos + among), lines(0, count + 1));
+    }
+    QCOMPARE(bring(during)["copied"].toInt(), 0);
+}
+
+void TestIntake::aChangedLogLandsBesideTheOld_data()
+{
+    QTest::addColumn<QByteArray>("next");
+    QTest::newRow("shorter") << lines(0, 10);
+    QTest::newRow("started again") << lines(200, 220);
+    QTest::newRow("earlier line changed") << lines(0, 90).replace("7.1005", "8.8888");
+    QTest::newRow("same size") << lines(0, 50).replace("7.1005", "8.8888");
+    QTest::newRow("emptied") << QByteArray();
+}
+
+void TestIntake::aChangedLogLandsBesideTheOld()
+{
+    QFETCH(QByteArray, next);
+    QVERIFY(put(m_scope + kLog, lines(0, 50)));
+    bring();
+    QVERIFY(put(m_scope + kLog, next));
+    QCOMPARE(bring()["copied"].toInt(), 1);
+    QCOMPARE(read(m_photos + kLog), lines(0, 50));
+    QCOMPARE(read(m_photos + kSecondLog), next);
+    const QStringList after = tree(m_dir->path());
+    for (const bool during : { false, true }) QCOMPARE(bring(during)["copied"].toInt(), 0);
+    QCOMPARE(tree(m_dir->path()), after);
+}
+
+void TestIntake::aLateChangeInALogIsNoticed()
+{
+    const QByteArray first = lines(0, 3000);
+    QByteArray second = first;
+    second[second.size() - 5] = second.at(second.size() - 5) == '1' ? '2' : '1';
+    QVERIFY(first.size() > 100 * 1024);
+    QVERIFY(put(m_scope + kLog, first) && age(m_scope + kLog, 600));
+    bring();
+    QVERIFY(put(m_scope + kLog, second) && age(m_scope + kLog, 600));
+    QCOMPARE(PhotoIntake::survey(m_scope, m_photos, m_go)["newFiles"].toInt(), 1);
+    QCOMPARE(bring()["copied"].toInt(), 1);
+    QCOMPARE(read(m_photos + kLog), first);
+    QCOMPARE(read(m_photos + kSecondLog), second);
+    QCOMPARE(bring()["copied"].toInt(), 0);
+}
+
+void TestIntake::otherFilesAreComparedWhole()
+{
+    const QString video = "/Lunar/Moon-RAW.avi";
+    const QByteArray first(300 * 1024, 'a');
+    QByteArray second = first;
+    second[second.size() - 5] = 'b';
+    QVERIFY(put(m_scope + video, first) && age(m_scope + video, 6000));
+    bring();
+    QCOMPARE(bring()["copied"].toInt(), 0);
+    QVERIFY(age(m_photos + video, 60));
+    QCOMPARE(bring()["copied"].toInt(), 0);
+    QVERIFY(put(m_scope + video, second) && age(m_scope + video, 600));
+    QCOMPARE(bring()["copied"].toInt(), 1);
+    QCOMPARE(read(m_photos + video), first);
+    QCOMPARE(read(m_photos + "/Lunar/Moon-RAW_2.avi"), second);
+    QCOMPARE(bring()["copied"].toInt(), 0);
+}
+
+void TestIntake::aLogGoneFromTheTelescopeStaysHere()
+{
+    QVERIFY(put(m_scope + kLog, lines(0, 50)));
+    const QStringList before = tree(m_scope);
+    bring();
+    QCOMPARE(tree(m_scope), before);
+    QCOMPARE(read(m_scope + kLog), lines(0, 50));
+    QVERIFY(QFile::remove(m_scope + kLog));
+    for (const bool during : { false, true }) {
+        bring(during);
+        QCOMPARE(read(m_photos + kLog), lines(0, 50));
+    }
+}
+
+void TestIntake::aNumberedLogKeepsGrowing_data()
+{
+    QTest::addColumn<QString>("numbered");
+    QTest::addColumn<bool>("during");
+    for (const bool during : { false, true })
+        for (const char *name : { "/Photometry/RR Lyr_1.csv", "/Photometry/RR Lyr_2.csv", "/Photometry/RR Lyr_7.csv" })
+            QTest::addRow("%s %d", name, during) << QString(name) << during;
+}
+
+void TestIntake::aNumberedLogKeepsGrowing()
+{
+    QFETCH(QString, numbered);
+    QFETCH(bool, during);
+    const QByteArray mine = lines(500, 700);
+    bring(during);
+    QVERIFY(put(m_photos + kLog, mine) && put(m_photos + numbered, lines(0, 20)));
+    for (const int count : { 20, 40, 3000, 6000 }) {
+        QVERIFY(put(m_scope + kLog, lines(0, count)));
+        QCOMPARE(PhotoIntake::survey(m_scope, m_photos, m_go)["newFiles"].toInt(), count > 20 ? 1 : 0);
+        bring(during);
+        QCOMPARE(tree(m_photos).filter(".csv").size(), 2);
+        QCOMPARE(read(m_photos + kLog), mine);
+        QCOMPARE(read(m_photos + numbered), lines(0, count));
+    }
+    QCOMPARE(bring(during)["copied"].toInt(), 0);
+}
+
+void TestIntake::aNumberedLogOfAnotherStarIsLeftAlone()
+{
+    const QByteArray mine = lines(500, 700), start = lines(0, 0);
+    QVERIFY(put(m_photos + kLog, mine));
+    QVERIFY(put(m_scope + kSecondLog, start) && put(m_photos + kSecondLog, start));
+    for (const int count : { 20, 40, 60 }) {
+        QVERIFY(put(m_scope + kLog, lines(0, count)));
+        bring();
+        QCOMPARE(read(m_photos + kLog), mine);
+        QCOMPARE(read(m_photos + kSecondLog), start);
+        QCOMPARE(read(m_photos + "/Photometry/RR Lyr_3.csv"), lines(0, count));
+        QCOMPARE(tree(m_photos).filter(".csv").size(), 3);
+    }
+    QCOMPARE(bring()["copied"].toInt(), 0);
+}
+
+void TestIntake::aStoppedLogIsWhole()
+{
+    const QByteArray old = lines(0, 40000), grown = lines(0, 160000);
+    int kept = 0;
+    for (int round = 0; round < 40; ++round) {
+        QVERIFY(put(m_scope + kLog, grown) && put(m_photos + kLog, old));
+        m_go.storeRelaxed(0);
+        std::thread presser;
+        PhotoIntake::run(m_scope, m_photos, "separate", true, m_go, [&](const QString &phase, const QString &file, int, int) {
+            if (phase != "copy" || file != "RR Lyr.csv" || presser.joinable()) return;
+            presser = std::thread([&, round] {
+                std::this_thread::sleep_for(std::chrono::microseconds(round * 250));
+                m_go.storeRelaxed(1);
+            });
+        }, round % 2);
+        if (presser.joinable()) presser.join();
+        const QByteArray now = read(m_photos + kLog);
+        QVERIFY(now == old || now == grown);
+        kept += now == old;
+        QCOMPARE(tree(m_photos).filter("RR Lyr"), QStringList({ "Photometry/RR Lyr.csv" }));
+        m_go.storeRelaxed(0);
+        bring();
+        QVERIFY(read(m_photos + kLog) == grown);
+        QCOMPARE(tree(m_photos).filter("RR Lyr").size(), 1);
+    }
+    QVERIFY(kept > 0);
+}
+
+void TestIntake::aFailedLogKeepsTheOldOne()
+{
+#ifdef Q_OS_UNIX
+    const QByteArray old = lines(0, 40), grown = lines(0, 60000);
+    QVERIFY(grown.size() > 3 * 1024 * 1024);
+    QVERIFY(put(m_scope + kLog, old));
+    bring();
+    QVERIFY(put(m_scope + kLog, grown));
+    struct rlimit before;
+    QCOMPARE(getrlimit(RLIMIT_FSIZE, &before), 0);
+    struct rlimit small = before;
+    small.rlim_cur = 1024 * 1024;
+    const auto handler = std::signal(SIGXFSZ, SIG_IGN);
+    setrlimit(RLIMIT_FSIZE, &small);
+    const QVariantMap result = bring();
+    setrlimit(RLIMIT_FSIZE, &before);
+    std::signal(SIGXFSZ, handler);
+    QCOMPARE(result["failed"].toInt(), 1);
+    QCOMPARE(result["copied"].toInt(), 0);
+    QCOMPARE(read(m_photos + kLog), old);
+    QCOMPARE(tree(m_photos).filter("RR Lyr").size(), 1);
+    QCOMPARE(bring()["copied"].toInt(), 1);
+    QVERIFY(read(m_photos + kLog) == grown);
+    QCOMPARE(tree(m_photos).filter("RR Lyr").size(), 1);
+#else
+    QSKIP("Only where a write can be made to fail");
+#endif
+}
+
+void TestIntake::aLogBeingWrittenIsLeftForLater()
+{
+    QVERIFY(put(m_scope + kLog, lines(0, 50)));
+    QCOMPARE(bring(false, 45)["copied"].toInt(), 0);
+    QVERIFY(!QFileInfo::exists(m_photos + kLog));
+    QVERIFY(age(m_scope + kLog, 600));
+    QCOMPARE(PhotoIntake::survey(m_scope, m_photos, m_go, 45)["newFiles"].toInt(), 1);
+    QCOMPARE(bring(false, 45)["copied"].toInt(), 1);
+    QVERIFY(put(m_scope + kLog, lines(0, 70)));
+    QCOMPARE(bring(false, 45)["copied"].toInt(), 0);
+    QCOMPARE(read(m_photos + kLog), lines(0, 50));
+    QVERIFY(age(m_scope + kLog, 600));
+    QCOMPARE(bring(false, 45)["copied"].toInt(), 1);
+    QCOMPARE(read(m_photos + kLog), lines(0, 70));
+}
+
+void TestIntake::countingAndCopyingAgreeAboutLogs()
+{
+    bring();
+    const QByteArray long1 = lines(0, 3000);
+    QByteArray late = long1;
+    late[late.size() - 5] = late.at(late.size() - 5) == '1' ? '2' : '1';
+    int step = 0;
+    for (const QByteArray &now : { lines(0, 20), lines(0, 40), lines(0, 40), lines(0, 5), lines(0, 9), long1, late, late, lines(300, 320), lines(300, 340), QByteArray() }) {
+        QVERIFY(put(m_scope + kLog, now));
+        const int found = PhotoIntake::survey(m_scope, m_photos, m_go)["newFiles"].toInt();
+        const QVariantMap result = bring(step++ % 2);
+        QCOMPARE(result["copied"].toInt(), found);
+        QCOMPARE(PhotoIntake::survey(m_scope, m_photos, m_go)["newFiles"].toInt(), 0);
+    }
+}
+
+void TestIntake::measurementsAreCounted()
+{
+    QVERIFY(put(m_scope + kLog, lines(0, 20)) && put(m_scope + "/M 42_sub/M 42.CSV", lines(0, 30)) && put(m_scope + "/M 42/notes.txt", "notes"));
+    QCOMPARE(bring()["measurements"].toInt(), 2);
+    const QVariantMap again = bring();
+    QVERIFY(again.contains("measurements"));
+    QCOMPARE(again["measurements"].toInt(), 0);
+    QVERIFY(put(m_scope + kLog, lines(0, 25)));
+    QCOMPARE(bring()["measurements"].toInt(), 1);
 }
 
 QTEST_MAIN(TestIntake)

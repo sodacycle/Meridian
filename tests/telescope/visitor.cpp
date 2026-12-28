@@ -129,16 +129,23 @@ void press(const QString &name)
     for (int i = 0; i < 60 && !(item && item->isEnabled()); ++i) { item = control(name); spin(20); }
     if (!item) { fault("no button " + name); return; }
     if (!item->isEnabled()) { fault("greyed out: " + name); return; }
-    for (QQuickItem *above = item->parentItem(); above; above = above->parentItem()) {
-        if (!above->inherits("QQuickFlickable")) continue;
-        const double y = item->mapToItem(above, QPointF(0, item->height() / 2)).y();
-        if (y < 10 || y > above->height() - 10)
-            above->setProperty("contentY", qBound(0.0, above->property("contentY").toDouble() + y - above->height() / 2,
-                                                  qMax(0.0, above->property("contentHeight").toDouble() - above->height())));
+    const auto middle = [&item] { return item->mapToScene(QPointF(item->width() / 2, item->height() / 2)); };
+    for (int still = 0, tries = 0; still < 3 && tries < 60; ++tries) {
+        for (QQuickItem *above = item->parentItem(); above; above = above->parentItem()) {
+            if (!above->inherits("QQuickFlickable")) continue;
+            const double y = item->mapToItem(above, QPointF(0, item->height() / 2)).y();
+            if (y < 10 || y > above->height() - 10) {
+                above->setProperty("contentY", qBound(0.0, above->property("contentY").toDouble() + y - above->height() / 2,
+                                                      qMax(0.0, above->property("contentHeight").toDouble() - above->height())));
+                still = 0;
+            }
+        }
+        const QPointF before = middle();
+        spin(20);
+        if (!item) { fault("gone before it was pressed: " + name); return; }
+        still = middle() == before ? still + 1 : 0;
     }
-    spin(40);
-    if (!item) { fault("gone before it was pressed: " + name); return; }
-    QTest::mouseClick(item->window(), Qt::LeftButton, {}, item->mapToScene(QPointF(item->width() / 2, item->height() / 2)).toPoint());
+    QTest::mouseClick(item->window(), Qt::LeftButton, {}, middle().toPoint());
     spin(60);
 }
 

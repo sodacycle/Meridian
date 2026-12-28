@@ -41,7 +41,7 @@ public:
         QVariantMap map() const { return { { "source", source }, { "focusX", focus.x() }, { "focusY", focus.y() } }; }
     };
 
-    explicit ObjectPictures(CatalogService *catalog, QObject *parent = nullptr);
+    explicit ObjectPictures(CatalogService *catalog, QObject *parent = nullptr, QNetworkAccessManager *network = nullptr);
     ~ObjectPictures() override;
 
     QVariantMap pictures() const { return m_pictures; }
@@ -93,6 +93,7 @@ private:
         QString credit;
         QString page;
         qint64  asked = 0;
+        QString version;
     };
 
     QStringList keysOf(const QString &name) const;
@@ -102,7 +103,7 @@ private:
     void render(const QString &name, const Stack &stack);
     void askWeb(const QStringList &names);
     void askCredits(const QHash<QString, QStringList> &byFile);
-    void download(const QString &url, const QStringList &names, const QString &credit, const QString &page);
+    void download(const QString &url, const QStringList &names, const QString &credit, const QString &page, const QString &version);
     void remember(const QStringList &names, const Found &found);
     void load();
     void save() const;

@@ -9,7 +9,7 @@ class WikiService : public QObject
 {
     Q_OBJECT
 public:
-    explicit WikiService(QObject *parent = nullptr);
+    explicit WikiService(QObject *parent = nullptr, QNetworkAccessManager *network = nullptr);
 
     Q_INVOKABLE void lookup(const QString &objectName);
 
