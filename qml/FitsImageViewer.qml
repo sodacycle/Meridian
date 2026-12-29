@@ -218,6 +218,7 @@ Rectangle {
                         onClicked: viewer.zoomLevel = Math.max(0.05, viewer.zoomLevel - 0.25)
                     }
                     Text {
+                        textFormat: Text.PlainText
                         text: Math.round(viewer.zoomLevel * 100) + "%"
                         property string tip: qsTr("How large the photo is shown. At 100% every dot of the photo is one dot of the screen.")
                         Accessible.description: tip
@@ -261,6 +262,7 @@ Rectangle {
                         onClicked: viewer.requestPrevious()
                     }
                     Text {
+                        textFormat: Text.PlainText
                         text: viewer.fileCount > 0 ? (viewer.fileIndex + 1) + " / " + viewer.fileCount : ""
                         property string tip: qsTr("Which photo this is, and how many there are in this list.")
                         Accessible.description: tip
@@ -355,8 +357,8 @@ Rectangle {
                             width: controlsCol.width
                             Item {
                                 width: parent.width; height: 16
-                                Text { anchors.left: parent.left; text: modelData.label; color: Theme.textSoft; font.pixelSize: 12 }
-                                Text { anchors.right: parent.right; text: Math.round(viewer[modelData.key] * 100) + "%"; color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont }
+                                Text { textFormat: Text.PlainText; anchors.left: parent.left; text: modelData.label; color: Theme.textSoft; font.pixelSize: 12 }
+                                Text { textFormat: Text.PlainText; anchors.right: parent.right; text: Math.round(viewer[modelData.key] * 100) + "%"; color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont }
                             }
                             Slider {
                                 objectName: modelData.key
@@ -383,6 +385,7 @@ Rectangle {
                             text: qsTr("Stretch (a)"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.shownA.toFixed(3)
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -412,6 +415,7 @@ Rectangle {
                             text: qsTr("Clip (%)"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.shownP.toFixed(1) + "%"
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -441,6 +445,7 @@ Rectangle {
                             text: qsTr("Denoise"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.denoiseRadius === 0 ? qsTr("Off", "noise reduction") : ("r" + viewer.denoiseRadius)
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -468,6 +473,7 @@ Rectangle {
                             text: qsTr("Brightness"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: (viewer.brightness >= 0 ? "+" : "") + viewer.brightness.toFixed(2)
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -495,6 +501,7 @@ Rectangle {
                             text: qsTr("Contrast"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.contrast.toFixed(2) + "×"
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -522,6 +529,7 @@ Rectangle {
                             text: qsTr("Gamma"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.gamma.toFixed(2)
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -549,6 +557,7 @@ Rectangle {
                             text: qsTr("Saturation"); color: Theme.textSoft; font.pixelSize: 12
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             text: viewer.saturation.toFixed(2) + "×"
                             color: Theme.text; font.pixelSize: 12; font.family: Theme.fixedFont
@@ -604,6 +613,7 @@ Rectangle {
                     Item { width: 1; height: 2 }
 
                     Text {
+                        textFormat: Text.PlainText
                         objectName: "saveNote"
                         width: parent.width
                         visible: text !== ""
@@ -910,6 +920,7 @@ Rectangle {
                     spacing: 2
 
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width
                         text: viewer.filePath
                         color: Theme.textSoft; font.pixelSize: 12
@@ -965,6 +976,7 @@ Rectangle {
             spacing: 10
 
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 text: (viewer.rejectedCount === 1 ? qsTr("Move %1 rejected image to the rejected folder?")
                                                   : qsTr("Move %1 rejected images to the rejected folder?")).arg(viewer.rejectedCount)
@@ -994,11 +1006,13 @@ Rectangle {
             spacing: 10
 
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 text: qsTr("Move to Trash:\n%1").arg(viewer.filePath.split("/").pop())
                 color: Theme.text; font.pixelSize: 13; wrapMode: Text.WordWrap
             }
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 text: viewer.filePath
                 color: Theme.textSoft; font.pixelSize: 12; wrapMode: Text.WrapAnywhere

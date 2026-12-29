@@ -235,7 +235,7 @@ bool RawPhoto::open(const QString &path)
     if (!endFound || naxis < 2 || naxis1 <= 0 || naxis2 <= 0)
         return false;
 
-    bpp     = std::abs(bitpix) / 8;
+    bpp     = FitsPixelReader::bytesIn(bitpix);
     planes  = (naxis >= 3) ? naxis3 : 1;
     ppPlane = (qint64)naxis1 * naxis2;
     W = naxis1;
@@ -439,6 +439,7 @@ QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const C
         };
 
         image = QImage(W, H, QImage::Format_RGB32);
+        if (image.isNull()) return image;
         for (int y = 0; y < H; ++y) {
             QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(topFirst ? y : H - 1 - y));
             for (int x = 0; x < W; ++x) {
@@ -468,6 +469,7 @@ QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const C
         }
     } else if (photo.planes >= 3) {
         image = QImage(W, H, QImage::Format_RGB32);
+        if (image.isNull()) return image;
         for (int y = 0; y < H; ++y) {
             QRgb *line = reinterpret_cast<QRgb *>(image.scanLine(topFirst ? y : H - 1 - y));
             for (int x = 0; x < W; ++x) {
@@ -477,6 +479,7 @@ QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const C
         }
     } else {
         image = QImage(W, H, QImage::Format_Grayscale8);
+        if (image.isNull()) return image;
         for (int y = 0; y < H; ++y) {
             uchar *line = image.scanLine(topFirst ? y : H - 1 - y);
             for (int x = 0; x < W; ++x) line[x] = uchar(shade(0, px((qint64)y * W + x)));

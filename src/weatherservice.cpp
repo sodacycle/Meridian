@@ -36,6 +36,7 @@ WeatherService::WeatherService(QObject *parent, QNetworkAccessManager *network)
     m_celsius = settings.value("weather/useCelsius", true).toBool();
     m_latitude = settings.value("weather/latitude", 0).toDouble();
     m_longitude = settings.value("weather/longitude", 0).toDouble();
+    if (!isPlace(m_latitude, m_longitude)) m_latitude = m_longitude = 0;
 }
 
 bool WeatherService::isCelsius() const { return m_celsius; }

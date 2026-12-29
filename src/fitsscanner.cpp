@@ -3,6 +3,7 @@
 #include "pathrules.h"
 #include "phototime.h"
 #include "fitsparser.h"
+#include "fitspixelreader.h"
 #include "sessionstore.h"
 #include "workers.h"
 #include <cmath>
@@ -162,9 +163,10 @@ QString FitsScanner::anyField(const QHash<QString, QVariant> &header,
 
 QString FitsScanner::formatHMS(double totalSeconds)
 {
-    int hours = static_cast<int>(totalSeconds) / 3600;
-    int minutes = (static_cast<int>(totalSeconds) % 3600) / 60;
-    int seconds = static_cast<int>(totalSeconds) % 60;
+    const int total = FitsPixelReader::whole(totalSeconds);
+    int hours = total / 3600;
+    int minutes = (total % 3600) / 60;
+    int seconds = total % 60;
     QString result;
     if (hours > 0) result += QString("%1h ").arg(hours);
     if (minutes > 0) result += QString("%1m ").arg(minutes);
@@ -247,7 +249,16 @@ QString FitsScanner::plainTarget(const QString &name)
     return normalized.isEmpty() ? name : normalized;
 }
 
-void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QStringList &measurements)
+bool FitsScanner::leadsRound(const QFileInfo &folder, const QString &dir, QSet<QString> &linked)
+{
+    if (!folder.isSymLink() && !folder.isJunction()) return false;
+    const QString target = folder.canonicalFilePath();
+    if (target.isEmpty() || linked.contains(target) || PathRules::isWithin(QFileInfo(dir).canonicalFilePath(), target)) return true;
+    linked.insert(target);
+    return false;
+}
+
+void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QSet<QString> &linked, QStringList &measurements)
 {
     if (m_canceled.loadRelaxed()) return;
 
@@ -261,7 +272,7 @@ void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<Q
         const QFileInfo info = it.fileInfo();
         const QString name = info.fileName();
         if (info.isDir()) {
-            if (!SCAN_SKIP_DIRS.contains(name.toLower()) && !PathRules::holdsCopies(info.absoluteFilePath()))
+            if (!SCAN_SKIP_DIRS.contains(name.toLower()) && !PathRules::holdsCopies(info.absoluteFilePath()) && !leadsRound(info, dir, linked))
                 folders << info.absoluteFilePath();
         } else if (name.endsWith(QLatin1String(".mrj"))) {
             marks.insert(info.absoluteFilePath().chopped(4));
@@ -280,7 +291,7 @@ void FitsScanner::listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<Q
     for (qsizetype i = first; i < files.size(); ++i)
         files[i].rejected = marks.contains(files.at(i).path);
     for (const QString &folder : std::as_const(folders))
-        listPhotos(folder, files, seen, measurements);
+        listPhotos(folder, files, seen, linked, measurements);
 }
 
 std::optional<MetadataEntry> FitsScanner::guessFromName(const PhotoFile &file)
@@ -360,6 +371,8 @@ std::optional<MetadataEntry> FitsScanner::readPhoto(PhotoFile &file)
     } else {
         entry.totalExposureTimeS = entry.numberOfSubs * entry.exposureTimeS;
     }
+    for (double *seconds : { &entry.exposureTimeS, &entry.totalExposureTimeS })
+        if (!(*seconds >= 0.0 && *seconds <= 1e9)) *seconds = 0.0;
 
     QString startTime = anyField(header, {"DATE-OBS", "DATEOBS", "DATE_OBS", "DATE"}, "Unknown");
     entry.startTimeUtc = startTime;
@@ -443,7 +456,8 @@ ScanResult FitsScanner::readFolders(const QStringList &paths)
             m_currentScanDirectory = path;
             emit currentScanDirectoryChanged();
         }, Qt::QueuedConnection);
-        listPhotos(path, files, seen, measurements);
+        QSet<QString> linked { QFileInfo(path).canonicalFilePath() };
+        listPhotos(path, files, seen, linked, measurements);
     }
     if (m_canceled.loadRelaxed())
         for (const MetadataEntry &known : std::as_const(m_known)) {
@@ -590,7 +604,7 @@ void FitsScanner::showMeasurements(const QStringList &files, bool always)
     emit measurementFilesChanged();
 }
 
-void FitsScanner::collectFitsFiles(const QString &dir, QStringList &out) const
+void FitsScanner::collectFitsFiles(const QString &dir, QSet<QString> &linked, QStringList &out) const
 {
     static const QRegularExpression fitsRe("\\.(fit|fits)$", QRegularExpression::CaseInsensitiveOption);
 
@@ -599,8 +613,8 @@ void FitsScanner::collectFitsFiles(const QString &dir, QStringList &out) const
         it.next();
         QFileInfo info = it.fileInfo();
         if (info.isDir()) {
-            if (!FILE_LIST_SKIP_DIRS.contains(info.fileName().toLower()) && !PathRules::holdsCopies(info.absoluteFilePath()))
-                collectFitsFiles(info.absoluteFilePath(), out);
+            if (!FILE_LIST_SKIP_DIRS.contains(info.fileName().toLower()) && !PathRules::holdsCopies(info.absoluteFilePath()) && !leadsRound(info, dir, linked))
+                collectFitsFiles(info.absoluteFilePath(), linked, out);
             continue;
         }
         if (info.fileName().contains(fitsRe))
@@ -611,8 +625,10 @@ void FitsScanner::collectFitsFiles(const QString &dir, QStringList &out) const
 QStringList FitsScanner::listFitsFiles() const
 {
     QStringList files;
-    for (const QString &dir : m_directories)
-        collectFitsFiles(dir, files);
+    for (const QString &dir : m_directories) {
+        QSet<QString> linked { QFileInfo(dir).canonicalFilePath() };
+        collectFitsFiles(dir, linked, files);
+    }
     files.sort(Qt::CaseInsensitive);
     files.removeDuplicates();
     return files;

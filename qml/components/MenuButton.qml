@@ -35,6 +35,7 @@ T.AbstractButton {
             tint: !control.enabled ? Theme.line : control.opened ? Theme.accent : control.hovered ? Theme.text : Theme.textSoft
         }
         Text {
+            textFormat: Text.PlainText
             visible: control.showLabel
             anchors { left: parent.left; leftMargin: 52; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
             text: control.label

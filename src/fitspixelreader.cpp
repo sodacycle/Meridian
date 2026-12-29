@@ -1,4 +1,5 @@
 #include "fitspixelreader.h"
+#include "fitsparser.h"
 #include <QFile>
 #include <QFileInfo>
 #include <algorithm>
@@ -27,7 +28,13 @@ float usable(float value)
 
 bool fits(qint64 dataBytes)
 {
-    return dataBytes <= kAlwaysFine || dataBytes * 3 < FitsPixelReader::freeMemory();
+    return dataBytes <= kAlwaysFine || dataBytes < FitsPixelReader::freeMemory() / 3;
+}
+
+bool opens(int width, int height, bool colour)
+{
+    const double opened = double(width) * height * sizeof(float) * (colour ? 3 : 2);
+    return opened <= 2.0 * kAlwaysFine || opened < FitsPixelReader::freeMemory() / 3.0;
 }
 
 }
@@ -51,6 +58,11 @@ qint64 FitsPixelReader::freeMemory()
     return 4LL * 1024 * 1024 * 1024;
 }
 
+int FitsPixelReader::bytesIn(int bitpix)
+{
+    return bitpix == 8 || bitpix == 16 || std::abs(qint64(bitpix)) == 32 || std::abs(qint64(bitpix)) == 64 ? int(std::abs(bitpix)) / 8 : 0;
+}
+
 int FitsPixelReader::whole(double value)
 {
     if (std::isnan(value)) return 0;
@@ -67,7 +79,10 @@ qint64 FitsPixelReader::dataSize(int width, int height, qint64 planes, int bytes
 bool FitsPixelReader::tooBig(const QString &filePath)
 {
     const qint64 size = QFileInfo(filePath).size();
-    return size > kAlwaysFine && !fits(size);
+    if (size > kAlwaysFine && !fits(size)) return true;
+    const QHash<QString, QVariant> header = FitsParser::parseHeader(filePath);
+    const auto number = [&header](const char *key) { return whole(header.value(QLatin1String(key)).toDouble()); };
+    return !opens(number("NAXIS1"), number("NAXIS2"), number("NAXIS3") >= 3 || header.contains(QStringLiteral("BAYERPAT")));
 }
 
 FitsPixelData FitsPixelReader::read(const QString &filePath)
@@ -121,7 +136,7 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
     if (!endFound || naxis < 2 || naxis1 <= 0 || naxis2 <= 0)
         return result;
 
-    const int    bpp = std::abs(bitpix) / 8;
+    const int    bpp = bytesIn(bitpix);
     if (bpp <= 0)
         return result;
 
@@ -129,7 +144,7 @@ FitsPixelData FitsPixelReader::read(const QString &filePath)
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
     const qint64 dataBytes = dataSize(naxis1, naxis2, planes, bpp);
 
-    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes))
+    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes) || !opens(naxis1, naxis2, false))
         return result;
 
     const QByteArray raw = file.read(dataBytes);
@@ -263,7 +278,7 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
     if (!endFound || naxis < 2 || naxis1 <= 0 || naxis2 <= 0)
         return result;
 
-    const int bpp = std::abs(bitpix) / 8;
+    const int bpp = bytesIn(bitpix);
     if (bpp <= 0)
         return result;
 
@@ -271,7 +286,8 @@ FitsColorData FitsPixelReader::readColor(const QString &filePath, bool wantColor
     const qint64 ppPlane   = (qint64)naxis1 * naxis2;
     const qint64 dataBytes = dataSize(naxis1, naxis2, planes, bpp);
 
-    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes))
+    if (dataBytes <= 0 || dataBytes > file.size() - file.pos() || !fits(dataBytes)
+            || !opens(naxis1, naxis2, planes >= 3 || (wantColor && fullRes && !bayerPat.isEmpty())))
         return result;
 
     const QByteArray raw = file.read(dataBytes);

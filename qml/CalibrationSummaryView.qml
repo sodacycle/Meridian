@@ -52,6 +52,7 @@ Rectangle {
                     Accessible.description: tip
                     color: window.sysPal.alternateBase
                     Text {
+                        textFormat: Text.PlainText
                         anchors.fill: parent; anchors.leftMargin: 8
                         text: modelData; color: window.sysPal.windowText
                         font.pixelSize: 13; font.bold: true
@@ -99,6 +100,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[0]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: frameType
                             color: frameType === "DARK" ? "#6ea8fe"
@@ -112,6 +114,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[1]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: exposureTime !== undefined ? Number(exposureTime).toFixed(1) + "s" : ""
                             color: window.sysPal.windowText; font.pixelSize: 13
@@ -121,6 +124,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[2]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: gain; color: window.sysPal.windowText; font.pixelSize: 13
                             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
@@ -129,6 +133,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[3]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: binning; color: window.sysPal.windowText; font.pixelSize: 13
                             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
@@ -137,6 +142,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[4]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: sensorTemp; color: window.sysPal.windowText; font.pixelSize: 13
                             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
@@ -145,6 +151,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[5]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: count !== undefined ? count : ""
                             color: window.sysPal.windowText; font.pixelSize: 13
@@ -154,6 +161,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[6]; height: 36; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: mostRecent; color: window.sysPal.windowText; font.pixelSize: 13
                             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight

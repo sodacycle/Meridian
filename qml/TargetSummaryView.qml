@@ -65,6 +65,7 @@ Rectangle {
                     anchors { fill: parent; leftMargin: 8 }
                     spacing: 3
                     Text {
+                        textFormat: Text.PlainText
                         text: root.columnLabel(modelData)
                         color: root.sortCol === modelData
                                ? window.sysPal.highlight : window.sysPal.windowText
@@ -74,6 +75,7 @@ Rectangle {
                         elide: Text.ElideRight
                     }
                     Text {
+                        textFormat: Text.PlainText
                         text: root.sortAsc ? "▲" : "▼"
                         color: window.sysPal.highlight
                         font.pixelSize: 11
@@ -138,6 +140,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[0]; height: parent.height; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: targetName
                             color: (rowMouse.containsMouse || isCurrent) ? window.sysPal.highlightedText : window.sysPal.windowText
@@ -148,6 +151,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[1]; height: parent.height; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: fitsCount
                             color: (rowMouse.containsMouse || isCurrent) ? window.sysPal.highlightedText : window.sysPal.windowText
@@ -158,6 +162,7 @@ Rectangle {
                     Rectangle {
                         width: root.colW[2]; height: parent.height; color: "transparent"
                         Text {
+                            textFormat: Text.PlainText
                             anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 4
                             text: integrationTime
                             color: (rowMouse.containsMouse || isCurrent) ? window.sysPal.highlightedText : window.sysPal.windowText

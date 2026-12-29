@@ -10,6 +10,7 @@
 #include <QAtomicInt>
 #include <QHash>
 #include <QFutureWatcher>
+#include <QFileInfo>
 #include <QSet>
 #include <optional>
 #include <utility>
@@ -185,7 +186,8 @@ private:
 
     void scan(const QStringList &paths);
     ScanResult readFolders(const QStringList &paths);
-    void listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QStringList &measurements);
+    void listPhotos(const QString &dir, QList<PhotoFile> &files, QSet<QString> &seen, QSet<QString> &linked, QStringList &measurements);
+    static bool leadsRound(const QFileInfo &folder, const QString &dir, QSet<QString> &linked);
     void showProgress(int done, int total, const QString &file);
     void keepProgress(const QList<MetadataEntry> &entries, const QList<SkippedFile> &skipped);
     static QString plainTarget(const QString &name);
@@ -193,7 +195,7 @@ private:
     static std::optional<MetadataEntry> readPhoto(PhotoFile &file);
     void sortByPlaceOnDisk(QList<PhotoFile *> &files);
     static ScanLists toLists(const ScanResult &result);
-    void collectFitsFiles(const QString &dir, QStringList &out) const;
+    void collectFitsFiles(const QString &dir, QSet<QString> &linked, QStringList &out) const;
     void onScanFinished(QFutureWatcher<ScanResult> *watcher);
 
     QAtomicInt m_canceled;

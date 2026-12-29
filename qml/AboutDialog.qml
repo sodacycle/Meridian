@@ -37,6 +37,7 @@ AppDialog {
                     color: window.sysPal.highlight
 
                     Text {
+                        textFormat: Text.PlainText
                         id: versionLabel
                         anchors.centerIn: parent
                         text: "v" + Qt.application.version
@@ -76,7 +77,7 @@ AppDialog {
             Text { text: "sodacycle";       color: window.sysPal.windowText;      font.pixelSize: 13 }
 
             Text { text: qsTr("Version");         color: window.sysPal.placeholderText; font.pixelSize: 13 }
-            Text { property string tip: qsTr("The version of Meridian you are using."); Accessible.description: tip; text: Qt.application.version; color: window.sysPal.windowText;      font.pixelSize: 13 }
+            Text { textFormat: Text.PlainText; property string tip: qsTr("The version of Meridian you are using."); Accessible.description: tip; text: Qt.application.version; color: window.sysPal.windowText;      font.pixelSize: 13 }
 
             Text { text: qsTr("Initial Release"); color: window.sysPal.placeholderText; font.pixelSize: 13 }
             Text { text: qsTr("April 2026");      color: window.sysPal.windowText;      font.pixelSize: 13 }

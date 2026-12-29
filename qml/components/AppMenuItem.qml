@@ -16,6 +16,7 @@ Basic.MenuItem {
 
     contentItem: Item {
         Text {
+            textFormat: Text.PlainText
             id: label
             anchors.verticalCenter: parent.verticalCenter
             text: item.text.replace(/&(.)/g, "$1")
@@ -23,6 +24,7 @@ Basic.MenuItem {
             color: item.enabled ? Theme.text : Theme.lineStrong
         }
         Text {
+            textFormat: Text.PlainText
             id: keys
             anchors.right: parent.right
             anchors.rightMargin: item.subMenu ? 16 : 0

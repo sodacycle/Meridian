@@ -16,6 +16,8 @@ constexpr qint64 kMinute = 60000;
 constexpr qint64 kHour   = 60 * kMinute;
 constexpr qint64 kDay    = 24 * kHour;
 constexpr int    kClockStart = 18 * 60;
+constexpr int    kMostSaved = 20000;
+constexpr qint64 kLatest = 100000LL * kDay;
 
 qint64 floorMinute(double ms) { return static_cast<qint64>(std::floor(ms / kMinute)) * kMinute; }
 qint64 ceilMinute(double ms)  { return static_cast<qint64>(std::ceil(ms / kMinute)) * kMinute; }
@@ -432,7 +434,7 @@ void SchedulerService::removeTime(int id)
 void SchedulerService::load()
 {
     QSettings s;
-    const int n = s.beginReadArray("scheduler");
+    const int n = std::min(s.beginReadArray("scheduler"), kMostSaved);
     for (int i = 0; i < n; ++i) {
         s.setArrayIndex(i);
         const QString date    = s.value("date").toString();
@@ -442,7 +444,7 @@ void SchedulerService::load()
     }
     s.endArray();
 
-    const int bn = s.beginReadArray("scheduler_blocks");
+    const int bn = std::min(s.beginReadArray("scheduler_blocks"), kMostSaved);
     for (int i = 0; i < bn; ++i) {
         s.setArrayIndex(i);
         Block block;
@@ -453,6 +455,8 @@ void SchedulerService::load()
         block.start      = s.value("startMs").toLongLong();
         block.end        = s.value("endMs").toLongLong();
         if (block.object.isEmpty() || !QDate::fromString(block.date, Qt::ISODate).isValid()
+                || std::abs(double(block.clockStart)) > 2880 || std::abs(double(block.clockEnd)) > 2880
+                || block.start < 0 || block.end < 0 || block.end > kLatest
                 || (block.end <= block.start && block.clockEnd <= block.clockStart))
             continue;
         block.id = m_nextId++;

@@ -151,7 +151,7 @@ qsizetype LightPollutionService::nearest() const
 void LightPollutionService::read()
 {
     QSettings settings;
-    const int count = settings.beginReadArray(QStringLiteral("skyDarkness"));
+    const int count = std::min(settings.beginReadArray(QStringLiteral("skyDarkness")), 10000);
     for (int i = 0; i < count; ++i) {
         settings.setArrayIndex(i);
         const Place place { settings.value("latitude").toDouble(), settings.value("longitude").toDouble(), settings.value("bortle").toInt() };

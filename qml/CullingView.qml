@@ -334,6 +334,7 @@ Item {
                                 border.color: culling.textMuted
 
                                 Text {
+                                    textFormat: Text.PlainText
                                     anchors.centerIn: parent
                                     text: isDone ? "✓" : modelData.n
                                     color: isDone || isActive ? Theme.accentInk : culling.textMuted
@@ -342,6 +343,7 @@ Item {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.label
                                 font.pixelSize: 14
@@ -462,6 +464,7 @@ Item {
                                 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 width: parent.width
                                 horizontalAlignment: Text.AlignHCenter
                                 wrapMode: Text.WordWrap
@@ -479,6 +482,7 @@ Item {
                             width: fileTag.implicitWidth + 16; height: fileTag.implicitHeight + 10
                             color: "#000000cc"; radius: 4
                             Text {
+                                textFormat: Text.PlainText
                                 id: fileTag
                                 anchors.centerIn: parent
                                 text: cullingService.controlPath.split("/").pop()
@@ -514,6 +518,7 @@ Item {
                                     color: culling.textPrimary; font.pixelSize: 13
                                 }
                                 Text {
+                                    textFormat: Text.PlainText
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     text: cullingService.recommendDone + " / " + cullingService.recommendTotal
                                     color: culling.textSecondary; font.pixelSize: 13
@@ -564,12 +569,14 @@ Item {
                                     property string tip: culling.explain(modelData.what)
                                     Accessible.description: tip
                                     Text {
+                                        textFormat: Text.PlainText
                                         width: parent.width * 0.6
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: modelData.label
                                         color: culling.textSecondary; font.pixelSize: 13
                                     }
                                     Text {
+                                        textFormat: Text.PlainText
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: modelData.value
                                         color: culling.textPrimary; font.pixelSize: 13; font.bold: true
@@ -581,6 +588,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: cullingService.stoppedNote !== ""
                     width: parent.width - 48; wrapMode: Text.WordWrap
                     text: cullingService.stoppedNote
@@ -596,6 +604,7 @@ Item {
                     radius: 6
 
                     Text {
+                        textFormat: Text.PlainText
                         id: warnRow
                         anchors.fill: parent; anchors.margins: 10
                         wrapMode: Text.WordWrap
@@ -625,8 +634,8 @@ Item {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 2
-                            Text { text: cullingService.controlRecommended ? qsTr("Recommended Control") : qsTr("Control Quality: Good"); color: culling.goodColor; font.pixelSize: 14; font.bold: true }
-                            Text { text: cullingService.controlRecommended ? qsTr("Meridian picked a sharp, clean photo from your folders.") : qsTr("Sufficient stars and good signal characteristics."); color: culling.textSecondary; font.pixelSize: 13 }
+                            Text { textFormat: Text.PlainText; text: cullingService.controlRecommended ? qsTr("Recommended Control") : qsTr("Control Quality: Good"); color: culling.goodColor; font.pixelSize: 14; font.bold: true }
+                            Text { textFormat: Text.PlainText; text: cullingService.controlRecommended ? qsTr("Meridian picked a sharp, clean photo from your folders.") : qsTr("Sufficient stars and good signal characteristics."); color: culling.textSecondary; font.pixelSize: 13 }
                         }
                     }
                 }
@@ -747,6 +756,7 @@ Item {
                                 RadioButton { text: qsTr("Custom"); property string tip: qsTr("Uses your own limits. You can change them on the right."); Accessible.description: tip;       checked: culling.sensitivity === "custom";       onToggled: if (checked) { culling.sensitivity = "custom"; culling.pushCustomThresholds() } font.pixelSize: 13 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 width: parent.width - 8; wrapMode: Text.WordWrap
                                 text: culling.sensitivity === "conservative"
                                       ? qsTr("Conservative rejects only clearly bad frames — the fewest rejections.")
@@ -791,8 +801,8 @@ Item {
                                         required property var modelData
                                         property string tip: culling.explain(modelData.what)
                                         Accessible.description: tip
-                                        Text { width: parent.width * 0.6; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
+                                        Text { textFormat: Text.PlainText; width: parent.width * 0.6; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
+                                        Text { textFormat: Text.PlainText; anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
                                     }
                                 }
                             }
@@ -809,7 +819,7 @@ Item {
                                 anchors.margins: 16
                                 spacing: 8
 
-                                Text { text: qsTr("Thresholds (%1)").arg(culling.sensitivityLabel()); font.pixelSize: 14; font.bold: true; color: culling.textPrimary }
+                                Text { textFormat: Text.PlainText; text: qsTr("Thresholds (%1)").arg(culling.sensitivityLabel()); font.pixelSize: 14; font.bold: true; color: culling.textPrimary }
                                 Rectangle { width: parent.width; height: 1; color: culling.divider }
 
                                 Repeater {
@@ -819,9 +829,9 @@ Item {
                                         required property var modelData
                                         property string tip: qsTr("The first number is still good, compared with the good photo. Beyond the second one a photo is rejected. In between it is borderline.")
                                         Accessible.description: tip
-                                        Text { width: parent.width * 0.4; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
-                                        Text { width: parent.width * 0.25; anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.reject; color: culling.textMuted; font.pixelSize: 12 }
+                                        Text { textFormat: Text.PlainText; width: parent.width * 0.4; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
+                                        Text { textFormat: Text.PlainText; width: parent.width * 0.25; anchors.verticalCenter: parent.verticalCenter; text: modelData.value; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
+                                        Text { textFormat: Text.PlainText; anchors.verticalCenter: parent.verticalCenter; text: modelData.reject; color: culling.textMuted; font.pixelSize: 12 }
                                     }
                                 }
 
@@ -847,7 +857,7 @@ Item {
                                         delegate: Row {
                                             width: parent.width; height: 32; spacing: 6
                                             required property var modelData
-                                            Text { width: parent.width * 0.30; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
+                                            Text { textFormat: Text.PlainText; width: parent.width * 0.30; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
                                             Text { property string tip: qsTr("Still good, up to this many percent worse than the good photo."); Accessible.description: tip; anchors.verticalCenter: parent.verticalCenter; text: qsTr("OK ≤"); color: culling.textMuted; font.pixelSize: 12 }
                                             SpinBox {
                                                 anchors.verticalCenter: parent.verticalCenter
@@ -880,6 +890,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: cullingService.stoppedNote !== ""
                     width: parent.width - 48; wrapMode: Text.WordWrap
                     text: cullingService.stoppedNote
@@ -889,6 +900,7 @@ Item {
                 Row {
                     width: parent.width - 48
                     Text {
+                        textFormat: Text.PlainText
                         id: foundText
                         anchors.verticalCenter: parent.verticalCenter
                         text: culling.enabledMetrics().length > 0 ? qsTr("%1 compatible frames found").arg(culling.candidatePaths.length)
@@ -944,7 +956,7 @@ Item {
                     Column {
                         anchors.centerIn: parent; spacing: 10
                         BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: cullingService.batchAnalyzing; width: 40; height: 40 }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Analyzing %1 / %2 frames…").arg(cullingService.batchDone).arg(cullingService.batchTotal); color: culling.textSecondary; font.pixelSize: 13 }
+                        Text { textFormat: Text.PlainText; anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Analyzing %1 / %2 frames…").arg(cullingService.batchDone).arg(cullingService.batchTotal); color: culling.textSecondary; font.pixelSize: 13 }
                         AppButton { objectName: "stopAnalysis"; tip: qsTr("Stops and goes back to the settings. Nothing has been changed."); anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Stop"); onClicked: cullingService.cancel() }
                     }
                 }
@@ -984,16 +996,17 @@ Item {
                                 spacing: 2
                                 Row {
                                     spacing: 8
-                                    Text { text: modelData.glyph; color: modelData.fg; font.pixelSize: Theme.textL; font.weight: Font.DemiBold }
-                                    Text { text: modelData.count; color: culling.textPrimary; font.pixelSize: 30; font.bold: true }
+                                    Text { textFormat: Text.PlainText; text: modelData.glyph; color: modelData.fg; font.pixelSize: Theme.textL; font.weight: Font.DemiBold }
+                                    Text { textFormat: Text.PlainText; text: modelData.count; color: culling.textPrimary; font.pixelSize: 30; font.bold: true }
                                 }
-                                Text { text: modelData.label + "  ·  " + culling.pct(modelData.count, total); color: modelData.fg; font.pixelSize: 13; font.bold: true }
+                                Text { textFormat: Text.PlainText; text: modelData.label + "  ·  " + culling.pct(modelData.count, total); color: modelData.fg; font.pixelSize: 13; font.bold: true }
                             }
                         }
                     }
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: !cullingService.batchAnalyzing && cullingService.insufficientCount > cullingService.unreadableCount
                     width: parent.width - 48; wrapMode: Text.WordWrap
                     text: qsTr("%1 frame(s) had too few usable stars (insufficient data) and were left unclassified.").arg(cullingService.insufficientCount - cullingService.unreadableCount)
@@ -1001,6 +1014,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: !cullingService.batchAnalyzing && cullingService.unreadableCount > 0
                     width: parent.width - 48; wrapMode: Text.WordWrap
                     text: (cullingService.unreadableCount === 1 ? qsTr("%1 photo could not be read. The file may be damaged.")
@@ -1009,6 +1023,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     visible: !cullingService.batchAnalyzing && cullingService.keptForGapsCount > 0
                     width: parent.width - 48; wrapMode: Text.WordWrap
                     text: (cullingService.keptForGapsCount === 1
@@ -1047,7 +1062,7 @@ Item {
                                 property string tip: qsTr("How many photos were rejected mainly for this.")
                                 Accessible.description: tip
                                 required property var modelData
-                                Text { width: parent.width * 0.35; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
+                                Text { textFormat: Text.PlainText; width: parent.width * 0.35; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: culling.textSecondary; font.pixelSize: 13 }
                                 Item {
                                     width: parent.width * 0.5; height: 10
                                     anchors.verticalCenter: parent.verticalCenter
@@ -1057,7 +1072,7 @@ Item {
                                         height: 10; radius: 5; color: culling.badColor
                                     }
                                 }
-                                Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.count; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
+                                Text { textFormat: Text.PlainText; anchors.verticalCenter: parent.verticalCenter; text: modelData.count; color: culling.textPrimary; font.pixelSize: 13; font.bold: true }
                             }
                         }
                     }
@@ -1107,6 +1122,7 @@ Item {
                 Flow {
                     width: parent.width - 48
                     Text {
+                        textFormat: Text.PlainText
                         id: revTitle
                         height: backBtn.height
                         verticalAlignment: Text.AlignVCenter
@@ -1147,7 +1163,7 @@ Item {
                             anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: 6
                             width: nameTag.implicitWidth + 16; height: nameTag.implicitHeight + 10
                             color: "#000000cc"; radius: 4
-                            Text { id: nameTag; anchors.centerIn: parent; text: frame ? frame.file : ""; color: culling.textPrimary; font.pixelSize: 12 }
+                            Text { textFormat: Text.PlainText; id: nameTag; anchors.centerIn: parent; text: frame ? frame.file : ""; color: culling.textPrimary; font.pixelSize: 12 }
                         }
                     }
 
@@ -1169,6 +1185,7 @@ Item {
                                     color: isReject ? culling.badBg : culling.okBg
                                     border.color: isReject ? culling.badBorder : culling.okBorder; border.width: 1
                                     Text {
+                                        textFormat: Text.PlainText
                                         id: badge
                                         anchors.centerIn: parent
                                         text: (isReject ? qsTr("✕  REJECT") : qsTr("⚠  BORDERLINE"))
@@ -1182,7 +1199,7 @@ Item {
                                     property string tip: qsTr("You decided this one yourself.")
                                     Accessible.description: tip
                                     color: Theme.accentTint; border.color: Theme.accent; border.width: 1
-                                    Text { id: ovr; anchors.centerIn: parent; text: decision === "keep" ? qsTr("◆ Kept") : qsTr("◆ Rejected"); color: Theme.accent; font.pixelSize: 13; font.bold: true }
+                                    Text { textFormat: Text.PlainText; id: ovr; anchors.centerIn: parent; text: decision === "keep" ? qsTr("◆ Kept") : qsTr("◆ Rejected"); color: Theme.accent; font.pixelSize: 13; font.bold: true }
                                 }
                             }
 
@@ -1197,7 +1214,7 @@ Item {
                                     Accessible.description: tip
                                     readonly property color sc: modelData.status === "bad" ? culling.badColor
                                                                : modelData.status === "ok" ? culling.okColor : culling.goodColor
-                                    Text { width: parent.width * 0.34; anchors.verticalCenter: parent.verticalCenter; text: modelData.key; color: culling.textSecondary; font.pixelSize: 13 }
+                                    Text { textFormat: Text.PlainText; width: parent.width * 0.34; anchors.verticalCenter: parent.verticalCenter; text: modelData.key; color: culling.textSecondary; font.pixelSize: 13 }
                                     Item {
                                         width: parent.width * 0.36; height: 8
                                         anchors.verticalCenter: parent.verticalCenter
@@ -1207,8 +1224,8 @@ Item {
                                             height: 8; radius: 4; color: sc
                                         }
                                     }
-                                    Text { width: 44; anchors.verticalCenter: parent.verticalCenter; text: (modelData.delta > 0 ? "+" : "") + modelData.delta + "%"; color: sc; font.pixelSize: 13; font.bold: true }
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.status === "good" ? "✓" : (modelData.status === "ok" ? "⚠" : "✕"); color: sc; font.pixelSize: 13; font.bold: true }
+                                    Text { textFormat: Text.PlainText; width: 44; anchors.verticalCenter: parent.verticalCenter; text: (modelData.delta > 0 ? "+" : "") + modelData.delta + "%"; color: sc; font.pixelSize: 13; font.bold: true }
+                                    Text { textFormat: Text.PlainText; anchors.verticalCenter: parent.verticalCenter; text: modelData.status === "good" ? "✓" : (modelData.status === "ok" ? "⚠" : "✕"); color: sc; font.pixelSize: 13; font.bold: true }
                                 }
                             }
                         }
@@ -1273,12 +1290,14 @@ Item {
                     Column {
                         anchors.centerIn: parent; spacing: 4
                         Text {
+                            textFormat: Text.PlainText
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: culling.hasApplied ? qsTr("✓  Rejections Applied") : qsTr("4. Apply Rejections")
                             color: culling.hasApplied ? culling.goodColor : culling.textPrimary
                             font.pixelSize: 18; font.bold: true
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: culling.hasApplied
                                   ? qsTr("%1 frame(s) marked rejected via .mrj sidecars").arg(culling.appliedCount)
@@ -1290,6 +1309,7 @@ Item {
                 }
 
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter
                     color: culling.textSecondary; font.pixelSize: 13
                     text: culling.hasApplied

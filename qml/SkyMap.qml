@@ -113,6 +113,7 @@ Rectangle {
             visible: implicitWidth + mapButtons.implicitWidth + 48 < headerBar.width
             spacing: 12
             Text {
+                textFormat: Text.PlainText
                 anchors.verticalCenter: parent.verticalCenter
                 text: skyMap.hasLocation
                       ? qsTr("Latitude %1°  ·  Longitude %2°").arg(skyMap.latitude.toFixed(4)).arg(skyMap.longitude.toFixed(4))
@@ -593,10 +594,11 @@ Rectangle {
                 width: parent.width - 39
                 spacing: 12
 
-                Text { width: parent.width; wrapMode: Text.WordWrap
+                Text { textFormat: Text.PlainText; width: parent.width; wrapMode: Text.WordWrap
                        text: qsTr("%1, sunset to sunrise").arg(skyMap.nightLabel)
                        font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     text: {
                         var time = skyMap.timeText(skyMap.displayMs)
@@ -608,6 +610,7 @@ Rectangle {
                     font.pixelSize: 13; color: Theme.text
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     text: qsTr("Centre %1° high · direction %2° · %3×").arg(Math.round(skyMap.focusAltDeg)).arg(Math.round(skyMap.focusAzDeg)).arg(skyMap.zoom.toFixed(1))
                     property string tip: qsTr("The middle of the picture. 90° high is straight up. Direction 0° is north, 90° east, 180° south and 270° west. The last number is the zoom.")
@@ -620,6 +623,7 @@ Rectangle {
 
                 Text { text: qsTr("Selected Object"); font.pixelSize: 12; font.bold: true; color: Theme.textSoft }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     text: featurePanel.selObj
                           ? skyMap.nameText(featurePanel.selObj)
@@ -628,6 +632,7 @@ Rectangle {
                     wrapMode: Text.WordWrap
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     visible: featurePanel.selObj !== null
                     text: featurePanel.selObj
@@ -638,6 +643,7 @@ Rectangle {
                     wrapMode: Text.WordWrap
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     visible: skyMap.chosenNote !== ""
                     text: skyMap.chosenNote

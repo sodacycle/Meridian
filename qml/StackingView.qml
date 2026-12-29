@@ -284,6 +284,7 @@ Item {
                         spacing: 8
                         Text { text: qsTr("Object:"); color: Theme.textSoft; font.pixelSize: 13 }
                         Text {
+                            textFormat: Text.PlainText
                             text: root.targetName !== "" ? root.targetName : qsTr("(unknown)", "object")
                             color: Theme.text; font.pixelSize: 13; font.bold: true
                         }
@@ -302,6 +303,7 @@ Item {
                             enabled: !stackingService.stacking && root.targetName !== ""
                             onCheckedChanged: if (checked) root.sourceMode = "target"
                             contentItem: Text {
+                                textFormat: Text.PlainText
                                 text: srcTarget.text; color: Theme.text; font.pixelSize: 13
                                 leftPadding: srcTarget.indicator.width + 4
                                 verticalAlignment: Text.AlignVCenter
@@ -316,6 +318,7 @@ Item {
                             enabled: !stackingService.stacking
                             onCheckedChanged: if (checked) root.sourceMode = "shown"
                             contentItem: Text {
+                                textFormat: Text.PlainText
                                 text: srcShown.text; color: Theme.text; font.pixelSize: 13
                                 leftPadding: srcShown.indicator.width + 4
                                 verticalAlignment: Text.AlignVCenter
@@ -326,6 +329,7 @@ Item {
                         spacing: 8
                         Text { text: qsTr("Photos to combine:"); color: Theme.textSoft; font.pixelSize: 13 }
                         Text {
+                            textFormat: Text.PlainText
                             text: (root.sourceMode === "target" ? qsTr("%1 of %2") : qsTr("%1 of %2 listed"))
                                   .arg(root.availableCount).arg(root.effectiveCandidates.length)
                                   property string tip: qsTr("How many photos will be used. Rejected ones are left out.")
@@ -338,6 +342,7 @@ Item {
                         spacing: 8
                         Text { text: qsTr("Lined up to:"); color: Theme.textSoft; font.pixelSize: 13 }
                         Text {
+                            textFormat: Text.PlainText
                             width: summaryCol.width - 90
                             text: root.referencePath !== ""
                                   ? root.referencePath.split("/").pop() : qsTr("(first frame)")
@@ -364,6 +369,7 @@ Item {
                     spacing: 8
 
                     Text {
+                        textFormat: Text.PlainText
                         text: qsTr("◈ Mosaic — these photos are spread over %1° of sky").arg(root.mosaicWidth.toFixed(1))
                         color: Theme.caution; font.pixelSize: 13; font.bold: true
                     }
@@ -381,6 +387,7 @@ Item {
                         enabled: !stackingService.stacking && root.alignFrames
                         onCheckedChanged: if (checked) root.setMosaicDecision(root.targetName, true)
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             text: mosaicAll.text; color: Theme.text; font.pixelSize: 13
                             leftPadding: mosaicAll.indicator.width + 6; verticalAlignment: Text.AlignVCenter
                         }
@@ -394,6 +401,7 @@ Item {
                         enabled: !stackingService.stacking
                         onCheckedChanged: if (checked) root.setMosaicDecision(root.targetName, false)
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             text: mosaicOne.text; color: Theme.text; font.pixelSize: 13
                             leftPadding: mosaicOne.indicator.width + 6; verticalAlignment: Text.AlignVCenter
                         }
@@ -429,6 +437,7 @@ Item {
                     onCheckedChanged: root.alignFrames = checked
                     enabled: !stackingService.stacking
                     contentItem: Text {
+                        textFormat: Text.PlainText
                         text: alignCheck.text
                         color: Theme.text; font.pixelSize: 13
                         leftPadding: alignCheck.indicator.width + 6
@@ -459,6 +468,7 @@ Item {
                         enabled: !stackingService.stacking
                         onCheckedChanged: if (checked) root.combineMethod = "average"
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             text: rbAverage.text; color: Theme.text; font.pixelSize: 13
                             leftPadding: rbAverage.indicator.width + 6
                             verticalAlignment: Text.AlignVCenter
@@ -473,6 +483,7 @@ Item {
                         enabled: !stackingService.stacking
                         onCheckedChanged: if (checked) root.combineMethod = "sigma"
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             text: rbSigma.text; color: Theme.text; font.pixelSize: 13
                             leftPadding: rbSigma.indicator.width + 6
                             verticalAlignment: Text.AlignVCenter
@@ -480,6 +491,7 @@ Item {
                     }
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     wrapMode: Text.WordWrap
                     text: root.combineMethod === "sigma"
@@ -498,6 +510,7 @@ Item {
                     onToggled: root.favourBest = checked
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     wrapMode: Text.WordWrap
                     leftPadding: 26
@@ -542,6 +555,7 @@ Item {
                         onToggled: root.cometMode = checked
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width
                         wrapMode: Text.WordWrap
                         leftPadding: 26
@@ -602,6 +616,7 @@ Item {
                     }
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width
                     wrapMode: Text.WordWrap
                     text: root.outputMode === "mono"
@@ -624,6 +639,7 @@ Item {
                     onCheckedChanged: root.autoBalance = checked
                     enabled: !stackingService.stacking
                     contentItem: Text {
+                        textFormat: Text.PlainText
                         text: balanceCheck.text
                         color: Theme.text; font.pixelSize: 13
                         leftPadding: balanceCheck.indicator.width + 6
@@ -649,6 +665,7 @@ Item {
                     onCheckedChanged: { root.calibrationEnabled = checked; if (!checked) stackingService.stopSearch() }
                     enabled: !stackingService.stacking
                     contentItem: Text {
+                        textFormat: Text.PlainText
                         text: calibCheck.text
                         color: Theme.text; font.pixelSize: 13
                         leftPadding: calibCheck.indicator.width + 6
@@ -680,6 +697,7 @@ Item {
                             enabled: !stackingService.stacking
                             onCheckedChanged: if (checked) { root.calibMode = "auto"; root.clearCalibration() }
                             contentItem: Text {
+                                textFormat: Text.PlainText
                                 text: calAuto.text; color: Theme.text; font.pixelSize: 13
                                 leftPadding: calAuto.indicator.width + 4; verticalAlignment: Text.AlignVCenter
                             }
@@ -693,6 +711,7 @@ Item {
                             enabled: !stackingService.stacking
                             onCheckedChanged: if (checked) { root.calibMode = "manual"; root.clearCalibration() }
                             contentItem: Text {
+                                textFormat: Text.PlainText
                                 text: calManual.text; color: Theme.text; font.pixelSize: 13
                                 leftPadding: calManual.indicator.width + 4; verticalAlignment: Text.AlignVCenter
                             }
@@ -720,6 +739,7 @@ Item {
                         }
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: root.calibMode === "auto" && root.calibProbed
                         width: parent.width; wrapMode: Text.WordWrap
                         readonly property int total: root.darkPaths.length + root.flatPaths.length + root.biasPaths.length
@@ -755,6 +775,7 @@ Item {
                                 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 anchors.verticalCenter: parent.verticalCenter
                                 readonly property int cnt: modelData.key === "dark" ? root.darkPaths.length
                                                          : (modelData.key === "flat" ? root.flatPaths.length
@@ -771,6 +792,7 @@ Item {
                         }
                     }
                     Text {
+                        textFormat: Text.PlainText
                         objectName: "flatsHint"
                         visible: root.flatsAlone || (root.flatPaths.length > 0 && root.biasPaths.length === 0 && root.flatDarkPaths.length > 0)
                         width: parent.width - 26
@@ -826,6 +848,7 @@ Item {
                         onActivated: root.drizzle = model[currentIndex].value
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: root.drizzle > 1
                         text: qsTr("Drop size: %1").arg(Number(root.dropSize).toLocaleString(Qt.locale(), "f", 1))
                         color: Theme.textSoft; font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter
@@ -844,6 +867,7 @@ Item {
                     }
                 }
                 Text {
+                    textFormat: Text.PlainText
                     width: parent.width; wrapMode: Text.WordWrap
                     text: !root.alignFrames ? qsTr("Turn on “Line the photos up on their stars” first.") : root.drizzle > 1
                           ? qsTr("Brings out finer detail when there are many photos that are slightly shifted from each other. Works best with 30 or more. The picture is much larger and takes longer.")
@@ -903,6 +927,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 objectName: "whyNot"
                 visible: root.availableCount < 2 || root.cometMode && !root.cometMarks
                 text: root.availableCount >= 2 ? qsTr("Mark the comet first.") : qsTr("Open a photo in the Photo viewer first. Combining needs at least two that match.")
@@ -917,6 +942,7 @@ Item {
                 visible: stackingService.stacking
 
                 Text {
+                    textFormat: Text.PlainText
                     text: stackingService.phase + "  "
                           + stackingService.progressDone + " / " + stackingService.progressTotal
                           property string tip: qsTr("What is being done now, and how far it is.")
@@ -952,6 +978,7 @@ Item {
                     spacing: 8
 
                     Text {
+                        textFormat: Text.PlainText
                         visible: stackingService.lastError !== ""
                         width: parent.width; wrapMode: Text.WordWrap
                         text: stackingService.stopped ? qsTr("Stopped. No picture was made.")
@@ -959,6 +986,7 @@ Item {
                         color: stackingService.stopped ? Theme.text : Theme.problem; font.pixelSize: 13
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: stackingService.resultPath !== ""
                         text: stackingService.framesUsed < stackingService.framesTotal
                               ? qsTr("✓ Stacked %1 of %2 photos").arg(stackingService.framesUsed).arg(stackingService.framesTotal)
@@ -966,18 +994,21 @@ Item {
                         color: Theme.good; font.pixelSize: 13; font.bold: true
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: stackingService.resultPath !== "" && stackingService.framesSetAside > 0
                         width: parent.width; wrapMode: Text.WordWrap
                         text: qsTr("Left out because the others were better: %1").arg(stackingService.framesSetAside)
                         color: Theme.textSoft; font.pixelSize: 13
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: stackingService.lastWarning !== ""
                         width: parent.width; wrapMode: Text.WordWrap
                         text: "⚠ " + stackingService.lastWarning
                         color: Theme.caution; font.pixelSize: 13
                     }
                     Text {
+                        textFormat: Text.PlainText
                         visible: stackingService.resultPath !== ""
                         width: parent.width; wrapMode: Text.WrapAnywhere
                         text: stackingService.resultPath
@@ -1101,6 +1132,7 @@ Item {
             spacing: 12
 
             Text {
+                textFormat: Text.PlainText
                 width: parent.width
                 text: (root.targetName !== ""
                        ? qsTr("The photos of “%1” are spread over %2° of sky, so this looks like a mosaic.").arg(root.targetName)

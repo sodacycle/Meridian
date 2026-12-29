@@ -431,6 +431,7 @@ Rectangle {
                         font.pixelSize: Theme.textS
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
                         text: draft.keepWeb
                               ? qsTr("Pages open faster, and what you have seen before also works without internet.")
@@ -449,6 +450,7 @@ Rectangle {
                             tip: enabled ? qsTr("Deletes the weather, descriptions, pictures and comet paths kept here, at once. They are looked up again when needed.") : qsTr("There is nothing to clear.")
                         }
                         Text {
+                            textFormat: Text.PlainText
                             objectName: "webSize"
                             height: Theme.controlHeight
                             verticalAlignment: Text.AlignVCenter
@@ -505,6 +507,7 @@ Rectangle {
                         onPicked: function(value) { draft.updates = value }
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width; wrapMode: Text.WordWrap
                         text: draft.updates === "big" ? qsTr("Big updates bring new features, such as 1.2 or 2.0. Small ones, such as 1.1.2, are left out.")
                             : draft.updates === "off" ? qsTr("Meridian does not contact GitHub by itself. You can still check here.")
@@ -549,6 +552,7 @@ Rectangle {
                             height: Theme.controlHeight
                             color: Theme.background; border.color: prefs.divider; border.width: 1; radius: 4
                             Text {
+                                textFormat: Text.PlainText
                                 anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8
                                 verticalAlignment: Text.AlignVCenter
                                 text: draft.astroFolder !== "" ? draft.astroFolder : qsTr("Not set")
@@ -574,6 +578,7 @@ Rectangle {
                         }
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width; wrapMode: Text.Wrap
                         text: draft.astroFolder !== ""
                               ? qsTr("Seestar files are copied directly into:  %1").arg(draft.astroFolder)
@@ -591,6 +596,7 @@ Rectangle {
                         font.pixelSize: Theme.textS
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
                         visible: !draft.seestarKeepUp || draft.astroFolder === ""
                         text: draft.astroFolder === "" ? qsTr("Choose a photos folder first.") : qsTr("Nothing is copied until you press the button there.")
@@ -623,6 +629,7 @@ Rectangle {
                         font.pixelSize: Theme.textS
                     }
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width; wrapMode: Text.WordWrap; leftPadding: 26
                         text: draft.sortWhileCopying
                               ? qsTr("Each photo goes into its sorted folder as soon as it arrives. If you stop partway, what you have is already sorted.")

@@ -74,6 +74,11 @@
   </keywords>
 
   <releases>
+    <release version="1.3.1" date="2026-12-29">
+      <description>
+        <p>Safer with photos from other people: text from a photo is always shown as plain text. Steadier with very large photos, linked folders and damaged settings.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-28">
       <description>
         <p>Light curves show how the brightness of a star changed, from the measurements of the Seestar app. Objects can be sorted by date, number of photos, disk space, brightness and more. Meridian for Windows can now update itself.</p>

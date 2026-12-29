@@ -13,6 +13,6 @@ T.ToolTip {
     delay: 500
     closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutsideParent | T.Popup.CloseOnReleaseOutsideParent
 
-    contentItem: Text { text: control.text; font.pixelSize: 13; color: Theme.text; wrapMode: Text.WordWrap }
+    contentItem: Text { textFormat: Text.PlainText; text: control.text; font.pixelSize: 13; color: Theme.text; wrapMode: Text.WordWrap }
     background: Rectangle { radius: Theme.radiusS; color: Theme.surfaceTop; border.color: Theme.lineStrong }
 }

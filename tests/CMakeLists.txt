@@ -85,6 +85,7 @@ meridian_add_test(tst_webstore)
 meridian_add_test(tst_moving)
 meridian_add_test(tst_updates)
 meridian_add_test(tst_lightcurves)
+meridian_add_test(tst_outside)
 set_tests_properties(tst_features tst_stacking tst_worldwide PROPERTIES TIMEOUT 300)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")

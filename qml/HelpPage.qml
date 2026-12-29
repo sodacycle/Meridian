@@ -218,12 +218,14 @@ Rectangle {
                     spacing: 12
 
                     Text {
+                        textFormat: Text.PlainText
                         width: parent.width
                         text: help.current ? help.current.title : ""
                         color: help.primary; font.pixelSize: 26; font.bold: true
                         wrapMode: Text.WordWrap
                     }
                     Text {
+                        textFormat: Text.PlainText
                         text: help.current ? help.current.section : ""
                         color: help.accent; font.pixelSize: 13; font.bold: true
                     }
@@ -248,6 +250,7 @@ Rectangle {
                             radius: Theme.radiusS
                             color: help.card
                             Text {
+                                textFormat: Text.PlainText
                                 id: guideTick
                                 objectName: "guideTick-" + guideRow.modelData.key
                                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
@@ -264,6 +267,7 @@ Rectangle {
                                 anchors { left: guideTick.right; right: guideStart.left; margins: 8; verticalCenter: parent.verticalCenter }
                                 spacing: 2
                                 Text {
+                                    textFormat: Text.PlainText
                                     width: parent.width
                                     text: guideRow.modelData.label
                                     color: help.primary
@@ -272,6 +276,7 @@ Rectangle {
                                     wrapMode: Text.WordWrap
                                 }
                                 Text {
+                                    textFormat: Text.PlainText
                                     width: parent.width
                                     visible: text !== ""
                                     text: help.shell.tips.goalOf(guideRow.modelData.key)
@@ -341,6 +346,7 @@ Rectangle {
                     section.property: "section"
                     section.criteria: ViewSection.FullString
                     section.delegate: Text {
+                        textFormat: Text.PlainText
                         width: topicList.width
                         text: section
                         color: help.muted; font.pixelSize: 12; font.bold: true
@@ -364,6 +370,7 @@ Rectangle {
                             radius: 4
                         }
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             id: topicTitle
                             text: modelData.title
                             color: help.primary; font.pixelSize: 13

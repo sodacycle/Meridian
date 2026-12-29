@@ -92,6 +92,7 @@ Rectangle {
         spacing: 8
 
         Text {
+            textFormat: Text.PlainText
             width: parent.width
             text: !root.hasLocation
                   ? qsTr("Set your location on the Best picks page to see where your objects have been.")
@@ -285,6 +286,7 @@ Rectangle {
                             color: modelData.color
                         }
                         Text {
+                            textFormat: Text.PlainText
                             id: label
                             text: modelData.name
                             font.pixelSize: 12

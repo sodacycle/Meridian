@@ -28,6 +28,7 @@ Row {
             onClicked: chips.chosen(modelData.value)
             Keys.onReturnPressed: click()
             contentItem: Text {
+                textFormat: Text.PlainText
                 id: label
                 text: chip.modelData.label
                 color: chip.on ? Theme.accentHigh : Theme.text

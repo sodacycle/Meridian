@@ -21,6 +21,7 @@ T.TextField {
     font.pixelSize: Theme.textM
 
     Text {
+        textFormat: Text.PlainText
         x: control.leftPadding
         width: control.width - control.leftPadding - control.rightPadding
         height: control.height

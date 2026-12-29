@@ -29,6 +29,7 @@ Flickable {
             tint: Theme.accent
         }
         Text {
+            textFormat: Text.PlainText
             width: parent.width
             text: empty.title
             color: Theme.text

@@ -19,6 +19,7 @@ Basic.MenuBar {
         leftPadding: 12
         rightPadding: 12
         contentItem: Text {
+            textFormat: Text.PlainText
             text: heading.text.replace(/&/g, "")
             font: heading.font
             color: Theme.text

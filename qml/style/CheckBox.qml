@@ -23,6 +23,7 @@ T.CheckBox {
         Text { anchors.centerIn: parent; visible: control.checked; text: "✓"; color: Theme.accentInk; font.pixelSize: 13; font.bold: true }
     }
     contentItem: Text {
+        textFormat: Text.PlainText
         leftPadding: control.indicator.width + control.spacing
         text: control.text
         font: control.font

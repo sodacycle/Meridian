@@ -218,6 +218,7 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     for (int c = 0; c < s->channels; ++c)
         for (float &v : s->plane[c]) if (!std::isfinite(v)) v = 0.0f;
     QImage covered(s->width, s->height, QImage::Format_Grayscale8);
+    if (covered.isNull()) return {};
     uchar *const bits = covered.bits();
     const qsizetype stride = covered.bytesPerLine();
     inRows(s->height, state, [&](int from, int to) {
@@ -452,10 +453,11 @@ Look Look::from(const QString &query)
         if (eq < 0) continue;
         const QString key = part.left(eq);
         const double v = part.mid(eq + 1).toDouble();
+        if (std::isnan(v)) continue;
         if      (key == "auto") look.automatic = v > 0.0;
         else if (key == "a")  look.stretch    = std::clamp(v, 0.001, 10.0);
         else if (key == "p")  look.clip       = std::clamp(v, 50.0, 99.99);
-        else if (key == "d")  look.denoise    = std::clamp(int(v), 0, 10);
+        else if (key == "d")  look.denoise    = int(std::clamp(v, 0.0, 10.0));
         else if (key == "b")  look.brightness = std::clamp(v, -1.0, 1.0);
         else if (key == "c")  look.contrast   = std::clamp(v, 0.1, 4.0);
         else if (key == "g")  look.gamma      = std::clamp(v, 0.1, 5.0);

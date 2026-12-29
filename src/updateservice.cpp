@@ -388,7 +388,7 @@ void UpdateService::install()
         return;
     }
     m_file.setFileName(target);
-    if (!m_file.open(QIODevice::WriteOnly)) {
+    if (!m_file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
         fail(tr("Meridian could not be replaced. Check that its folder is not write-protected."));
         return;
     }

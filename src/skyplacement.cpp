@@ -1,4 +1,5 @@
 #include "skyplacement.h"
+#include "fitspixelreader.h"
 #include "fitsscanner.h"
 
 #include <QRegularExpression>
@@ -159,8 +160,8 @@ Pointing read(const QHash<QString, QVariant> &header, int width, int height)
         return p;
     const double scale = pixel / 1000.0 / focal / kRad * shrink;
     const bool topDown = FitsScanner::anyField(header, {"ROWORDER"}, "").contains(QLatin1String("TOP"), Qt::CaseInsensitive);
-    p.x = (width - 1) / 2.0;
-    p.y = (height - 1) / 2.0;
+    p.x = (width - 1.0) / 2.0;
+    p.y = (height - 1.0) / 2.0;
     p.cd[0][0] = -scale;
     p.cd[1][1] = topDown ? -scale : scale;
     p.ok = true;
@@ -180,7 +181,7 @@ bool topRowFirst(const QHash<QString, QVariant> &header)
     double width = 0.0, height = 0.0;
     number(header, { "NAXIS1" }, width);
     number(header, { "NAXIS2" }, height);
-    if (const Pointing sky = read(header, int(width), int(height)); sky.ok && sky.rotationKnown)
+    if (const Pointing sky = read(header, FitsPixelReader::whole(width), FitsPixelReader::whole(height)); sky.ok && sky.rotationKnown)
         return sky.cd[0][0] * sky.cd[1][1] - sky.cd[0][1] * sky.cd[1][0] > 0.0;
 
     if (says({ "PROGRAM", "CREATOR" }, "Siril")) return false;

@@ -1,6 +1,7 @@
 #include "objectpictures.h"
 #include "catalogservice.h"
 #include "fitsparser.h"
+#include "fitspixelreader.h"
 #include "fitsscanner.h"
 #include "pathrules.h"
 #include "picturemaker.h"
@@ -48,6 +49,8 @@ QString key(const QString &name)
     plain.remove(gaps);
     return plain;
 }
+
+QString safePage(const QString &page) { return page.startsWith(QLatin1String("https://")) ? page : QString(); }
 
 qint64 now() { return QDateTime::currentSecsSinceEpoch(); }
 
@@ -405,7 +408,7 @@ std::optional<QPointF> ObjectPictures::whereIs(const std::optional<Place> &place
     if (!place || !isFits(path)) return std::nullopt;
     const auto header = FitsParser::parseHeader(path);
     const auto text = [&](const char *field) { return FitsScanner::anyField(header, { QLatin1String(field) }, ""); };
-    const int width = int(text("NAXIS1").toDouble()), height = int(text("NAXIS2").toDouble());
+    const int width = FitsPixelReader::whole(text("NAXIS1").toDouble()), height = FitsPixelReader::whole(text("NAXIS2").toDouble());
     if (width < 2 || height < 2) return std::nullopt;
     SkyPlacement::Pointing sky = SkyPlacement::read(header, width, height);
     if (!sky.ok) return std::nullopt;
@@ -573,8 +576,7 @@ void ObjectPictures::askCredits(const QHash<QString, QStringList> &byFile)
                 remember(some, {});
                 continue;
             }
-            QString source = info["descriptionurl"].toString();
-            if (!source.startsWith(QLatin1String("https://"))) source.clear();
+            const QString source = safePage(info["descriptionurl"].toString());
             const QString version = info["sha1"].toString();
             QStringList newer;
             for (const QString &name : some) {
@@ -639,8 +641,8 @@ void ObjectPictures::load()
     const QJsonObject all = QJsonDocument::fromJson(file.readAll()).object();
     for (auto it = all.begin(); it != all.end(); ++it) {
         const QJsonObject kept = it.value().toObject();
-        Found one { QFileInfo(kept["file"].toString()).fileName(), {}, kept["credit"].toString(), kept["page"].toString(),
-                    qint64(kept["asked"].toDouble()), kept["version"].toString() };
+        Found one { QFileInfo(kept["file"].toString()).fileName(), {}, kept["credit"].toString(), safePage(kept["page"].toString()),
+                    qint64(std::clamp(kept["asked"].toDouble(), 0.0, 1e11)), kept["version"].toString() };
         if (!one.file.isEmpty() && (one.credit.isEmpty() || !QFile::exists(m_home + '/' + one.file))) continue;
         m_web[it.key()] = one;
     }

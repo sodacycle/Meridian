@@ -220,7 +220,7 @@ std::optional<Comet> readComet(const QString &line)
     };
     Comet one;
     one.name = line.mid(102, 56).trimmed();
-    const int year = int(number(0, 14, 4)), month = int(number(1, 19, 2));
+    const double year = number(0, 14, 4), month = number(1, 19, 2);
     const double day = number(2, 22, 7);
     one.q = number(3, 30, 9);
     one.e = number(4, 41, 8);
@@ -230,8 +230,8 @@ std::optional<Comet> readComet(const QString &line)
     one.h = number(8, 91, 4);
     one.slope = number(9, 96, 4);
     if (!std::all_of(std::begin(ok), std::end(ok), [](bool good) { return good; })) return std::nullopt;
-    if (one.name.isEmpty() || month < 1 || month > 12 || !(one.q > 0) || !(one.e >= 0) || one.e > 20) return std::nullopt;
-    one.perihelionJd = julianDay(year, month, day);
+    if (one.name.isEmpty() || !(year > -5000 && year < 10000) || !(month >= 1 && month <= 12) || std::abs(day) > 1000 || !(one.q > 0) || !(one.e >= 0) || one.e > 20) return std::nullopt;
+    one.perihelionJd = julianDay(int(year), int(month), day);
     return one;
 }
 

@@ -23,6 +23,7 @@ T.RadioButton {
         Rectangle { anchors.centerIn: parent; visible: control.checked; width: 8; height: 8; radius: 4; color: Theme.accentInk }
     }
     contentItem: Text {
+        textFormat: Text.PlainText
         leftPadding: control.indicator.width + control.spacing
         text: control.text
         font: control.font

@@ -20,6 +20,7 @@ T.ComboBox {
         rightPadding: 10
         highlighted: control.highlightedIndex === index
         contentItem: Text {
+            textFormat: Text.PlainText
             text: control.textRole !== "" ? (option.model[control.textRole] ?? option.model.modelData?.[control.textRole] ?? "")
                                           : (option.model.modelData ?? "")
             font: control.font
@@ -37,6 +38,7 @@ T.ComboBox {
         font.pixelSize: 12
     }
     contentItem: Text {
+        textFormat: Text.PlainText
         text: control.displayText
         font: control.font
         color: control.enabled ? Theme.text : Theme.lineStrong

@@ -10,15 +10,15 @@ https://github.com/user-attachments/assets/92168435-86e1-41d6-b980-29a32e56c566
 
 ![Meridian's photo viewer showing the Andromeda Galaxy](resources/images/photo-viewer.webp)
 
-[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.0) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+[Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.1) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
+
+## New in 1.3.1
+
+A small update that makes Meridian safer with photos from other people, and steadier with very large photos, linked folders and damaged settings. We recommend it to everyone. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.1)
 
 ## New in 1.3.0
 
 See how the brightness of a star changes: measure it with Photometry in the Seestar app, and Meridian shows its light curve. Sort your objects by date, number of photos, disk space, brightness and more. On Windows, Meridian can now update itself. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.0)
-
-## New in 1.2.2
-
-Meridian is now available for Windows, with an installer. It is the first Windows version, so please tell us how it goes. [More](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.2.2)
 
 Older versions are in the [release notes](https://github.com/sodacycle/Meridian/wiki), and what comes next is on the [Roadmap](https://github.com/sodacycle/Meridian/wiki/Roadmap).
 
@@ -58,7 +58,7 @@ Works anywhere in the world, in English, Spanish, French, German, Brazilian Port
 
 ## Download
 
-The current release is **1.3.0**, for Windows and Linux.
+The current release is **1.3.1**, for Windows and Linux.
 
 ### Windows
 
@@ -66,8 +66,8 @@ For Windows 10 (version 1809 or newer) and Windows 11, 64-bit. Tested on Windows
 
 | Download | What it is |
 |---|---|
-| [Meridian-1.3.0-Windows-Setup.exe](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-1.3.0-Windows-Setup.exe) | **The installer.** Adds Meridian to the Start menu |
-| [Meridian-1.3.0-Windows.zip](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-1.3.0-Windows.zip) | Without installing: unpack it and start `Meridian.exe` in the `bin` folder |
+| [Meridian-1.3.1-Windows-Setup.exe](https://github.com/sodacycle/Meridian/releases/download/1.3.1/Meridian-1.3.1-Windows-Setup.exe) | **The installer.** Adds Meridian to the Start menu |
+| [Meridian-1.3.1-Windows.zip](https://github.com/sodacycle/Meridian/releases/download/1.3.1/Meridian-1.3.1-Windows.zip) | Without installing: unpack it and start `Meridian.exe` in the `bin` folder |
 
 Not sure? Take the installer. Windows may warn that it does not know this program: [what to do](https://github.com/sodacycle/Meridian/wiki/Installation#windows).
 
@@ -77,8 +77,8 @@ There are two files. They look and work the same:
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.3.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 

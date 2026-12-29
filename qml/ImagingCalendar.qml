@@ -202,12 +202,14 @@ Rectangle {
         Row {
             width: parent.width; spacing: 8
             Text {
+                textFormat: Text.PlainText
                 text: root.activeTargetFilter !== "" ? root.activeTargetFilter : root.activeCatalogFilter === "Other" ? qsTr("Other", "catalog") : root.activeCatalogFilter !== "" ? root.activeCatalogFilter : qsTr("All objects"); font.pixelSize: Theme.textL; font.weight: Font.DemiBold
                 color: window.sysPal.windowText
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - densityLabel.width - densityCombo.width - tempBtn.width - 32
             }
             Text {
+                textFormat: Text.PlainText
                 id: densityLabel; text: qsTr("View", "how much of the calendar to show")
                 font.pixelSize: 12; color: window.sysPal.placeholderText
                 anchors.verticalCenter: parent.verticalCenter
@@ -251,6 +253,7 @@ Rectangle {
                 onClicked: root.navigate(-1)
             }
             Text {
+                textFormat: Text.PlainText
                 text: root.rangeLabel()
                 color: window.sysPal.windowText; font.pixelSize: 15; font.bold: true
                 width: parent.width - 72
@@ -281,7 +284,7 @@ Rectangle {
                 Rectangle {
                     width: root.cellW; height: 26
                     color: window.sysPal.alternateBase; radius: 3
-                    Text { anchors.centerIn: parent; text: modelData
+                    Text { textFormat: Text.PlainText; anchors.centerIn: parent; text: modelData
                         color: window.sysPal.windowText; font.pixelSize: 12; font.bold: true }
                 }
             }
@@ -312,6 +315,7 @@ Rectangle {
                             Row {
                                 spacing: 6
                                 Text {
+                                    textFormat: Text.PlainText
                                     id: dayLabel
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: root.viewMode === "month" ? dd.dayNumber : root.dayName(dd.weekday) + " " + dd.dayNumber
@@ -346,6 +350,7 @@ Rectangle {
                                     width: parent.width; height: 17
                                     color: window.sysPal.highlight; radius: 3
                                     Text {
+                                        textFormat: Text.PlainText
                                         anchors.fill: parent; anchors.margins: 2
                                         text: tgt + " – " + Math.round(dd.sessions[tgt]/60) + "m"
                                         color: window.sysPal.highlightedText
@@ -359,6 +364,7 @@ Rectangle {
                                 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 visible: root.showDayExtras && hasSessions
                                 width: parent.width
                                 property string tip: qsTr("How long you photographed that night, all objects together, and how many photos that made.")
@@ -375,6 +381,7 @@ Rectangle {
                                 width: parent.width; spacing: 4
                                 GlyphIcon { name: "telescope"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
                                 Text {
+                                    textFormat: Text.PlainText
                                     width: parent.width - 17
                                     text: (dd.equipment || []).join(", ")
                                     color: window.sysPal.placeholderText
@@ -388,6 +395,7 @@ Rectangle {
                                 width: parent.width; spacing: 4
                                 GlyphIcon { name: "photos"; width: 13; height: 13; tint: window.sysPal.placeholderText; anchors.verticalCenter: parent.verticalCenter }
                                 Text {
+                                    textFormat: Text.PlainText
                                     width: parent.width - 17
                                     text: dd.cameras.join(", ")
                                     color: window.sysPal.placeholderText
@@ -395,6 +403,7 @@ Rectangle {
                                 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 visible: root.showDayExtras && hasSessions && dd.filters.length > 0
                                 property string tip: qsTr("A filter lets only some colours of light through.")
                                 Accessible.description: tip

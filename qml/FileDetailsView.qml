@@ -171,6 +171,7 @@ Rectangle {
             visible: root.filtered || root.jpgMode
             width: parent.width; height: 36; spacing: 8
             Text {
+                textFormat: Text.PlainText
                 text: root.jpgMode ? qsTr("JPEGs found") : root.filterName === "Other" ? qsTr("Other", "catalog") : root.filterName !== "" ? root.filterName : qsTr("All files")
                 font.pixelSize: Theme.textL; font.weight: Font.DemiBold
                 color: window.sysPal.windowText
@@ -226,6 +227,7 @@ Rectangle {
                                 anchors { fill: parent; leftMargin: 6 }
                                 spacing: 3
                                 Text {
+                                    textFormat: Text.PlainText
                                     text: root.columnLabel(modelData)
                                     color: root.sortCol === modelData
                                            ? window.sysPal.highlight : window.sysPal.windowText
@@ -235,6 +237,7 @@ Rectangle {
                                     elide: Text.ElideRight
                                 }
                                 Text {
+                                    textFormat: Text.PlainText
                                     text: root.sortAsc ? "▲" : "▼"
                                     color: window.sysPal.highlight
                                     font.pixelSize: 11
@@ -312,6 +315,7 @@ Rectangle {
                                         property string colKey: root.allColumns[index]
                                         width: root.colW[index]; height: 30
                                         Text {
+                                            textFormat: Text.PlainText
                                             anchors.fill: parent; anchors.leftMargin: 6; anchors.rightMargin: 4
                                             text: { var v = rowItem.rowObj[colKey]; return v !== undefined && v !== null ? v : "" }
                                             color: (rowMouse.containsMouse || rowItem.isSelected || rowItem.isCurrent)

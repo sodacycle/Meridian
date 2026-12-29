@@ -1,4 +1,5 @@
 #include "locationservice.h"
+#include "coarselocation.h"
 #include <QGeoPositionInfo>
 #include <QGeoCoordinate>
 #include <QNetworkRequest>
@@ -74,7 +75,7 @@ void LocationService::tryIPFallback()
         bool okLat, okLon;
         const double lat = parts[0].toDouble(&okLat);
         const double lon = parts[1].toDouble(&okLon);
-        if (!okLat || !okLon) { setState(State::Unavailable); return; }
+        if (!okLat || !okLon || !isPlace(lat, lon)) { setState(State::Unavailable); return; }
 
         const QString city = obj["city"].toString();
         deliver(lat, lon, "IP", city);

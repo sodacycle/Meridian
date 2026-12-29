@@ -245,6 +245,7 @@ Item {
                             anchors { left: parent.left; right: parent.right; top: art.bottom; margins: 14; topMargin: 12 }
                             spacing: 3
                             Text {
+                                textFormat: Text.PlainText
                                 width: parent.width
                                 text: cell.title
                                 color: Theme.text

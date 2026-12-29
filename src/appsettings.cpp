@@ -1,4 +1,5 @@
 #include "appsettings.h"
+#include "coarselocation.h"
 
 static bool isJpegChoice(const QString &v)
 {
@@ -53,6 +54,10 @@ AppSettings::AppSettings(QObject *parent)
     m_locationPinned  = m_settings.value("location/pinned", false).toBool();
     m_pinnedLatitude  = m_settings.value("location/latitude", 0.0).toDouble();
     m_pinnedLongitude = m_settings.value("location/longitude", 0.0).toDouble();
+    if (!isPlace(m_pinnedLatitude, m_pinnedLongitude)) {
+        m_locationPinned = false;
+        m_pinnedLatitude = m_pinnedLongitude = 0.0;
+    }
 
     m_viewerX      = m_settings.value("app/viewerX", -1).toInt();
     m_viewerY      = m_settings.value("app/viewerY", -1).toInt();
@@ -309,8 +314,7 @@ void AppSettings::setLanguage(const QString &v)
 
 bool AppSettings::pinLocation(double latitude, double longitude)
 {
-    if (!(latitude >= -90.0 && latitude <= 90.0) || !(longitude >= -180.0 && longitude <= 180.0))
-        return false;
+    if (!isPlace(latitude, longitude)) return false;
     m_locationPinned  = true;
     m_pinnedLatitude  = latitude;
     m_pinnedLongitude = longitude;

@@ -120,6 +120,7 @@ Rectangle {
                         anchors.margins: 8
                         spacing: 4
                         Text {
+                            textFormat: Text.PlainText
                             text: root.catalogLabel(model.catalogName || "")
                             color: ma.containsMouse ? window.sysPal.highlightedText : window.sysPal.windowText
                             font.pixelSize: 13
@@ -132,6 +133,7 @@ Rectangle {
                             color: model.catalogCount > 0 ? Theme.accent : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
+                                textFormat: Text.PlainText
                                 anchors.centerIn: parent
                                 text: model.catalogCount || "0"
                                 color: model.catalogCount > 0 ? Theme.accentInk : Theme.textSoft
@@ -168,6 +170,7 @@ Rectangle {
             Row {
                 spacing: 8
                 Text {
+                    textFormat: Text.PlainText
                     text: root.selectedTarget
                     font.pixelSize: 14; font.bold: true
                     color: window.sysPal.windowText
@@ -181,6 +184,7 @@ Rectangle {
                     color: window.sysPal.highlight
                     anchors.verticalCenter: parent.verticalCenter
                     Text {
+                        textFormat: Text.PlainText
                         id: catalogBadge
                         anchors.centerIn: parent
                         text: root.targetDetails ? root.catalogLabel(root.targetDetails.catalog) : ""
@@ -214,6 +218,7 @@ Rectangle {
                             color: window.sysPal.alternateBase
                             border.color: window.sysPal.mid; border.width: 1
                             Text {
+                                textFormat: Text.PlainText
                                 id: expLabel
                                 anchors.centerIn: parent
                                 text: modelData.key + " × " + modelData.count
@@ -240,6 +245,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
+                    textFormat: Text.PlainText
                     text: root.targetDetails ? root.targetDetails.lastDate : "—"
                     property string tip: qsTr("The last night you photographed it.")
                     Accessible.description: tip
@@ -253,6 +259,7 @@ Rectangle {
                     visible: root.targetDetails && root.targetDetails.lastSessionSecs > 0
                 }
                 Text {
+                    textFormat: Text.PlainText
                     property string tip: qsTr("How long you photographed it that night.")
                     Accessible.description: tip
                     text: root.targetDetails && root.targetDetails.lastSessionSecs > 0

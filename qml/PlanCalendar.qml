@@ -45,6 +45,7 @@ Item {
             onClicked: calendar.plan.planNavigate(-1)
         }
         Text {
+            textFormat: Text.PlainText
             width: parent.width - 64 - calDensityCombo.width
             text: calendar.plan.planRangeLabel()
             font.pixelSize: 13; font.bold: true; color: Theme.text
@@ -82,6 +83,7 @@ Item {
         Repeater {
             model: calendar.plan.dayNames
             Text {
+                textFormat: Text.PlainText
                 width: calDayNames.width / 7
                 text: modelData
                 font.pixelSize: 12; font.bold: true; color: Theme.textSoft
@@ -147,6 +149,7 @@ Item {
                         opacity: dd.isOtherMonth ? 0.4 : (isPast ? 0.55 : 1.0)
 
                         Text {
+                            textFormat: Text.PlainText
                             id: cellDayNum
                             anchors { top: parent.top; left: parent.left }
                             text: calendar.plan.calViewMode === "3day"
@@ -213,6 +216,7 @@ Item {
                                     border.width: objSelected ? 1 : 0
 
                                     Text {
+                                        textFormat: Text.PlainText
                                         anchors { fill: parent; leftMargin: 4; rightMargin: 3 }
                                         text: calendar.titleOf(parent.modelData)
                                         color: Theme.accentInk
@@ -239,6 +243,7 @@ Item {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 width: parent.width
                                 text: {
                                     var _ = calendar.plan.scheduleRevision
@@ -290,6 +295,7 @@ Item {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 anchors { left: parent.left; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.fromMs)
@@ -298,6 +304,7 @@ Item {
                                 font.pixelSize: 11; color: Theme.textSoft
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.fromMs + timeline.span / 2)
@@ -306,6 +313,7 @@ Item {
                                 font.pixelSize: 11; color: Theme.textSoft
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 anchors { right: parent.right; top: parent.top }
                                 visible: timeline.night.open
                                 text: calendar.plan.fmtTime(timeline.night.untilMs)
@@ -383,6 +391,7 @@ Item {
                                     border.width: clashing ? 2 : 1
                                     clip: true
                                     Text {
+                                        textFormat: Text.PlainText
                                         anchors { fill: parent; leftMargin: 5; rightMargin: remove.visible ? 16 : 5 }
                                         text: (block.clashing ? "⚠ " : "") + calendar.titleOf(modelData.object) + " " + calendar.plan.fmtTime(block.from)
                                               + "–" + calendar.plan.fmtTime(block.to)
@@ -465,6 +474,7 @@ Item {
                             }
 
                             Text {
+                                textFormat: Text.PlainText
                                 anchors { left: parent.left; leftMargin: 4
                                           right: parent.right; rightMargin: 4
                                           top: parent.top; topMargin: timeline.labelH + 6 }

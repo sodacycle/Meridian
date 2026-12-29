@@ -31,6 +31,7 @@ Item {
             }
 
             Text {
+                textFormat: Text.PlainText
                 text: root.scannerRunning
                       ? qsTr("Scanning… %1 files").arg(scanner.filesProcessed)
                       : root.organizerRunning
@@ -43,6 +44,7 @@ Item {
         }
 
         Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: scanner.currentFile
             color: Theme.textSoft

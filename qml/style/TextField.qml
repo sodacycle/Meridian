@@ -16,6 +16,7 @@ T.TextField {
     verticalAlignment: TextInput.AlignVCenter
 
     Text {
+        textFormat: Text.PlainText
         x: control.leftPadding
         width: control.width - control.leftPadding - control.rightPadding
         height: control.height

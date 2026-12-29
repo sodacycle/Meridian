@@ -13,6 +13,7 @@ T.Button {
     font.pixelSize: Theme.textS
 
     contentItem: Text {
+        textFormat: Text.PlainText
         text: control.text
         font: control.font
         color: !control.enabled ? Theme.lineStrong
