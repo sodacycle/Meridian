@@ -4,6 +4,10 @@
 
 Meridian is a free desktop app for astrophotography. It takes the photos off a Seestar, sorts them into the folders [Siril](https://siril.org/) expects, combines them, and shows what is worth photographing tonight. You do not need to be an expert: every page starts simple, and one **Advanced** switch shows everything else.
 
+**Watch Meridian in 30 seconds** (with music)
+
+https://github.com/user-attachments/assets/92168435-86e1-41d6-b980-29a32e56c566
+
 ![Meridian's photo viewer showing the Andromeda Galaxy](resources/images/photo-viewer.webp)
 
 [Download](#download) · [Documentation](https://github.com/sodacycle/Meridian/wiki) · [Screenshots](https://github.com/sodacycle/Meridian/wiki/Screenshots) · [What's new](https://github.com/sodacycle/Meridian/wiki/Release-Notes-1.3.0) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
