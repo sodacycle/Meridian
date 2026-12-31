@@ -11,7 +11,7 @@ Item {
     property var slot: null
 
     readonly property var guide: !slot ? null : slot.guidePage === slot.owner.poppedPage ? slot.owner.popTips : slot.owner.tips
-    readonly property bool guideOpen: guide !== null && guide.page === slot.guidePage && guide.shown && !guide.opening
+    readonly property bool guideOpen: guide !== null && guide.home === slot.guidePage && guide.shown && !guide.opening
 
     readonly property bool narrow: width - actionRow.implicitWidth - guideButton.implicitWidth - Theme.spaceS < 230 + 2 * Theme.spaceL
 

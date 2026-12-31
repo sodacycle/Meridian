@@ -183,7 +183,7 @@ LibraryPictures::Made LibraryPictures::make(const QString &file, const QString &
         if (stopped() || !usable(path)) return {};
         const QFileInfo info(path);
         const QString id = path + '|' + QString::number(info.lastModified().toSecsSinceEpoch()) + '|' + QString::number(info.size());
-        const QString target = file + '-' + shortHash(QStringLiteral("upright|") + id) + QStringLiteral(".jpg");
+        const QString target = file + '-' + shortHash(QStringLiteral("evened|") + id) + QStringLiteral(".jpg");
         Made made { {}, path, kind, target, {} };
         if (const auto kept = ObjectPictures::kept(target)) {
             made.small = *kept;
@@ -197,6 +197,7 @@ LibraryPictures::Made LibraryPictures::make(const QString &file, const QString &
         look.automatic = true;
         if (kind == QLatin1String("stack") || (kind == QLatin1String("chosen") && ObjectPictures::stackAt(path))) {
             look.finish = look.trim = true;
+            look.evenly = 1;
         } else if (const auto levels = FitsImageProvider::levels(path, look); levels && levels->noisy > 0.5) {
             look.finish = true;
             look.sky = 0.18;

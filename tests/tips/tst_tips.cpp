@@ -39,6 +39,41 @@ namespace {
 
 std::unique_ptr<QTemporaryDir> home;
 
+const bool prepared = [] {
+    home = std::make_unique<QTemporaryDir>();
+    const auto at = [](const char *name) { QDir(home->path()).mkpath(name); return home->filePath(name).toUtf8(); };
+    qputenv("HOME", home->path().toUtf8());
+    qputenv("CFFIXED_USER_HOME", home->path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", at("config"));
+    qputenv("XDG_DATA_HOME", at("data"));
+    qputenv("XDG_CACHE_HOME", at("cache"));
+    qputenv("APPDATA", at("config"));
+    qputenv("LOCALAPPDATA", at("data"));
+    QNetworkProxy::setApplicationProxy(QNetworkProxy(QNetworkProxy::Socks5Proxy, "127.0.0.1", 9));
+    QStandardPaths::setTestModeEnabled(true);
+    QCoreApplication::setApplicationName("Meridian");
+    QCoreApplication::setOrganizationName("Meridian");
+    QCoreApplication::setOrganizationDomain("meridian.app");
+    const QString saved = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (!saved.startsWith(home->path()) && !saved.contains("/qttest/")) return false;
+    for (const char *name : { "session.db", "session.db-wal", "session.db-shm" }) QFile::remove(QDir(saved).filePath(name));
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, home->filePath("config"));
+    QSettings settings;
+    if (!settings.fileName().startsWith(home->path())) return false;
+    settings.setValue("firstRun/consentAccepted", true);
+    settings.setValue("firstRun/consentVersion", 3);
+    settings.setValue("location/pinned", true);
+    settings.setValue("location/latitude", 35.2);
+    settings.setValue("location/longitude", -111.65);
+    settings.setValue("app/lastScreen", "reports");
+    settings.setValue("app/language", "en");
+    settings.setValue("app/astroFolder", home->filePath("photos"));
+    settings.setValue("updates/mode", "off");
+    settings.sync();
+    return settings.status() == QSettings::NoError;
+}();
+
 struct Excused {
     const char *file;
     const char *piece;
@@ -48,6 +83,10 @@ struct Excused {
 const Excused notShownHere[] = {
     { "ProgressIndicator.qml", "", "no page uses it" },
     { "PictureCredit.qml",     "", "only appears with a picture from the internet" },
+    { "GlowChoice.qml",        "", "needs the light pollution service, tst_glowpanel looks at it" },
+    { "GlowOverlay.qml",       "", "needs the light pollution service, tst_glowpanel looks at it" },
+    { "GlowPanel.qml",         "", "needs the light pollution service, tst_glowpanel looks at it" },
+    { "GlowShare.qml",         "", "needs the light pollution service, tst_glowpanel looks at it" },
 };
 
 const char *const ownBubble = "curveGraph";
@@ -441,6 +480,7 @@ void TestTips::initTestCase()
         settle(50);
     }
     QVERIFY(m_window);
+    QVERIFY2(prepared, qPrintable("the test could not keep apart from " + QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)));
     QVERIFY2(QSettings().fileName().startsWith(home->path()), qPrintable(QSettings().fileName()));
     QTRY_VERIFY2(js("shell !== null").toBool(), "the settings of this test were not read");
     m_window->showNormal();
@@ -712,6 +752,10 @@ void TestTips::everyScreenIsCovered()
     for (int n = 0; n < topics.size(); ++n) if (topics[n].toMap().value("guides").toBool()) help->setProperty("currentIndex", n);
     settle(150);
     QVERIFY(named("startGuide-ready"));
+    look("help");
+    for (int n = 0; n < topics.size(); ++n) if (topics[n].toMap().contains("guide")) help->setProperty("currentIndex", n);
+    settle(150);
+    QVERIFY(named("helpShowMe"));
     look("help");
     help->setProperty("currentIndex", 0);
     for (const char *name : { "guideButton", "tipsOff", "tipsBack", "tipsShow", "tipsNext", "tipsClose", "tipsLater", "tipsBegin", "part-0" })
@@ -1271,39 +1315,5 @@ static void startWhenShown()
     });
 }
 Q_COREAPP_STARTUP_FUNCTION(startWhenShown)
-
-static const bool prepared = [] {
-    home = std::make_unique<QTemporaryDir>();
-    const auto at = [](const char *name) { QDir(home->path()).mkpath(name); return home->filePath(name).toUtf8(); };
-    qputenv("HOME", home->path().toUtf8());
-    qputenv("XDG_CONFIG_HOME", at("config"));
-    qputenv("XDG_DATA_HOME", at("data"));
-    qputenv("XDG_CACHE_HOME", at("cache"));
-    qputenv("APPDATA", at("config"));
-    qputenv("LOCALAPPDATA", at("data"));
-    QNetworkProxy::setApplicationProxy(QNetworkProxy(QNetworkProxy::Socks5Proxy, "127.0.0.1", 9));
-    QStandardPaths::setTestModeEnabled(true);
-    QCoreApplication::setApplicationName("Meridian");
-    QCoreApplication::setOrganizationName("Meridian");
-    QCoreApplication::setOrganizationDomain("meridian.app");
-    const QString saved = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    if (!saved.startsWith(home->path()) && !saved.contains("/qttest/")) return false;
-    for (const char *name : { "session.db", "session.db-wal", "session.db-shm" }) QFile::remove(QDir(saved).filePath(name));
-    QSettings::setDefaultFormat(QSettings::IniFormat);
-    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, home->filePath("config"));
-    QSettings settings;
-    if (!settings.fileName().startsWith(home->path())) return false;
-    settings.setValue("firstRun/consentAccepted", true);
-    settings.setValue("firstRun/consentVersion", 3);
-    settings.setValue("location/pinned", true);
-    settings.setValue("location/latitude", 35.2);
-    settings.setValue("location/longitude", -111.65);
-    settings.setValue("app/lastScreen", "reports");
-    settings.setValue("app/language", "en");
-    settings.setValue("app/astroFolder", home->filePath("photos"));
-    settings.setValue("updates/mode", "off");
-    settings.sync();
-    return settings.status() == QSettings::NoError;
-}();
 
 #include "tst_tips.moc"

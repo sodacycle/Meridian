@@ -229,13 +229,18 @@ AppPage {
                     radius: Theme.radiusM
                     color: Theme.surface
                     border.color: Theme.line
+                    FontMetrics {
+                        id: letters
+                        font.pixelSize: Theme.textS
+                    }
                     Row {
                         id: heads
+                        readonly property var titles: [qsTr("Date"), qsTr("Time"), qsTr("Magnitude"), qsTr("Error"), qsTr("Signal")]
                         x: Theme.spaceM
                         y: Theme.spaceS
                         height: 24
                         Repeater {
-                            model: [qsTr("Date"), qsTr("Time"), qsTr("Magnitude"), qsTr("Error"), qsTr("Signal")]
+                            model: heads.titles
                             AppText {
                                 required property string modelData
                                 required property int index
@@ -253,7 +258,16 @@ AppPage {
                         objectName: "curveTable"
                         readonly property string tip: qsTr("Every measurement, one below the other. A circle marks the less reliable ones.")
                         Accessible.description: tip
-                        readonly property var cells: [0.27, 0.19, 0.22, 0.16, 0.16].map(function(part) { return part * (width - 14) })
+                        readonly property var cells: {
+                            const room = width - 14, parts = [0.27, 0.19, 0.22, 0.16, 0.16]
+                            const one = count > 0 && version >= 0 ? lightCurves.row(page.star, page.night, 0) : ({})
+                            const first = [one.date, one.time, "\u25cb " + (one.magnitude || ""), one.error, one.signal]
+                            const least = heads.titles.map(function(title, i) { return Math.ceil(Math.max(letters.advanceWidth(title), letters.advanceWidth(String(first[i] || "")))) + 6 })
+                            const wide = parts.map(function(part, i) { return Math.max(part * room, least[i]) })
+                            const sum = function(list) { return list.reduce(function(a, b) { return a + b }, 0) }
+                            const over = sum(wide) - room, spare = sum(wide) - sum(least)
+                            return over <= 0 || spare <= 0 ? wide : wide.map(function(cell, i) { return cell - Math.min(1, over / spare) * (cell - least[i]) })
+                        }
                         property int version: 0
                         anchors { left: parent.left; right: parent.right; top: heads.bottom; bottom: parent.bottom; leftMargin: Theme.spaceM; rightMargin: 4; bottomMargin: Theme.spaceS }
                         clip: true

@@ -360,7 +360,7 @@ void ObjectPictures::index()
 
 void ObjectPictures::render(const QString &name, const Stack &stack)
 {
-    const QString file = m_home + QStringLiteral("/mine-") + nameFor(QStringLiteral("upright|") + stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
+    const QString file = m_home + QStringLiteral("/mine-") + nameFor(QStringLiteral("evened|") + stack.path + '|' + QString::number(stack.mtime) + '|' + QString::number(stack.size)) + QStringLiteral(".jpg");
     if (m_mineFrom.value(name) == file || m_rendering.contains(name)) return;
     m_rendering.insert(name);
     emit readingChanged();
@@ -384,6 +384,7 @@ void ObjectPictures::render(const QString &name, const Stack &stack)
         PictureMaker::Look look;
         look.finish = true;
         look.trim = true;
+        look.evenly = 1;
         return smallPicture(path, look, file, stop.get(), place);
     });
     m_jobs.removeIf([](const QFuture<void> &one) { return one.isFinished(); });

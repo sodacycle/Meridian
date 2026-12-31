@@ -120,7 +120,7 @@ QString WorldClock::label() const
 
 QString WorldClock::time(double ms, bool utc) const
 {
-    if (!(ms > 0.0)) return QString(QChar(0x2014));
+    if (!(ms > 0.0 && ms < 8.64e15)) return QString(QChar(0x2014));
     const qint64 rounded = std::llround(ms / 60000.0) * 60000;
     if (utc)
         return QDateTime::fromMSecsSinceEpoch(rounded, QTimeZone::utc()).time().toString(QStringLiteral("HH:mm"));

@@ -12,7 +12,9 @@ Basic.MenuItem {
     leftPadding: 32
     rightPadding: 14
     font.pixelSize: Theme.textS
+    Accessible.name: item.text.replace(/&(.)/g, "$1")
     Accessible.description: tip
+    Accessible.onPressAction: item.click()
 
     contentItem: Item {
         Text {

@@ -17,6 +17,7 @@ T.RadioButton {
     hoverEnabled: true
     autoExclusive: false
     font.pixelSize: Theme.textM
+    Accessible.name: text
     Accessible.description: note === "" || tip === "" ? note + tip : note + " " + tip
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()

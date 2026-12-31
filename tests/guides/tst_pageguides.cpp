@@ -1,9 +1,11 @@
 #include "../madeupstars.h"
 #include "../syntheticfits.h"
+#include "glowstandin.h"
 #include "guidesapp.h"
 
 #include <QCryptographicHash>
 #include <QDirIterator>
+#include <QRandomGenerator>
 #include <QStorageInfo>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -66,12 +68,21 @@ private slots:
     void lightCurvesWithoutMeasurements();
     void lightCurvesOfOneNight();
     void lightCurvesInAdvanced();
+    void finishingACombinedPicture();
+    void glowGuideStepByStep();
+    void glowGuideComesOnce();
+    void glowGuideLeavesTheOtherAlone();
+    void glowGuideInSimple();
+    void glowGuideFromHelp();
+    void glowGuideFits_data();
+    void glowGuideFits();
     void guidesFit_data();
     void guidesFit();
 
 private:
     QTemporaryDir m_dir;
     std::unique_ptr<QTemporaryDir> m_work;
+    std::unique_ptr<GlowStandIn> m_glow;
     std::unique_ptr<GuidesApp> m_app;
 
     void startApp(bool advanced, bool placed = true);
@@ -90,6 +101,12 @@ private:
     void photos(const QString &folder, const QString &object, int count, bool old = true);
     void stars(int count = 2);
     void picture(const QString &name);
+    void startGlow(bool advanced, const QStringList &seen = {});
+    void combined();
+    void openTools() { press("glowTools"); QTRY_VERIFY(control("glowSection")); }
+    QString showing() { return tips()->property("page").toString(); }
+    bool opening() { return tips()->property("opening").toBool(); }
+    bool seen(const char *name) { return m_app->appSettings.tipsSeen().contains(QLatin1String(name)); }
 };
 
 #define STEP(name) QTRY_COMPARE_WITH_TIMEOUT(key(), QString(name), 15000)
@@ -135,6 +152,7 @@ void TestPageGuides::init()
 void TestPageGuides::cleanup()
 {
     m_app.reset();
+    m_glow.reset();
     QDir(telescopeFolder()).removeRecursively();
     m_work.reset();
 }
@@ -151,7 +169,11 @@ void TestPageGuides::startApp(bool advanced, bool placed)
     }
     kept.sync();
     m_app.reset();
-    m_app = std::make_unique<GuidesApp>(telescopeFolder());
+    m_app = std::make_unique<GuidesApp>(telescopeFolder(), [this](QQmlApplicationEngine &engine) {
+        if (!m_glow) return;
+        engine.addImageProvider(QStringLiteral("fitsprovider"), new GlowPictures);
+        engine.rootContext()->setContextProperty("skyGlow", m_glow.get());
+    });
     QVERIFY(m_app->window());
     m_app->appSettings.setWelcomePending(false);
     m_app->appSettings.setAdvanced(advanced);
@@ -797,6 +819,382 @@ void TestPageGuides::lightCurvesInAdvanced()
     STEP("end");
 }
 
+void TestPageGuides::startGlow(bool advanced, const QStringList &seen)
+{
+    m_app.reset();
+    m_glow = std::make_unique<GlowStandIn>();
+    startApp(advanced);
+    m_app->appSettings.setLanguage("en");
+    m_app->appSettings.setTipsSeen(seen);
+}
+
+void TestPageGuides::combined()
+{
+    using namespace SyntheticFits;
+    const int W = 360, H = 640;
+    for (const char *kind : { "glow", "clean", "only" }) {
+        const QString path = m_work->filePath(QStringLiteral("Stacked_M 42_%1.fit").arg(QLatin1String(kind)));
+        if (QFile::exists(path)) continue;
+        const bool light = qstrcmp(kind, "clean") != 0, stars = qstrcmp(kind, "only") != 0;
+        QRandomGenerator random(5);
+        std::vector<float> px(size_t(W) * H * 3);
+        const double tint[3] = { 1.5, 0.8, 1.0 }, lamp[3] = { 900, 520, 260 };
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < W; ++x)
+                for (int c = 0; c < 3; ++c) {
+                    const double u = double(x) / W, v = double(y) / H, away = std::hypot(x - W * 0.5, y - H * 0.5) / 45.0;
+                    double value = 800 + (light ? lamp[c] * (0.25 * v + std::exp(-(u * u + (1 - v) * (1 - v)) * 3.5)) : 0);
+                    if (stars) value += tint[c] * 700 * std::exp(-away * away) * (1 + 0.4 * std::sin(x * 0.09) * std::cos(y * 0.07)) + (random.generateDouble() + random.generateDouble() - 1) * 24;
+                    px[(size_t(c) * H + y) * W + x] = float(value);
+                }
+        for (int n = 0; stars && n < 160; ++n) {
+            const double sx = random.generateDouble() * W, sy = random.generateDouble() * H, peak = 300 + 9000 * std::pow(random.generateDouble(), 5);
+            for (int y = std::max(0, int(sy) - 4); y < std::min(H, int(sy) + 5); ++y)
+                for (int x = std::max(0, int(sx) - 4); x < std::min(W, int(sx) + 5); ++x)
+                    for (int c = 0; c < 3; ++c) px[(size_t(c) * H + y) * W + x] += float(peak * std::exp(-((x - sx) * (x - sx) + (y - sy) * (y - sy)) / 2.6));
+        }
+        QByteArray header = numberCard("SIMPLE", "T") + numberCard("BITPIX", "-32") + numberCard("NAXIS", "3") + numberCard("NAXIS1", QString::number(W))
+                          + numberCard("NAXIS2", QString::number(H)) + numberCard("NAXIS3", "3") + textCard("ROWORDER", "TOP-DOWN")
+                          + textCard("OBJECT", "M 42") + numberCard("STACKCNT", "80") + textCard("CREATOR", "Meridian") + card("END");
+        padToBlock(header, ' ');
+        QByteArray data(qsizetype(px.size()) * 4, Qt::Uninitialized);
+        for (size_t i = 0; i < px.size(); ++i) qToBigEndian<float>(px[i], data.data() + i * 4);
+        padToBlock(data, '\0');
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly) && file.write(header + data) > 0);
+    }
+    const QString path = m_work->filePath("Stacked_M 42_glow.fit");
+    js(QStringLiteral("shell.viewerManager.openInList('%1', ['%1']); shell.go('viewer')").arg(path));
+    QTRY_VERIFY(control("glowMode-auto"));
+    QTRY_VERIFY(control("viewerImage") && control("viewerImage")->property("current").toBool());
+    QCOMPARE(m_glow->path(), path);
+}
+
+void TestPageGuides::finishingACombinedPicture()
+{
+    startGlow(true);
+    combined();
+    QTRY_VERIFY(opening());
+    press("tipsBegin");
+    STEP("finish");
+    QVERIFY(body().contains("light pollution"));
+    QTRY_COMPARE(js("shell.tips.numbered.keys.join()").toString(), QString("finish,check,tools,trim"));
+    QCOMPARE(tips()->property("parts").toStringList(), QStringList({ "Finish it", "Look at it", "Save it" }));
+    press("finishPicture");
+    STEP("check");
+    QTRY_VERIFY(outlined("glowMode"));
+    QVERIFY(body().contains("is on Automatic"));
+    picture("viewer-check");
+    press("glowMode-strong");
+    QTRY_VERIFY(body().contains("chose Gentle or Strong yourself"));
+    m_glow->setMode("off");
+    QTRY_VERIFY(body().contains("Choose Automatic"));
+    m_glow->setMode("auto");
+    m_glow->warning = "The brightness of this picture changes in sharp steps.";
+    m_glow->fresh();
+    QTRY_VERIFY(control("glowWarning"));
+    QTRY_COMPARE(tips()->property("numbers").toStringList(), QStringList({ "finish", "check", "tools", "trim" }));
+    next();
+    STEP("stays");
+    QTRY_VERIFY(outlined("glowWarning"));
+    m_glow->warning.clear();
+    m_glow->fresh();
+    STEP("tools");
+    QTRY_VERIFY(outlined("glowTools"));
+    next();
+    STEP("trim");
+    next();
+    STEP("zoom");
+    next();
+    STEP("sliders");
+    next();
+    js("shell.viewerManager.reusedViewer.glowPanel.open = true");
+    QTRY_VERIFY(control("glowSection"));
+    STEP("save");
+    QTRY_VERIFY(outlined("savePicture"));
+    {
+        QQuickItem *view = control("viewerControls"), *button = control("savePicture");
+        QTRY_VERIFY(view->isAncestorOf(button));
+        QTRY_VERIFY(QRectF(0, 0, view->width(), view->height()).contains(button->mapRectToItem(view, QRectF(0, 0, button->width(), button->height()))));
+    }
+    next();
+    STEP("siril");
+    QTRY_VERIFY(outlined("glowSave"));
+    picture("viewer-siril");
+    m_glow->setMode("off");
+    QTRY_VERIFY(key() != "siril");
+    STEP("end");
+    QVERIFY(body().contains("still has everything in it"));
+    QVERIFY(!m_glow->calls.contains("save"));
+}
+
+void TestPageGuides::glowGuideStepByStep()
+{
+    startGlow(true, { "guide-viewer", "guide-glow" });
+    combined();
+    openTools();
+    QCOMPARE(showing(), QString("viewer"));
+    QVERIFY(!tips()->property("shown").toBool());
+    press("glowGuide");
+    QCOMPARE(showing(), QString("glow"));
+    STEP("on");
+    QTRY_VERIFY(outlined("glowMode"));
+    QVERIFY(tips()->property("waiting").toBool());
+    press("glowMode-auto");
+    STEP("see");
+    QTRY_VERIFY(outlined("glowView"));
+    QCOMPARE(tips()->property("parts").toStringList(), QStringList({ "Protect your object", "Set the shape" }));
+    press("glowView-glow");
+    picture("glow-see");
+    next();
+    STEP("protect");
+    QTRY_VERIFY(outlined("glowProtect"));
+    QVERIFY(body().contains("already leaves out"));
+    m_glow->addCircle(0.3, 0.3, 0.1);
+    STEP("points");
+    QTRY_VERIFY(outlined("glowPoints"));
+    QVERIFY(body().startsWith("Turn on"));
+    press("glowView-picture");
+    js("shell.viewerManager.reusedViewer.glowPanel.showPoints = true");
+    QTRY_VERIFY(body().startsWith("The points on the picture"));
+    picture("glow-points");
+    next();
+    STEP("add");
+    QTRY_VERIFY(outlined("viewerPicture"));
+    next();
+    STEP("shape");
+    QTRY_VERIFY(outlined("glowShape"));
+    next();
+    STEP("compare");
+    press("tipsBack");
+    STEP("shape");
+    press("glowShape-flexible");
+    QTRY_COMPARE(m_glow->settings().value("shape").toString(), QString("flexible"));
+    next();
+    STEP("smooth");
+    QTRY_VERIFY(outlined("glow-smoothness"));
+    picture("glow-smooth");
+    next();
+    STEP("compare");
+    press("glowView-both");
+    picture("glow-compare");
+    next();
+    STEP("end");
+    QTRY_VERIFY(outlined("glowReset"));
+    const QStringList calls = m_glow->calls;
+    next();
+    QVERIFY(seen("done-glow"));
+    QCOMPARE(showing(), QString("viewer"));
+    QCOMPARE(m_glow->calls, calls);
+    press("glowGuide");
+    STEP("see");
+    press("glowTools");
+    STEP("open");
+    QTRY_VERIFY(outlined("glowTools"));
+    openTools();
+    STEP("see");
+    press("guideButton");
+    QCOMPARE(showing(), QString("viewer"));
+    QVERIFY(!tips()->property("shown").toBool());
+}
+
+void TestPageGuides::glowGuideComesOnce()
+{
+    startGlow(true);
+    combined();
+    QTRY_VERIFY(opening());
+    QCOMPARE(showing(), QString("viewer"));
+    openTools();
+    QTRY_COMPARE(showing(), QString("glow"));
+    QTRY_VERIFY(opening());
+    QVERIFY(tips()->findChild<QObject *>("tipsBody")->property("text").toString().startsWith("At the end"));
+    picture("glow-opening");
+    press("glowTools");
+    QTRY_COMPARE(showing(), QString("viewer"));
+    QVERIFY(!seen("guide-glow") && !seen("guide-viewer"));
+    openTools();
+    QTRY_COMPARE(showing(), QString("glow"));
+    js("shell.go('ready')");
+    QTRY_COMPARE(showing(), QString("ready"));
+    js("shell.go('viewer')");
+    QTRY_COMPARE(showing(), QString("glow"));
+    QTRY_VERIFY(opening());
+    press("tipsLater");
+    QCOMPARE(showing(), QString("viewer"));
+    QVERIFY(seen("guide-glow") && !seen("done-glow") && !seen("guide-viewer"));
+    QTRY_VERIFY(opening());
+    press("glowTools");
+    openTools();
+    QTest::qWait(300);
+    QCOMPARE(showing(), QString("viewer"));
+
+    startGlow(true, { "guides-off" });
+    combined();
+    openTools();
+    QTest::qWait(300);
+    QCOMPARE(showing(), QString("viewer"));
+    QVERIFY(!tips()->property("shown").toBool());
+}
+
+void TestPageGuides::glowGuideLeavesTheOtherAlone()
+{
+    startGlow(true);
+    combined();
+    QTRY_VERIFY(opening());
+    press("tipsBegin");
+    STEP("finish");
+    press("finishPicture");
+    STEP("check");
+    openTools();
+    QTest::qWait(300);
+    QCOMPARE(showing(), QString("viewer"));
+    QCOMPARE(key(), QString("check"));
+    press("glowGuide");
+    QCOMPARE(showing(), QString("glow"));
+    STEP("see");
+    press("tipsClose");
+    QCOMPARE(showing(), QString("viewer"));
+    STEP("check");
+    QVERIFY(!seen("guide-viewer"));
+    press("glowGuide");
+    m_app->appSettings.setAdvanced(false);
+    STEP("reason");
+    js("shell.showTips()");
+    QTRY_COMPARE(showing(), QString("viewer"));
+    QTRY_VERIFY(opening());
+}
+
+void TestPageGuides::glowGuideInSimple()
+{
+    startGlow(false, { "guide-viewer" });
+    combined();
+    QVERIFY(!control("glowTools") && !control("glowGuide"));
+    js("shell.startGuide('glow')");
+    QCOMPARE(showing(), QString("glow"));
+    STEP("choose");
+    QTRY_VERIFY(outlined("glowMode"));
+    press("glowMode-auto");
+    STEP("reason");
+    QTRY_VERIFY(outlined("glowReason"));
+    next();
+    STEP("compare");
+    QTRY_VERIFY(outlined("glowBefore"));
+    next();
+    STEP("end");
+    QTRY_VERIFY(outlined("glowSave"));
+    next();
+    QVERIFY(seen("done-glow"));
+}
+
+void TestPageGuides::glowGuideFromHelp()
+{
+    startGlow(true, { "guides-off" });
+    js("shell.go('help')");
+    QQuickItem *help = nullptr;
+    const auto inHelp = [&](const QString &name) {
+        QQuickItem *found = nullptr;
+        walk(m_app->window()->contentItem(), true, [&](QQuickItem *item) { if (item->objectName() == name) found = item; });
+        return found;
+    };
+    QTRY_VERIFY(help = inHelp("helpPage"));
+    const QVariantList topics = help->property("topics").toList();
+    int glow = -1, finishing = -1, guides = -1;
+    for (int i = 0; i < topics.size(); ++i) {
+        const QVariantMap topic = topics[i].toMap();
+        if (topic.value("guide") == "glow") glow = i;
+        if (topic.value("title") == "Finishing and saving") finishing = i;
+        if (topic.value("guides").toBool()) guides = i;
+    }
+    QCOMPARE(glow, finishing + 1);
+    help->setProperty("currentIndex", finishing);
+    QTRY_VERIFY(!inHelp("helpShowMe"));
+    picture("help-finishing");
+    help->setProperty("currentIndex", guides);
+    QTRY_VERIFY(inHelp("startGuide-glow"));
+    help->setProperty("currentIndex", glow);
+    QTRY_VERIFY(inHelp("helpShowMe"));
+    picture("help-glow");
+    QVERIFY(QMetaObject::invokeMethod(inHelp("helpShowMe"), "clicked"));
+    QTRY_COMPARE(js("shell.page").toString(), QString("viewer"));
+    QCOMPARE(showing(), QString("glow"));
+    STEP("pick");
+    press("tipsShow");
+    QCOMPARE(js("shell.page").toString(), QString("objects"));
+    combined();
+    STEP("open");
+    QTRY_VERIFY(outlined("glowTools"));
+    openTools();
+    STEP("on");
+
+    QImage jpeg(300, 200, QImage::Format_RGB32);
+    jpeg.fill(QColor(20, 20, 40));
+    const QString path = m_work->filePath("M 42.jpg");
+    QVERIFY(jpeg.save(path));
+    js(QStringLiteral("shell.viewerManager.openInList('%1', ['%1'])").arg(path));
+    STEP("cannot");
+    QVERIFY(body().contains("FITS"));
+}
+
+void TestPageGuides::glowGuideFits_data()
+{
+    QTest::addColumn<QString>("language");
+    for (const char *language : { "en", "de", "es", "fr", "it", "ja", "pt_BR", "zh_CN" }) QTest::newRow(language) << QString(language);
+}
+
+void TestPageGuides::glowGuideFits()
+{
+    QFETCH(QString, language);
+    const WiderText wide(112);
+    for (const bool advanced : { false, true }) {
+        startGlow(advanced);
+        m_app->language.setProperty("current", language);
+        combined();
+        js("shell.viewerManager.reusedViewer.finish = true");
+        m_glow->setMode("auto");
+        m_glow->set("shape", "flexible");
+        m_glow->warning = "The brightness of this picture changes in sharp steps, for example where photos were joined. Those steps cannot be removed here.";
+        m_glow->fresh();
+        if (advanced) {
+            openTools();
+            js("shell.viewerManager.reusedViewer.glowPanel.showPoints = true");
+        }
+        for (const auto &[guide, size] : { std::pair("glow", QSize(800, 600)), std::pair("glow", QSize(900, 600)), std::pair("glow", QSize(1280, 800)),
+                                          std::pair("viewer", QSize(800, 600)), std::pair("viewer", QSize(900, 600)), std::pair("viewer", QSize(1280, 800)) }) {
+            if (!advanced && qstrcmp(guide, "viewer") == 0) continue;
+            m_app->window()->resize(size);
+            js(QStringLiteral("shell.startGuide('%1')").arg(QLatin1String(guide)));
+            QTest::qWait(300);
+            const QStringList keys = js("shell.tips.usable.map(function(s) { return s.key })").toStringList();
+            QVERIFY2(keys.size() >= 3, qPrintable(keys.join(' ')));
+            for (const QString &step : keys) {
+                js(QStringLiteral("shell.tips.move('%1')").arg(step));
+                STEP(step);
+                QTest::qWait(30);
+                const QString name = QStringLiteral("%1/%2 %3").arg(QLatin1String(guide), step).arg(size.width());
+                QVERIFY2(tips()->property("numbers").toList().size() <= 5, qPrintable(name));
+                const qreal high = tips()->property("implicitHeight").toReal();
+                QVERIFY2(high <= size.height() * 0.3, qPrintable(name + " " + QString::number(high)));
+                QTRY_VERIFY2(js("(function() { var p = [].concat(shell.tips.step.point || [])[0]; return p === undefined || shell.tips.target !== null && shell.tips.target.objectName === p })()").toBool(), qPrintable(name));
+                for (const char *text : { "tipsTitle", "tipsBody" }) {
+                    auto *item = tips()->findChild<QQuickItem *>(text);
+                    QVERIFY2(!item->property("truncated").toBool() && item->property("contentWidth").toReal() <= item->width() + 1, qPrintable(name + " " + text));
+                }
+                auto *target = tips()->property("target").value<QQuickItem *>();
+                if (!tips()->property("step").toMap().contains("point") || !target || target->objectName() == "viewerPicture") continue;
+                for (QQuickItem *view = target->parentItem(); view; view = view->parentItem()) {
+                    if (!view->inherits("QQuickFlickable")) continue;
+                    const auto inSight = [&] {
+                        const QRectF area = target->mapRectToItem(view, QRectF(0, 0, target->width(), target->height()));
+                        return area.top() >= -1 && (area.bottom() <= view->height() + 1 || area.height() > view->height());
+                    };
+                    QTRY_VERIFY2_WITH_TIMEOUT(inSight(), qPrintable(QStringLiteral("%1 is out of sight: from %2, %3 high, room %4").arg(name).arg(target->mapToItem(view, QPointF()).y()).arg(target->height()).arg(view->height())), 2000);
+                }
+            }
+            js("shell.tips.pause()");
+        }
+    }
+}
+
 void TestPageGuides::guidesFit_data()
 {
     QTest::addColumn<QString>("language");
@@ -804,6 +1202,8 @@ void TestPageGuides::guidesFit_data()
     for (const char *language : { "en", "de", "es", "fr", "it", "ja", "pt_BR", "zh_CN" })
         for (const QSize &size : { QSize(800, 600), QSize(1280, 800) })
             QTest::addRow("%s %d", language, size.width()) << QString(language) << size;
+    QTest::newRow("en 900") << QString("en") << QSize(900, 600);
+    QTest::newRow("de 900") << QString("de") << QSize(900, 600);
 }
 
 void TestPageGuides::guidesFit()

@@ -12,6 +12,8 @@ Rectangle {
 
     readonly property var guided: {
         var places = shell.pages.filter(function(p) { return appSettings.advanced || !p.advanced || p.key === "stack" })
+        var viewer = places.findIndex(function(p) { return p.key === "viewer" })
+        places.splice(viewer + 1, 0, { key: "glow", label: appSettings.advanced ? qsTr("Light pollution by hand") : qsTr("Light pollution") })
         return places.concat([{ key: "settings", label: qsTr("Settings") }]).filter(function(p) { return shell.tips.has(p.key) })
     }
 
@@ -116,7 +118,16 @@ Rectangle {
         {
             section: qsTr("Create"),
             title: qsTr("Finishing and saving"),
-            body: qsTr("<p>A combined picture still looks pale and hazy. Open it and press <b>Finish the picture</b>: Meridian removes leftover sky glow and green tint, then brightens the picture so faint detail shows.</p><ul><li><b>Trim the edges</b> cuts off the black, ragged border.</li><li>Advanced shows a slider for each step.</li><li><b>Save as a picture…</b> keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.</li><li>The original file is never changed.</li></ul>")
+            body: qsTr("<p>A combined picture still looks pale and hazy. Open it and press <b>Finish the picture</b>: Meridian removes light pollution and green tint, then brightens the picture so faint detail shows.</p><ul><li><b>Remove light pollution</b> is then on <b>Automatic</b>, and the line below it says what Meridian chose. <b>Gentle</b> removes a wide, even glow. <b>Strong</b> also removes coloured corners and patches. <b>Off</b> leaves the glow in the picture.</li><li><b>Trim the edges</b> cuts off the black, ragged border.</li><li>Advanced shows a slider for each step.</li><li><b>Save as a picture…</b> keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.</li><li><b>Save for Siril</b> makes a new FITS file with the glow removed, for more work in Siril.</li><li>The original file is never changed.</li></ul>")
+        },
+        {
+            section: qsTr("Create"),
+            title: qsTr("Removing light pollution"),
+            guide: "glow",
+            body: qsTr("<p>Lamps, towns and the Moon make the sky brighter. In a picture this shows as a glow, often stronger on one side or coloured in a corner. Meridian measures the empty sky between the objects, works out the glow from it and takes it away. You find this on the left in the Photo viewer.</p><ul><li><b>Automatic</b> looks at the picture and chooses Gentle or Strong. The line below says which, and why.</li><li><b>Gentle</b> removes a wide, even glow. It is best when a nebula or a large galaxy fills most of the picture.</li><li><b>Strong</b> also removes coloured corners and patches. It is best when there is plenty of empty sky. It can take faint nebula away.</li><li><b>Before / after</b> shows the picture with the glow still in it, for as long as you hold it.</li></ul>")
+                  + qsTr("<p><b>Why does a picture full of nebula stay on Gentle?</b> It has hardly any empty sky to measure. Faint nebula then looks just like glow, and Strong would take it away. Gentle may leave a little glow, but it keeps your nebula.</p>")
+                  + qsTr("<p><b>Light pollution tools</b>, in Advanced, let you do it by hand:</p><ul><li><b>Glow only</b> shows what is taken away. If you can see your object in it, too much is removed.</li><li><b>Show measuring points</b> marks where the sky is measured. You can add, move and remove points.</li><li><b>Protect an area</b> keeps something out of the measuring.</li><li><b>Shape of the glow</b> and the sliders set how closely the glow is followed.</li><li><b>Copy settings</b> takes your settings to another picture. <b>Back to automatic</b> clears them.</li></ul>")
+                  + qsTr("<p><b>Save for Siril</b> puts a new FITS file beside the original, with <b>_no-glow</b> at the end of its name. The original is never changed. All of this works on FITS files only, not on JPEGs.</p>")
         },
         {
             section: qsTr("Create"),
@@ -238,6 +249,13 @@ Rectangle {
                         wrapMode: Text.WordWrap
                         lineHeight: 1.25
                         onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+                    }
+                    AppButton {
+                        objectName: "helpShowMe"
+                        visible: help.current !== null && help.current.guide !== undefined
+                        text: qsTr("Show me")
+                        tip: qsTr("Opens the Photo viewer with a guide that shows you how, one step at a time.")
+                        onClicked: help.shell.startGuide(help.current.guide)
                     }
                     Repeater {
                         model: help.current && help.current.guides === true ? help.guided : []

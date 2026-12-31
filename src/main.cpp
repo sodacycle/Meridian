@@ -29,6 +29,7 @@
 #include "seestarservice.h"
 #include "sirilservice.h"
 #include "pictureservice.h"
+#include "skyglowservice.h"
 #include "photointake.h"
 #include "exportservice.h"
 #include "sessionstore.h"
@@ -127,6 +128,7 @@ int main(int argc, char *argv[])
     StackingService         stackingService;
     SirilService sirilService;
     PictureService pictureService;
+    SkyGlowService          skyGlow;
     ExportService           exportService;
     SessionStore            sessionStore;
     WorldClock              worldClock;
@@ -151,6 +153,7 @@ int main(int argc, char *argv[])
         stackingService.setTelescope(seestarService.mountPath());
         sirilService.setTelescope(seestarService.mountPath());
         pictureService.setTelescope(seestarService.mountPath());
+        skyGlow.setTelescope(seestarService.mountPath());
         lightCurves.setTelescope(seestarService.mountPath());
     };
     QObject::connect(&seestarService, &SeestarService::connectedChanged, &app, protectTelescope);
@@ -171,6 +174,7 @@ int main(int argc, char *argv[])
     QObject::connect(&language, &Language::changed, &lightPollutionService, &LightPollutionService::dataChanged);
     QObject::connect(&language, &Language::changed, &frameCullingService, &FrameCullingService::retranslate);
     QObject::connect(&language, &Language::changed, &lightCurves, &LightCurves::retranslate);
+    QObject::connect(&language, &Language::changed, &skyGlow, &SkyGlowService::retranslate);
     QObject::connect(&worldClock, &WorldClock::changed, &lightCurves, &LightCurves::retranslate);
     QObject::connect(&scanner, &FitsScanner::measurementFilesChanged, &lightCurves, [&] { lightCurves.setFiles(scanner.measurementFiles()); });
 
@@ -199,6 +203,7 @@ int main(int argc, char *argv[])
     ctx->setContextProperty("stackingService",         &stackingService);
     ctx->setContextProperty("sirilService",            &sirilService);
     ctx->setContextProperty("pictureService",          &pictureService);
+    ctx->setContextProperty("skyGlow",                 &skyGlow);
     ctx->setContextProperty("exportService",           &exportService);
     ctx->setContextProperty("sessionStore",            &sessionStore);
     ctx->setContextProperty("appSettings",             &appSettings);

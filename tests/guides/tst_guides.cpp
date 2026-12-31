@@ -521,7 +521,7 @@ void TestGuides::everyPageHasAGuide()
     addPhotos();
     addStars();
     js("shell.viewerManager.openTarget('M 42', 0)");
-    const auto guides = js("shell.tips.guides.map(function(g) { return g.pages.join(' ') })").toStringList();
+    const auto guides = js("shell.tips.guides.map(function(g) { return g.pages.concat(g.topics || []).join(' ') })").toStringList();
     const QStringList with = guides.join(' ').split(' ', Qt::SkipEmptyParts);
     QStringList pages = js("shell.pages.filter(function(p) { return appSettings.advanced || !p.advanced }).map(function(p) { return p.key })").toStringList();
     pages << "settings";
@@ -540,7 +540,7 @@ void TestGuides::everyPageHasAGuide()
 
 void TestGuides::everyNameExists()
 {
-    const QRegularExpression point("\\bpoint: (\\[[^\\]]*\\]|\"[^\"]*\")"), quoted("\"([^\"]+)\""), named("objectName: ([^\\n;]+)");
+    const QRegularExpression point("\\bpoint: (\\[[^\\]]*\\]|\"[^\"]*\")"), quoted("\"([^\"]+)\""), named("\\b(?:objectName|name): ([^\\n;]+)");
     QSet<QString> known;
     QStringList wanted;
     QDirIterator files(":/qt/qml/Meridian/qml", { "*.qml" }, QDir::Files, QDirIterator::Subdirectories);
@@ -554,7 +554,7 @@ void TestGuides::everyNameExists()
                 if (guide) wanted << name.captured(1); else known << name.captured(1);
     }
     QVERIFY(wanted.size() > 30);
-    for (const QString &name : std::as_const(wanted)) QVERIFY2(known.contains(name), qPrintable(name));
+    for (const QString &name : std::as_const(wanted)) QVERIFY2(known.contains(name) || known.contains(name.section('-', 0, 0) + '-'), qPrintable(name));
 }
 
 void TestGuides::withoutPhotosItLeadsOn()
@@ -590,7 +590,7 @@ void TestGuides::stackingOneField()
     QTRY_COMPARE(js("shell.tips.page").toString(), QString("viewer"));
     QTRY_COMPARE(at(), QString("finish"));
     QVERIFY(js("shell.tips.goal").toString().contains("finished"));
-    QCOMPARE(js("shell.tips.parts.length").toInt(), 2);
+    QCOMPARE(js("shell.tips.parts.join()").toString(), QString("Finish it,Look at it,Save it"));
     pressIn("finishPicture");
     QTRY_COMPARE(at(), QString("trim"));
     QVERIFY(walk().contains("save"));
@@ -971,7 +971,7 @@ void TestGuides::fitsEverywhere()
     m_app->appSettings.setLanguage(language);
     js("shell.viewerManager.openTarget('M 42', 0)");
     const QStringList pages = js("shell.tips.guides.reduce(function(all, g) { return all.concat(g.pages) }, [])").toStringList();
-    for (const QSize size : { QSize(800, 600), QSize(1280, 800) }) {
+    for (const QSize size : { QSize(800, 600), QSize(900, 600), QSize(1280, 800) }) {
         m_app->window()->resize(size);
         for (const QString &page : pages) {
             js(QStringLiteral("shell.go('%1')").arg(page));

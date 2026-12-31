@@ -533,7 +533,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="55" />
-        <location filename="../qml/AppShell.qml" line="540" />
+        <location filename="../qml/AppShell.qml" line="554" />
         <source>Calendar</source>
         <translation>カレンダー</translation>
     </message>
@@ -544,7 +544,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="57" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Photo viewer</source>
         <translation>写真ビューアー</translation>
     </message>
@@ -565,7 +565,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="59" />
-        <location filename="../qml/AppShell.qml" line="568" />
+        <location filename="../qml/AppShell.qml" line="582" />
         <source>Totals</source>
         <translation>集計</translation>
     </message>
@@ -576,7 +576,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="60" />
-        <location filename="../qml/AppShell.qml" line="603" />
+        <location filename="../qml/AppShell.qml" line="617" />
         <source>Calibration frames</source>
         <translation>キャリブレーションフレーム</translation>
     </message>
@@ -587,7 +587,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="61" />
-        <location filename="../qml/AppShell.qml" line="615" />
+        <location filename="../qml/AppShell.qml" line="629" />
         <source>Sky paths</source>
         <translation>天体の通り道</translation>
     </message>
@@ -618,7 +618,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="64" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Check photos</source>
         <translation>写真のチェック</translation>
     </message>
@@ -629,7 +629,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="65" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Stacking</source>
         <translation>スタック</translation>
     </message>
@@ -670,7 +670,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="69" />
-        <location filename="../qml/AppShell.qml" line="635" />
+        <location filename="../qml/AppShell.qml" line="649" />
         <source>Plan ahead</source>
         <translation>撮影計画</translation>
     </message>
@@ -691,7 +691,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="71" />
-        <location filename="../qml/AppShell.qml" line="673" />
+        <location filename="../qml/AppShell.qml" line="687" />
         <source>Sky map</source>
         <translation>星空マップ</translation>
     </message>
@@ -766,27 +766,27 @@
         <translation>次にページを開いたときも、そのガイドを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="278" />
+        <location filename="../qml/AppShell.qml" line="291" />
         <source>Guides are off. Press Guide at the top of a page to see its steps.</source>
         <translation>ガイドはオフです。ページ上部の「ガイド」を押すと手順を表示できます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Show guides again</source>
         <translation>ガイドを再表示</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every page offers its guide once more, and the ticks in Help are cleared. This works at once.</source>
         <translation>すべてのページでガイドを再表示し、「ヘルプ」のチェックを解除します。すぐに反映されます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every guide is already waiting to be shown.</source>
         <translation>すべてのガイドを表示できます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="326" />
+        <location filename="../qml/AppShell.qml" line="339" />
         <source>Meridian has already been updated. The new version opens the next time you start Meridian.</source>
         <translation>Meridianはすでにアップデートされています。新しいバージョンは、次にMeridianを起動したときに開きます。</translation>
     </message>
@@ -801,705 +801,705 @@
         <translation>Seestarで測った星の明るさの変化です。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photo.</source>
         <translation>写真を%1枚読み込みました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photos.</source>
         <translation>写真を%1枚読み込みました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="383" />
+        <location filename="../qml/AppShell.qml" line="396" />
         <source>This file could not be read from the disk: %1</source>
         <translation>ディスクからこのファイルを読み込めませんでした: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="384" />
+        <location filename="../qml/AppShell.qml" line="397" />
         <source>One photo could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>写真1枚をディスクから読み込めませんでした。ディスクが劣化している可能性があるため、早めに写真を別の場所へコピーしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="385" />
+        <location filename="../qml/AppShell.qml" line="398" />
         <source>%1 photos could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>写真%1枚をディスクから読み込めませんでした。ディスクが劣化している可能性があるため、早めに写真を別の場所へコピーしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="388" />
-        <location filename="../qml/AppShell.qml" line="389" />
+        <location filename="../qml/AppShell.qml" line="401" />
+        <location filename="../qml/AppShell.qml" line="402" />
         <source>Your photos could not be read: %1</source>
         <translation>写真を読み込めませんでした: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="397" />
+        <location filename="../qml/AppShell.qml" line="410" />
         <source>Siril is starting. Its copies of the photos are in %1</source>
         <translation>Siril を起動しています。写真のコピーは %1 にあります</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="398" />
+        <location filename="../qml/AppShell.qml" line="411" />
         <source>Siril is starting.</source>
         <translation>Siril を起動しています。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="406" />
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="419" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Saved to %1</source>
         <translation>%1に保存しました</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Could not write %1</source>
         <translation>%1に書き込めませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="422" />
+        <location filename="../qml/AppShell.qml" line="435" />
         <source>Error: %1</source>
         <translation>エラー: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>No JPEGs found.</source>
         <translation>JPEGは見つかりませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEG.</source>
         <translation>JPEGが%1枚見つかりました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEGs.</source>
         <translation>JPEGが%1枚見つかりました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="444" />
+        <location filename="../qml/AppShell.qml" line="457" />
         <source>Stopped. The copies that are left are still in %1</source>
         <translation>停止しました。残りのコピーは、まだ%1にあります</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="445" />
+        <location filename="../qml/AppShell.qml" line="458" />
         <source>The copies could not be moved. They are still in %1</source>
         <translation>コピーを移動できませんでした。まだ%1にあります</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in the Trash.</source>
         <translation>コピーはゴミ箱に入れました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in %1</source>
         <translation>コピーは%1にあります</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEG in the Trash</source>
         <translation>JPEG %1枚をゴミ箱へ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEGs in the Trash</source>
         <translation>JPEG %1枚をゴミ箱へ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 file could not be moved.</source>
         <translation>ファイル%1個を移動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 files could not be moved.</source>
         <translation>ファイル%1個を移動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copy set aside.</source>
         <translation>コピーと整理: まったく同じコピーを%1個、別の場所に分けました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copies set aside.</source>
         <translation>コピーと整理: まったく同じコピーを%1個、別の場所に分けました。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="469" />
+        <location filename="../qml/AppShell.qml" line="482" />
         <source>Copy and sort: %1</source>
         <translation>コピーと整理: %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="472" />
+        <location filename="../qml/AppShell.qml" line="485" />
         <source>Copy and sort: %1 copied, %2 sorted, %3 JPEGs moved, %4 JPEGs in the Trash.</source>
         <translation>コピーと整理: コピー%1個、整理%2個、JPEGの移動%3枚、ゴミ箱に入れたJPEG%4枚。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="527" />
+        <location filename="../qml/AppShell.qml" line="541" />
         <source>This page is open in its own window</source>
         <translation>このページは別のウィンドウで開いています</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Bring it back here</source>
         <translation>ここに戻す</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Closes the other window and shows the page here again.</source>
         <translation>別のウィンドウを閉じて、このページに戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="541" />
+        <location filename="../qml/AppShell.qml" line="555" />
         <source>What you photographed each night. Click a name to see its files.</source>
         <translation>夜ごとに撮影した天体です。名前をクリックするとファイルが表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="546" />
+        <location filename="../qml/AppShell.qml" line="560" />
         <source>Show all objects</source>
         <translation>すべての天体を表示</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="547" />
+        <location filename="../qml/AppShell.qml" line="561" />
         <source>The calendar shows only what you chose. This shows every object again.</source>
         <translation>カレンダーには選んだ天体だけが表示されています。ここではすべて再表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="569" />
+        <location filename="../qml/AppShell.qml" line="583" />
         <source>Time spent on each object, and how much of each catalog you have</source>
         <translation>天体ごとの撮影時間と、カタログごとの撮影数</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Save a report…</source>
         <translation>レポートを保存…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Goes to Reports, where you can save these totals to print or open as a spreadsheet.</source>
         <translation>「レポート」に移動します。集計を保存して印刷したり、表計算ソフトで開いたりできます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="604" />
+        <location filename="../qml/AppShell.qml" line="618" />
         <source>Darks, flats and bias frames, which remove dust shadows and sensor noise when stacking</source>
         <translation>スタックのときにほこりの影やセンサーのノイズを取り除く、ダーク、フラット、バイアスの各フレーム</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="607" />
+        <location filename="../qml/AppShell.qml" line="621" />
         <source>None found in your folders.</source>
         <translation>フォルダー内に見つかりませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="616" />
+        <location filename="../qml/AppShell.qml" line="630" />
         <source>How the objects you have photographed cross your sky</source>
         <translation>撮影した天体が空をどう動いていくか</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="636" />
+        <location filename="../qml/AppShell.qml" line="650" />
         <source>Weather, Moon and the objects you have planned for each night</source>
         <translation>夜ごとの天気、月、撮影予定の天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="643" />
+        <location filename="../qml/AppShell.qml" line="657" />
         <source>Where are you looking from?</source>
         <translation>どこから空を見ていますか？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="644" />
+        <location filename="../qml/AppShell.qml" line="658" />
         <source>Meridian needs a place before it can tell when it gets dark.</source>
         <translation>暗くなる時刻を調べるには、Meridianに場所を設定してください。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Set my location</source>
         <translation>場所を設定</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Let Meridian find your place, or type it in.</source>
         <translation>Meridianに場所を探させるか、自分で入力します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="650" />
+        <location filename="../qml/AppShell.qml" line="664" />
         <source>No object chosen</source>
         <translation>天体が選ばれていません</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="652" />
+        <location filename="../qml/AppShell.qml" line="666" />
         <source>Give it a time in the list under the calendar.</source>
         <translation>カレンダーの下の一覧で時間を決められます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="653" />
+        <location filename="../qml/AppShell.qml" line="667" />
         <source>Choose one from the list to add it to a night.</source>
         <translation>一覧から選んで、撮影する夜に追加しましょう。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Choose an object</source>
         <translation>天体を選ぶ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Goes to All objects. Click one there, then come back here to add it to a night.</source>
         <translation>「すべての天体」に移動します。天体をクリックして戻り、夜の計画に追加します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Remove from %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>%1から外す</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Add to %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>%1に追加</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Takes the object off this night, together with the times you gave it.</source>
         <translation>天体と設定した時刻を、今夜の計画から削除します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Puts the object on this night. You can give it a time in the list under the calendar.</source>
         <translation>天体を今夜の計画に追加します。カレンダーの下の一覧で時刻を設定できます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="674" />
+        <location filename="../qml/AppShell.qml" line="688" />
         <source>Drag to look around, scroll to zoom, click an object to choose it</source>
         <translation>ドラッグで見回す、スクロールで拡大と縮小、クリックで天体を選択</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="706" />
+        <location filename="../qml/AppShell.qml" line="720" />
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="707" />
+        <location filename="../qml/AppShell.qml" line="721" />
         <source>How everything in Meridian works</source>
         <translation>Meridianの使い方</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Welcome</source>
         <translation>ようこそ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>最初のページに戻り、持っている機材を設定します。写真と設定はそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Privacy</source>
         <translation>プライバシー</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>Meridianがネットで調べる情報と、写真の扱いを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>About</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>バージョン、Meridianの制作者、データの情報源を表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="732" />
+        <location filename="../qml/AppShell.qml" line="746" />
         <source>Find weak photos and leave them out of the picture</source>
         <translation>写りのよくない写真を見つけて、画像作りから外します</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="733" />
+        <location filename="../qml/AppShell.qml" line="747" />
         <source>Combine many photos into one clear picture</source>
         <translation>たくさんの写真を合わせて、きれいな1枚にします</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="734" />
+        <location filename="../qml/AppShell.qml" line="748" />
         <source>Look closely at one photo at a time</source>
         <translation>写真を1枚ずつじっくり見ます</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="737" />
+        <location filename="../qml/AppShell.qml" line="751" />
         <source>Look at the photos</source>
         <translation>写真を見る</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="738" />
+        <location filename="../qml/AppShell.qml" line="752" />
         <source>Opens these photos one by one in the photo viewer.</source>
         <translation>写真をビューアーで1枚ずつ開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="743" />
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Choose photos</source>
         <translation>写真を選ぶ</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="744" />
+        <location filename="../qml/AppShell.qml" line="758" />
         <source>Goes to Objects, where you can pick another object to look at.</source>
         <translation>「天体」に移動し、見る天体を選びます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="771" />
         <source>Pick an object first</source>
         <translation>先に天体を選んでください</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="758" />
+        <location filename="../qml/AppShell.qml" line="772" />
         <source>Choose what you photographed, then its photos open here.</source>
         <translation>撮影した天体を選ぶと、その写真がここに開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Goes to Objects. Pick one there, then press Look at the photos.</source>
         <translation>「天体」に移動します。天体を選び、「写真を見る」を押します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="766" />
+        <location filename="../qml/AppShell.qml" line="780" />
         <source>Stops this. What is already done stays.</source>
         <translation>停止します。完了した作業はそのまま残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="769" />
+        <location filename="../qml/AppShell.qml" line="783" />
         <source>Copying and sorting… %1 of %2</source>
         <translation>コピーと整理をしています… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="770" />
+        <location filename="../qml/AppShell.qml" line="784" />
         <source>Stops copying and sorting. Everything done so far is safe, and you can carry on later.</source>
         <translation>コピーと整理を停止します。ここまでの作業は保存され、あとで続けられます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="771" />
+        <location filename="../qml/AppShell.qml" line="785" />
         <source>Counting your photos…</source>
         <translation>写真を数えています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="772" />
+        <location filename="../qml/AppShell.qml" line="786" />
         <source>Stops counting. You can still start copying and sorting.</source>
         <translation>カウントを停止します。コピーと整理は開始できます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="774" />
+        <location filename="../qml/AppShell.qml" line="788" />
         <source>Putting the exact copies away…</source>
         <translation>完全に同じコピーを別の場所に移しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="775" />
+        <location filename="../qml/AppShell.qml" line="789" />
         <source>Stops here. Copies that are not put away yet stay where they are, and Meridian asks about them again.</source>
         <translation>ここで停止します。まだ整理されていないコピーはそのまま残り、次回また確認します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="777" />
+        <location filename="../qml/AppShell.qml" line="791" />
         <source>Reading your photos… %1 of %2</source>
         <translation>写真を読み込んでいます… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="778" />
+        <location filename="../qml/AppShell.qml" line="792" />
         <source>Looking for photos…</source>
         <translation>写真を探しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="779" />
+        <location filename="../qml/AppShell.qml" line="793" />
         <source>Stops reading. Photos read so far are kept, and the rest is read next time.</source>
         <translation>読み込みを停止します。読み込み済みの写真は保存され、残りは次回読み込みます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="781" />
+        <location filename="../qml/AppShell.qml" line="795" />
         <source>Stops this job. Files already moved stay in their new place.</source>
         <translation>この作業を停止します。移動済みのファイルは移動先に残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="783" />
+        <location filename="../qml/AppShell.qml" line="797" />
         <source>Combining: %1 %2 of %3</source>
         <comment>%1 is the step, such as Aligning</comment>
         <translation>合成中: %1 %2/%3</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="785" />
+        <location filename="../qml/AppShell.qml" line="799" />
         <source>Stops combining. No picture is made, and your photos stay as they are.</source>
         <translation>合成を停止します。画像は作られず、写真はそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="786" />
+        <location filename="../qml/AppShell.qml" line="800" />
         <source>Siril is working…</source>
         <translation>Sirilが処理しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="801" />
         <source>Stops Siril. No picture is made, and your photos stay as they are.</source>
         <translation>Sirilを停止します。画像は作られず、写真はそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="788" />
+        <location filename="../qml/AppShell.qml" line="802" />
         <source>Getting the photos ready for Siril…</source>
         <translation>Siril用に写真を準備しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="789" />
+        <location filename="../qml/AppShell.qml" line="803" />
         <source>Stops getting the photos ready, and removes the copies made so far.</source>
         <translation>写真の準備を停止し、作成済みのコピーを削除します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="791" />
+        <location filename="../qml/AppShell.qml" line="805" />
         <source>Looking for a good photo to compare with… %1 of %2</source>
         <translation>比較に使うよい写真を探しています… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="793" />
-        <location filename="../qml/AppShell.qml" line="797" />
+        <location filename="../qml/AppShell.qml" line="807" />
+        <location filename="../qml/AppShell.qml" line="811" />
         <source>Stops checking. No photo is left out.</source>
         <translation>チェックを停止します。写真は除外されません。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="795" />
+        <location filename="../qml/AppShell.qml" line="809" />
         <source>Checking your photos… %1 of %2</source>
         <translation>写真をチェックしています… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="798" />
+        <location filename="../qml/AppShell.qml" line="812" />
         <source>Saving the picture…</source>
         <translation>画像を保存しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="799" />
+        <location filename="../qml/AppShell.qml" line="813" />
         <source>Stops saving. No half-finished picture is left behind.</source>
         <translation>保存を停止します。未完成の画像は残りません。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="800" />
+        <location filename="../qml/AppShell.qml" line="814" />
         <source>The update waits until everything is finished</source>
         <translation>すべて終わるまでアップデートを待っています</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="801" />
+        <location filename="../qml/AppShell.qml" line="815" />
         <source>Checking the new version…</source>
         <translation>新しいバージョンを確認しています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="802" />
+        <location filename="../qml/AppShell.qml" line="816" />
         <source>Getting Meridian %1… %2%</source>
         <translation>Meridian %1をダウンロード中… %2%</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="804" />
+        <location filename="../qml/AppShell.qml" line="818" />
         <source>Stops the update. The version you have keeps working.</source>
         <translation>更新を停止します。現在のバージョンは引き続き使えます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="860" />
+        <location filename="../qml/AppShell.qml" line="874" />
         <source>Show</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="861" />
+        <location filename="../qml/AppShell.qml" line="875" />
         <source>Goes to the page where this is being done.</source>
         <translation>この操作を行っているページに移動します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="866" />
+        <location filename="../qml/AppShell.qml" line="880" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Hides this message. It is also in the Activity log.</source>
         <translation>このメッセージを隠します。「操作履歴」にも記録されています。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEG you don't need takes up %2.</source>
         <translation>いらないJPEGが%1枚あり、%2を使っています。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEGs you don't need take up %2.</source>
         <translation>いらないJPEGが%1枚あり、%2を使っています。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="909" />
+        <location filename="../qml/AppShell.qml" line="923" />
         <source>Move to the Trash…</source>
         <translation>ゴミ箱に入れる…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="910" />
+        <location filename="../qml/AppShell.qml" line="924" />
         <source>Asks first. Only JPEGs that came with your telescope photos are moved.</source>
         <translation>先に確認します。移すのは、望遠鏡の写真に付いてきたJPEGだけです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="915" />
+        <location filename="../qml/AppShell.qml" line="929" />
         <source>Not now</source>
         <translation>今はしない</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="916" />
+        <location filename="../qml/AppShell.qml" line="930" />
         <source>The JPEGs stay. Meridian asks again only when there are more.</source>
         <translation>JPEGはそのまま残ります。増えたときだけ、もう一度お知らせします。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="975" />
+        <location filename="../qml/AppShell.qml" line="990" />
         <source>Move the JPEGs to the Trash?</source>
         <translation>JPEGをゴミ箱に入れますか？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="980" />
+        <location filename="../qml/AppShell.qml" line="995" />
         <source>%1 JPEG in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>フォルダー内のJPEG %1枚を移動します。あとからゴミ箱から戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="981" />
+        <location filename="../qml/AppShell.qml" line="996" />
         <source>%1 JPEGs in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>フォルダー内のJPEG %1枚を移動します。あとからゴミ箱から戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Closes this question. The JPEGs stay where they are.</source>
         <translation>この質問を閉じます。JPEGは元の場所に残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="988" />
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1003" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Move to the Trash</source>
         <translation>ゴミ箱に入れる</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="990" />
+        <location filename="../qml/AppShell.qml" line="1005" />
         <source>Moves the JPEGs that came with your telescope photos. The photos and all other pictures stay.</source>
         <translation>望遠鏡の写真に付いてきたJPEGを移します。写真とほかの画像は残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="991" />
+        <location filename="../qml/AppShell.qml" line="1006" />
         <source>Moves every JPEG in your folders to the Trash. Your telescope photos stay.</source>
         <translation>フォルダー内のJPEGをすべてゴミ箱に移します。望遠鏡の写真は残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="773" />
-        <location filename="../qml/AppShell.qml" line="1001" />
+        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="1016" />
         <source>Moving %1 JPEGs to the Trash…</source>
         <translation>JPEG %1枚をゴミ箱に入れています…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1014" />
+        <location filename="../qml/AppShell.qml" line="1029" />
         <source>What about the exact copies?</source>
         <translation>まったく同じコピーをどうしますか？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1022" />
+        <location filename="../qml/AppShell.qml" line="1037" />
         <source>%1 file (%2) is an exact copy of one you have already sorted.</source>
         <translation>%1個のファイル（%2）は、整理済みのファイルとまったく同じコピーです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1023" />
+        <location filename="../qml/AppShell.qml" line="1038" />
         <source>%1 files (%2) are exact copies of ones you have already sorted.</source>
         <translation>%1個のファイル（%2）は、整理済みのファイルとまったく同じコピーです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1031" />
+        <location filename="../qml/AppShell.qml" line="1046" />
         <source>They are set aside in %1 and are not counted with your photos. You can still get them back from the Trash.</source>
         <translation>コピーは%1に分けてあり、写真の数には入っていません。ゴミ箱に入れても、あとで元に戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Moves the copies to the Trash. The photos they are copies of stay sorted.</source>
         <translation>コピーをゴミ箱に移します。整理済みの元写真は残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keep in a folder</source>
         <translation>フォルダーに残す</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keeps the copies in a folder of their own next to your photos, and does not ask about them again.</source>
         <translation>写真の隣に専用フォルダーを作ってコピーを保管します。次回から確認しません。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>Decide later</source>
         <translation>あとで決める</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>The copies stay set aside. Meridian asks again the next time it opens.</source>
         <translation>コピーは分けたままです。Meridianを次回開いたとき、また確認します。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1052" />
+        <location filename="../qml/AppShell.qml" line="1067" />
         <source>Carry on where you left off?</source>
         <translation>前回の続きから始めますか？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1060" />
+        <location filename="../qml/AppShell.qml" line="1075" />
         <source>%1 file</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>ファイル%1個</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1061" />
+        <location filename="../qml/AppShell.qml" line="1076" />
         <source>%1 files</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>ファイル%1個</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1062" />
+        <location filename="../qml/AppShell.qml" line="1077" />
         <source>%1 folder</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>フォルダー%1個</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1063" />
+        <location filename="../qml/AppShell.qml" line="1078" />
         <source>%1 folders</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>フォルダー%1個</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1065" />
+        <location filename="../qml/AppShell.qml" line="1080" />
         <source>Meridian remembers %1 in %2, last read %3.</source>
         <translation>Meridianは、%2にある%1を覚えています。最後に読み込んだのは%3です。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1066" />
+        <location filename="../qml/AppShell.qml" line="1081" />
         <source>Meridian remembers %1 in %2.</source>
         <translation>Meridianは、%2にある%1を覚えています。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1072" />
+        <location filename="../qml/AppShell.qml" line="1087" />
         <source>Resume loads them straight away. Start fresh clears the list and begins again. Your files are not touched either way.</source>
         <translation>「続きから」を選ぶと、すぐに読み込みます。「最初から」を選ぶと、一覧を消してやり直します。どちらを選んでも、ファイルはそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1078" />
+        <location filename="../qml/AppShell.qml" line="1093" />
         <source>Start fresh</source>
         <translation>最初から</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1079" />
+        <location filename="../qml/AppShell.qml" line="1094" />
         <source>Empties the list of folders and photos Meridian remembers. The files stay on your computer.</source>
         <translation>Meridianが記憶しているフォルダーと写真の一覧を空にします。ファイルはパソコンに残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1088" />
+        <location filename="../qml/AppShell.qml" line="1103" />
         <source>Resume</source>
         <translation>続きから</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1089" />
+        <location filename="../qml/AppShell.qml" line="1104" />
         <source>Shows the photos from last time straight away.</source>
         <translation>前回の写真をすぐに表示します。</translation>
     </message>
@@ -4584,454 +4584,454 @@
 <context>
     <name>FitsImageViewer</name>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="214" />
+        <location filename="../qml/FitsImageViewer.qml" line="259" />
         <source>Zoom out</source>
         <translation>縮小</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>Makes the photo smaller on the screen.</source>
         <translation>画面上で写真を縮小します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>The photo cannot get any smaller.</source>
         <translation>これ以上、写真を縮小できません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="222" />
+        <location filename="../qml/FitsImageViewer.qml" line="267" />
         <source>How large the photo is shown. At 100% every dot of the photo is one dot of the screen.</source>
         <translation>写真の表示倍率です。100%では、写真の1画素を画面の1画素で表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="230" />
+        <location filename="../qml/FitsImageViewer.qml" line="275" />
         <source>Zoom in</source>
         <translation>拡大</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>Makes the photo larger on the screen.</source>
         <translation>画面上で写真を拡大します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>The photo cannot get any larger.</source>
         <translation>これ以上、写真を拡大できません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="237" />
+        <location filename="../qml/FitsImageViewer.qml" line="282" />
         <source>Fit</source>
         <comment>zoom to fit the window</comment>
         <translation>全体</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="257" />
+        <location filename="../qml/FitsImageViewer.qml" line="302" />
         <source>‹ Prev</source>
         <translation>‹ 前へ</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="272" />
+        <location filename="../qml/FitsImageViewer.qml" line="317" />
         <source>Next ›</source>
         <translation>次へ ›</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="280" />
+        <location filename="../qml/FitsImageViewer.qml" line="325" />
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Undo the finish</source>
         <translation>仕上げを取り消す</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Finish the picture</source>
         <translation>写真を仕上げる</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="324" />
+        <location filename="../qml/FitsImageViewer.qml" line="405" />
         <source>Trim the edges</source>
         <translation>端を切り取る</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="334" />
+        <location filename="../qml/FitsImageViewer.qml" line="415" />
         <source>Auto</source>
         <comment>brightness that suits each photo</comment>
         <translation>自動</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>Remove sky glow</source>
         <translation>空の明るさを除去</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>Remove green tint</source>
         <translation>緑かぶりを除去</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>Sky brightness</source>
         <translation>背景の明るさ</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Trim more</source>
         <translation>さらに切り取る</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="383" />
-        <location filename="../qml/FitsImageViewer.qml" line="398" />
+        <location filename="../qml/FitsImageViewer.qml" line="464" />
+        <location filename="../qml/FitsImageViewer.qml" line="479" />
         <source>Stretch (a)</source>
         <translation>ストレッチ (a)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="412" />
-        <location filename="../qml/FitsImageViewer.qml" line="427" />
+        <location filename="../qml/FitsImageViewer.qml" line="493" />
+        <location filename="../qml/FitsImageViewer.qml" line="508" />
         <source>Clip (%)</source>
         <translation>クリップ (%)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="441" />
-        <location filename="../qml/FitsImageViewer.qml" line="455" />
+        <location filename="../qml/FitsImageViewer.qml" line="522" />
+        <location filename="../qml/FitsImageViewer.qml" line="536" />
         <source>Denoise</source>
         <translation>ノイズ除去</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="445" />
+        <location filename="../qml/FitsImageViewer.qml" line="526" />
         <source>Off</source>
         <comment>noise reduction</comment>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="468" />
-        <location filename="../qml/FitsImageViewer.qml" line="482" />
+        <location filename="../qml/FitsImageViewer.qml" line="549" />
+        <location filename="../qml/FitsImageViewer.qml" line="563" />
         <source>Brightness</source>
         <translation>明るさ</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="495" />
-        <location filename="../qml/FitsImageViewer.qml" line="508" />
+        <location filename="../qml/FitsImageViewer.qml" line="576" />
+        <location filename="../qml/FitsImageViewer.qml" line="589" />
         <source>Contrast</source>
         <translation>コントラスト</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="522" />
-        <location filename="../qml/FitsImageViewer.qml" line="536" />
+        <location filename="../qml/FitsImageViewer.qml" line="603" />
+        <location filename="../qml/FitsImageViewer.qml" line="617" />
         <source>Gamma</source>
         <translation>ガンマ</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="549" />
-        <location filename="../qml/FitsImageViewer.qml" line="562" />
+        <location filename="../qml/FitsImageViewer.qml" line="630" />
+        <location filename="../qml/FitsImageViewer.qml" line="643" />
         <source>Saturation</source>
         <translation>彩度</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="572" />
+        <location filename="../qml/FitsImageViewer.qml" line="653" />
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="588" />
+        <location filename="../qml/FitsImageViewer.qml" line="670" />
         <source>For viewing only. The file is not changed.</source>
         <translation>表示だけの調整です。ファイルは変わりません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="610" />
+        <location filename="../qml/FitsImageViewer.qml" line="717" />
         <source>Saving…</source>
         <translation>保存中…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="612" />
+        <location filename="../qml/FitsImageViewer.qml" line="719" />
         <source>Saved to %1</source>
         <translation>%1に保存しました</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="628" />
+        <location filename="../qml/FitsImageViewer.qml" line="735" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="636" />
+        <location filename="../qml/FitsImageViewer.qml" line="743" />
         <source>Save as a picture…</source>
         <translation>画像として保存…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use automatic picture</source>
         <translation>自動で選んだ画像を使う</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use as object's picture</source>
         <translation>この天体の画像にする</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="659" />
+        <location filename="../qml/FitsImageViewer.qml" line="766" />
         <source>Open in Siril</source>
         <translation>Siril で開く</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Unreject</source>
         <translation>除外を取り消す</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Reject</source>
         <translation>除外</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="681" />
+        <location filename="../qml/FitsImageViewer.qml" line="788" />
         <source>Move rejected (%1)</source>
         <translation>除外した写真を移動（%1）</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="682" />
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="789" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Move rejected</source>
         <translation>除外した写真を移動</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="692" />
+        <location filename="../qml/FitsImageViewer.qml" line="799" />
         <source>Check photos</source>
         <translation>写真のチェック</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="700" />
+        <location filename="../qml/FitsImageViewer.qml" line="807" />
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="238" />
+        <location filename="../qml/FitsImageViewer.qml" line="283" />
         <source>Shows the whole photo, as large as it fits here.</source>
         <translation>写真全体を、ここに収まる最大の大きさで表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="244" />
+        <location filename="../qml/FitsImageViewer.qml" line="289" />
         <source>Shows the photo at its real size: every dot of the photo is one dot of the screen.</source>
         <translation>写真を実寸で表示します。写真の1画素を画面の1画素で表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>Shows the photo before this one. The left arrow key does the same.</source>
         <translation>前の写真を表示します。左矢印キーでも操作できます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>There is no photo before this one.</source>
         <translation>この前の写真はありません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="265" />
+        <location filename="../qml/FitsImageViewer.qml" line="310" />
         <source>Which photo this is, and how many there are in this list.</source>
         <translation>この写真の番号と、一覧にある写真の総数です。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>Shows the photo after this one. The right arrow key does the same.</source>
         <translation>次の写真を表示します。右矢印キーでも操作できます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>There is no photo after this one.</source>
         <translation>この後の写真はありません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="281" />
+        <location filename="../qml/FitsImageViewer.qml" line="326" />
         <source>Closes this photo. What you changed about its look is not kept.</source>
         <translation>この写真を閉じます。見た目の変更は保存されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Open a photo first.</source>
         <translation>先に写真を開いてください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Shows the photo as it was before.</source>
         <translation>写真を変更前の見た目で表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Removes leftover sky glow and green tint, then brightens the picture so faint detail shows. The file is not changed.</source>
         <translation>残った空の明るさと緑かぶりを取り除き、淡い部分が見えるよう明るくします。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
         <source>Cuts off the black, ragged border. The file is not changed.</source>
         <translation>黒くギザギザした縁を切り取ります。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Finish the picture already chooses the brightness. Undo it to use this.</source>
         <translation>「写真を仕上げる」で明るさを調整済みです。これを使うには元に戻してください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Shows each photo with the brightness that suits it. Turned off, every photo is shown with the same settings.</source>
         <translation>写真ごとに適した明るさで表示します。オフにすると、すべて同じ設定で表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>How much of the uneven glow from lights and the Moon is taken away.</source>
         <translation>光や月明かりによるむらのある明るさをどれだけ取り除くかです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>How much of the green tint many cameras add is taken away.</source>
         <translation>多くのカメラが加える緑かぶりをどれだけ取り除くかです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>How bright the empty sky looks. Higher shows more faint detail, but also more grain.</source>
         <translation>何もない空の明るさです。上げると淡い部分が見えますが、ざらつきも増えます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Cuts a wider strip off every side.</source>
         <translation>四辺をさらに広く切り取ります。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="377" />
-        <location filename="../qml/FitsImageViewer.qml" line="397" />
+        <location filename="../qml/FitsImageViewer.qml" line="458" />
+        <location filename="../qml/FitsImageViewer.qml" line="478" />
         <source>How strongly faint light is brightened. Lower shows more faint detail and more grain, higher looks softer.</source>
         <translation>淡い光をどれだけ明るくするかです。下げると淡い部分もざらつきも目立ち、上げると滑らかになります。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="406" />
-        <location filename="../qml/FitsImageViewer.qml" line="426" />
+        <location filename="../qml/FitsImageViewer.qml" line="487" />
+        <location filename="../qml/FitsImageViewer.qml" line="507" />
         <source>How much of the photo keeps its detail. Lower turns more of the brightest parts plain white and the darkest plain black.</source>
         <translation>写真の細部をどれだけ残すかです。下げると明るい部分は白く、暗い部分は黒くつぶれます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="435" />
-        <location filename="../qml/FitsImageViewer.qml" line="454" />
+        <location filename="../qml/FitsImageViewer.qml" line="516" />
+        <location filename="../qml/FitsImageViewer.qml" line="535" />
         <source>Smooths away grain. 0 is off. Higher also softens the stars.</source>
         <translation>ざらつきを抑えます。0はオフです。値を上げると星もぼやけます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="463" />
-        <location filename="../qml/FitsImageViewer.qml" line="481" />
+        <location filename="../qml/FitsImageViewer.qml" line="544" />
+        <location filename="../qml/FitsImageViewer.qml" line="562" />
         <source>Makes everything lighter or darker. 0 leaves it as it is.</source>
         <translation>全体を明るく、または暗くします。0は元のままです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="490" />
-        <location filename="../qml/FitsImageViewer.qml" line="507" />
+        <location filename="../qml/FitsImageViewer.qml" line="571" />
+        <location filename="../qml/FitsImageViewer.qml" line="588" />
         <source>More makes light parts lighter and dark parts darker. 1.00 leaves it as it is.</source>
         <translation>上げると明るい部分は明るく、暗い部分は暗くなります。1.00は元のままです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="516" />
-        <location filename="../qml/FitsImageViewer.qml" line="535" />
+        <location filename="../qml/FitsImageViewer.qml" line="597" />
+        <location filename="../qml/FitsImageViewer.qml" line="616" />
         <source>Makes only the middle tones lighter or darker. Black and white stay. 1.00 leaves it as it is.</source>
         <translation>中間の明るさだけを調整します。黒と白は変わりません。1.00は元のままです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="544" />
-        <location filename="../qml/FitsImageViewer.qml" line="561" />
+        <location filename="../qml/FitsImageViewer.qml" line="625" />
+        <location filename="../qml/FitsImageViewer.qml" line="642" />
         <source>How strong the colours are. 0 is black and white, 1.00 leaves it as it is.</source>
         <translation>色の鮮やかさです。0は白黒、1.00は元のままです。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="573" />
+        <location filename="../qml/FitsImageViewer.qml" line="654" />
         <source>Undoes everything you changed about the look of this picture. Auto stays on or off, as you left it.</source>
         <translation>この画像の見た目に加えた変更をすべて元に戻します。「自動」は現在のオン／オフ状態を保ちます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="618" />
+        <location filename="../qml/FitsImageViewer.qml" line="725" />
         <source>Click to open the folder it is in.</source>
         <translation>クリックすると、保存先のフォルダーが開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="624" />
+        <location filename="../qml/FitsImageViewer.qml" line="731" />
         <source>Stops saving. No picture is made.</source>
         <translation>保存を中止します。画像は作成されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Wait until the picture before this one is saved, or stop it.</source>
         <translation>前の画像の保存が終わるまで待つか、保存を中止してください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Saves it as you see it now, as JPEG, PNG or TIFF. The original photo is not changed.</source>
         <translation>今の見た目をJPEG、PNG、TIFFで保存します。元の写真は変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="647" />
+        <location filename="../qml/FitsImageViewer.qml" line="754" />
         <source>This photo is rejected. Take the mark away to use it.</source>
         <translation>この写真は除外されています。印を外すと使えます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="648" />
+        <location filename="../qml/FitsImageViewer.qml" line="755" />
         <source>Lets Meridian pick the picture for %1 again.</source>
         <translation>Meridianに%1の画像をもう一度選ばせます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="649" />
+        <location filename="../qml/FitsImageViewer.qml" line="756" />
         <source>Shows this picture for %1 in My Photos. The file is not changed.</source>
         <translation>「マイフォト」でこの画像を%1用に表示します。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Siril is already being started.</source>
         <translation>Sirilはすでに起動中です。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Starts Siril with this photo open. The first time, Meridian may ask where Siril is.</source>
         <translation>この写真を開いてSirilを起動します。初回はSirilの場所を尋ねられることがあります。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Takes the rejected mark away, so the photo is used again.</source>
         <translation>除外の印を外し、写真を再び使えるようにします。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Marks this photo as not good enough. It stays where it is, but is left out when you combine photos.</source>
         <translation>この写真を不十分として印を付けます。場所は変わりませんが、合成には使われません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>No photo is rejected. Press Reject on a weak photo first.</source>
         <translation>除外した写真はありません。写りの弱い写真で先に「除外」を押してください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>Wait until the other work with files is done.</source>
         <translation>ほかのファイル処理が終わるまでお待ちください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="685" />
+        <location filename="../qml/FitsImageViewer.qml" line="792" />
         <source>Moves the photos you rejected into a folder called rejected, near where they are now. Asks first.</source>
         <translation>除外した写真を、現在の場所の近くにある「rejected」フォルダーへ移動します。先に確認します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="693" />
+        <location filename="../qml/FitsImageViewer.qml" line="800" />
         <source>Finds weak photos by comparing them with a good one. Nothing is moved or deleted.</source>
         <translation>良い写真と比べて、写りの弱い写真を見つけます。移動も削除もしません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="701" />
+        <location filename="../qml/FitsImageViewer.qml" line="808" />
         <source>Moves this file to the Trash. Asks first.</source>
         <translation>このファイルをゴミ箱に移動します。先に確認します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="783" />
+        <location filename="../qml/FitsImageViewer.qml" line="916" />
         <source>Could not display image</source>
         <translation>画像を表示できませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="788" />
+        <location filename="../qml/FitsImageViewer.qml" line="921" />
         <source>The file may have no pixel data (NAXIS = 0),
 use a compressed or unsupported FITS variant,
 or the data exceeds the 512 MB safety limit.</source>
@@ -5040,100 +5040,110 @@ or the data exceeds the 512 MB safety limit.</source>
 またはデータが上限の512 MBを超えている可能性があります。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="804" />
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>Before</source>
+        <translation>処理前</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>After</source>
+        <translation>処理後</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="975" />
         <source>No image open</source>
         <translation>画像が開かれていません</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="809" />
+        <location filename="../qml/FitsImageViewer.qml" line="980" />
         <source>Open one from My Photos.</source>
         <translation>「マイフォト」から開いてください。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Rejected, as the red dot shows. Click to open it.</source>
         <translation>赤い印のとおり除外済みです。クリックして開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Click to open it.</source>
         <translation>クリックして開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="917" />
+        <location filename="../qml/FitsImageViewer.qml" line="1088" />
         <source>Where this photo is on your computer.</source>
         <translation>この写真がパソコンのどこにあるかを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="962" />
+        <location filename="../qml/FitsImageViewer.qml" line="1133" />
         <source>Move Rejected Photos</source>
         <translation>除外した写真の移動</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="969" />
+        <location filename="../qml/FitsImageViewer.qml" line="1140" />
         <source>Move %1 rejected image to the rejected folder?</source>
         <translation>除外した画像%1枚をrejectedフォルダーに移しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="970" />
+        <location filename="../qml/FitsImageViewer.qml" line="1141" />
         <source>Move %1 rejected images to the rejected folder?</source>
         <translation>除外した画像%1枚をrejectedフォルダーに移しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="975" />
+        <location filename="../qml/FitsImageViewer.qml" line="1146" />
         <source>Each file goes into a folder called rejected, close to where it is now.</source>
         <translation>それぞれのファイルは、今の場所の近くにあるrejectedというフォルダーに移ります。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
         <source>Leaves every photo where it is.</source>
         <translation>すべての写真を現在の場所に残します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Moves them now. Nothing is deleted.</source>
         <translation>今すぐ移動します。削除はしません。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="991" />
+        <location filename="../qml/FitsImageViewer.qml" line="1162" />
         <source>Delete File</source>
         <translation>ファイルの削除</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="998" />
+        <location filename="../qml/FitsImageViewer.qml" line="1169" />
         <source>Move to Trash:
 %1</source>
         <translation>ゴミ箱に入れるファイル:
 %1</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1007" />
+        <location filename="../qml/FitsImageViewer.qml" line="1178" />
         <source>The file is sent to the system Trash and can be restored.</source>
         <translation>ファイルはパソコンのゴミ箱に入り、あとから戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Keeps the photo.</source>
         <translation>写真を残します。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Move to the Trash</source>
         <translation>ゴミ箱に入れる</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Moves the photo to the Trash of your computer. You can get it back from there.</source>
         <translation>写真をパソコンのゴミ箱に移動します。あとで元に戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1023" />
+        <location filename="../qml/FitsImageViewer.qml" line="1194" />
         <source>Could not move file to Trash — check permissions.</source>
         <translation>ファイルをゴミ箱に入れられませんでした。アクセス権を確認してください。</translation>
     </message>
@@ -5141,37 +5151,37 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>FitsScanner</name>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="420" />
+        <location filename="../src/fitsscanner.cpp" line="421" />
         <source>Processing file %1...</source>
         <translation>ファイル%1を処理しています...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="640" />
+        <location filename="../src/fitsscanner.cpp" line="641" />
         <source>Select Directory with FITS Files</source>
         <translation>FITSファイルのあるフォルダーを選択</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="652" />
+        <location filename="../src/fitsscanner.cpp" line="653" />
         <source>1 folder added. Ready to scan.</source>
         <translation>フォルダーを1個追加しました。読み込みの準備ができました。</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="653" />
+        <location filename="../src/fitsscanner.cpp" line="654" />
         <source>%1 folders added. Ready to scan.</source>
         <translation>フォルダーを%1個追加しました。読み込みの準備ができました。</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="784" />
+        <location filename="../src/fitsscanner.cpp" line="785" />
         <source>Scanning files...</source>
         <translation>ファイルを読み込んでいます...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="848" />
+        <location filename="../src/fitsscanner.cpp" line="849" />
         <source>Loading saved session...</source>
         <translation>保存した内容を読み込んでいます...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="855" />
+        <location filename="../src/fitsscanner.cpp" line="856" />
         <source>Loaded %1 file(s) from saved session.</source>
         <translation>保存した内容からファイル%1個を読み込みました。</translation>
     </message>
@@ -5179,7 +5189,7 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>FitsViewerManager</name>
     <message>
-        <location filename="../qml/FitsViewerManager.qml" line="183" />
+        <location filename="../qml/FitsViewerManager.qml" line="185" />
         <source>Photo</source>
         <translation>写真</translation>
     </message>
@@ -5421,416 +5431,1200 @@ or the data exceeds the 512 MB safety limit.</source>
     </message>
 </context>
 <context>
+    <name>GlowGuide</name>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="14" />
+        <source>At the end, the glow of lamps and the Moon is gone, and your object is as bright as before.</source>
+        <translation>終わると、街灯や月によるかぶりが消え、天体の明るさは前のままです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="19" />
+        <source>Open a photo first</source>
+        <translation>先に写真を開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="20" />
+        <source>Light pollution is removed in the Photo viewer. Choose an object in Objects and press Look at the photos. A combined picture shows the most.</source>
+        <translation>光害は写真ビューアーで取り除きます。「天体」で天体を選び、「写真を見る」を押します。合成画像がいちばんよく見えます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="25" />
+        <source>Not with this photo</source>
+        <translation>この写真では使えません</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="34" />
+        <source>Take the glow away</source>
+        <translation>かぶりを取り除く</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="35" />
+        <source>On the left, under Remove light pollution, choose Automatic. Meridian looks at the picture and chooses Gentle or Strong.</source>
+        <translation>左側の「光害を除去」で「自動」を選びます。Meridianが画像を調べ、「弱め」か「強め」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="36" />
+        <source>What Meridian chose</source>
+        <translation>Meridianが選んだもの</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="37" />
+        <source>This line says what Meridian chose, and why. You can always choose Gentle or Strong yourself.</source>
+        <translation>この行には、Meridianが選んだものと理由が出ます。「弱め」や「強め」はいつでも自分で選べます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="38" />
+        <location filename="../qml/guides/GlowGuide.qml" line="77" />
+        <source>Compare</source>
+        <translation>見比べる</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="39" />
+        <source>Hold Before / after to see the glow again. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>「処理前 / 処理後」を押している間、元のかぶりが見えます。隅にかぶりが残っていたら「強め」を試します。星雲の一部が消えていたら「弱め」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="40" />
+        <source>Keep the result</source>
+        <translation>結果を残す</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="41" />
+        <source>Save as a picture makes a file to share. Save for Siril makes a new FITS file to go on with in Siril. With Advanced on, you can also set everything by hand.</source>
+        <translation>「画像として保存」は共有用のファイルを作ります。「Siril用に保存」はSirilで続けるための新しいFITSファイルを作ります。「上級者向け」をオンにすると、すべて手動でも設定できます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="48" />
+        <source>Open the tools</source>
+        <translation>ツールを開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="49" />
+        <source>On the left, press Light pollution tools. The tools appear below it.</source>
+        <translation>左側の「光害ツール」を押します。その下にツールが出ます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="54" />
+        <source>Take the glow away first</source>
+        <translation>先にかぶりを取り除く</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="55" />
+        <source>The tools change how the glow is removed. On the left, under Remove light pollution, choose Automatic.</source>
+        <translation>ツールは、かぶりの取り除き方を変えるものです。左側の「光害を除去」で「自動」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Protect your object</source>
+        <translation>天体を守る</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Set the shape</source>
+        <translation>形を決める</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="62" />
+        <source>See what is removed</source>
+        <translation>取り除かれるものを見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="63" />
+        <source>Under Show, choose Glow only. You should see smooth light and no shapes. If your galaxy or nebula shows, the next steps protect it.</source>
+        <translation>「表示」で「かぶりのみ」を選びます。なめらかな光だけが見え、形が見えなければ大丈夫です。銀河や星雲が見えたら、次の手順で守ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="64" />
+        <source>Draw around your object</source>
+        <translation>天体を囲む</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="65" />
+        <source>Meridian already leaves out the objects it knows here. To add one, press Circle or Freehand and draw around it on the picture. Leave some room for its faint edges.</source>
+        <translation>Meridianがここで知っている天体は、もう除かれています。追加するには「円」か「自由に囲む」を押し、画像の上で囲みます。淡い縁のために少し余裕を取ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="66" />
+        <source>Press Circle or Freehand and draw around your object on the picture. Leave some room, because its faint edges reach further than you see.</source>
+        <translation>「円」か「自由に囲む」を押し、画像の上で天体を囲みます。淡い縁は見えるより広がっているので、少し余裕を取ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="67" />
+        <source>Look at the measuring points</source>
+        <translation>測定点を見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="68" />
+        <source>The points on the picture show where the sky is measured. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>画像の上の点は、空を測っている場所です。何もない空にあるのが正しい状態です。星雲の上にある点は、クリックして消します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="69" />
+        <source>Turn on Show measuring points. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>「測定点を表示」をオンにします。点は何もない空にあるのが正しい状態です。星雲の上にある点は、クリックして消します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="70" />
+        <source>Add a point</source>
+        <translation>点を追加する</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="71" />
+        <source>Is there glow in a corner without points? Click there to add one. Undo, on the left, takes it back.</source>
+        <translation>点のない隅にかぶりがありますか。そこをクリックすると点を追加できます。左側の「元に戻す」で取り消せます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="72" />
+        <source>Turn on Show measuring points first. If there is glow in a corner without points, click there to add one.</source>
+        <translation>先に「測定点を表示」をオンにします。点のない隅にかぶりがあれば、そこをクリックして点を追加します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="73" />
+        <source>Choose the shape</source>
+        <translation>形を選ぶ</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="74" />
+        <source>Under Shape of the glow, try Simple curve first. Choose Flexible only if colour stays in the corners.</source>
+        <translation>「かぶりの形」では、まず「単純な曲線」を試します。隅に色が残るときだけ「柔軟」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="75" />
+        <source>Set the smoothness</source>
+        <translation>なめらかさを決める</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="76" />
+        <source>Start with Smoothness high. Lower it slowly until the glow is gone, and stop when shapes appear in Glow only.</source>
+        <translation>「なめらかさ」を高くして始めます。かぶりが消えるまでゆっくり下げ、「かぶりのみ」に形が見えてきたら止めます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="78" />
+        <source>Under Show, choose Side by side. The sky should be even, and your object just as bright as before.</source>
+        <translation>「表示」で「並べて表示」を選びます。空が均一で、天体の明るさが前のままなら完成です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="79" />
+        <source>Kept for this picture</source>
+        <translation>この画像用に記憶</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="80" />
+        <source>Meridian remembers this for the picture. Back to automatic clears it. Save it as a picture or for Siril when you like it.</source>
+        <translation>Meridianはこの画像の設定を覚えています。「自動に戻す」で消せます。気に入ったら、画像として、またはSiril用に保存します。</translation>
+    </message>
+</context>
+<context>
+    <name>GlowOverlay</name>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="24" />
+        <source>Click empty sky to measure there too. With the keyboard, Tab goes from one to the next, the arrow keys move it, Delete removes it, Enter adds a point in the middle and Esc goes back to the controls.</source>
+        <translation>何もない空をクリックすると、そこも測ります。キーボードでは、Tabで次へ移り、矢印キーで動かし、Deleteで消し、Enterで中央に点を追加し、Escで操作パネルに戻ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="31" />
+        <source>Measuring points and protected areas</source>
+        <translation>測定点と保護する範囲</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="207" />
+        <source>Not measured. Drag to move it, pull the edge to resize it, press Delete to remove it.</source>
+        <translation>ここは測りません。ドラッグで移動、縁を引くと大きさの変更、Deleteキーで削除します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="216" />
+        <source>Protected area</source>
+        <translation>保護する範囲</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="313" />
+        <source>Measures the sky here. Drag to move it. Click or press Delete to remove it.</source>
+        <translation>ここで空を測ります。ドラッグで移動、クリックかDeleteキーで削除します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="314" />
+        <source>Not used, because this place is brighter than the sky around it. Click or press Delete to remove it.</source>
+        <translation>周りの空より明るいため、使っていません。クリックかDeleteキーで削除します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point</source>
+        <translation>測定点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point, not used</source>
+        <translation>測定点（未使用）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>天体を囲んでください。Escで中止します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>天体の中心で押し、外側へドラッグしてください。Escで中止します。</translation>
+    </message>
+</context>
+<context>
+    <name>GlowPanel</name>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Open a photo first.</source>
+        <translation>先に写真を開いてください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Click in this window first.</source>
+        <translation>先にこのウィンドウをクリックしてください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="24" />
+        <source>Choose Automatic, Gentle or Strong first.</source>
+        <translation>先に「自動」「弱め」「強め」のどれかを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Remove light pollution</source>
+        <translation>光害を除去</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Takes away the glow of lamps and the Moon. The file is not changed.</source>
+        <translation>街灯や月によるかぶりを取り除きます。ファイルは変更されません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Meridian looks at the picture and chooses Gentle or Strong. The line below says which.</source>
+        <translation>Meridianが画像を調べ、「弱め」か「強め」を選びます。どちらかは下の行に出ます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Off</source>
+        <comment>light pollution stays in the picture</comment>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Leaves the glow in the picture.</source>
+        <translation>かぶりを画像に残します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Gentle</source>
+        <translation>弱め</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Removes a wide, even glow. Best when a nebula fills most of the picture.</source>
+        <translation>広く均一なかぶりを取り除きます。星雲が画像の大部分を占めるときに向いています。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Strong</source>
+        <translation>強め</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Also removes coloured corners and patches. It can take faint nebula away, so compare before and after.</source>
+        <translation>色の付いた隅やむらも取り除きます。淡い星雲も消えることがあるので、処理前と処理後を見比べてください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="104" />
+        <source>Looking at the picture…</source>
+        <translation>画像を調べています…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="119" />
+        <source>Before / after</source>
+        <translation>処理前 / 処理後</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Side by side already shows both.</source>
+        <translation>並べた表示で、もう両方が見えています。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Hold to see the picture with the glow still in it. On the keyboard, hold the space bar.</source>
+        <translation>押している間、かぶりが残った画像を表示します。キーボードではスペースキーを押し続けます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="136" />
+        <source>This photo is on the telescope. Nothing is saved there, so choose a folder on this computer.</source>
+        <translation>この写真は望遠鏡にあります。望遠鏡には何も保存しないので、このコンピューターのフォルダーを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Choose another folder…</source>
+        <translation>別のフォルダーを選ぶ…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Save for Siril</source>
+        <translation>Siril用に保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="144" />
+        <source>Choose Gentle, Strong or Automatic first. There is nothing removed to save yet.</source>
+        <translation>先に「弱め」「強め」「自動」のどれかを選んでください。まだ何も取り除いていないので、保存するものがありません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="145" />
+        <source>Asks where to put the new FITS file and saves it there, with the glow removed. The original stays as it is.</source>
+        <translation>新しいFITSファイルの保存先をたずね、かぶりを取り除いてそこに保存します。元のファイルはそのままです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="146" />
+        <source>Saves a new FITS file with the glow removed, for more work in Siril. It goes beside the original, which stays as it is.</source>
+        <translation>かぶりを取り除いた新しいFITSファイルを、Sirilでの作業用に保存します。元のファイルと同じ場所に入り、元のファイルはそのままです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="154" />
+        <source>Moves for as long as the file is being saved.</source>
+        <translation>ファイルを保存している間、動きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="155" />
+        <source>Saving…</source>
+        <translation>保存中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="162" />
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="163" />
+        <source>Stops saving. No file is left behind.</source>
+        <translation>保存を止めます。ファイルは残りません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>Saved to %1</source>
+        <translation>%1に保存しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>The glow: %1</source>
+        <translation>かぶり：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="181" />
+        <location filename="../qml/components/GlowPanel.qml" line="183" />
+        <source>Light pollution tools</source>
+        <translation>光害ツール</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Hides the tools below. What you set stays.</source>
+        <translation>下のツールを隠します。設定は残ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Shows what is removed, where the sky is measured and how the glow is worked out.</source>
+        <translation>取り除かれるもの、空を測る場所、かぶりの計算方法を表示します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="197" />
+        <source>Guide</source>
+        <comment>button that explains the light pollution tools step by step</comment>
+        <translation>ガイド</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="198" />
+        <source>Leads you through these tools one step at a time. You press every button yourself.</source>
+        <translation>ツールの使い方を1つずつ案内します。ボタンは自分で押します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="203" />
+        <source>Show</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Picture</source>
+        <translation>画像</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Shows the picture with the glow removed.</source>
+        <translation>かぶりを取り除いた画像を表示します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Glow only</source>
+        <translation>かぶりのみ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Shows only what is taken away, strengthened. If you can see your nebula in it, too much is removed.</source>
+        <translation>取り除かれるものだけを強調して表示します。星雲が見えたら、取り除きすぎです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Side by side</source>
+        <translation>並べて表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Shows the picture before and after, next to each other.</source>
+        <translation>処理前と処理後の画像を並べて表示します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="222" />
+        <source>Show measuring points</source>
+        <translation>測定点を表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="224" />
+        <source>Marks the places where Meridian measures the empty sky, and the areas it leaves out.</source>
+        <translation>Meridianが何もない空を測る場所と、除いている範囲に印を付けます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="230" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>天体の中心で押し、外側へドラッグしてください。Escで中止します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="231" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>天体を囲んでください。Escで中止します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="232" />
+        <source>Click empty sky to add a point. Click a point to remove it, or drag it.</source>
+        <translation>何もない空をクリックすると点を追加します。点はクリックで消え、ドラッグで動きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="234" />
+        <source>The edges are not trimmed while you work on the points.</source>
+        <translation>点を編集している間、端は切り取られません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="239" />
+        <source>Place again</source>
+        <translation>置き直す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="240" />
+        <source>Puts the automatic points back. Points you added or moved are lost, but Undo brings them back.</source>
+        <translation>自動の点に戻します。追加したり動かしたりした点は消えますが、「元に戻す」で元に戻せます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="246" />
+        <source>How many points</source>
+        <translation>点の数</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="247" />
+        <source>More points follow uneven glow better. Fewer are safer near nebula.</source>
+        <translation>多いほど、むらのあるかぶりによく合います。少ないほど、星雲の近くで安全です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="256" />
+        <source>Skip bright places</source>
+        <translation>明るい場所を避ける</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="257" />
+        <source>Lower skips more places that may be nebula or stars. Higher uses more of the picture, for very strong glow.</source>
+        <translation>低くすると、星雲や星かもしれない場所を多く避けます。高くすると、とても強いかぶりのために画像を広く使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="264" />
+        <source>Protect an area</source>
+        <translation>範囲を守る</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="273" />
+        <source>Circle</source>
+        <translation>円</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="275" />
+        <source>Draws a circle around something you want to keep. The sky is not measured there. On the keyboard, press Enter to place it.</source>
+        <translation>残したいものを円で囲みます。その中の空は測りません。キーボードではEnterキーで置きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="282" />
+        <source>Freehand</source>
+        <translation>自由に囲む</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="284" />
+        <source>Draw around something you want to keep, in any shape. The sky is not measured there.</source>
+        <translation>残したいものを好きな形で囲みます。その中の空は測りません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="295" />
+        <source>Undo</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>Takes back your last change to points or areas (Ctrl+Z).</source>
+        <translation>点や範囲の最後の変更を取り消します（Ctrl+Z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>There is no change to points or areas to take back.</source>
+        <translation>取り消せる点や範囲の変更はありません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="303" />
+        <source>Redo</source>
+        <translation>やり直す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>Does it again (Ctrl+Shift+Z).</source>
+        <translation>もう一度行います（Ctrl+Shift+Z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>You have not taken anything back.</source>
+        <translation>まだ何も取り消していません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="309" />
+        <source>Shape of the glow</source>
+        <translation>かぶりの形</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>Straight slope</source>
+        <translation>まっすぐな傾き</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>For glow that gets evenly brighter toward one side.</source>
+        <translation>片側へ向かって均一に明るくなるかぶり向けです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>Simple curve</source>
+        <translation>単純な曲線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>For wide glow, such as the Moon or a town far away. This is what Gentle uses.</source>
+        <translation>月や遠くの町のような広いかぶり向けです。「弱め」はこれを使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Flexible</source>
+        <translation>柔軟</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Follows uneven glow and coloured corners. This is what Strong uses.</source>
+        <translation>むらのあるかぶりや色の付いた隅に合わせます。「強め」はこれを使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="327" />
+        <source>Smoothness</source>
+        <translation>なめらかさ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="328" />
+        <source>Higher removes only wide glow. Lower also removes small patches, and faint nebula more easily.</source>
+        <translation>高くすると広いかぶりだけを取り除きます。低くすると小さなむらも取り除きますが、淡い星雲も消えやすくなります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="331" />
+        <source>Only for the shape Flexible.</source>
+        <translation>形が「柔軟」のときだけ使えます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="337" />
+        <source>How much</source>
+        <translation>取り除く量</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="338" />
+        <source>How much of the glow is taken away. 100% removes all that was found.</source>
+        <translation>かぶりをどれだけ取り除くかです。100%で、見つかった分をすべて取り除きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>Subtract</source>
+        <translation>引き算</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>For light added to the sky, such as lamps and the Moon. Right for nearly every picture.</source>
+        <translation>街灯や月のように、空に加わった光向けです。ほとんどの画像はこちらです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>Divide</source>
+        <translation>割り算</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>For corners that are dark because of the telescope. Flats taken with your photos do this better.</source>
+        <translation>望遠鏡のせいで暗くなった隅向けです。写真と一緒に撮ったフラットのほうがうまく直せます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="359" />
+        <source>Same shape for all colours</source>
+        <translation>全色に同じ形を使う</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="361" />
+        <source>Removes the same pattern from red, green and blue. Safer for the colours of faint nebula, but leaves coloured corners.</source>
+        <translation>赤、緑、青から同じ模様を取り除きます。淡い星雲の色には安全ですが、色の付いた隅は残ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="365" />
+        <source>Settings for this picture</source>
+        <translation>この画像の設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="370" />
+        <source>Copy settings</source>
+        <translation>設定をコピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="371" />
+        <source>Copies these settings for other pictures. Points and areas are not copied.</source>
+        <translation>この設定をほかの画像用にコピーします。点と範囲はコピーしません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="378" />
+        <source>Use copied settings</source>
+        <translation>コピーした設定を使う</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Uses the copied settings here.</source>
+        <translation>コピーした設定をここで使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Press Copy settings in another picture first.</source>
+        <translation>先に別の画像で「設定をコピー」を押してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="386" />
+        <source>Back to automatic</source>
+        <translation>自動に戻す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>Clears your points, areas and settings for this picture. Asks first, because this cannot be undone.</source>
+        <translation>この画像の点、範囲、設定を消します。元に戻せないので、先に確認します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>You have not changed anything for this picture.</source>
+        <translation>この画像では、まだ何も変更していません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="393" />
+        <source>Also save the glow</source>
+        <translation>かぶりも保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="395" />
+        <source>Save for Siril then also saves what was removed, as a second FITS file, so you can check it.</source>
+        <translation>「Siril用に保存」のとき、取り除いたものも2つ目のFITSファイルとして保存し、確認できるようにします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="409" />
+        <source>Back to automatic?</source>
+        <translation>自動に戻しますか？</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="414" />
+        <source>This clears your points, areas and settings for this picture. It cannot be undone.</source>
+        <translation>この画像の点、範囲、設定を消します。元に戻せません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Keeps what you set.</source>
+        <translation>設定をそのまま残します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clear them</source>
+        <translation>消す</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clears them now. The photo itself is not changed.</source>
+        <translation>今すぐ消します。写真そのものは変更されません。</translation>
+    </message>
+</context>
+<context>
     <name>HelpPage</name>
     <message>
-        <location filename="../qml/HelpPage.qml" line="29" />
-        <location filename="../qml/HelpPage.qml" line="34" />
-        <location filename="../qml/HelpPage.qml" line="39" />
-        <location filename="../qml/HelpPage.qml" line="44" />
-        <location filename="../qml/HelpPage.qml" line="49" />
-        <location filename="../qml/HelpPage.qml" line="54" />
-        <location filename="../qml/HelpPage.qml" line="60" />
-        <location filename="../qml/HelpPage.qml" line="65" />
-        <location filename="../qml/HelpPage.qml" line="70" />
-        <location filename="../qml/HelpPage.qml" line="75" />
+        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="56" />
+        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="77" />
         <source>Start here</source>
         <translation>はじめに</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="30" />
+        <location filename="../qml/HelpPage.qml" line="32" />
         <source>What Meridian does</source>
         <translation>Meridianでできること</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="35" />
+        <location filename="../qml/HelpPage.qml" line="37" />
         <source>Copy and sort your photos</source>
         <translation>写真のコピーと整理のしかた</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="40" />
+        <location filename="../qml/HelpPage.qml" line="42" />
         <source>Copying by itself</source>
         <translation>自動でコピーする</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="45" />
+        <location filename="../qml/HelpPage.qml" line="47" />
         <source>Stacking in Siril</source>
         <translation>Sirilでのスタック</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="48" />
         <source>&lt;p&gt;After sorting, your photos are ready for Siril's Seestar script.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Open Siril and press the house button.&lt;/li&gt;&lt;li&gt;Choose the folder of one object, the one that has &lt;b&gt;lights&lt;/b&gt; inside it.&lt;/li&gt;&lt;li&gt;Open the &lt;b&gt;Scripts&lt;/b&gt; menu and pick the Seestar script.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;You can also let Meridian do it: open &lt;b&gt;Create&lt;/b&gt;, pick the object and press the button.&lt;/p&gt;</source>
         <translation>&lt;p&gt;整理が終わると、SirilのSeestar用スクリプトですぐに使えます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Sirilを開き、家の形のボタンを押します。&lt;/li&gt;&lt;li&gt;天体のフォルダー（中に&lt;b&gt;lights&lt;/b&gt;があるもの）を選びます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;Scripts&lt;/b&gt;（スクリプト）メニューを開き、Seestar用のスクリプトを選びます。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Meridianに任せることもできます。&lt;b&gt;作成&lt;/b&gt;を開き、天体を選んでボタンを押してください。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="50" />
+        <location filename="../qml/HelpPage.qml" line="52" />
         <source>Finding your way around</source>
         <translation>画面の見かた</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="53" />
         <source>&lt;p&gt;The menu on the left is always there. Click a heading to open it and its pages appear below it. The two arrows at the top go back and forward.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1 to Ctrl+5 open the five headings.&lt;/li&gt;&lt;li&gt;Ctrl+P lists every object that is up tonight.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt;, at the bottom of the menu, adds more pages and more numbers. Turn it off to hide them again. Nothing is lost.&lt;/li&gt;&lt;li&gt;&lt;b&gt;View ▸ Open This Page in Its Own Window&lt;/b&gt; is handy with two screens.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;左のメニューはいつも表示されています。見出しをクリックすると開き、その下にページが並びます。上の2つの矢印で、前のページに戻ったり次に進んだりできます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1からCtrl+5で、5つの見出しを開きます。&lt;/li&gt;&lt;li&gt;Ctrl+Pで、今夜見えるすべての天体を一覧にします。&lt;/li&gt;&lt;li&gt;メニューの一番下の&lt;b&gt;上級者向け&lt;/b&gt;をオンにすると、ページと数値が増えます。オフにすればまた隠れます。何も失われません。&lt;/li&gt;&lt;li&gt;画面が2つあるときは、&lt;b&gt;表示 ▸ このページを別のウィンドウで開く&lt;/b&gt;が便利です。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="61" />
+        <location filename="../qml/HelpPage.qml" line="63" />
         <source>Folders</source>
         <translation>フォルダー</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="15" />
-        <location filename="../qml/HelpPage.qml" line="71" />
+        <location filename="../qml/HelpPage.qml" line="17" />
+        <location filename="../qml/HelpPage.qml" line="73" />
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="81" />
-        <location filename="../qml/HelpPage.qml" line="86" />
-        <location filename="../qml/HelpPage.qml" line="91" />
-        <location filename="../qml/HelpPage.qml" line="96" />
+        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="89" />
+        <location filename="../qml/HelpPage.qml" line="94" />
+        <location filename="../qml/HelpPage.qml" line="99" />
         <source>My Photos</source>
         <translation>マイフォト</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="82" />
+        <location filename="../qml/HelpPage.qml" line="84" />
         <source>Looking at photos</source>
         <translation>写真の見かた</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="86" />
         <source>&lt;p&gt;Pick an object and press &lt;b&gt;Look at the photos&lt;/b&gt;. The controls only change how a photo looks on screen. The file is never changed.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The left and right arrow keys step through the photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Reject&lt;/b&gt; marks a weak photo so it is left out of the picture. &lt;b&gt;Move rejected&lt;/b&gt; puts marked photos in a folder called rejected.&lt;/li&gt;&lt;li&gt;Advanced adds &lt;b&gt;Stretch&lt;/b&gt; (lower shows fainter detail), &lt;b&gt;Clip&lt;/b&gt; (how much of the brightest and darkest parts is cut), &lt;b&gt;Denoise&lt;/b&gt; and &lt;b&gt;Gamma&lt;/b&gt;.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;天体を選んで&lt;b&gt;写真を見る&lt;/b&gt;を押します。調整は画面での見え方を変えるだけで、ファイルは決して変わりません。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;左右の矢印キーで写真を順に見られます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;除外&lt;/b&gt;を押すと、写りのよくない写真に印を付け、画像作りから外します。&lt;b&gt;除外した写真を移動&lt;/b&gt;で、印を付けた写真をrejectedフォルダーに移せます。&lt;/li&gt;&lt;li&gt;「上級者向け」をオンにすると、&lt;b&gt;ストレッチ&lt;/b&gt;（小さいほど淡い部分が見えます）、&lt;b&gt;クリップ&lt;/b&gt;（最も明るい部分と暗い部分を切り捨てる量）、&lt;b&gt;ノイズ除去&lt;/b&gt;、&lt;b&gt;ガンマ&lt;/b&gt;が加わります。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="87" />
+        <location filename="../qml/HelpPage.qml" line="90" />
         <source>Calendar</source>
         <translation>カレンダー</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="97" />
+        <location filename="../qml/HelpPage.qml" line="100" />
         <source>All files, Totals, Calibration and Sky paths</source>
         <translation>すべてのファイル、集計、キャリブレーションフレーム、天体の通り道</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="64" />
         <source>&lt;p&gt;&lt;b&gt;Get Ready ▸ Folders&lt;/b&gt; is the list of places Meridian looks for photos. Folders inside them are included, and photos are only read.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Look for new&lt;/b&gt; reads new and changed files only, so it is quick.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove from list&lt;/b&gt; does not delete anything.&lt;/li&gt;&lt;li&gt;You can stop a long read. What was found is kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;準備 ▸ フォルダー&lt;/b&gt;は、Meridianが写真を探す場所の一覧です。中にあるフォルダーも含まれます。写真は読み取るだけです。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;新着を探す&lt;/b&gt;は、新しいファイルと変わったファイルだけを読むので、すぐ終わります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;一覧から外す&lt;/b&gt;を押しても、何も削除されません。&lt;/li&gt;&lt;li&gt;長い読み込みは途中で止められます。それまでに見つかったものは残ります。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="33" />
         <source>&lt;p&gt;Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Get Ready&lt;/b&gt;: copy your photos and sort them.&lt;/li&gt;&lt;li&gt;&lt;b&gt;My Photos&lt;/b&gt;: everything you have photographed, by object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Create&lt;/b&gt;: combine many photos into one picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tonight&lt;/b&gt;: what is up in the sky.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tools&lt;/b&gt;: reports, and more in Advanced.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Your photos stay on your computer. The internet is only used for weather, your location, comet orbits, descriptions and pictures from Wikipedia, and looking for new versions.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridianは、望遠鏡から写真をコピーし、スタックできるように整理して、きれいな1枚の画像に仕上げるお手伝いをします。今夜見たい天体もわかります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;準備&lt;/b&gt;: 写真をコピーして整理します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;マイフォト&lt;/b&gt;: 撮影したものを天体ごとに見られます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;作成&lt;/b&gt;: たくさんの写真を1枚の画像に合成します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;今夜&lt;/b&gt;: 今夜の空に見えるものがわかります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;ツール&lt;/b&gt;: レポートなど。「上級者向け」をオンにするとさらに増えます。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;写真はパソコンの中に置いたままです。インターネットは、天気、場所、彗星の軌道、Wikipediaの説明と画像、新しいバージョンを調べるときだけ使います。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="38" />
         <source>&lt;p&gt;Open &lt;b&gt;Get Ready&lt;/b&gt;, answer three questions and press the button.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Where are your photos?&lt;/b&gt; On a Seestar plugged in with its USB cable, or already on this computer.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Where should they go?&lt;/b&gt; Pick any place. Meridian makes a folder called MyWorks there, with one folder for each object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;What about the JPEGs?&lt;/b&gt; Keep them in a separate folder called MyWorks JPEGs, with the same object folders inside, or do without them. Meridian remembers your answer.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Nothing on the telescope is changed or deleted, and nothing on your computer is overwritten. If one folder holds several objects, each gets its own folder. Photos you already have are skipped, so you can do this after every night out. Each object folder ends up with a &lt;b&gt;lights&lt;/b&gt; folder inside it, which is what Siril looks for. A list of every file that was moved is saved as meridian-sort-log.txt.&lt;/p&gt;&lt;p&gt;Photos are normally sorted after everything has been copied. To sort each one as soon as it arrives, turn on &lt;b&gt;Sort photos while they are copied from a Seestar&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;準備&lt;/b&gt;を開き、3つの質問に答えてボタンを押します。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;写真はどこにありますか？&lt;/b&gt; USBケーブルでつないだSeestarか、このパソコンの中かを選びます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;どこに保存しますか？&lt;/b&gt; 好きな場所を選んでください。そこにMyWorksフォルダーを作り、天体ごとにフォルダーを分けます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;JPEGはどうしますか？&lt;/b&gt; 同じ天体フォルダーの入ったMyWorks JPEGsという別のフォルダーに残すか、なしにするかを選べます。答えはMeridianが覚えておきます。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;望遠鏡の中のファイルは変更も削除もされず、パソコンのファイルが上書きされることもありません。1つのフォルダーに複数の天体が入っていれば、天体ごとのフォルダーに分けます。すでにある写真は飛ばすので、撮影のたびに使えます。各天体フォルダーの中には、Sirilが使う&lt;b&gt;lights&lt;/b&gt;フォルダーができます。移動したファイルの一覧は、meridian-sort-log.txtに保存されます。&lt;/p&gt;&lt;p&gt;ふだんは、すべてコピーし終えてから写真を整理します。届いたものから順に整理したいときは、&lt;b&gt;設定&lt;/b&gt;で&lt;b&gt;Seestarからコピーしながら写真を整理する&lt;/b&gt;をオンにしてください。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="43" />
         <source>&lt;p&gt;Turn on &lt;b&gt;Copy new photos by themselves while a Seestar is connected&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;, and Meridian looks for new photos every two minutes while the telescope is plugged in.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;New photos are copied and sorted.&lt;/li&gt;&lt;li&gt;JPEGs go into MyWorks JPEGs. If you chose &lt;b&gt;I don't need them&lt;/b&gt; on &lt;b&gt;Copy and sort&lt;/b&gt;, they are not copied. If you still have some on this computer, a line at the bottom of the window offers to move them to the Trash. Nothing is moved until you say yes.&lt;/li&gt;&lt;li&gt;A photo that is still being saved is left for the next round.&lt;/li&gt;&lt;li&gt;Nothing on the telescope is changed or deleted.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt; pauses it until you connect the telescope again.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;設定&lt;/b&gt;で&lt;b&gt;Seestarの接続中は新しい写真を自動でコピーする&lt;/b&gt;をオンにすると、望遠鏡がつながっている間、Meridianが2分ごとに新しい写真を探します。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;新しい写真はコピーして整理します。&lt;/li&gt;&lt;li&gt;JPEGはMyWorks JPEGsに入ります。&lt;b&gt;コピーと整理&lt;/b&gt;で&lt;b&gt;いらない&lt;/b&gt;を選んだ場合はコピーしません。このコンピューターにまだ残っていれば、ウィンドウの下の行からゴミ箱に入れられます。「はい」と答えるまで何も移しません。&lt;/li&gt;&lt;li&gt;まだ保存中の写真は、次の回に回します。&lt;/li&gt;&lt;li&gt;望遠鏡の中身を変更したり削除したりすることはありません。&lt;/li&gt;&lt;li&gt;&lt;b&gt;停止&lt;/b&gt;を押すと、次に望遠鏡をつなぐまで休止します。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="66" />
+        <location filename="../qml/HelpPage.qml" line="68" />
         <source>Stopping</source>
         <translation>途中で止める</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="69" />
         <source>&lt;p&gt;Whatever takes a while shows a &lt;b&gt;Stop&lt;/b&gt; button, on its own page or at the bottom of the window. &lt;b&gt;Ctrl+.&lt;/b&gt; stops everything at once.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Your photos stay safe, and no half-finished file is left behind.&lt;/li&gt;&lt;li&gt;What was already copied, sorted, read or measured is kept, so you can carry on later.&lt;/li&gt;&lt;li&gt;A picture that was being combined or saved is not kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;時間のかかる作業には、そのページかウィンドウの下に&lt;b&gt;停止&lt;/b&gt;ボタンが出ます。&lt;b&gt;Ctrl+.&lt;/b&gt;を押すと、すべて一度に止まります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;写真は安全です。書きかけのファイルも残りません。&lt;/li&gt;&lt;li&gt;コピー、整理、読み込み、測定が済んだ分は残るので、あとで続けられます。&lt;/li&gt;&lt;li&gt;合成中や保存中だった画像は残りません。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="74" />
         <source>&lt;p&gt;&lt;b&gt;Settings&lt;/b&gt; is at the bottom of the menu. Changes are kept when you press Save.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The language, and which clock times are shown in. Pick a time zone if you plan for a place far away.&lt;/li&gt;&lt;li&gt;Show advanced tools, or use your desktop's own colours.&lt;/li&gt;&lt;li&gt;Open photos inside Meridian or each in its own window.&lt;/li&gt;&lt;li&gt;Ask before rejecting or deleting a photo.&lt;/li&gt;&lt;li&gt;The photos folder, and whether to open Copy and sort when a Seestar is connected.&lt;/li&gt;&lt;li&gt;Sort photos while they are copied from a Seestar.&lt;/li&gt;&lt;li&gt;What was looked up on the internet: how much space it takes, a button to clear it, and a switch to keep nothing.&lt;/li&gt;&lt;li&gt;Which pictures Best picks shows.&lt;/li&gt;&lt;li&gt;How far the brightness controls go, and how strict the photo check is.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;設定&lt;/b&gt;はメニューの一番下にあります。変更は「保存」を押すと反映されます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;言語と、時刻の表示に使う時計。遠くの場所での計画には、タイムゾーンを選んでください。&lt;/li&gt;&lt;li&gt;上級者向けツールの表示や、デスクトップの色の使用。&lt;/li&gt;&lt;li&gt;写真をMeridianの中で開くか、1枚ずつ別のウィンドウで開くか。&lt;/li&gt;&lt;li&gt;写真を除外または削除する前に確認するか。&lt;/li&gt;&lt;li&gt;写真フォルダーと、Seestarをつないだときに「コピーと整理」を開くか。&lt;/li&gt;&lt;li&gt;Seestarからコピーしながら写真を整理するか。&lt;/li&gt;&lt;li&gt;インターネットで調べたもの。使っている容量、消去ボタン、何も保存しないためのスイッチ。&lt;/li&gt;&lt;li&gt;おすすめに表示する画像。&lt;/li&gt;&lt;li&gt;明るさの調整範囲と、写真のチェックの厳しさ。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="76" />
+        <location filename="../qml/HelpPage.qml" line="78" />
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="77" />
+        <location filename="../qml/HelpPage.qml" line="79" />
         <source>&lt;p&gt;Each time it opens, Meridian looks on GitHub for a new version. It always asks before it changes anything.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Update now&lt;/b&gt; gets the new version, checks that it starts on your computer, and then puts it in place of the old one. Your settings and photos stay as they are.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Later&lt;/b&gt; asks again the next time you open Meridian. &lt;b&gt;Skip this version&lt;/b&gt; waits for the one after it.&lt;/li&gt;&lt;li&gt;Meridian is never updated while it is busy with your photos. The update waits until everything is finished.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Settings ▸ Updates&lt;/b&gt; lets you hear only about big updates, or turns this off. &lt;b&gt;Check now&lt;/b&gt; always works.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If this copy of Meridian cannot replace itself, the download page opens instead.&lt;/p&gt;&lt;p&gt;Until the new version has started, the old one is kept in the same folder, with &lt;b&gt;.previous&lt;/b&gt; at the end of its name. If the new version does not open, delete it and take that ending off the old one.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridianは、開くたびにGitHubで新しいバージョンを確認します。何かを変える前に必ず確認します。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;今すぐアップデート&lt;/b&gt;を押すと、新しいバージョンをダウンロードし、パソコンで起動することを確かめてから、古いものと入れ替えます。設定と写真はそのまま残ります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;あとで&lt;/b&gt;を押すと、次にMeridianを開いたときにもう一度確認します。&lt;b&gt;このバージョンをスキップ&lt;/b&gt;を押すと、その次のバージョンまで知らせません。&lt;/li&gt;&lt;li&gt;写真の処理中にMeridianがアップデートされることはありません。すべて終わるまで待ちます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;設定 ▸ アップデート&lt;/b&gt;で、大きなものだけ知らせるようにしたり、オフにしたりできます。&lt;b&gt;今すぐ確認&lt;/b&gt;はいつでも使えます。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;このMeridianが自分で入れ替えできない場合は、代わりにダウンロードページが開きます。&lt;/p&gt;&lt;p&gt;新しいバージョンが起動するまで、古いものは同じフォルダーに、名前の最後に&lt;b&gt;.previous&lt;/b&gt;を付けて残されます。新しいものが開かない場合は、それを削除し、古いものの名前からこの部分を取り除いてください。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="78" />
+        <location filename="../qml/HelpPage.qml" line="80" />
         <source>&lt;p&gt;On Windows it works a little differently. When you press &lt;b&gt;Restart now&lt;/b&gt;, Meridian closes, installs the new version and opens again. No old version is kept.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Windowsでは少し違います。&lt;b&gt;今すぐ再起動&lt;/b&gt;を押すと、Meridianは終了し、新しいバージョンをインストールして、もう一度開きます。古いバージョンは残りません。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="92" />
+        <location filename="../qml/HelpPage.qml" line="95" />
         <source>Light curves</source>
         <translation>光度曲線</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="93" />
+        <location filename="../qml/HelpPage.qml" line="96" />
         <source>&lt;p&gt;Shows how the brightness of a star changed while your Seestar measured it. The page is in the menu once you have measurements. In Advanced it is always there.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;To measure a star&lt;/b&gt;, open &lt;b&gt;Stargazing&lt;/b&gt; in the Seestar app, choose &lt;b&gt;Photometry&lt;/b&gt;, pick a star and press &lt;b&gt;Start Logging&lt;/b&gt;. Let it run for an hour or more. &lt;b&gt;Copy and sort&lt;/b&gt; then brings the measurements with your photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Brighter is up.&lt;/b&gt; The numbers are magnitudes: the smaller the number, the brighter the star.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Open circles&lt;/b&gt; are less reliable. Rest the mouse on one to see why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;The sentence under the graph&lt;/b&gt; says what changed. No clear change means that the differences are not larger than the measuring error.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt; adds a table, how far the star moved on the photos, error bars and averages, and saving as a picture, for a spreadsheet or for VStar.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Clouds, haze and the comparison stars can look like a change too, also from one night to the next. Measure the star again before you rely on it. Meridian only reads the measurements and never changes them.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Seestarで測っている間に、星の明るさがどう変わったかを表示します。このページは、測定データがあるとメニューに現れます。上級者向けではいつも表示されます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;星を測るには&lt;/b&gt;、Seestarアプリで&lt;b&gt;Stargazing&lt;/b&gt;を開き、&lt;b&gt;Photometry&lt;/b&gt;を選び、星を選んで&lt;b&gt;Start Logging&lt;/b&gt;を押します。1時間以上そのまま続けてください。その後、&lt;b&gt;コピーと整理&lt;/b&gt;で写真と一緒に測定データも取り込まれます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;上ほど明るい星です。&lt;/b&gt;数値は等級で、小さいほど明るくなります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;白抜きの丸&lt;/b&gt;は信頼性が低めの測定です。マウスを合わせると理由がわかります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;グラフの下の文&lt;/b&gt;は、何が変わったかを伝えます。「はっきりした変化はありません」は、差が測定誤差より大きくないという意味です。&lt;/li&gt;&lt;li&gt;&lt;b&gt;上級者向け&lt;/b&gt;では、表、写真上での星の動き、エラーバーと平均、画像・表計算ソフト用・VStar用の保存が加わります。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;雲、もや、比較星の影響も、変化のように見えることがあります。夜ごとの違いも同じです。結果を信じる前に、もう一度星を測ってください。Meridianは測定データを読むだけで、変更することはありません。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="98" />
+        <location filename="../qml/HelpPage.qml" line="101" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;All files&lt;/b&gt;: every photo with the details stored in it. Click a heading to sort, click a photo to open it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Totals&lt;/b&gt;: time spent on each object, and how many objects you have from each catalog.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt;: the darks, flats and bias frames you have, by camera, exposure and temperature.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky paths&lt;/b&gt;: how the objects you photographed cross your sky.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;これらのページは「上級者向け」にあります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;すべてのファイル&lt;/b&gt;: すべての写真と、その中に記録された情報です。見出しをクリックすると並べ替え、写真をクリックすると開きます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;集計&lt;/b&gt;: 天体ごとの撮影時間と、カタログごとに撮影した天体の数です。&lt;/li&gt;&lt;li&gt;&lt;b&gt;キャリブレーションフレーム&lt;/b&gt;: 手持ちのダーク、フラット、バイアスを、カメラ、露出、温度ごとに表示します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;天体の通り道&lt;/b&gt;: 撮影した天体が空をどう動いていくかを表示します。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="101" />
-        <location filename="../qml/HelpPage.qml" line="106" />
-        <location filename="../qml/HelpPage.qml" line="111" />
-        <location filename="../qml/HelpPage.qml" line="116" />
-        <location filename="../qml/HelpPage.qml" line="121" />
-        <location filename="../qml/HelpPage.qml" line="126" />
-        <location filename="../qml/HelpPage.qml" line="131" />
-        <location filename="../qml/HelpPage.qml" line="136" />
+        <location filename="../qml/HelpPage.qml" line="104" />
+        <location filename="../qml/HelpPage.qml" line="109" />
+        <location filename="../qml/HelpPage.qml" line="114" />
+        <location filename="../qml/HelpPage.qml" line="119" />
+        <location filename="../qml/HelpPage.qml" line="124" />
+        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="148" />
         <source>Create</source>
         <translation>作成</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="102" />
+        <location filename="../qml/HelpPage.qml" line="105" />
         <source>Making a picture</source>
         <translation>画像の作りかた</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="107" />
+        <location filename="../qml/HelpPage.qml" line="110" />
         <source>Flip through</source>
         <translation>パラパラ見る</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="108" />
+        <location filename="../qml/HelpPage.qml" line="111" />
         <source>&lt;p&gt;Plays the photos of one object one after another. Your eye quickly catches clouds, trails and blurry stars.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Space starts and stops, the arrow keys go one photo back or forward.&lt;/li&gt;&lt;li&gt;X marks a photo as rejected, or keeps it again.&lt;/li&gt;&lt;li&gt;Advanced also lets you pick a single night.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;1つの天体の写真を次々に表示します。雲、光跡、ぼやけた星は、目で見るとすぐに分かります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;スペースキーで再生と停止、矢印キーで1枚ずつ前後に動きます。&lt;/li&gt;&lt;li&gt;Xキーで写真を除外、もう一度押すと元に戻ります。&lt;/li&gt;&lt;li&gt;「上級者向け」では、1晩だけを選ぶこともできます。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="112" />
+        <location filename="../qml/HelpPage.qml" line="115" />
         <source>More ways to combine</source>
         <translation>合成のそのほかの方法</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="113" />
+        <location filename="../qml/HelpPage.qml" line="116" />
         <source>&lt;p&gt;These choices are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Drizzle&lt;/b&gt; makes a larger picture with finer detail. Use it with 30 or more photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration masters&lt;/b&gt;: Median copes better with a few bad calibration frames.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Mosaics&lt;/b&gt;: blend the seams, even out the sky background, and place photos that share no stars by where the telescope pointed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Combine with Siril instead&lt;/b&gt; lets the free program Siril do the work and brings the finished picture back.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;これらは「上級者向け」にあります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;ドリズル&lt;/b&gt;は、より細かい部分まで写った大きな画像を作ります。写真が30枚以上あるときに使ってください。&lt;/li&gt;&lt;li&gt;&lt;b&gt;マスターの作り方&lt;/b&gt;: 「中央値」は、出来の悪いキャリブレーションフレームが少し混ざっていても影響を受けにくい方法です。&lt;/li&gt;&lt;li&gt;&lt;b&gt;モザイク&lt;/b&gt;: つなぎ目をなめらかにし、空の明るさをそろえ、共通の星がない写真を望遠鏡の向きをもとに配置できます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;代わりにSirilで合成&lt;/b&gt;を使うと、無料のプログラムSirilが作業し、完成した画像を受け取ります。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="117" />
+        <location filename="../qml/HelpPage.qml" line="120" />
         <source>Finishing and saving</source>
         <translation>仕上げと保存</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="118" />
-        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes leftover sky glow and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;合成したばかりの画像は、まだ白っぽくかすんで見えます。画像を開いて&lt;b&gt;写真を仕上げる&lt;/b&gt;を押すと、Meridian が残った空の明るさと緑かぶりを取り除き、淡い部分が見えるように明るくします。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;端を切り取る&lt;/b&gt;は、黒くふぞろいな縁を切り取ります。&lt;/li&gt;&lt;li&gt;上級者向けでは、手順ごとにスライダーが表示されます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;画像として保存…&lt;/b&gt;は、見えているとおりに保存します。共有には JPEG、劣化させたくないときは PNG、写真編集ソフトには TIFF が向いています。&lt;/li&gt;&lt;li&gt;元のファイルは変わりません。&lt;/li&gt;&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/HelpPage.qml" line="122" />
+        <location filename="../qml/HelpPage.qml" line="134" />
         <source>Best photos and comets</source>
         <translation>良い写真と彗星</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="123" />
+        <location filename="../qml/HelpPage.qml" line="135" />
         <source>&lt;p&gt;Not every photo is equally good. &lt;b&gt;Let the best photos count more&lt;/b&gt; gives sharp, clear photos a bigger say. You can also leave out the weakest ones.&lt;/p&gt;&lt;p&gt;A comet moves between the stars, so it blurs in an ordinary picture. Turn on &lt;b&gt;This is a comet&lt;/b&gt;, press &lt;b&gt;Mark the comet…&lt;/b&gt; and click its bright head in an early and a late photo. Meridian follows it from there. The stars become short lines.&lt;/p&gt;</source>
         <translation>&lt;p&gt;写真の出来は 1 枚ごとに違います。&lt;b&gt;良い写真ほど重く扱う&lt;/b&gt;をオンにすると、くっきり澄んだ写真が大きく反映されます。出来の悪い写真を外すこともできます。&lt;/p&gt;&lt;p&gt;彗星は星の間を動くので、普通の合成ではぼやけます。&lt;b&gt;これは彗星です&lt;/b&gt;をオンにして&lt;b&gt;彗星に印を付ける…&lt;/b&gt;を押し、早い時間と遅い時間の写真で明るい頭部をクリックしてください。あとは Meridian が彗星を追います。星は短い線になります。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="127" />
+        <location filename="../qml/HelpPage.qml" line="139" />
         <source>Opening photos in Siril</source>
         <translation>写真を Siril で開く</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="128" />
+        <location filename="../qml/HelpPage.qml" line="140" />
         <source>&lt;p&gt;&lt;b&gt;Open in Siril&lt;/b&gt; starts Siril with your photos already open. If Meridian cannot find Siril, it asks once where it is and remembers.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;One photo is opened where it is.&lt;/li&gt;&lt;li&gt;Several photos are copied first, so Siril cannot change your originals. The copies are in a folder called process, next to your photos. Delete them when you are done.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Siril で開く&lt;/b&gt;を押すと、写真を開いた状態で Siril が起動します。Siril が見つからないときは、場所を一度だけたずねて記憶します。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;1 枚だけのときは、元の場所のまま開きます。&lt;/li&gt;&lt;li&gt;複数のときは先にコピーするので、Siril が元の写真を変えることはありません。コピーは写真の隣の process というフォルダーにあります。作業が終わったら削除してください。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="145" />
         <source>&lt;p&gt;Finds weak photos by comparing them with a good one. Choose a good photo or let Meridian recommend one, then each of the others is marked as good, borderline or rejected.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;It looks at the number of stars, their brightness, sharpness (FWHM) and roundness (eccentricity), and at the noise.&lt;/li&gt;&lt;li&gt;Conservative, Balanced and Aggressive set how strict it is. Custom lets you set each limit.&lt;/li&gt;&lt;li&gt;You can change any answer before it is applied.&lt;/li&gt;&lt;li&gt;In a mosaic, each photo is compared with others of the same part of the sky, and none of its parts is left empty.&lt;/li&gt;&lt;li&gt;You can stop at any time. What was measured is remembered.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;よい写真と比べて、写りのよくない写真を見つけます。よい写真を自分で選ぶか、おすすめを選んでもらうと、残りの写真に「合格」「要確認」「除外」の判定が付きます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;星の数、明るさ、シャープさ（FWHM）、丸さ（離心率）と、ノイズを調べます。&lt;/li&gt;&lt;li&gt;厳しさは「控えめ」「バランス」「厳しめ」から選べます。「カスタム」では項目ごとに限度を決められます。&lt;/li&gt;&lt;li&gt;適用する前なら、どの判定も変えられます。&lt;/li&gt;&lt;li&gt;モザイクでは、空の同じあたりの写真どうしで比べます。どの部分も空になることはありません。&lt;/li&gt;&lt;li&gt;いつでも止められます。測定した結果は残ります。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="150" />
         <source>&lt;p&gt;When your photos cover several neighbouring parts of the sky, Meridian offers to join them into one wide picture or to use only the photos near the open one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Every photo gets its own place on the sky, found from its stars, so it does not matter how the telescope moved.&lt;/li&gt;&lt;li&gt;The sky background is matched, and the seams are blended.&lt;/li&gt;&lt;li&gt;A photo whose stars match no others is placed by where the telescope pointed, or left out, and Meridian says so.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;写真が空の隣り合ういくつかの範囲に広がっていると、Meridianはそれらを1枚の広い画像につなぐか、開いている写真の近くのものだけを使うかをたずねます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;それぞれの写真の位置は写っている星から求めるので、望遠鏡がどう動いたかは関係ありません。&lt;/li&gt;&lt;li&gt;空の背景をそろえ、つなぎ目をなじませます。&lt;/li&gt;&lt;li&gt;ほかの写真と星が一致しない写真は、望遠鏡の向きで配置するか除きます。その場合はMeridianがお知らせします。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="155" />
         <source>&lt;p&gt;&lt;b&gt;Best picks&lt;/b&gt; is a short list of bright, large objects that suit where you live, month by month. In Advanced you can also go night by night. &lt;b&gt;All objects&lt;/b&gt; is every one of the 13,000 and more in the catalog that is up that night.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Search by name, or show only galaxies, nebulae or star clusters.&lt;/li&gt;&lt;li&gt;Click a heading to sort. The brightest are first to begin with.&lt;/li&gt;&lt;li&gt;Click an object to read about it and see how long to photograph it.&lt;/li&gt;&lt;li&gt;The arrows at the top right change the month on Best picks and the night on the other pages, up to a year ahead.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;おすすめ&lt;/b&gt;は、お住まいの場所に合った、明るくて大きな天体の短い一覧で、月ごとに見られます。「上級者向け」では夜ごとにも見られます。&lt;b&gt;すべての天体&lt;/b&gt;には、カタログにある13,000個以上のうち、その夜に見えるものがすべて並びます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;名前で検索したり、銀河、星雲、星団だけを表示したりできます。&lt;/li&gt;&lt;li&gt;見出しをクリックすると並べ替えます。最初は明るい順です。&lt;/li&gt;&lt;li&gt;天体をクリックすると、説明と、撮影時間の目安が見られます。&lt;/li&gt;&lt;li&gt;右上の矢印で、おすすめでは月を、ほかのページでは夜を、1年先まで変えられます。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="147" />
+        <location filename="../qml/HelpPage.qml" line="159" />
         <source>Pictures on Best picks</source>
         <translation>おすすめの画像</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="148" />
+        <location filename="../qml/HelpPage.qml" line="160" />
         <source>&lt;p&gt;If you have already combined photos of an object, Best picks shows your own picture. Otherwise it shows one from Wikipedia, with the name of its maker.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;Settings&lt;/b&gt; you can choose &lt;b&gt;Always Wikipedia&lt;/b&gt; or &lt;b&gt;Drawings only&lt;/b&gt; instead. With Drawings only, no pictures are fetched from the internet.&lt;/p&gt;</source>
         <translation>&lt;p&gt;その天体の写真をすでに合成していれば、おすすめにはあなたの画像が表示されます。なければ、Wikipediaの画像が作者の名前と一緒に表示されます。&lt;/p&gt;&lt;p&gt;&lt;b&gt;設定&lt;/b&gt;で&lt;b&gt;いつもWikipedia&lt;/b&gt;または&lt;b&gt;イラストのみ&lt;/b&gt;に変えられます。「イラストのみ」では、インターネットから画像を取得しません。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="152" />
+        <location filename="../qml/HelpPage.qml" line="164" />
         <source>Planets and comets</source>
         <translation>惑星と彗星</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="165" />
         <source>&lt;p&gt;This page lists the Moon, the planets and the brighter comets that are up that night, with the best time and the direction to look.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The Moon and the planets are worked out on your computer, so they also work without internet.&lt;/li&gt;&lt;li&gt;Comets need a list of their orbits, which Meridian fetches every few days. Without internet it uses the last list it kept.&lt;/li&gt;&lt;li&gt;How bright a comet will be is an estimate. Comets often surprise.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;このページには、その夜に見える月、惑星、明るめの彗星が、見ごろの時刻と方角と一緒に並びます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;月と惑星の位置はパソコンの中で計算するので、インターネットがなくても使えます。&lt;/li&gt;&lt;li&gt;彗星には軌道の一覧が必要で、Meridianが数日ごとに取得します。インターネットがないときは、最後に保存した一覧を使います。&lt;/li&gt;&lt;li&gt;彗星の明るさは目安です。彗星は予想を裏切ることがよくあります。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="157" />
+        <location filename="../qml/HelpPage.qml" line="169" />
         <source>Without internet</source>
         <translation>インターネットがないとき</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="170" />
         <source>&lt;p&gt;Meridian keeps the weather, descriptions, pictures and comet orbits it has looked up, so what you have seen before still works without internet. Old weather is replaced as soon as you are online again.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Settings ▸ From the internet&lt;/b&gt; shows how much space this takes. &lt;b&gt;Clear&lt;/b&gt; deletes it, and turning the switch off keeps nothing at all. Your own photos and stacks are never touched.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridianは、調べた天気、説明、画像、彗星の軌道を保存するので、一度見たものはインターネットがなくても見られます。古い天気は、またオンラインになるとすぐに新しくなります。&lt;/p&gt;&lt;p&gt;&lt;b&gt;設定 ▸ インターネットから&lt;/b&gt;で、使っている容量がわかります。&lt;b&gt;消去&lt;/b&gt;を押すと削除され、スイッチをオフにすると何も保存しません。あなたの写真やスタック画像には決して触れません。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="175" />
         <source>&lt;p&gt;&lt;b&gt;Add to plan&lt;/b&gt; puts an object on the night you have chosen. &lt;b&gt;Plan ahead&lt;/b&gt; shows the whole calendar with weather and the Moon.&lt;/p&gt;&lt;p&gt;The list under the calendar shows the chosen night. Every object there has a start and an end that you can set to the minute, always between sunset and sunrise at your place.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;計画に追加&lt;/b&gt;で、選んでいる夜に天体を追加します。&lt;b&gt;撮影計画&lt;/b&gt;では、カレンダー全体を天気や月と一緒に見られます。&lt;/p&gt;&lt;p&gt;カレンダーの下の一覧には、選んだ夜が表示されます。どの天体にも開始と終了があり、その場所の日の入りから日の出までの間で、1分単位で決められます。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="322" />
+        <location filename="../qml/HelpPage.qml" line="341" />
         <source>Shows only the topics with this word in them.</source>
         <translation>この言葉を含む項目だけを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="356" />
+        <location filename="../qml/HelpPage.qml" line="375" />
         <source>Shows this topic on the left.</source>
         <translation>この項目を左側に表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="132" />
+        <location filename="../qml/HelpPage.qml" line="144" />
         <source>Check photos</source>
         <translation>写真のチェック</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="55" />
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution by hand</source>
+        <translation>光害を手動で取り除く</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution</source>
+        <translation>光害</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="57" />
         <source>Guides</source>
         <translation>ガイド</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="57" />
+        <location filename="../qml/HelpPage.qml" line="59" />
         <source>&lt;p&gt;Every page has a guide that leads you through it one step at a time. It marks the button each step is about, and moves on when you have done the step. It never covers the page and never does anything for you.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Show me how&lt;/b&gt; starts it the first time you open a page. &lt;b&gt;Not now&lt;/b&gt; puts it away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Guide&lt;/b&gt;, at the top of a page, opens it again where you left it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Escape&lt;/b&gt; closes it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Turn off guides&lt;/b&gt; stops them from appearing by themselves.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show guides again&lt;/b&gt;, at the top of this page, starts all of them afresh.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Rest the mouse on anything to see what it does. You can turn that off in Settings.&lt;/p&gt;&lt;p&gt;Choose one here to start it. A tick means that you have finished it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;各ページには、手順をひとつずつ案内するガイドがあります。手順に関係するボタンに印を付け、操作が終わると次へ進みます。ページを覆ったり、代わりに操作したりはしません。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;やり方を教えて&lt;/b&gt;は、ページを初めて開いたときに始まります。&lt;b&gt;今はしない&lt;/b&gt;で閉じます。&lt;/li&gt;&lt;li&gt;ページ上部の&lt;b&gt;ガイド&lt;/b&gt;を押すと、前回の続きから開きます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;Esc&lt;/b&gt;キーで閉じます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;ガイドをオフ&lt;/b&gt;にすると、自動で表示されなくなります。&lt;/li&gt;&lt;li&gt;このページの上部にある&lt;b&gt;ガイドを再表示&lt;/b&gt;を押すと、すべて最初から始めます。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;項目にマウスを合わせると説明が表示されます。設定でオフにできます。&lt;/p&gt;&lt;p&gt;ここからガイドを選んで始めましょう。チェック印は完了したガイドです。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="88" />
+        <location filename="../qml/HelpPage.qml" line="91" />
         <source>&lt;p&gt;Shows what you photographed each night, with the weather and the Moon. Switch between a month, a week and three days. Click a name to list its files. Photos taken after midnight belong to the evening before.&lt;/p&gt;</source>
         <translation>&lt;p&gt;夜ごとに撮影したものを、天気や月と一緒に表示します。1か月、1週間、3日間を切り替えられます。名前をクリックするとファイルが一覧になります。真夜中を過ぎて撮った写真は、前の晩に含まれます。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="103" />
+        <location filename="../qml/HelpPage.qml" line="106" />
         <source>&lt;p&gt;Pick an object, press &lt;b&gt;Continue to combining&lt;/b&gt;, then &lt;b&gt;Combine the photos&lt;/b&gt;. Meridian lines the photos up on their stars and averages them, so faint detail comes through.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sigma-clipped average&lt;/b&gt; also removes satellite and aeroplane trails. It needs 4 photos or more.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Output&lt;/b&gt; is colour when your camera takes colour photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt; are found by themselves in folders beside your photos. A Seestar does not need them.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The result is a new FITS file. It looks dark in other programs until it is stretched there.&lt;/p&gt;</source>
         <translation>&lt;p&gt;天体を選び、&lt;b&gt;合成へ進む&lt;/b&gt;、&lt;b&gt;写真を合成する&lt;/b&gt;の順に押します。星を目印に写真の位置をそろえて平均するので、淡い部分が浮かび上がります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;シグマクリップ平均&lt;/b&gt;なら、人工衛星や飛行機の光の跡も消えます。写真が4枚以上必要です。&lt;/li&gt;&lt;li&gt;カラーで撮れるカメラなら、&lt;b&gt;出力&lt;/b&gt;はカラーになります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;キャリブレーションフレーム&lt;/b&gt;は、写真の近くのフォルダーから自動で見つけます。Seestarには必要ありません。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;できあがるのは新しいFITSファイルです。ほかのソフトでは、そこでストレッチするまで暗く見えます。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="137" />
+        <location filename="../qml/HelpPage.qml" line="121" />
+        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes light pollution and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Remove light pollution&lt;/b&gt; is then on &lt;b&gt;Automatic&lt;/b&gt;, and the line below it says what Meridian chose. &lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. &lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. &lt;b&gt;Off&lt;/b&gt; leaves the glow in the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save for Siril&lt;/b&gt; makes a new FITS file with the glow removed, for more work in Siril.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;合成したばかりの画像は、まだ白っぽくかすんで見えます。画像を開いて&lt;b&gt;写真を仕上げる&lt;/b&gt;を押すと、Meridian が光害と緑かぶりを取り除き、淡い部分が見えるように明るくします。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;光害を除去&lt;/b&gt;は&lt;b&gt;自動&lt;/b&gt;になり、Meridian が選んだものが下の行に出ます。&lt;b&gt;弱め&lt;/b&gt;は広く均一なかぶりを取り除きます。&lt;b&gt;強め&lt;/b&gt;は色の付いた隅やむらも取り除きます。&lt;b&gt;オフ&lt;/b&gt;はかぶりを画像に残します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;端を切り取る&lt;/b&gt;は、黒くふぞろいな縁を切り取ります。&lt;/li&gt;&lt;li&gt;上級者向けでは、手順ごとにスライダーが表示されます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;画像として保存…&lt;/b&gt;は、見えているとおりに保存します。共有には JPEG、劣化させたくないときは PNG、写真編集ソフトには TIFF が向いています。&lt;/li&gt;&lt;li&gt;&lt;b&gt;Siril用に保存&lt;/b&gt;は、かぶりを取り除いた新しい FITS ファイルを、Siril での作業用に作ります。&lt;/li&gt;&lt;li&gt;元のファイルは変わりません。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="125" />
+        <source>Removing light pollution</source>
+        <translation>光害を取り除く</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="127" />
+        <source>&lt;p&gt;Lamps, towns and the Moon make the sky brighter. In a picture this shows as a glow, often stronger on one side or coloured in a corner. Meridian measures the empty sky between the objects, works out the glow from it and takes it away. You find this on the left in the Photo viewer.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Automatic&lt;/b&gt; looks at the picture and chooses Gentle or Strong. The line below says which, and why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. It is best when a nebula or a large galaxy fills most of the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. It is best when there is plenty of empty sky. It can take faint nebula away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Before / after&lt;/b&gt; shows the picture with the glow still in it, for as long as you hold it.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;街灯や町、月は空を明るくします。画像ではかぶりとして現れ、片側で強かったり、隅に色が付いたりします。Meridian は天体の間の何もない空を測り、そこからかぶりを計算して取り除きます。写真ビューアーの左側にあります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;自動&lt;/b&gt;は画像を調べ、「弱め」か「強め」を選びます。どちらか、そしてその理由が下の行に出ます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;弱め&lt;/b&gt;は広く均一なかぶりを取り除きます。星雲や大きな銀河が画像の大部分を占めるときに向いています。&lt;/li&gt;&lt;li&gt;&lt;b&gt;強め&lt;/b&gt;は色の付いた隅やむらも取り除きます。何もない空が十分にあるときに向いています。淡い星雲も消えることがあります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;処理前 / 処理後&lt;/b&gt;は、押している間、かぶりが残った画像を表示します。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="128" />
+        <source>&lt;p&gt;&lt;b&gt;Why does a picture full of nebula stay on Gentle?&lt;/b&gt; It has hardly any empty sky to measure. Faint nebula then looks just like glow, and Strong would take it away. Gentle may leave a little glow, but it keeps your nebula.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;星雲でいっぱいの画像が「弱め」のままなのはなぜですか？&lt;/b&gt; 測れる何もない空がほとんどないからです。淡い星雲がかぶりとそっくりに見え、「強め」では消えてしまいます。「弱め」ではかぶりが少し残ることがありますが、星雲は残ります。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="129" />
+        <source>&lt;p&gt;&lt;b&gt;Light pollution tools&lt;/b&gt;, in Advanced, let you do it by hand:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Glow only&lt;/b&gt; shows what is taken away. If you can see your object in it, too much is removed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show measuring points&lt;/b&gt; marks where the sky is measured. You can add, move and remove points.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Protect an area&lt;/b&gt; keeps something out of the measuring.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Shape of the glow&lt;/b&gt; and the sliders set how closely the glow is followed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Copy settings&lt;/b&gt; takes your settings to another picture. &lt;b&gt;Back to automatic&lt;/b&gt; clears them.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;上級者向けの&lt;b&gt;光害ツール&lt;/b&gt;では、手動で設定できます。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;かぶりのみ&lt;/b&gt;は、取り除かれるものを表示します。天体が見えたら、取り除きすぎです。&lt;/li&gt;&lt;li&gt;&lt;b&gt;測定点を表示&lt;/b&gt;は、空を測る場所に印を付けます。点は追加、移動、削除ができます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;範囲を守る&lt;/b&gt;は、測定から何かを除きます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;かぶりの形&lt;/b&gt;とスライダーは、かぶりにどれだけ細かく合わせるかを決めます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;設定をコピー&lt;/b&gt;は、設定を別の画像で使えるようにします。&lt;b&gt;自動に戻す&lt;/b&gt;は設定を消します。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="130" />
+        <source>&lt;p&gt;&lt;b&gt;Save for Siril&lt;/b&gt; puts a new FITS file beside the original, with &lt;b&gt;_no-glow&lt;/b&gt; at the end of its name. The original is never changed. All of this works on FITS files only, not on JPEGs.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Siril用に保存&lt;/b&gt;は、名前の最後に &lt;b&gt;_no-glow&lt;/b&gt; を付けた新しい FITS ファイルを、元のファイルと同じ場所に作ります。元のファイルは変わりません。どれも FITS ファイルだけで使え、JPEG では使えません。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="149" />
         <source>Mosaics</source>
         <translation>モザイク</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="141" />
-        <location filename="../qml/HelpPage.qml" line="146" />
-        <location filename="../qml/HelpPage.qml" line="151" />
-        <location filename="../qml/HelpPage.qml" line="156" />
-        <location filename="../qml/HelpPage.qml" line="161" />
-        <location filename="../qml/HelpPage.qml" line="166" />
-        <location filename="../qml/HelpPage.qml" line="171" />
+        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="183" />
         <source>Tonight</source>
         <translation>今夜</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="142" />
+        <location filename="../qml/HelpPage.qml" line="154" />
         <source>Best picks and All objects</source>
         <translation>おすすめとすべての天体</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="162" />
+        <location filename="../qml/HelpPage.qml" line="174" />
         <source>Planning ahead</source>
         <translation>撮影の計画</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="167" />
+        <location filename="../qml/HelpPage.qml" line="179" />
         <source>Changing a planned time</source>
         <translation>予定の時間を変える</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="180" />
         <source>&lt;p&gt;In the list under the calendar, type a time or use the − and + buttons. The up and down keys change it by a minute, Page Up and Page Down by 15.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;3 days&lt;/b&gt; you can also drag a planned time to move it, or drag one of its ends. Times that overlap get a red outline. To remove one, click its × or right-click it and choose &lt;b&gt;Remove this time&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;カレンダーの下の一覧で、時刻を入力するか、−と+のボタンを使います。上下のキーで1分ずつ、Page UpとPage Downで15分ずつ変わります。&lt;/p&gt;&lt;p&gt;&lt;b&gt;3日間&lt;/b&gt;では、予定をドラッグして移動したり、端をドラッグしたりすることもできます。重なっている予定は赤い枠で表示されます。削除するには、×をクリックするか、右クリックして&lt;b&gt;この時間を削除&lt;/b&gt;を選びます。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="172" />
+        <location filename="../qml/HelpPage.qml" line="184" />
         <source>My view and Sky map</source>
         <translation>見える範囲と星空マップ</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="185" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;My view&lt;/b&gt;: turn off the directions blocked by trees or buildings, set how low you can see, and see how dark your sky is on the Bortle scale. Meridian estimates it from a satellite picture of the lights around you, and you can correct it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky map&lt;/b&gt;: the whole sky above you. Drag to look around, scroll to zoom, click an object to choose it.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;これらのページは「上級者向け」にあります。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;見える範囲&lt;/b&gt;: 木や建物でさえぎられる方角をオフにし、どのくらい低くまで見えるかを決め、空の暗さをボートル・スケールで確認できます。Meridian が周りの明かりの衛星画像から推定し、自分で直すこともできます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;星空マップ&lt;/b&gt;: 頭上に広がる空全体です。ドラッグで見回し、スクロールで拡大と縮小、クリックで天体を選びます。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="176" />
-        <location filename="../qml/HelpPage.qml" line="181" />
+        <location filename="../qml/HelpPage.qml" line="188" />
+        <location filename="../qml/HelpPage.qml" line="193" />
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="177" />
+        <location filename="../qml/HelpPage.qml" line="189" />
         <source>Reports</source>
         <translation>レポート</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="190" />
         <source>&lt;p&gt;Save a printable report, or spreadsheets (CSV) of your objects or of every photo.&lt;/p&gt;</source>
         <translation>&lt;p&gt;印刷できるレポートや、天体ごと、写真ごとの表（CSV）を保存します。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="182" />
+        <location filename="../qml/HelpPage.qml" line="194" />
         <source>File tools and Activity log</source>
         <translation>ファイルツールと操作履歴</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="183" />
+        <location filename="../qml/HelpPage.qml" line="195" />
         <source>&lt;p&gt;In Advanced. Each tool does one job on every folder in your list.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril Prep&lt;/b&gt;: makes lights, darks, flats and biases folders.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Organize stacked files&lt;/b&gt;: moves finished stacks into a Stacked folder.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Find JPEGs&lt;/b&gt;: lists them, and can move them to the Trash.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove empty folders&lt;/b&gt;: tidies up afterwards.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The Activity log lists what was done.&lt;/p&gt;</source>
         <translation>&lt;p&gt;「上級者向け」にあります。それぞれのツールが、一覧にあるすべてのフォルダーに1つの作業をします。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril用の準備&lt;/b&gt;: lights、darks、flats、biasesの各フォルダーを作ります。&lt;/li&gt;&lt;li&gt;&lt;b&gt;スタック済みファイルを整理&lt;/b&gt;: できあがったスタック画像をStackedフォルダーに移します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;JPEGを探す&lt;/b&gt;: 一覧にします。ゴミ箱に入れることもできます。&lt;/li&gt;&lt;li&gt;&lt;b&gt;空のフォルダーを削除&lt;/b&gt;: 最後の片付けをします。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;行ったことは「操作履歴」に並びます。&lt;/p&gt;</translation>
     </message>
     <message>
+        <location filename="../qml/HelpPage.qml" line="254" />
+        <source>Show me</source>
+        <translation>見てみる</translation>
+    </message>
+    <message>
         <location filename="../qml/HelpPage.qml" line="255" />
+        <source>Opens the Photo viewer with a guide that shows you how, one step at a time.</source>
+        <translation>写真ビューアーを開き、やり方を1つずつ案内します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="274" />
         <source>You have finished this guide.</source>
         <translation>このガイドは完了です。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="286" />
+        <location filename="../qml/HelpPage.qml" line="305" />
         <source>Start</source>
         <translation>開始</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="288" />
+        <location filename="../qml/HelpPage.qml" line="307" />
         <source>Opens the page with its guide. If you left it halfway, it goes on from there.</source>
         <translation>ガイド付きでページを開きます。途中で終えた場合は、その続きから始まります。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="289" />
+        <location filename="../qml/HelpPage.qml" line="308" />
         <source>Finished</source>
         <translation>完了</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="314" />
+        <location filename="../qml/HelpPage.qml" line="333" />
         <source>Help Topics</source>
         <translation>ヘルプの項目</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="321" />
+        <location filename="../qml/HelpPage.qml" line="340" />
         <source>Search help…</source>
         <translation>ヘルプを検索…</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="85" />
         <source>&lt;p&gt;&lt;b&gt;Sort&lt;/b&gt; at the top of Objects chooses which objects come first: the newest, those with the most photos or the most disk space, the best ones tonight, the best known or the brightest.&lt;/p&gt;</source>
         <translation>&lt;p&gt;「天体」の上部にある&lt;b&gt;並べ替え&lt;/b&gt;で、どの天体を先に表示するかを選べます。新しい順、写真の多い順、容量の大きい順、今夜の見ごろ順、有名な順、明るい順があります。&lt;/p&gt;</translation>
     </message>
@@ -6457,190 +7251,190 @@ or the data exceeds the 512 MB safety limit.</source>
         <translation>信号</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="254" />
+        <location filename="../qml/LightCurvesPage.qml" line="259" />
         <source>Every measurement, one below the other. A circle marks the less reliable ones.</source>
         <translation>すべての測定を上から順に並べます。丸印は信頼性が低めの測定です。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="265" />
+        <location filename="../qml/LightCurvesPage.qml" line="279" />
         <source>Table of the measurements</source>
         <translation>測定の表</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>Pixels away from its usual place</source>
         <translation>いつもの位置からのピクセル数</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>brighter</source>
         <translation>明るい</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="323" />
+        <location filename="../qml/LightCurvesPage.qml" line="337" />
         <source>less reliable</source>
         <translation>信頼性が低め</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="344" />
+        <location filename="../qml/LightCurvesPage.qml" line="358" />
         <source>Graph of the brightness</source>
         <translation>明るさのグラフ</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="382" />
+        <location filename="../qml/LightCurvesPage.qml" line="396" />
         <source>%1, %2 pixels away</source>
         <translation>%1、%2ピクセルのずれ</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="383" />
+        <location filename="../qml/LightCurvesPage.qml" line="397" />
         <source>%1, magnitude %2</source>
         <translation>%1、%2等</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="384" />
+        <location filename="../qml/LightCurvesPage.qml" line="398" />
         <source>%1, magnitude %2 ± %3</source>
         <translation>%1、%2 ± %3等</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="385" />
+        <location filename="../qml/LightCurvesPage.qml" line="399" />
         <source>Less reliable: the star was hard to see.</source>
         <translation>信頼性が低め: 星が見えにくい状態でした。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="386" />
+        <location filename="../qml/LightCurvesPage.qml" line="400" />
         <source>Less reliable: large measuring error.</source>
         <translation>信頼性が低め: 測定誤差が大きいです。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="387" />
+        <location filename="../qml/LightCurvesPage.qml" line="401" />
         <source>Less reliable: no measuring error was saved.</source>
         <translation>信頼性が低め: 測定誤差が保存されていません。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="418" />
+        <location filename="../qml/LightCurvesPage.qml" line="432" />
         <source>The nights are not equally bright. That can come from the star, but also from the weather or the comparison stars.</source>
         <translation>夜によって明るさが違います。星が原因のこともありますが、天気や比較星の影響かもしれません。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="425" />
+        <location filename="../qml/LightCurvesPage.qml" line="439" />
         <source>Magnitude is the measure of brightness: the smaller the number, the brighter the star. Clouds and haze can look like a change too.</source>
         <translation>等級は明るさの単位で、数値が小さいほど明るい星です。雲やもやも、変化のように見えることがあります。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="446" />
+        <location filename="../qml/LightCurvesPage.qml" line="460" />
         <source>1 measurement file could not be read. It was left as it is.</source>
         <translation>測定ファイル1個を読み込めませんでした。ファイルはそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="447" />
+        <location filename="../qml/LightCurvesPage.qml" line="461" />
         <source>%1 measurement files could not be read. They were left as they are.</source>
         <translation>測定ファイル%1個を読み込めませんでした。ファイルはそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Saves the graph as you see it now, for sharing.</source>
         <translation>今見えているグラフを、共有用に保存します。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Choose Graph or Movement first. The table can be saved for a spreadsheet.</source>
         <translation>先に「グラフ」か「動き」を選んでください。表は表計算ソフト用に保存できます。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="458" />
+        <location filename="../qml/LightCurvesPage.qml" line="472" />
         <source>Graph as a picture…</source>
         <translation>グラフを画像として…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="463" />
+        <location filename="../qml/LightCurvesPage.qml" line="477" />
         <source>Saves every measurement. Spreadsheet programs can open it.</source>
         <translation>すべての測定を保存します。表計算ソフトで開けます。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="464" />
+        <location filename="../qml/LightCurvesPage.qml" line="478" />
         <source>Table for a spreadsheet…</source>
         <translation>表計算ソフト用の表…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="468" />
+        <location filename="../qml/LightCurvesPage.qml" line="482" />
         <source>Saves time, brightness and error for VStar, a free program for variable stars. Less reliable measurements are left out.</source>
         <translation>時刻、明るさ、誤差を、変光星用の無料ソフトVStar向けに保存します。信頼性が低めの測定は含めません。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="469" />
+        <location filename="../qml/LightCurvesPage.qml" line="483" />
         <source>File for VStar…</source>
         <translation>VStar用のファイル…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="487" />
-        <location filename="../qml/LightCurvesPage.qml" line="497" />
+        <location filename="../qml/LightCurvesPage.qml" line="501" />
+        <location filename="../qml/LightCurvesPage.qml" line="511" />
         <source>Line through the measurements</source>
         <translation>測定を通る線</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="491" />
+        <location filename="../qml/LightCurvesPage.qml" line="505" />
         <source>Averages make a faint change easier to see. Too long an average hides a short one.</source>
         <translation>平均すると、わずかな変化が見やすくなります。平均が長すぎると、短い変化が隠れます。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>No line, every measurement</source>
         <translation>線なし、すべての測定</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of 1 minute</source>
         <translation>1分間の平均</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of %1 minutes</source>
         <translation>%1分間の平均</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="503" />
+        <location filename="../qml/LightCurvesPage.qml" line="517" />
         <source>Shows how uncertain each value is.</source>
         <translation>各値の不確かさを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="505" />
+        <location filename="../qml/LightCurvesPage.qml" line="519" />
         <source>Error bars</source>
         <translation>エラーバー</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="512" />
+        <location filename="../qml/LightCurvesPage.qml" line="526" />
         <source>Takes the open circles out of the graph. Nothing is deleted.</source>
         <translation>白抜きの丸をグラフから外します。何も削除されません。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="514" />
+        <location filename="../qml/LightCurvesPage.qml" line="528" />
         <source>Hide less reliable measurements</source>
         <translation>信頼性が低めの測定を隠す</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="519" />
-        <location filename="../qml/LightCurvesPage.qml" line="528" />
+        <location filename="../qml/LightCurvesPage.qml" line="533" />
+        <location filename="../qml/LightCurvesPage.qml" line="542" />
         <source>Less reliable when the signal is below</source>
         <translation>信号がこの値より小さいと信頼性が低め</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="523" />
+        <location filename="../qml/LightCurvesPage.qml" line="537" />
         <source>The signal says how well the star stands out from the background. 10 is a good start.</source>
         <translation>信号は、星が背景からどれだけはっきり浮き出ているかを示します。まずは10がおすすめです。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="532" />
-        <location filename="../qml/LightCurvesPage.qml" line="542" />
+        <location filename="../qml/LightCurvesPage.qml" line="546" />
+        <location filename="../qml/LightCurvesPage.qml" line="556" />
         <source>Less reliable when the error is above</source>
         <translation>誤差がこの値より大きいと信頼性が低め</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="536" />
+        <location filename="../qml/LightCurvesPage.qml" line="550" />
         <source>The error is in magnitudes. These two limits also decide which measurements count for the sentence below the graph.</source>
         <translation>誤差の単位は等級です。この2つの限度は、グラフの下の文にどの測定を使うかも決めます。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="539" />
+        <location filename="../qml/LightCurvesPage.qml" line="553" />
         <source>No limit</source>
         <translation>制限なし</translation>
     </message>
@@ -6820,292 +7614,292 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>MainMenu</name>
     <message>
-        <location filename="../qml/MainMenu.qml" line="33" />
+        <location filename="../qml/MainMenu.qml" line="36" />
         <source>&amp;File</source>
         <translation>ファイル(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="34" />
+        <location filename="../qml/MainMenu.qml" line="37" />
         <source>Bring photos in, add folders, stop what is running, settings and closing.</source>
         <translation>写真の取り込み、フォルダーの追加、実行中の処理の停止、設定、終了を行います。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy and Sort Photos…</source>
         <translation>写真のコピーと整理…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy photos from your telescope, or sort the ones on this computer.</source>
         <translation>望遠鏡から写真をコピーするか、パソコン内の写真を整理します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Add Folder…</source>
         <translation>フォルダーを追加…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Choose a folder with photos. Meridian only reads it.</source>
         <translation>写真のあるフォルダーを選びます。Meridianは読み込むだけです。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="39" />
+        <location filename="../qml/MainMenu.qml" line="42" />
         <source>Look for New Photos</source>
         <translation>新しい写真を探す</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Add a folder first.</source>
         <translation>先にフォルダーを追加してください。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Looks through the folders in your list for photos that were added or removed.</source>
         <translation>一覧のフォルダーを確認し、追加や削除された写真を探します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="46" />
+        <location filename="../qml/MainMenu.qml" line="49" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Stops everything Meridian is doing. What is already done stays.</source>
         <translation>Meridianのすべての処理を停止します。完了した作業はそのまま残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Nothing is running now.</source>
         <translation>現在、実行中の処理はありません。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Settings…</source>
         <translation>設定…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Language, clock, folders, updates and more.</source>
         <translation>言語、時計、フォルダー、更新などを設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Exit</source>
         <translation>終了</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Closes Meridian. Jobs that are running are stopped.</source>
         <translation>Meridianを終了します。実行中の処理は停止します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="59" />
+        <location filename="../qml/MainMenu.qml" line="62" />
         <source>&amp;Go</source>
         <translation>移動(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="60" />
+        <location filename="../qml/MainMenu.qml" line="63" />
         <source>Every section, with its keyboard shortcut.</source>
         <translation>キーボードショートカット付きで、すべてのセクションを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Goes back to the page you had open before.</source>
         <translation>ひとつ前に開いていたページへ戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>There is no earlier page yet.</source>
         <translation>前のページはまだありません。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Forward</source>
         <translation>進む</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Goes to the page you came back from.</source>
         <translation>戻る前に開いていたページへ進みます。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Works after you have gone back.</source>
         <translation>前のページに戻った後に使えます。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="65" />
+        <location filename="../qml/MainMenu.qml" line="68" />
         <source>Get Ready</source>
         <translation>準備</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="66" />
+        <location filename="../qml/MainMenu.qml" line="69" />
         <source>My Photos</source>
         <translation>マイフォト</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="67" />
+        <location filename="../qml/MainMenu.qml" line="70" />
         <source>Create</source>
         <translation>作成</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="68" />
+        <location filename="../qml/MainMenu.qml" line="71" />
         <source>Tonight</source>
         <translation>今夜</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="69" />
+        <location filename="../qml/MainMenu.qml" line="72" />
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="71" />
+        <location filename="../qml/MainMenu.qml" line="74" />
         <source>All Objects Tonight</source>
         <translation>今夜のすべての天体</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="72" />
+        <location filename="../qml/MainMenu.qml" line="75" />
         <source>Sky Map</source>
         <translation>星空マップ</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="76" />
+        <location filename="../qml/MainMenu.qml" line="79" />
         <source>&amp;View</source>
         <translation>表示(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="77" />
+        <location filename="../qml/MainMenu.qml" line="80" />
         <source>How much Meridian shows, and pages in their own window.</source>
         <translation>Meridianの表示量と、別ウィンドウで開くページを設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="80" />
+        <location filename="../qml/MainMenu.qml" line="83" />
         <source>Show Advanced Tools</source>
         <translation>上級者向けツールを表示</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="81" />
+        <location filename="../qml/MainMenu.qml" line="84" />
         <source>Shows or hides the extra pages, choices and numbers. The same as Advanced in the side menu.</source>
         <translation>追加のページ、選択肢、数値を表示または隠します。サイドメニューの「上級者向け」と同じです。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="91" />
+        <location filename="../qml/MainMenu.qml" line="94" />
         <source>Open This Page in Its Own Window</source>
         <translation>このページを別のウィンドウで開く</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>Moves this page to a second window. Close that window to bring it back.</source>
         <translation>このページを別ウィンドウに移します。そのウィンドウを閉じると元に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>The photo pages always stay in this window.</source>
         <translation>写真のページは常にこのウィンドウに表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="98" />
+        <location filename="../qml/MainMenu.qml" line="101" />
         <source>Photo Calendar</source>
         <translation>写真カレンダー</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="99" />
+        <location filename="../qml/MainMenu.qml" line="102" />
         <source>How many days the photo calendar shows at once.</source>
         <translation>写真カレンダーに一度に表示する日数です。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="102" />
+        <location filename="../qml/MainMenu.qml" line="105" />
         <source>Month</source>
         <translation>月</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="103" />
+        <location filename="../qml/MainMenu.qml" line="106" />
         <source>Opens the calendar with a whole month at once.</source>
         <translation>カレンダーを1か月表示で開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="110" />
+        <location filename="../qml/MainMenu.qml" line="113" />
         <source>Week</source>
         <translation>週</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="111" />
+        <location filename="../qml/MainMenu.qml" line="114" />
         <source>Opens the calendar with seven days, and more about each night.</source>
         <translation>カレンダーを7日表示で開き、各夜の詳細も表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="118" />
+        <location filename="../qml/MainMenu.qml" line="121" />
         <source>Three Days</source>
         <translation>3日間</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="119" />
+        <location filename="../qml/MainMenu.qml" line="122" />
         <source>Opens the calendar with three days, and everything about each night.</source>
         <translation>カレンダーを3日表示で開き、各夜の情報をすべて表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="129" />
+        <location filename="../qml/MainMenu.qml" line="132" />
         <source>&amp;Help</source>
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="130" />
+        <location filename="../qml/MainMenu.qml" line="133" />
         <source>Explanations, privacy, updates and the version you have.</source>
         <translation>説明、プライバシー、更新情報、使用中のバージョンを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Meridian Help</source>
         <translation>Meridianヘルプ</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Explains every page.</source>
         <translation>各ページの説明を表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Welcome Choices…</source>
         <translation>はじめの選択…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>最初のページに戻り、持っている機材を設定します。写真と設定はそのままです。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Access &amp;&amp; Privacy…</source>
         <translation>アクセスとプライバシー…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>Meridianがネットで調べる情報と、写真の扱いを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Check for Updates…</source>
         <translation>アップデートを確認…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Looks on the internet for a newer version now. Nothing is changed until you say so.</source>
         <translation>新しいバージョンがあるか、今すぐインターネットで確認します。確認するまで変更はありません。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>About Meridian…</source>
         <translation>Meridianについて…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>バージョン、Meridianの制作者、データの情報源を表示します。</translation>
     </message>
@@ -8078,38 +8872,38 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>ObjectOrder</name>
     <message>
-        <location filename="../src/objectorder.cpp" line="295" />
+        <location filename="../src/objectorder.cpp" line="378" />
         <source>%1 of photos</source>
         <comment>%1 is a size on disk, such as 4.2 GB</comment>
         <translation>写真 %1</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="296" />
+        <location filename="../src/objectorder.cpp" line="379" />
         <source>Size not known</source>
         <translation>容量不明</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Magnitude %1</source>
         <translation>%1等級</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Brightness not known</source>
         <translation>明るさ不明</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not in your view tonight</source>
         <translation>今夜は見える範囲に入りません</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not high enough tonight</source>
         <translation>今夜は十分に高く昇りません</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="303" />
+        <location filename="../src/objectorder.cpp" line="386" />
         <source>Last on %1</source>
         <translation>最終撮影 %1</translation>
     </message>
@@ -8319,660 +9113,710 @@ or the data exceeds the 512 MB safety limit.</source>
         <translation>このページの詳しい説明</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="49" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
         <source>Look at its photos</source>
         <translation>その写真を見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="50" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
         <source>At the bottom, press Look at the photos. They open one by one in the Photo viewer, where you can leave out weak ones.</source>
         <translation>下部の「写真を見る」を押します。写真ビューアーで1枚ずつ開き、写りの弱いものを除外できます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
         <source>Turn them into one picture</source>
         <translation>写真を1つの画像にする</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
         <source>At the bottom, press Make one picture. The photos are lined up on their stars and combined, so faint detail comes through.</source>
         <translation>下部の「1枚の画像にする」を押します。写真の星を位置合わせして合成し、淡い部分を見えるようにします。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
         <source>The picture on the card</source>
         <translation>カードに表示する画像</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
         <source>Meridian picks a finished picture of the object if there is one. To pick another, open it in the Photo viewer and press Use as object's picture. Automatic picture undoes that.</source>
         <translation>完成画像があれば、Meridianが天体の画像に選びます。別の画像にするには、写真ビューアーで開いて「この天体の画像にする」を押します。「自動で選んだ画像」で元に戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
         <source>Your Seestar is connected</source>
         <translation>Seestarが接続されています</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
         <source>Copy and sort brings its new photos to this computer. Show its photos only shows them.</source>
         <translation>「コピーと整理」は新しい写真をこのパソコンに取り込みます。「その写真を表示」は写真を表示するだけです。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
         <source>Newer photos</source>
         <translation>新しい写真</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
         <source>At the top, Look for new reads your folders again. Your files are not changed.</source>
         <translation>上部の「新着を探す」でフォルダーを再読み込みします。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="61" />
         <source>That is this page</source>
         <translation>これがこのページです</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="62" />
         <source>You know where your photos are and how to open them. Next, make a picture from them.</source>
         <translation>写真の場所と開き方が分かりました。次は写真から画像を作ります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
         <source>Read the calendar</source>
         <translation>カレンダーを見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
         <source>Open a night</source>
         <translation>夜を開く</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
         <source>Not everything is shown</source>
         <translation>すべては表示されません</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="71" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
         <source>The calendar shows only a part of your objects now. At the top, press Show all objects.</source>
         <translation>今はカレンダーに一部の天体だけが表示されています。上部の「すべての天体を表示」を押します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>Go through the months</source>
         <translation>月ごとに見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>No photos in this period</source>
         <translation>この期間に写真はありません</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
         <source>The arrows beside the date go to earlier and later nights.</source>
         <translation>日付の横の矢印で前後の夜に移動します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
         <source>You took no photos on these days. Use the left arrow to go back to earlier nights.</source>
         <translation>この日は写真を撮っていません。左矢印で前の夜に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
         <source>Read a day</source>
         <translation>日付を見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
         <source>A coloured frame marks a night with photos. Each bar is one object, with the minutes you spent on it. Photos taken after midnight belong to the evening before.</source>
         <translation>色付きの枠は写真のある夜です。棒1本が天体ひとつを表し、撮影時間も示します。午前0時以降の写真は前日の夜に含まれます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
         <source>Moon and weather</source>
         <translation>月と天気</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
         <source>The small Moon shows how full it was. Nights with photos also show the clouds, the temperature and the damp in the air, if Meridian could get the weather.</source>
         <translation>小さな月は月の満ち具合を示します。写真のある夜には、天気を取得できた場合、雲量、気温、湿度も表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
         <source>See more of each night</source>
         <translation>各夜を詳しく見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
         <source>View, at the top right, changes how much you see: Compact a month, Normal a week, Detailed three days.</source>
         <translation>右上の「表示」で表示範囲を切り替えます。「コンパクト」は1か月、「標準」は1週間、「詳細」は3日間です。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
         <source>Click the name of an object. All files opens with just the photos of that night. Click a photo there to see it.</source>
         <translation>天体名をクリックすると、その夜の写真だけが表示されます。写真をクリックして開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="85" />
         <source>That is the calendar</source>
         <translation>これがカレンダーです</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="86" />
         <source>You can find any night and its photos here. To see all photos of one object, go to Objects.</source>
         <translation>ここでどの夜でも探して写真を見られます。1つの天体の写真をすべて見るには「天体」を開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="91" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
         <source>Reading your measurements</source>
         <translation>測定データを読み込み中</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="92" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
         <source>Meridian is reading the files with your measurements. This does not change them.</source>
         <translation>Meridianが測定データのファイルを読み込んでいます。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="95" />
         <source>First, measure a star</source>
         <translation>まず星を測りましょう</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="96" />
         <source>In the Seestar app, choose Stargazing, then Photometry, and press Start Logging. Afterwards, Copy and sort brings the measurements here with your photos.</source>
         <translation>Seestarアプリで「Stargazing」、「Photometry」の順に選び、「Start Logging」を押します。その後「コピーと整理」を使うと、測定データが写真と一緒にここに届きます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>Read the graph</source>
         <translation>グラフを読む</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>How sure is it?</source>
         <translation>どのくらい確か？</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>More tools</source>
         <translation>その他のツール</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
         <source>Choose a star</source>
         <translation>星を選ぶ</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="100" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
         <source>On the left are the stars you measured, the newest first. Click one to see its graph.</source>
         <translation>左側に、測った星が新しい順に並んでいます。クリックするとグラフが表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
         <source>All nights or one</source>
         <translation>すべての夜か1夜か</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
         <source>You measured this star on several nights, and each has its own colour. At the top right, choose one night to see it larger.</source>
         <translation>この星は複数の夜に測られていて、夜ごとに色が違います。右上で1夜を選ぶと大きく表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
         <source>Brighter is up</source>
         <translation>上ほど明るい</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
         <source>Every dot is one measurement, and time runs from left to right. When the line goes up, the star became brighter. When it goes down, it became fainter.</source>
         <translation>点の1つ1つが測定で、時間は左から右へ進みます。線が上がれば星は明るくなり、下がれば暗くなっています。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
         <source>The numbers on the left are magnitudes. A smaller number is a brighter star: 7 is brighter than 8. Rest the mouse on a dot to see its time and magnitude.</source>
         <translation>左の数値は等級です。数値が小さいほど明るい星で、7等は8等より明るくなります。点にマウスを合わせると、時刻と等級がわかります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
         <source>The same in words</source>
         <translation>同じことを文章で</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
         <source>Under the graph, Meridian says what changed and by how much. It only speaks of a change that is clearly larger than the measuring error.</source>
         <translation>グラフの下で、何がどれだけ変わったかをMeridianが文で伝えます。測定誤差よりはっきり大きいときだけ、変化として伝えます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
         <source>Open circles</source>
         <translation>白抜きの丸</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
         <source>An open circle is a less reliable measurement. Rest the mouse on it to see why. The line leaves these out.</source>
         <translation>白抜きの丸は、信頼性が低めの測定です。マウスを合わせると理由がわかります。線には含まれません。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="113" />
         <source>Is it really the star?</source>
         <translation>本当に星の変化？</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
         <source>Clouds and haze can look like a change. If other stars from the same time dip as well, it was probably the sky. Measure the star again on a clear night.</source>
         <translation>雲やもやは、変化のように見えることがあります。同じ時刻に他の星も暗くなっていれば、おそらく空のせいです。晴れた夜にもう一度測りましょう。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
         <source>Look more closely</source>
         <translation>もっと詳しく見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="115" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
         <source>This list shows the graph, a table, or how far the star moved on the photos. Adjust, beside it, sets the averages and what counts as less reliable.</source>
         <translation>ここでグラフ、表、写真上での星の動きを切り替えます。隣の「調整」では、平均と、信頼性が低めとみなす条件を設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
         <source>Save keeps the graph as a picture, or the numbers for a spreadsheet or for VStar, a free program for variable stars.</source>
         <translation>「保存」では、グラフを画像として、または数値を表計算ソフトや変光星用の無料ソフトVStar向けに保存します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="121" />
         <source>That is a light curve</source>
         <translation>これが光度曲線です</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="120" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="122" />
         <source>When you have measured the star again, Copy and sort adds the new night to its graph.</source>
         <translation>星をもう一度測ったら、「コピーと整理」で新しい夜がグラフに加わります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="127" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="129" />
         <source>Pick an object first</source>
         <translation>先に天体を選んでください</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="128" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="130" />
         <source>The Photo viewer shows the photos of one object. Choose the object in Objects and press Look at the photos.</source>
         <translation>写真ビューアーには1つの天体の写真が表示されます。「天体」で選び、「写真を見る」を押します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Finish it</source>
         <translation>仕上げる</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Look at it</source>
         <translation>写真を見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="118" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Save it</source>
         <translation>保存する</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="134" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
         <source>Leave out weak ones</source>
         <translation>質の低い写真を除く</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="136" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
         <source>Step through the photos</source>
         <translation>写真を順に見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="137" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
         <source>At the top right, press Next or Prev, or use the arrow keys.</source>
         <translation>右上の「次へ」または「前へ」を押すか、矢印キーを使います。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
         <source>Bring out the faint detail</source>
         <translation>淡い部分を見やすくする</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="139" />
-        <source>On the left, press Finish the picture. It removes the glow of the sky and the green tint, and makes faint detail visible.</source>
-        <translation>左側の「写真を仕上げる」を押します。空のかぶりや緑かぶりを取り除き、淡い模様を見やすくします。</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
         <source>Cut off the border</source>
         <translation>端を切り取る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
         <source>On the left, turn on Trim the edges. It cuts off the black, uneven border where not all photos overlap. A mosaic nearly always needs it.</source>
         <translation>左側の「端を切り取る」をオンにします。写真が重ならない部分の黒く不均一な縁を切り取ります。モザイクではほぼ必須です。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
         <source>Look closer</source>
         <translation>拡大して見る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
         <source>At the top left, plus and minus make the picture larger and smaller. Fit shows all of it again.</source>
         <translation>左上のプラスとマイナスで画像を拡大・縮小します。「全体」ですべて表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
         <source>At the top left, plus and minus make the photo larger and smaller. Close up, good stars are small and round. Fit shows the whole photo again.</source>
         <translation>左上のプラスとマイナスで写真を拡大・縮小します。拡大すると、良い星は小さく丸く見えます。「全体」で写真全体に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
         <source>Bright enough by itself</source>
         <translation>そのままでも十分明るい</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
         <source>Photos of the night sky are very dark. Leave Auto, on the left, turned on, and each one gets a brightness that suits it.</source>
         <translation>夜空の写真はとても暗くなります。左側の「自動」をオンのままにすると、写真ごとに明るさが調整されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
         <source>Adjust how it looks</source>
         <translation>見た目を調整する</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
         <source>On the left, Brightness, Contrast and Saturation change only what you see, not the file. Reset puts them back.</source>
         <translation>左側の「明るさ」「コントラスト」「彩度」は表示だけを変え、ファイルは変えません。「リセット」で元に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
         <source>Leave out a weak photo</source>
         <translation>不鮮明な写真を除外</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
         <source>This photo is rejected, so it is left out of the picture. Unreject takes it back in.</source>
         <translation>この写真は除外され、画像に含まれません。「除外を取り消す」で戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
         <source>Clouds, trails or blurred stars? On the left, press Reject. The photo is left out of the picture, but the file stays where it is.</source>
         <translation>雲や軌跡、星のぼけがある写真は、左側の「除外」を押します。画像から外れますが、ファイルはそのまま残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
         <source>Put rejected photos away</source>
         <translation>除外した写真を片付ける</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="165" />
         <source>You can just leave them. Or press Move rejected, on the left, to put them in a folder of their own. Meridian asks first.</source>
         <translation>そのままにしてもかまいません。左側の「除外した写真を移動」を押すと専用フォルダーへ移動できます。実行前に確認します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="166" />
         <source>Save it to share</source>
         <translation>共有用に保存</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="167" />
         <source>On the left, press Save as a picture and choose a name and a folder. JPEG is best for sharing. The original stays as it is.</source>
         <translation>左側の「画像として保存」を押し、名前とフォルダーを選びます。共有にはJPEGがおすすめです。元の写真は変わりません。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="168" />
         <source>Saving</source>
         <translation>保存中</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="169" />
         <source>The picture is being saved. Stop ends it.</source>
         <translation>画像を保存しています。「停止」で中止します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
         <source>Saved</source>
         <translation>保存済み</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="171" />
         <source>The green text says where the picture is. Click it to open the folder.</source>
         <translation>緑色の文字は画像の保存場所です。クリックするとフォルダーが開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
         <source>Show it in Objects</source>
         <translation>「天体」に表示</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
         <source>On the left, Use as object's picture shows this one on the card of the object. Otherwise Meridian picks one by itself.</source>
         <translation>左側の「この天体の画像にする」を押すと、この画像が天体カードに表示されます。押さない場合はMeridianが選びます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Your finished picture</source>
         <translation>仕上げた画像</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Next, make a picture</source>
         <translation>次は画像を作る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
-        <source>You now have a combined picture and can save it as often as you like. Your photos are unchanged. Next, choose another object.</source>
-        <translation>合成画像ができました。何度でも保存できます。写真は変更されません。次は別の天体を選びます。</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
         <source>One photo shows little. Many photos of the same object together make a clear picture.</source>
         <translation>写真1枚ではわずかしか見えません。同じ天体の写真を重ねると、はっきりした画像になります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Find a photo</source>
         <translation>写真を探す</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Use it</source>
         <translation>使う</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="186" />
         <source>Only a part is shown</source>
         <translation>一部だけ表示されています</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="187" />
         <source>The list shows only what is named at the top. At the top of the list, press Show All.</source>
         <translation>一覧には上部で指定したものだけが表示されます。一覧の上部にある「すべて表示」を押します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="188" />
         <source>Sort and find</source>
         <translation>整理して探す</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
         <source>Click a heading at the top of the list to sort by it, and again to turn the order around.</source>
         <translation>一覧の見出しをクリックすると、その項目で並べ替えます。もう一度押すと順序が逆になります。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
         <source>What the numbers mean</source>
         <translation>数値の意味</translation>
     </message>
     <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <source>On the left, press Finish the picture. It removes light pollution and the green tint, and makes faint detail visible.</source>
+        <translation>左側の「写真を仕上げる」を押します。光害や緑かぶりを取り除き、淡い模様を見やすくします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <source>Check the light pollution</source>
+        <translation>光害を確認する</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <source>On the left, Remove light pollution is off. Choose Automatic to take away the glow of lamps and the Moon.</source>
+        <translation>左側の「光害を除去」はオフです。「自動」を選ぶと、街灯や月によるかぶりを取り除きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <source>On the left, Remove light pollution is on Automatic. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>左側の「光害を除去」は「自動」です。「処理前 / 処理後」を押して効果を見ます。隅にかぶりが残っていたら「強め」を試します。星雲の一部が消えていたら「弱め」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <source>On the left, you chose Gentle or Strong yourself. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>左側で「弱め」か「強め」を自分で選んでいます。「処理前 / 処理後」を押して効果を見ます。隅にかぶりが残っていたら「強め」を試します。星雲の一部が消えていたら「弱め」を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <source>Something to look out for</source>
+        <translation>注意すること</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <source>This line on the left says what may go wrong. Sharp steps often come from a few of the photos. Leave those out and combine again.</source>
+        <translation>左側のこの行には、うまくいかないおそれのある点が出ます。はっきりした段差は、一部の写真が原因のことがよくあります。その写真を外して、もう一度合成します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <source>Set it by hand</source>
+        <translation>手動で設定する</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <source>If you are not happy with it, press Light pollution tools. There you can protect your object and choose how the glow is removed. The tools have a guide of their own.</source>
+        <translation>仕上がりが気に入らないときは「光害ツール」を押します。天体を守ったり、かぶりの取り除き方を選んだりできます。ツールには専用のガイドがあります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <source>Go on in Siril</source>
+        <translation>Sirilで続ける</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <source>On the left, Save for Siril makes a new FITS file with the glow removed. Skip this if you only want a picture to share.</source>
+        <translation>左側の「Siril用に保存」は、かぶりを取り除いた新しいFITSファイルを作ります。共有用の画像だけでよければ、飛ばしてください。</translation>
+    </message>
+    <message>
         <location filename="../qml/guides/PhotosGuide.qml" line="177" />
+        <source>You can save it as often as you like. The combined file still has everything in it, so you can finish it in another way later. Next, choose another object.</source>
+        <translation>何度でも保存できます。合成ファイルにはすべてが残っているので、あとで別の仕上げもできます。次は別の天体を選びます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
         <source>Every row is one file. Exposure Time s is how many seconds the photo took. Number of Subs is how many photos are combined in it.</source>
         <translation>各行は1つのファイルです。「露出時間（秒）」は撮影にかかった秒数、「サブフレーム数」は合成された写真の枚数です。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
         <source>Open a photo</source>
         <translation>写真を開く</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to open the photo in the Photo viewer.</source>
         <translation>行をクリックすると写真ビューアーで開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to choose it, then press Open at the top to see it in the Photo viewer.</source>
         <translation>行をクリックして選び、上部の「開く」を押すと写真ビューアーで表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="180" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
         <source>Reject and Delete</source>
         <translation>除外と削除</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="181" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
         <source>These two buttons at the top are for the chosen row. Reject moves the file to a folder called rejected. Delete moves it to the Trash, where you can get it back.</source>
         <translation>上部の2つのボタンは選択中の行に使います。「除外」はファイルを「rejected」フォルダーへ移動し、「削除」はゴミ箱へ移動します。削除したファイルは戻せます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="182" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
         <source>That is every file</source>
         <translation>これがすべてのファイルです</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="183" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
         <source>You can find any photo here with all its details. Totals adds them up for each object.</source>
         <translation>ここでは写真と詳細を確認できます。「集計」には天体ごとの合計が表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="203" />
         <source>Time for each object</source>
         <translation>天体ごとの撮影時間</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="204" />
         <source>Total time is how long you photographed an object, all nights together. More time gives a cleaner picture. Click a heading to sort.</source>
         <translation>合計時間は、すべての夜に撮影した天体の合計時間です。長いほど画像がきれいになります。見出しをクリックすると並べ替えられます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
         <source>Open an object</source>
         <translation>天体を開く</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
         <source>Click a row to see the photos of that object in All files.</source>
         <translation>行をクリックすると、「すべてのファイル」にその天体の写真が表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
         <source>Your collection</source>
         <translation>写真コレクション</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
         <source>Catalogs are well-known lists of objects, such as Messier. Each box shows how many of them you have. Click one to see its photos.</source>
         <translation>メシエなど、よく知られた天体の一覧をカタログと呼びます。枠には該当する天体の数が表示されます。クリックすると写真を見られます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
         <source>Keep or print it</source>
         <translation>保存・印刷</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
         <source>At the top, Save a report goes to Reports, where you can save these numbers as a file.</source>
         <translation>上部の「レポートを保存」を押すと「レポート」が開き、数値をファイルに保存できます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="211" />
         <source>That is what you have</source>
         <translation>持っている写真</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="198" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
         <source>Objects with little time are good ones to photograph again. Best picks shows what is well placed tonight.</source>
         <translation>撮影時間の短い天体は、もう一度撮るのがおすすめです。「おすすめ」には今夜よく見える天体が表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
         <source>What these are</source>
         <translation>これらについて</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
         <source>Darks are taken with the lens covered and remove noise. Flats show an even, bright surface and remove dust marks. Bias frames are the shortest possible darks.</source>
         <translation>ダークはレンズを覆って撮影し、ノイズを取り除きます。フラットは均一な明るい面を撮影し、ほこりの跡を取り除きます。バイアスは最短露出のダークです。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
         <source>Which ones fit</source>
         <translation>合うもの</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
         <source>Every row is one kind. Darks should have the same exposure time and gain as your photos, and nearly the same temperature.</source>
         <translation>各行は1種類のフレームです。ダークは写真と露出時間、ゲインを合わせ、温度も近づけます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
         <source>How to use them</source>
         <translation>使い方</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
         <source>On the Stacking page, turn on Apply calibration frames and press Find matching calibration. Meridian then takes the ones that fit.</source>
         <translation>「スタック」ページで「キャリブレーションフレームを使う」をオンにし、「合うフレームを探す」を押します。Meridianが合うものを選びます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
         <source>No calibration frames</source>
         <translation>キャリブレーションフレームがありません</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="213" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="227" />
         <source>Your folders hold no darks, flats or bias frames. A Seestar does not need them. With another telescope, add their folder in Folders and they appear here.</source>
         <translation>フォルダーにダーク、フラット、バイアスがありません。Seestarには不要です。別の望遠鏡を使う場合は、「フォルダー」に保存先を追加するとここに表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="233" />
         <source>Read the drawing</source>
         <translation>図の見方</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="234" />
         <source>Each line is one object you photographed and how it crosses your sky tonight. The times are at the bottom, and higher up means higher in the sky.</source>
         <translation>各線は、撮影した天体が今夜の空をどう移動するかを示します。時刻は下、上に行くほど空の高い位置です。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="235" />
         <source>Good and bad heights</source>
         <translation>高度の目安</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="236" />
         <source>Objects above the 30° line give clearer photos, because there is less air in the way. Below 15° most are not worth it.</source>
         <translation>高度が30°を超える天体は、空気の影響が少なく、写真が鮮明になります。15°未満では撮影する価値がないものがほとんどです。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="237" />
         <source>Pick out one object</source>
         <translation>天体を選ぶ</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="238" />
         <source>Under the drawing, click a name to make its line stand out. Click it again to see them all.</source>
         <translation>図の下の名前をクリックすると、その線が強調されます。もう一度クリックするとすべて表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="225" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="239" />
         <source>Photograph one again</source>
         <translation>もう一度撮る</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="240" />
         <source>You can now see which of your objects are well placed. Plan ahead lets you pick a night for one.</source>
         <translation>どの天体がよく見えるか分かります。「撮影計画」で天体を撮る夜を選べます。</translation>
     </message>
@@ -8995,171 +9839,171 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>PhotosScreen</name>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="20" />
+        <location filename="../qml/PhotosScreen.qml" line="51" />
         <source>Objects</source>
         <translation>天体</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="23" />
+        <location filename="../qml/PhotosScreen.qml" line="55" />
         <source>Everything you have photographed, by object</source>
         <translation>撮影したすべてを天体ごとに表示します</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="28" />
+        <location filename="../qml/PhotosScreen.qml" line="83" />
         <source>Look for new</source>
         <translation>新着を探す</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="29" />
+        <location filename="../qml/PhotosScreen.qml" line="84" />
         <source>Looks through your folders for photos that were added or removed.</source>
         <translation>フォルダーを調べ、新しく追加・削除された写真を探します。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="36" />
+        <location filename="../qml/PhotosScreen.qml" line="91" />
         <source>Add a folder</source>
         <translation>フォルダーを追加</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Choose another folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>写真のある別のフォルダーを選びます。Meridianは読み取るだけで、何も変更しません。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Meridian is reading your photos. You can add a folder when it is finished.</source>
         <translation>Meridianが写真を読み込んでいます。完了するとフォルダーを追加できます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="66" />
+        <location filename="../qml/PhotosScreen.qml" line="121" />
         <source>Your Seestar is connected.</source>
         <translation>Seestarが接続されています。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="71" />
+        <location filename="../qml/PhotosScreen.qml" line="126" />
         <source>Show its photos</source>
         <translation>その写真を表示</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
         <source>Reads the photos on the telescope and shows them here. Nothing on it is copied or changed.</source>
         <translation>望遠鏡内の写真を読み取ってここに表示します。コピーも変更もしません。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Meridian is reading your photos.</source>
         <translation>Meridianが写真を読み込んでいます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="78" />
+        <location filename="../qml/PhotosScreen.qml" line="133" />
         <source>Copy and sort…</source>
         <translation>コピーと整理…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="79" />
+        <location filename="../qml/PhotosScreen.qml" line="134" />
         <source>Goes to the page that copies photos from the telescope to this computer.</source>
         <translation>望遠鏡からパソコンへ写真をコピーするページを開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="91" />
+        <location filename="../qml/PhotosScreen.qml" line="146" />
         <source>Reading your photos…</source>
         <translation>写真を読み込んでいます…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="92" />
+        <location filename="../qml/PhotosScreen.qml" line="147" />
         <source>No telescope photos found there</source>
         <translation>望遠鏡の写真が見つかりませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="93" />
+        <location filename="../qml/PhotosScreen.qml" line="148" />
         <source>Your photos will appear here</source>
         <translation>ここに写真が表示されます</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="95" />
+        <location filename="../qml/PhotosScreen.qml" line="150" />
         <source>Meridian reads the FITS files that telescopes save, ending in .fit or .fits. Try a different folder, or the one your telescope's app saves to.</source>
         <translation>望遠鏡が保存する、.fitまたは.fitsで終わるFITSファイルを読み込みます。別のフォルダーか、望遠鏡のアプリの保存先を試してみてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="96" />
+        <location filename="../qml/PhotosScreen.qml" line="151" />
         <source>Copy them from your telescope and sort them for stacking, or just show a folder you already have without changing anything in it.</source>
         <translation>望遠鏡からコピーしてスタック用に整理するか、手持ちのフォルダーをそのまま表示するだけにするかを選べます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="98" />
+        <location filename="../qml/PhotosScreen.qml" line="153" />
         <source>Have a Seestar? Connect it to this computer and Meridian will notice it.</source>
         <translation>Seestarをお持ちですか？このパソコンにつなぐと、自動で見つけます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="100" />
+        <location filename="../qml/PhotosScreen.qml" line="155" />
         <source>Copy and sort photos</source>
         <translation>写真のコピーと整理</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="101" />
+        <location filename="../qml/PhotosScreen.qml" line="156" />
         <source>Goes to three short questions. Nothing is copied or moved until you press the button there.</source>
         <translation>短い質問が3つ表示されます。そこでボタンを押すまでは、コピーも移動もされません。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="106" />
+        <location filename="../qml/PhotosScreen.qml" line="161" />
         <source>Just show a folder</source>
         <translation>フォルダーを表示するだけ</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Choose a folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>写真のあるフォルダーを選びます。Meridianは読み込むだけで、変更はしません。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="150" />
+        <location filename="../qml/PhotosScreen.qml" line="205" />
         <source>Click to choose this object. Double-click to look at its photos. Photos marked as rejected are counted too.</source>
         <translation>クリックして天体を選びます。ダブルクリックすると写真を表示します。除外した写真も枚数に含まれます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="155" />
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="210" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photos</source>
         <translation>写真%1枚</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photo</source>
         <translation>写真%1枚</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="186" />
+        <location filename="../qml/PhotosScreen.qml" line="241" />
         <source>%1 in total</source>
         <translation>合計%1</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="234" />
+        <location filename="../qml/PhotosScreen.qml" line="289" />
         <source>Automatic picture</source>
         <translation>自動で選んだ画像</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="235" />
+        <location filename="../qml/PhotosScreen.qml" line="290" />
         <source>Stop using the picture you picked for this object.
 Meridian picks one again.</source>
         <translation>この天体用に選んだ画像を使うのをやめます。
 もう一度Meridianが選びます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="240" />
+        <location filename="../qml/PhotosScreen.qml" line="295" />
         <source>Look at the photos</source>
         <translation>写真を見る</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="241" />
+        <location filename="../qml/PhotosScreen.qml" line="296" />
         <source>Opens the photos of this object one by one in the photo viewer.</source>
         <translation>この天体の写真を写真ビューアーで1枚ずつ開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="246" />
+        <location filename="../qml/PhotosScreen.qml" line="301" />
         <source>Make one picture</source>
         <translation>1枚の画像にする</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="247" />
+        <location filename="../qml/PhotosScreen.qml" line="302" />
         <source>Goes to Make a picture with this object chosen. Nothing is combined yet.</source>
         <translation>この天体を選んで「画像を作る」に移動します。まだ合成はされません。</translation>
     </message>
@@ -9239,12 +10083,12 @@ Meridian picks one again.</source>
         <translation>天体%1個</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="65" />
+        <location filename="../qml/PhotosScreen.qml" line="68" />
         <source>Sort: %1</source>
         <translation>並べ替え: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="69" />
+        <location filename="../qml/PhotosScreen.qml" line="72" />
         <source>Sort the objects</source>
         <translation>天体を並べ替える</translation>
     </message>
@@ -10822,120 +11666,120 @@ Meridian picks one again.</source>
 <context>
     <name>SectionTips</name>
     <message>
-        <location filename="../qml/SectionTips.qml" line="356" />
+        <location filename="../qml/SectionTips.qml" line="361" />
         <source>%1 (%2 of %3)</source>
         <comment>title of a tip, its number, and how many there are</comment>
         <translation>%1（%2/%3）</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="354" />
+        <location filename="../qml/SectionTips.qml" line="359" />
         <source>New here?</source>
         <translation>初めてですか？</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="388" />
+        <location filename="../qml/SectionTips.qml" line="393" />
         <source>Turn off guides</source>
         <translation>ガイドをオフ</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="389" />
+        <location filename="../qml/SectionTips.qml" line="394" />
         <source>Guides no longer open by themselves. Guide, at the top of a page, still opens one.</source>
         <translation>ガイドは自動で開かなくなります。ページ上部の「ガイド」から開けます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="396" />
+        <location filename="../qml/SectionTips.qml" line="401" />
         <source>Back</source>
         <comment>show the previous step</comment>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="397" />
+        <location filename="../qml/SectionTips.qml" line="402" />
         <source>Shows the step before this one. Nothing on the page is undone.</source>
         <translation>前の手順を表示します。ページの操作は取り消されません。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="403" />
+        <location filename="../qml/SectionTips.qml" line="408" />
         <source>Show me</source>
         <translation>見てみる</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="404" />
+        <location filename="../qml/SectionTips.qml" line="409" />
         <source>Opens the page this step is about.</source>
         <translation>この手順の対象ページを開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Got it</source>
         <translation>わかりました</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Next</source>
         <comment>show the next tip</comment>
         <translation>次へ</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="412" />
+        <location filename="../qml/SectionTips.qml" line="417" />
         <source>The guide goes on by itself when you have done this step on the page.</source>
         <translation>ページでこの手順を終えると、ガイドが自動で進みます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="413" />
+        <location filename="../qml/SectionTips.qml" line="418" />
         <source>Shows the next step. It does not press anything for you.</source>
         <translation>次の手順を表示します。操作は代わりに行いません。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Puts the guide away for now.</source>
         <translation>ガイドをいったん閉じます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Closes the guide. It gets a tick in the list in Help.</source>
         <translation>ガイドを閉じます。ヘルプの一覧にチェックが付きます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="422" />
+        <location filename="../qml/SectionTips.qml" line="427" />
         <source>Close this guide</source>
         <translation>このガイドを閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="423" />
+        <location filename="../qml/SectionTips.qml" line="428" />
         <source>Puts the guide away. Guide, at the top of the page, opens it again at this step. Keyboard: Escape.</source>
         <translation>ガイドを閉じます。ページ上部の「ガイド」からこの手順を再開できます。Escキーでも閉じられます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="429" />
+        <location filename="../qml/SectionTips.qml" line="434" />
         <source>Not now</source>
         <translation>今はしない</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="430" />
+        <location filename="../qml/SectionTips.qml" line="435" />
         <source>Puts the guide away. Guide, at the top of the page, opens it when you want it.</source>
         <translation>ガイドを閉じます。必要なときはページ上部の「ガイド」から開けます。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="437" />
+        <location filename="../qml/SectionTips.qml" line="442" />
         <source>Show me how</source>
         <translation>やり方を教えて</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="438" />
+        <location filename="../qml/SectionTips.qml" line="443" />
         <source>Leads you through this page one step at a time. You press every button yourself.</source>
         <translation>このページの操作を順番に案内します。ボタンは自分で押します。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>There is nothing to do in this part yet.</source>
         <translation>この部分では、まだすることがありません。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>You are in this part of the guide.</source>
         <translation>ガイドのこの部分を表示中です。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>Goes straight to this part of the guide.</source>
         <translation>ガイドのこの部分に進みます。</translation>
     </message>
@@ -11976,6 +12820,114 @@ Meridian picks one again.</source>
     </message>
 </context>
 <context>
+    <name>SkyGlowService</name>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="82" />
+        <source>Open a photo first.</source>
+        <translation>先に写真を開いてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="83" />
+        <source>This is a finished JPEG picture. Light pollution can only be removed from FITS photos.</source>
+        <translation>これは仕上がったJPEG画像です。光害を取り除けるのはFITSの写真だけです。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="84" />
+        <source>This photo could not be read.</source>
+        <translation>この写真を読み込めませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="85" />
+        <source>This photo is too large to open with the memory that is free. Close other programs and try again.</source>
+        <translation>この写真は大きすぎて、空きメモリでは開けません。ほかのソフトを閉じて、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="86" />
+        <source>This picture is too small to find the light pollution in it.</source>
+        <translation>この画像は小さすぎて、光害を見つけられません。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="87" />
+        <source>Nothing can be saved on the telescope. Choose a folder on this computer.</source>
+        <translation>望遠鏡には何も保存できません。このコンピューターのフォルダーを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="88" />
+        <source>The photo could not be read again. Check that its drive is connected.</source>
+        <translation>写真をもう一度読み込めませんでした。ドライブが接続されているか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="89" />
+        <source>This kind of file cannot be saved with its light pollution removed.</source>
+        <translation>この種類のファイルは、光害を取り除いて保存できません。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="90" />
+        <source>The file could not be saved. Choose another folder, or check that this one can be written to and has enough free space.</source>
+        <translation>ファイルを保存できませんでした。別のフォルダーを選ぶか、このフォルダーに書き込めて十分な空きがあるか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="91" />
+        <source>The photo was saved, but the file with the removed glow could not be saved. Check that there is enough free space.</source>
+        <translation>写真は保存しましたが、取り除いたかぶりのファイルは保存できませんでした。十分な空きがあるか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="92" />
+        <source>Nothing was saved, because no light pollution could be worked out for this photo.</source>
+        <translation>この写真の光害を計算できなかったため、何も保存していません。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="93" />
+        <source>Stopped. No file was saved.</source>
+        <translation>止めました。ファイルは保存していません。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="128" />
+        <source>The photo does not say where in the sky it was taken, so Meridian chose Gentle to be safe.</source>
+        <translation>空のどこを撮ったかが写真に書かれていないため、Meridianは安全のため「弱め」を選びました。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="129" />
+        <source>A galaxy fills most of the picture, so Meridian chose Gentle, which keeps its faint light.</source>
+        <translation>銀河が画像の大部分を占めるため、Meridianはその淡い光が残る「弱め」を選びました。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="130" />
+        <source>There seems to be nebula all over the picture, so Meridian chose Gentle, which keeps it.</source>
+        <translation>画像全体に星雲があるようなので、Meridianは星雲が残る「弱め」を選びました。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="131" />
+        <source>There is too little empty sky in the picture for Strong, so Meridian chose Gentle.</source>
+        <translation>「強め」には何もない空が少なすぎるため、Meridianは「弱め」を選びました。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="132" />
+        <source>There is enough empty sky in the picture, so Meridian chose Strong.</source>
+        <translation>画像に何もない空が十分にあるため、Meridianは「強め」を選びました。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="142" />
+        <source>The brightness of this picture changes in sharp steps, for example where photos were joined. Those steps cannot be removed here.</source>
+        <translation>この画像の明るさには、写真をつないだ所などにはっきりした段差があります。この段差はここでは取り除けません。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="143" />
+        <source>Strong may also take away faint light of the galaxy or nebula in this picture. Compare it with Gentle.</source>
+        <translation>「強め」では、この画像の銀河や星雲の淡い光も消えることがあります。「弱め」と見比べてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="144" />
+        <source>There are too few sky points to work out the light pollution. Add points, or make the protected areas smaller.</source>
+        <translation>空の点が少なすぎて、光害を計算できません。点を追加するか、保護する範囲を小さくしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="670" />
+        <source>Choose where to save the photo</source>
+        <translation>写真の保存先を選ぶ</translation>
+    </message>
+</context>
+<context>
     <name>SkyMap</name>
     <message>
         <location filename="../qml/SkyMap.qml" line="118" />
@@ -12299,267 +13251,267 @@ Meridian picks one again.</source>
 <context>
     <name>StackingService</name>
     <message>
-        <location filename="../src/stackingservice.cpp" line="625" />
+        <location filename="../src/stackingservice.cpp" line="500" />
         <source>Select a folder of calibration frames</source>
         <translation>キャリブレーションフレームのフォルダーを選択</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="862" />
+        <location filename="../src/stackingservice.cpp" line="737" />
         <source>At least two frames are needed to stack.</source>
         <translation>スタックするには、フレームが2枚以上必要です。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="906" />
+        <location filename="../src/stackingservice.cpp" line="781" />
         <source>Preparing</source>
         <translation>準備中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="975" />
+        <location filename="../src/stackingservice.cpp" line="850" />
         <source>Could not read the reference frame.</source>
         <translation>基準のフレームを読み込めませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="979" />
+        <location filename="../src/stackingservice.cpp" line="854" />
         <source>These frames are not colour (OSC or 3-plane). Choose Mono.</source>
         <translation>これらのフレームはカラー（OSCまたは3プレーン）ではありません。「モノクロ」を選んでください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1140" />
+        <location filename="../src/stackingservice.cpp" line="1015" />
         <source>Master dark</source>
         <translation>マスターダーク</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1839" />
-        <location filename="../src/stackingservice.cpp" line="1860" />
+        <location filename="../src/stackingservice.cpp" line="1714" />
+        <location filename="../src/stackingservice.cpp" line="1735" />
         <source>Canceled.</source>
         <translation>キャンセルしました。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1149" />
+        <location filename="../src/stackingservice.cpp" line="1024" />
         <source>Some darks have a different exposure time than the photos, so noise may remain.</source>
         <translation>写真と露出時間が違うダークがあるため、ノイズが残ることがあります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="618" />
+        <location filename="../src/stackingservice.cpp" line="493" />
         <source>Stopping</source>
         <translation>途中で止める</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="950" />
+        <location filename="../src/stackingservice.cpp" line="825" />
         <source>The comet could not be followed, because at least one of the two marked photos has no time in it. Mark the comet in two other photos.</source>
         <translation>彗星を追えませんでした。印を付けた 2 枚のうち、少なくとも 1 枚に時刻がありません。別の 2 枚で印を付けてください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="955" />
+        <location filename="../src/stackingservice.cpp" line="830" />
         <source>The photos were lined up to another photo, because the one you chose has no time in it.</source>
         <translation>選んだ写真に時刻がないため、別の写真を基準に位置を合わせました。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="958" />
+        <location filename="../src/stackingservice.cpp" line="833" />
         <source>%1 of %2 photos have no time in them, so the time in the file name was used.</source>
         <translation>%2枚中%1枚の写真に時刻がないため、ファイル名の時刻を使いました。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="960" />
+        <location filename="../src/stackingservice.cpp" line="835" />
         <source>%1 of %2 photos were left out. They have no time in them, so the comet's place is not known.</source>
         <translation>%2枚中%1枚の写真は使いませんでした。時刻がなく、彗星の位置がわからないためです。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1152" />
+        <location filename="../src/stackingservice.cpp" line="1027" />
         <source>Master bias</source>
         <translation>マスターバイアス</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1154" />
+        <location filename="../src/stackingservice.cpp" line="1029" />
         <source>Master flat</source>
         <translation>マスターフラット</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1039" />
         <source>darks</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1165" />
+        <location filename="../src/stackingservice.cpp" line="1040" />
         <source>flats</source>
         <translation>フラット</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1166" />
+        <location filename="../src/stackingservice.cpp" line="1041" />
         <source>bias</source>
         <translation>バイアス</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1168" />
+        <location filename="../src/stackingservice.cpp" line="1043" />
         <source>Some calibration frames didn't match the lights' size and were skipped (%1 used).</source>
         <translation>ライトとサイズの違うキャリブレーションフレームは使いませんでした（%1枚を使用）。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1198" />
+        <location filename="../src/stackingservice.cpp" line="1073" />
         <source>The flats are empty or darker than the bias frames, so they were not used.</source>
         <translation>フラットが空か、バイアスより暗いため、使用しませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1206" />
+        <location filename="../src/stackingservice.cpp" line="1081" />
         <source>The flats were used without bias frames, so the corners of the picture may be too bright.</source>
         <translation>バイアスなしでフラットを使ったため、画像の四隅が明るすぎることがあります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1208" />
+        <location filename="../src/stackingservice.cpp" line="1083" />
         <source>The flats were used without bias frames, so the corners of the picture may be too dark.</source>
         <translation>バイアスなしでフラットを使ったため、画像の四隅が暗すぎることがあります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1243" />
-        <location filename="../src/stackingservice.cpp" line="1352" />
+        <location filename="../src/stackingservice.cpp" line="1118" />
+        <location filename="../src/stackingservice.cpp" line="1227" />
         <source>The reference frame has too few stars to align to.</source>
         <translation>基準のフレームの星が少なすぎて、位置合わせができません。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1304" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
         <source>Aligning</source>
         <translation>位置合わせ中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1348" />
+        <location filename="../src/stackingservice.cpp" line="1223" />
         <source>Finding the stars</source>
         <translation>星を探しています</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1357" />
+        <location filename="../src/stackingservice.cpp" line="1232" />
         <source>Placing the photos on the sky</source>
         <translation>写真を空に配置しています</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1370" />
+        <location filename="../src/stackingservice.cpp" line="1245" />
         <source>%1 of %2 photos could not be placed by their stars and were left out.</source>
         <translation>%2枚のうち%1枚は、星で位置を決められなかったため除きました。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1374" />
+        <location filename="../src/stackingservice.cpp" line="1249" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. The camera's rotation is not recorded, so they may be turned slightly.</source>
         <translation>望遠鏡の向きで配置した写真: %2枚中%1枚。カメラの回転が記録されていないため、少し傾いている場合があります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1407" />
+        <location filename="../src/stackingservice.cpp" line="1282" />
         <source>The comet could not be followed, because one of the two marked photos could not be lined up. Mark it in two other photos.</source>
         <translation>彗星を追えませんでした。印を付けた 2 枚のうち 1 枚の位置を合わせられませんでした。別の 2 枚で印を付けてください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1434" />
+        <location filename="../src/stackingservice.cpp" line="1309" />
         <source>The darks or bias frames are as bright as the photos, or brighter. They may not belong to these photos, and the picture may come out too dark.</source>
         <translation>ダークかバイアスが、写真と同じかそれ以上に明るくなっています。この写真用ではないかもしれません。画像が暗くなりすぎることがあります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1779" />
+        <location filename="../src/stackingservice.cpp" line="1654" />
         <source>Auto colour balance was skipped, because at least one colour has no usable brightness.</source>
         <translation>少なくとも1つの色に使える明るさがないため、カラーバランスの自動調整は行いませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1841" />
+        <location filename="../src/stackingservice.cpp" line="1716" />
         <source>There is not enough free memory for this picture. Close other programs, turn drizzle off or choose a half-size output.</source>
         <translation>この画像を作るための空きメモリが足りません。ほかのソフトを閉じるか、ドリズルをオフにするか、半分のサイズの出力を選んでください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1843" />
+        <location filename="../src/stackingservice.cpp" line="1718" />
         <source>Stacking stopped because of an unexpected problem with one of the photos. Check the photos and try again.</source>
         <translation>写真の1枚で予期しない問題が起きたため、スタックを中止しました。写真を確認して、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1362" />
+        <location filename="../src/stackingservice.cpp" line="1237" />
         <source>The mosaic canvas is too large to stack in memory.</source>
         <translation>モザイクが大きすぎて、メモリー内でスタックできません。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1366" />
+        <location filename="../src/stackingservice.cpp" line="1241" />
         <source>This mosaic is too large to drizzle in memory. Turn drizzle off or make it smaller.</source>
         <translation>このモザイクは大きすぎるため、メモリー上でドリズルできません。ドリズルをオフにするか、モザイクを小さくしてください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1381" />
+        <location filename="../src/stackingservice.cpp" line="1256" />
         <source>Measuring the sky</source>
         <translation>空の明るさを測定中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1412" />
+        <location filename="../src/stackingservice.cpp" line="1287" />
         <source>The comet needs to be marked in two photos taken at different times.</source>
         <translation>彗星の印は、違う時刻に撮った 2 枚の写真に付けてください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1289" />
-        <location filename="../src/stackingservice.cpp" line="1304" />
-        <location filename="../src/stackingservice.cpp" line="1563" />
+        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
         <source>Measuring</source>
         <translation>測定中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1375" />
+        <location filename="../src/stackingservice.cpp" line="1250" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. Stars there may look doubled.</source>
         <translation>望遠鏡の向きをもとに配置：%2枚中%1枚。その部分の星は二重に見えることがあります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1456" />
+        <location filename="../src/stackingservice.cpp" line="1331" />
         <source>There were too few similar photos to pick the best ones, so all were used.</source>
         <translation>似た写真が少なく、どれが良いか判断できないため、1枚も外していません。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1476" />
+        <location filename="../src/stackingservice.cpp" line="1351" />
         <source>This picture needs about %1 GB of free memory, and %2 GB is free. Turn drizzle off, choose a half-size output or close other programs.</source>
         <translation>この画像には約%1 GBの空きメモリが必要ですが、空きは%2 GBです。ドリズルをオフにするか、半分のサイズの出力を選ぶか、ほかのソフトを閉じてください。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1563" />
-        <location filename="../src/stackingservice.cpp" line="1607" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
+        <location filename="../src/stackingservice.cpp" line="1482" />
         <source>Combining</source>
         <translation>合成中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1587" />
+        <location filename="../src/stackingservice.cpp" line="1462" />
         <source>Fewer than two frames could be placed into the mosaic.</source>
         <translation>モザイクに配置できたフレームが2枚未満でした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1588" />
+        <location filename="../src/stackingservice.cpp" line="1463" />
         <source>Fewer than two frames could be aligned to the reference.</source>
         <translation>基準に位置を合わせられたフレームが2枚未満でした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1589" />
+        <location filename="../src/stackingservice.cpp" line="1464" />
         <source>Fewer than two frames could be read.</source>
         <translation>読み込めたフレームが2枚未満でした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1628" />
+        <location filename="../src/stackingservice.cpp" line="1503" />
         <source>With fewer than 4 photos, trails and hot pixels can only be partly removed.</source>
         <translation>写真が4枚未満の場合、光の跡やホットピクセルは一部しか取り除けません。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1634" />
+        <location filename="../src/stackingservice.cpp" line="1509" />
         <source>%1 of %2 photos could not be used. They may be damaged, have another size, or not line up.</source>
         <translation>%2枚中%1枚の写真を使えませんでした。壊れている、サイズが違う、または位置が合わない可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1649" />
+        <location filename="../src/stackingservice.cpp" line="1524" />
         <source>Drizzling</source>
         <translation>ドリズル処理中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1735" />
+        <location filename="../src/stackingservice.cpp" line="1610" />
         <source>Drizzle works best with 15 or more photos. This one had %1.</source>
         <translation>ドリズルは写真が15枚以上あると効果的です。今回は%1枚でした。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1737" />
+        <location filename="../src/stackingservice.cpp" line="1612" />
         <source>%1% of the drizzled picture had no photo data at that size and was filled in from the ordinary picture.</source>
         <translation>ドリズル画像の%1%はこの大きさでのデータがなかったため、通常の画像で補いました。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1784" />
+        <location filename="../src/stackingservice.cpp" line="1659" />
         <source>Writing</source>
         <translation>書き込み中</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1815" />
+        <location filename="../src/stackingservice.cpp" line="1690" />
         <source>Could not write the stacked FITS file. Check that the drive is connected and has enough free space.</source>
         <translation>スタックしたFITSファイルを書き込めませんでした。ドライブが接続されていて、空き容量が十分にあるか確認してください。</translation>
     </message>
@@ -14914,59 +15866,60 @@ Meridian picks one again.</source>
 <context>
     <name>UpdateService</name>
     <message>
-        <location filename="../src/updateservice.cpp" line="265" />
+        <location filename="../src/updateservice.cpp" line="274" />
         <source>GitHub could not be reached. Check your internet connection and try again.</source>
         <translation>GitHubに接続できませんでした。インターネット接続を確認して、もう一度試してください。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="274" />
+        <location filename="../src/updateservice.cpp" line="283" />
         <source>The new version was not installed. You still have Meridian %1.</source>
         <translation>新しいバージョンはインストールされませんでした。Meridian %1のままです。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="359" />
+        <location filename="../src/updateservice.cpp" line="368" />
         <source>Another Meridian window is already getting this update.</source>
         <translation>別のMeridianのウィンドウが、このアップデートをダウンロードしています。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="378" />
+        <location filename="../src/updateservice.cpp" line="387" />
         <source>There is not enough free space for the update. It needs %1 MB.</source>
         <translation>アップデートに必要な空き容量が足りません。%1 MB必要です。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="620" />
+        <location filename="../src/updateservice.cpp" line="629" />
         <source>Another Meridian window is still working. Let it finish, then try again.</source>
         <translation>別のMeridianのウィンドウがまだ作業中です。終わってから、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="648" />
+        <location filename="../src/updateservice.cpp" line="643" />
+        <location filename="../src/updateservice.cpp" line="661" />
         <source>This computer did not let the new version be installed. Get it from the download page instead.</source>
         <translation>このパソコンでは新しいバージョンをインストールできませんでした。代わりにダウンロードページから入手してください。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="360" />
-        <location filename="../src/updateservice.cpp" line="383" />
-        <location filename="../src/updateservice.cpp" line="549" />
+        <location filename="../src/updateservice.cpp" line="369" />
+        <location filename="../src/updateservice.cpp" line="392" />
+        <location filename="../src/updateservice.cpp" line="558" />
         <source>Meridian could not be replaced. Check that its folder is not write-protected.</source>
         <translation>Meridianを入れ替えられませんでした。フォルダーが書き込み禁止になっていないか確認してください。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="423" />
-        <location filename="../src/updateservice.cpp" line="450" />
-        <location filename="../src/updateservice.cpp" line="625" />
+        <location filename="../src/updateservice.cpp" line="432" />
+        <location filename="../src/updateservice.cpp" line="459" />
+        <location filename="../src/updateservice.cpp" line="634" />
         <source>The download was damaged, so nothing was changed. Try again later.</source>
         <translation>ダウンロードしたファイルが壊れていたため、何も変更していません。あとでもう一度試してください。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="415" />
         <location filename="../src/updateservice.cpp" line="424" />
-        <location filename="../src/updateservice.cpp" line="460" />
-        <location filename="../src/updateservice.cpp" line="548" />
+        <location filename="../src/updateservice.cpp" line="433" />
+        <location filename="../src/updateservice.cpp" line="469" />
+        <location filename="../src/updateservice.cpp" line="557" />
         <source>The update could not be saved. The drive may be full.</source>
         <translation>アップデートを保存できませんでした。ドライブがいっぱいかもしれません。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="514" />
+        <location filename="../src/updateservice.cpp" line="523" />
         <source>The new version does not start on this computer, so nothing was changed.</source>
         <translation>新しいバージョンはこのパソコンで起動しないため、何も変更していません。</translation>
     </message>
@@ -15545,22 +16498,23 @@ Meridian picks one again.</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="130" />
+        <location filename="../src/wikiservice.cpp" line="141" />
         <source>Invalid JSON</source>
         <translation>JSONデータが無効です</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="138" />
+        <location filename="../src/wikiservice.cpp" line="149" />
         <source>No results</source>
         <translation>結果がありません</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="155" />
         <source>No Wikipedia article found</source>
         <translation>Wikipediaの記事が見つかりませんでした</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="110" />
+        <location filename="../src/wikiservice.cpp" line="132" />
         <source>Wikipedia is busy. Try again in a few minutes.</source>
         <translation>Wikipediaが混み合っています。数分後にもう一度お試しください。</translation>
     </message>

@@ -286,6 +286,17 @@ inline float RawPhoto::px(qint64 idx) const
     return std::isfinite(shown) ? shown : 0.0f;
 }
 
+struct EvenPhoto
+{
+    int     W = 0, H = 0;
+    qint64  planes = 1, ppPlane = 0;
+    QString bayerPat;
+    const SkyGlow::View &picture;
+
+    explicit EvenPhoto(const SkyGlow::View &from) : W(from.width), H(from.height), planes(from.channels), ppPlane(qint64(from.width) * from.height), picture(from) {}
+    float px(qint64 idx) const { return (*picture.plane[idx / ppPlane])[size_t(idx % ppPlane)]; }
+};
+
 constexpr int kBayer[4][4] = {
     {0, 1, 1, 2},
     {1, 0, 2, 1},
@@ -293,7 +304,8 @@ constexpr int kBayer[4][4] = {
     {2, 1, 1, 0},
 };
 
-int patternOf(const RawPhoto &photo)
+template <typename Photo>
+int patternOf(const Photo &photo)
 {
     if (photo.bayerPat.isEmpty() || photo.planes != 1 || photo.W < 2 || photo.H < 2) return -1;
     return photo.bayerPat == "RGGB" ? 0 : photo.bayerPat == "GRBG" ? 1 : photo.bayerPat == "GBRG" ? 2 : 3;
@@ -305,7 +317,21 @@ struct Samples
     int channels = 1;
 };
 
-Samples sample(const RawPhoto &photo, bool withSteps)
+template <typename Photo>
+EmptyBorder borderOf(const Photo &photo)
+{
+    if (patternOf(photo) >= 0) return {};
+    return EmptyBorder::find(photo.W, photo.H, photo.planes >= 3 ? 3 : 1, [&photo](int c, qint64 at) { return photo.px(photo.ppPlane * c + at); });
+}
+
+template <typename Photo>
+bool inBorder(const Photo &photo, const EmptyBorder &border, qint64 at)
+{
+    return !border.isEmpty() && border.covers([&photo](int c, qint64 p) { return photo.px(photo.ppPlane * c + p); }, int(at % photo.W), int(at / photo.W));
+}
+
+template <typename Photo>
+Samples sample(const Photo &photo, bool withSteps, const EmptyBorder &border)
 {
     Samples s;
     const int pattern = patternOf(photo);
@@ -336,10 +362,10 @@ Samples sample(const RawPhoto &photo, bool withSteps)
             for (int i = 0; i < count; ++i) {
                 const qint64 at = (qint64)(i * stride);
                 const float v = photo.px(off + at);
-                if (v == 0.0f) continue;
+                if (v == 0.0f || inBorder(photo, border, at)) continue;
                 s.values[c].push_back(v);
                 if (withSteps && at % photo.W + 4 < photo.W)
-                    if (const float next = photo.px(off + at + 4); next != 0.0f) s.steps[c].push_back(std::abs(v - next));
+                    if (const float next = photo.px(off + at + 4); next != 0.0f && !inBorder(photo, border, at + 4)) s.steps[c].push_back(std::abs(v - next));
             }
             if (s.values[c].empty()) s.values[c].assign(count, 0.0f);
         }
@@ -400,9 +426,10 @@ Levels suitedLevels(Samples &s)
     return levels;
 }
 
-Levels measure(const RawPhoto &photo, const PictureMaker::Look &look)
+template <typename Photo>
+Levels measure(const Photo &photo, const PictureMaker::Look &look, const EmptyBorder &border)
 {
-    Samples s = sample(photo, look.automatic);
+    Samples s = sample(photo, look.automatic, border);
     Levels levels = look.automatic ? suitedLevels(s) : chosenLevels(s, look);
     for (int c = 0; c < 3; ++c) {
         if (!std::isfinite(levels.low[c]) || !std::isfinite(levels.high[c])) {
@@ -415,8 +442,8 @@ Levels measure(const RawPhoto &photo, const PictureMaker::Look &look)
     return levels;
 }
 
-template <typename Curve>
-QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const Curve &curve)
+template <typename Photo, typename Curve>
+QImage paint(const Photo &photo, bool topFirst, const Levels &levels, const Curve &curve)
 {
     const int W = photo.W, H = photo.H;
     const auto px = [&photo](qint64 at) { return photo.px(at); };
@@ -491,19 +518,11 @@ QImage paint(const RawPhoto &photo, bool topFirst, const Levels &levels, const C
 QMutex s_measuring;
 QHash<QString, double> s_knees;
 
-}
-
-QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &look)
+template <typename Photo>
+QImage show(const Photo &photo, bool topFirst, const QString &path, const PictureMaker::Look &look)
 {
-    if (path.endsWith(".jpg",  Qt::CaseInsensitive) ||
-        path.endsWith(".jpeg", Qt::CaseInsensitive)) {
-        return QImage(path);
-    }
-
-    RawPhoto photo;
-    if (!photo.open(path)) return {};
-    const Levels levels = measure(photo, look);
-    const bool topFirst = SkyPlacement::topRowFirst(FitsParser::parseHeader(path));
+    const EmptyBorder border = borderOf(photo);
+    const Levels levels = measure(photo, look, border);
     QImage image;
     if (look.automatic) {
         std::vector<float> table(65536);
@@ -516,16 +535,54 @@ QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &l
         image = paint(photo, topFirst, levels, [a = look.stretch](double x) { return asinhStretch(x, a); });
     }
 
+    if (!border.isEmpty() && !image.isNull()) {
+        const int bytes = image.depth() / 8;
+        uchar *const bits = image.bits();
+        const qsizetype stride = image.bytesPerLine();
+        EmptyBorder::eachRow(photo.H, [&](int y) {
+            uchar *const line = bits + (topFirst ? y : photo.H - 1 - y) * stride;
+            for (int x = 0; x < photo.W; ++x)
+                if (inBorder(photo, border, qint64(y) * photo.W + x)) {
+                    if (bytes == 4) reinterpret_cast<QRgb *>(line)[x] = qRgb(0, 0, 0); else line[x] = 0;
+                }
+        });
+    }
+
     applyBoxBlur(image, look.denoise);
     applyToneAdjust(image, look.brightness, look.contrast, look.gamma, look.saturation);
     return image;
+}
+
+}
+
+QImage FitsImageProvider::plain(const QString &path, const PictureMaker::Look &look)
+{
+    if (path.endsWith(".jpg",  Qt::CaseInsensitive) ||
+        path.endsWith(".jpeg", Qt::CaseInsensitive)) {
+        return QImage(path);
+    }
+
+    RawPhoto photo;
+    if (!photo.open(path)) return {};
+    return show(photo, SkyPlacement::topRowFirst(FitsParser::parseHeader(path)), path, look);
+}
+
+QImage FitsImageProvider::plain(const SkyGlow::View &picture, bool topFirst, const QString &path, const PictureMaker::Look &look)
+{
+    return show(EvenPhoto(picture), topFirst, path, look);
+}
+
+Levels FitsImageProvider::levels(const SkyGlow::View &picture, const PictureMaker::Look &look)
+{
+    const EvenPhoto photo(picture);
+    return measure(photo, look, borderOf(photo));
 }
 
 std::optional<Levels> FitsImageProvider::levels(const QString &path, const PictureMaker::Look &look)
 {
     RawPhoto photo;
     if (!photo.open(path)) return std::nullopt;
-    return measure(photo, look);
+    return measure(photo, look, borderOf(photo));
 }
 
 double FitsImageProvider::suitedStretch(const QString &path)

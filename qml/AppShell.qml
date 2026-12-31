@@ -272,8 +272,21 @@ Item {
     function toggleGuide(page) { (page === shell.poppedPage ? popTips : tips).toggle() }
     function startGuide(page) {
         var guide = page === shell.poppedPage ? popTips : tips
-        shell.go(page)
+        glowGuide = page === "glow"
+        shell.go(glowGuide ? "viewer" : page)
         guide.start()
+    }
+
+    property bool glowGuide: false
+    readonly property bool glowToolsOpen: shell.page === "viewer" && viewerManager.hasFile && appSettings.advanced
+                                          && viewerManager.reusedViewer.glowPanel !== null && viewerManager.reusedViewer.glowPanel.open
+    onGlowToolsOpenChanged: {
+        if (!glowToolsOpen) { if (!tips.begun.glow) glowGuide = false }
+        else if ((!tips.shown || tips.opening) && !tips.isSeen("guides-off") && !tips.isSeen("guide-glow")) glowGuide = true
+    }
+    Connections {
+        target: appSettings
+        function onTipsSeenChanged() { if (appSettings.tipsSeen.length === 0) shell.glowGuide = false }
     }
     function guidesOff() { shell.say(qsTr("Guides are off. Press Guide at the top of a page to see its steps.")) }
 
@@ -511,8 +524,9 @@ Item {
         height: implicitHeight
         shell: shell
         host: stage
-        page: shell.page === shell.poppedPage ? "" : shell.page
+        page: shell.page === shell.poppedPage ? "" : shell.page === "viewer" && shell.glowGuide ? "glow" : shell.page
         onPageWanted: function(page) { shell.go(page) }
+        onClosed: shell.glowGuide = false
         onTurnedOff: shell.guidesOff()
     }
 
@@ -954,6 +968,7 @@ Item {
         onRemoveRowRequested: function(path) { filesPage.view.removeRow(path); scanner.forgetPhotos([path]) }
         onSectionRequested: function(section) { shell.go(section === 2 ? "check" : section === 3 ? "stack" : "viewer") }
         onCloseRequested: shell.back()
+        onGlowGuideWanted: shell.startGuide("glow")
     }
 
     LocationDialog {

@@ -43,6 +43,7 @@
 #include <QQuickWindow>
 #include <QSettings>
 #include <QStandardPaths>
+#include <functional>
 #include <memory>
 
 inline void useMeridianStyle(QQmlEngine &engine)
@@ -100,7 +101,7 @@ struct GuidesApp
     LightCurves             lightCurves;
     QQmlApplicationEngine   engine;
 
-    explicit GuidesApp(const QString &telescope = {}) : seestarService(telescope)
+    explicit GuidesApp(const QString &telescope = {}, const std::function<void(QQmlApplicationEngine &)> &prepare = {}) : seestarService(telescope)
     {
         QObject::connect(&scanner, &FitsScanner::scanCompleted, &engine, [this](const QVariantList &rows, const QVariantList &targets, const QVariantList &calibration) {
             metadataModel.setData(rows, { "Frame Type", "File", "Target", "Start Time UTC", "Exposure Time s", "Rejected" });
@@ -122,6 +123,7 @@ struct GuidesApp
             { "worldClock", &worldClock }, { "language", &language }, { "updateService", &updateService },
             { "lightCurves", &lightCurves } };
         for (const auto &[name, service] : services) engine.rootContext()->setContextProperty(QString::fromLatin1(name), service);
+        if (prepare) prepare(engine);
         engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Meridian/qml/main.qml")));
         if (!window()) return;
         window()->showNormal();

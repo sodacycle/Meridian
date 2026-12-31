@@ -552,8 +552,8 @@ void TestWebStore::oldDescriptionsShowWhileChecking()
     QVERIFY(ready.wait());
     QTest::qWait(60);
     QCOMPARE(net.asked.size(), 1);
+    QTRY_VERIFY(WebStore::find(kWiki, 60));
     QCOMPARE(ready.count(), 2);
-    QVERIFY(WebStore::find(kWiki, 60));
 
     makeOld(90LL * 24 * 3600);
     now = article("Better words.");

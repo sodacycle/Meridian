@@ -11,10 +11,15 @@ qt_add_library(meridian_backend STATIC
     ${MERIDIAN_SRC}/starfinder.h          ${MERIDIAN_SRC}/starfinder.cpp
     ${MERIDIAN_SRC}/framecullingservice.h ${MERIDIAN_SRC}/framecullingservice.cpp
     ${MERIDIAN_SRC}/stackingservice.h     ${MERIDIAN_SRC}/stackingservice.cpp
+    ${MERIDIAN_SRC}/fitswriter.h          ${MERIDIAN_SRC}/fitswriter.cpp
     ${MERIDIAN_SRC}/skyplacement.h        ${MERIDIAN_SRC}/skyplacement.cpp
     ${MERIDIAN_SRC}/skymosaic.h        ${MERIDIAN_SRC}/skymosaic.cpp
     ${MERIDIAN_SRC}/fitsimageprovider.h   ${MERIDIAN_SRC}/fitsimageprovider.cpp
     ${MERIDIAN_SRC}/picturemaker.h        ${MERIDIAN_SRC}/picturemaker.cpp
+    ${MERIDIAN_SRC}/emptyborder.h
+    ${MERIDIAN_SRC}/skyglow.h             ${MERIDIAN_SRC}/skyglow.cpp
+    ${MERIDIAN_SRC}/skyglowstore.h        ${MERIDIAN_SRC}/skyglowstore.cpp
+    ${MERIDIAN_SRC}/skyglowservice.h      ${MERIDIAN_SRC}/skyglowservice.cpp
     ${MERIDIAN_SRC}/pictureservice.h      ${MERIDIAN_SRC}/pictureservice.cpp
     ${MERIDIAN_SRC}/starmatch.h        ${MERIDIAN_SRC}/starmatch.cpp
     ${MERIDIAN_SRC}/seestarservice.h      ${MERIDIAN_SRC}/seestarservice.cpp
@@ -72,8 +77,11 @@ meridian_add_test(tst_worldwide)
 meridian_add_test(tst_imaging)
 meridian_add_test(tst_culling)
 meridian_add_test(tst_stacking)
+meridian_add_test(tst_fitswriter)
 meridian_add_test(tst_finishing)
 meridian_add_test(tst_autolook)
+meridian_add_test(tst_skyglow)
+meridian_add_test(tst_skyglowservice)
 meridian_add_test(tst_fileorganizer)
 meridian_add_test(tst_intake)
 meridian_add_test(tst_frontdoor)
@@ -99,6 +107,18 @@ qt_add_resources(tst_autolook tst_autolook_catalog
     FILES
         "${MERIDIAN_SRC}/ngc-ic-messier-catalog.json"
         "${MERIDIAN_SRC}/bright-stars.json"
+)
+qt_add_resources(tst_skyglow tst_skyglow_catalog
+    PREFIX "/"
+    BASE "${CMAKE_SOURCE_DIR}"
+    FILES
+        "${MERIDIAN_SRC}/ngc-ic-messier-catalog.json"
+)
+qt_add_resources(tst_skyglowservice tst_skyglowservice_catalog
+    PREFIX "/"
+    BASE "${CMAKE_SOURCE_DIR}"
+    FILES
+        "${MERIDIAN_SRC}/ngc-ic-messier-catalog.json"
 )
 target_compile_definitions(tst_features PRIVATE MERIDIAN_QM_DIR="${CMAKE_BINARY_DIR}/i18n")
 add_dependencies(tst_features Meridian)

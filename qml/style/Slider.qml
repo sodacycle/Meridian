@@ -7,6 +7,7 @@ T.Slider {
     implicitWidth: horizontal ? 160 : 24
     implicitHeight: horizontal ? 24 : 160
     padding: 4
+    Keys.onShortcutOverride: function(event) { event.accepted = event.key === Qt.Key_Left || event.key === Qt.Key_Right }
 
     handle: Rectangle {
         x: control.leftPadding + (control.horizontal ? control.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)

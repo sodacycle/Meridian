@@ -533,7 +533,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="55" />
-        <location filename="../qml/AppShell.qml" line="540" />
+        <location filename="../qml/AppShell.qml" line="554" />
         <source>Calendar</source>
         <translation>Calendrier</translation>
     </message>
@@ -544,7 +544,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="57" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Photo viewer</source>
         <translation>Visionneuse</translation>
     </message>
@@ -565,7 +565,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="59" />
-        <location filename="../qml/AppShell.qml" line="568" />
+        <location filename="../qml/AppShell.qml" line="582" />
         <source>Totals</source>
         <translation>Totaux</translation>
     </message>
@@ -576,7 +576,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="60" />
-        <location filename="../qml/AppShell.qml" line="603" />
+        <location filename="../qml/AppShell.qml" line="617" />
         <source>Calibration frames</source>
         <translation>Images de calibration</translation>
     </message>
@@ -587,7 +587,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="61" />
-        <location filename="../qml/AppShell.qml" line="615" />
+        <location filename="../qml/AppShell.qml" line="629" />
         <source>Sky paths</source>
         <translation>Trajets dans le ciel</translation>
     </message>
@@ -618,7 +618,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="64" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Check photos</source>
         <translation>Vérifier les photos</translation>
     </message>
@@ -629,7 +629,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="65" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Stacking</source>
         <translation>Empilement</translation>
     </message>
@@ -670,7 +670,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="69" />
-        <location filename="../qml/AppShell.qml" line="635" />
+        <location filename="../qml/AppShell.qml" line="649" />
         <source>Plan ahead</source>
         <translation>Prévoir</translation>
     </message>
@@ -691,7 +691,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="71" />
-        <location filename="../qml/AppShell.qml" line="673" />
+        <location filename="../qml/AppShell.qml" line="687" />
         <source>Sky map</source>
         <translation>Carte du ciel</translation>
     </message>
@@ -766,27 +766,27 @@
         <translation>Chaque page montre à nouveau son guide à sa prochaine ouverture.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="278" />
+        <location filename="../qml/AppShell.qml" line="291" />
         <source>Guides are off. Press Guide at the top of a page to see its steps.</source>
         <translation>Les guides sont désactivés. Cliquez sur « Guide » en haut d'une page pour voir ses étapes.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Show guides again</source>
         <translation>Remontrer les guides</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every page offers its guide once more, and the ticks in Help are cleared. This works at once.</source>
         <translation>Chaque page propose à nouveau son guide, et les coches de l'Aide sont effacées. L'effet est immédiat.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every guide is already waiting to be shown.</source>
         <translation>Tous les guides sont déjà prêts à s'afficher.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="326" />
+        <location filename="../qml/AppShell.qml" line="339" />
         <source>Meridian has already been updated. The new version opens the next time you start Meridian.</source>
         <translation>Meridian a déjà été mis à jour. La nouvelle version s'ouvrira au prochain démarrage de Meridian.</translation>
     </message>
@@ -801,705 +801,705 @@
         <translation>Comment a changé la luminosité des étoiles que vous avez mesurées avec le Seestar.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photo.</source>
         <translation>%1 photo lue.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photos.</source>
         <translation>%1 photos lues.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="383" />
+        <location filename="../qml/AppShell.qml" line="396" />
         <source>This file could not be read from the disk: %1</source>
         <translation>Ce fichier n'a pas pu être lu sur le disque : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="384" />
+        <location filename="../qml/AppShell.qml" line="397" />
         <source>One photo could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>Une photo n'a pas pu être lue sur le disque. Le disque est peut-être usé : copiez vite vos photos ailleurs.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="385" />
+        <location filename="../qml/AppShell.qml" line="398" />
         <source>%1 photos could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>%1 photos n'ont pas pu être lues sur le disque. Le disque est peut-être usé : copiez vite vos photos ailleurs.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="388" />
-        <location filename="../qml/AppShell.qml" line="389" />
+        <location filename="../qml/AppShell.qml" line="401" />
+        <location filename="../qml/AppShell.qml" line="402" />
         <source>Your photos could not be read: %1</source>
         <translation>Impossible de lire vos photos : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="397" />
+        <location filename="../qml/AppShell.qml" line="410" />
         <source>Siril is starting. Its copies of the photos are in %1</source>
         <translation>Siril démarre. Ses copies des photos sont dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="398" />
+        <location filename="../qml/AppShell.qml" line="411" />
         <source>Siril is starting.</source>
         <translation>Siril démarre.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="406" />
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="419" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Saved to %1</source>
         <translation>Enregistré dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Could not write %1</source>
         <translation>Impossible d'écrire %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="422" />
+        <location filename="../qml/AppShell.qml" line="435" />
         <source>Error: %1</source>
         <translation>Erreur : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>No JPEGs found.</source>
         <translation>Aucun JPEG trouvé.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEG.</source>
         <translation>%1 JPEG trouvé.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEGs.</source>
         <translation>%1 JPEG trouvés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="444" />
+        <location filename="../qml/AppShell.qml" line="457" />
         <source>Stopped. The copies that are left are still in %1</source>
         <translation>Arrêté. Les copies restantes sont toujours dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="445" />
+        <location filename="../qml/AppShell.qml" line="458" />
         <source>The copies could not be moved. They are still in %1</source>
         <translation>Les copies n'ont pas pu être déplacées. Elles sont toujours dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in the Trash.</source>
         <translation>Les copies sont dans la corbeille.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in %1</source>
         <translation>Les copies sont dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEG in the Trash</source>
         <translation>%1 JPEG dans la corbeille</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEGs in the Trash</source>
         <translation>%1 JPEG dans la corbeille</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 file could not be moved.</source>
         <translation>%1 fichier n'a pas pu être déplacé.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 files could not be moved.</source>
         <translation>%1 fichiers n'ont pas pu être déplacés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copy set aside.</source>
         <translation>Copier et trier : %1 copie exacte mise de côté.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copies set aside.</source>
         <translation>Copier et trier : %1 copies exactes mises de côté.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="469" />
+        <location filename="../qml/AppShell.qml" line="482" />
         <source>Copy and sort: %1</source>
         <translation>Copier et trier : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="472" />
+        <location filename="../qml/AppShell.qml" line="485" />
         <source>Copy and sort: %1 copied, %2 sorted, %3 JPEGs moved, %4 JPEGs in the Trash.</source>
         <translation>Copier et trier : %1 copiées, %2 triées, %3 JPEG déplacés, %4 JPEG dans la corbeille.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="527" />
+        <location filename="../qml/AppShell.qml" line="541" />
         <source>This page is open in its own window</source>
         <translation>Cette page est ouverte dans sa propre fenêtre</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Bring it back here</source>
         <translation>La ramener ici</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Closes the other window and shows the page here again.</source>
         <translation>Ferme l'autre fenêtre et affiche à nouveau la page ici.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="541" />
+        <location filename="../qml/AppShell.qml" line="555" />
         <source>What you photographed each night. Click a name to see its files.</source>
         <translation>Ce que vous avez photographié chaque nuit. Cliquez sur un nom pour voir ses fichiers.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="546" />
+        <location filename="../qml/AppShell.qml" line="560" />
         <source>Show all objects</source>
         <translation>Afficher tous les objets</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="547" />
+        <location filename="../qml/AppShell.qml" line="561" />
         <source>The calendar shows only what you chose. This shows every object again.</source>
         <translation>Le calendrier ne montre que ce que vous avez choisi. Ceci affiche à nouveau tous les objets.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="569" />
+        <location filename="../qml/AppShell.qml" line="583" />
         <source>Time spent on each object, and how much of each catalog you have</source>
         <translation>Le temps passé sur chaque objet et la part de chaque catalogue que vous avez déjà</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Save a report…</source>
         <translation>Enregistrer un rapport…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Goes to Reports, where you can save these totals to print or open as a spreadsheet.</source>
         <translation>Va à « Rapports », où vous pouvez enregistrer ces totaux pour les imprimer ou les ouvrir dans un tableur.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="604" />
+        <location filename="../qml/AppShell.qml" line="618" />
         <source>Darks, flats and bias frames, which remove dust shadows and sensor noise when stacking</source>
         <translation>Darks, flats et bias, qui retirent les ombres de poussière et le bruit du capteur lors de l'empilement</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="607" />
+        <location filename="../qml/AppShell.qml" line="621" />
         <source>None found in your folders.</source>
         <translation>Aucune trouvée dans vos dossiers.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="616" />
+        <location filename="../qml/AppShell.qml" line="630" />
         <source>How the objects you have photographed cross your sky</source>
         <translation>Comment les objets que vous avez photographiés traversent votre ciel</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="636" />
+        <location filename="../qml/AppShell.qml" line="650" />
         <source>Weather, Moon and the objects you have planned for each night</source>
         <translation>La météo, la Lune et les objets prévus pour chaque nuit</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="643" />
+        <location filename="../qml/AppShell.qml" line="657" />
         <source>Where are you looking from?</source>
         <translation>D'où observez-vous ?</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="644" />
+        <location filename="../qml/AppShell.qml" line="658" />
         <source>Meridian needs a place before it can tell when it gets dark.</source>
         <translation>Meridian a besoin d'un lieu pour savoir quand la nuit tombe.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Set my location</source>
         <translation>Indiquer mon lieu</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Let Meridian find your place, or type it in.</source>
         <translation>Laissez Meridian trouver votre lieu, ou saisissez-le.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="650" />
+        <location filename="../qml/AppShell.qml" line="664" />
         <source>No object chosen</source>
         <translation>Aucun objet choisi</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="652" />
+        <location filename="../qml/AppShell.qml" line="666" />
         <source>Give it a time in the list under the calendar.</source>
         <translation>Donnez-lui un horaire dans la liste sous le calendrier.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="653" />
+        <location filename="../qml/AppShell.qml" line="667" />
         <source>Choose one from the list to add it to a night.</source>
         <translation>Choisissez-en un dans la liste pour l'ajouter à une nuit.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Choose an object</source>
         <translation>Choisir un objet</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Goes to All objects. Click one there, then come back here to add it to a night.</source>
         <translation>Va à « Tous les objets ». Cliquez sur l'un d'eux, puis revenez ici pour l'ajouter à une nuit.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Remove from %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>Retirer : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Add to %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>Ajouter : %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Takes the object off this night, together with the times you gave it.</source>
         <translation>Retire l'objet de cette nuit, avec les horaires que vous lui avez donnés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Puts the object on this night. You can give it a time in the list under the calendar.</source>
         <translation>Place l'objet dans cette nuit. Vous pouvez lui donner un horaire dans la liste sous le calendrier.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="674" />
+        <location filename="../qml/AppShell.qml" line="688" />
         <source>Drag to look around, scroll to zoom, click an object to choose it</source>
         <translation>Faites glisser pour regarder autour de vous, utilisez la molette pour zoomer, cliquez sur un objet pour le choisir</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="706" />
+        <location filename="../qml/AppShell.qml" line="720" />
         <source>Help</source>
         <translation>Aide</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="707" />
+        <location filename="../qml/AppShell.qml" line="721" />
         <source>How everything in Meridian works</source>
         <translation>Comment tout fonctionne dans Meridian</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Welcome</source>
         <translation>Bienvenue</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>Rouvre la première page, où vous dites ce que vous avez. Vos photos et réglages restent.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Privacy</source>
         <translation>Confidentialité</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>Montre ce que Meridian consulte sur Internet et ce qu'il fait de vos photos.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>Montre votre version, qui a créé Meridian et d'où viennent ses données.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="732" />
+        <location filename="../qml/AppShell.qml" line="746" />
         <source>Find weak photos and leave them out of the picture</source>
         <translation>Repérer les photos faibles et les laisser de côté</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="733" />
+        <location filename="../qml/AppShell.qml" line="747" />
         <source>Combine many photos into one clear picture</source>
         <translation>Combiner beaucoup de photos en une image nette</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="734" />
+        <location filename="../qml/AppShell.qml" line="748" />
         <source>Look closely at one photo at a time</source>
         <translation>Regarder une photo à la fois, de près</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="737" />
+        <location filename="../qml/AppShell.qml" line="751" />
         <source>Look at the photos</source>
         <translation>Regarder les photos</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="738" />
+        <location filename="../qml/AppShell.qml" line="752" />
         <source>Opens these photos one by one in the photo viewer.</source>
         <translation>Ouvre ces photos une par une dans la visionneuse.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="743" />
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Choose photos</source>
         <translation>Choisir des photos</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="744" />
+        <location filename="../qml/AppShell.qml" line="758" />
         <source>Goes to Objects, where you can pick another object to look at.</source>
         <translation>Va à « Objets », où vous pouvez choisir un autre objet à regarder.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="771" />
         <source>Pick an object first</source>
         <translation>Choisissez d'abord un objet</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="758" />
+        <location filename="../qml/AppShell.qml" line="772" />
         <source>Choose what you photographed, then its photos open here.</source>
         <translation>Choisissez ce que vous avez photographié, puis ses photos s'ouvriront ici.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Goes to Objects. Pick one there, then press Look at the photos.</source>
         <translation>Va à « Objets ». Choisissez-en un, puis cliquez sur « Regarder les photos ».</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="766" />
+        <location filename="../qml/AppShell.qml" line="780" />
         <source>Stops this. What is already done stays.</source>
         <translation>Arrête cela. Ce qui est déjà fait reste.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="769" />
+        <location filename="../qml/AppShell.qml" line="783" />
         <source>Copying and sorting… %1 of %2</source>
         <translation>Copie et tri… %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="770" />
+        <location filename="../qml/AppShell.qml" line="784" />
         <source>Stops copying and sorting. Everything done so far is safe, and you can carry on later.</source>
         <translation>Arrête la copie et le tri. Tout ce qui est fait est en sécurité, et vous pourrez continuer plus tard.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="771" />
+        <location filename="../qml/AppShell.qml" line="785" />
         <source>Counting your photos…</source>
         <translation>Comptage de vos photos…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="772" />
+        <location filename="../qml/AppShell.qml" line="786" />
         <source>Stops counting. You can still start copying and sorting.</source>
         <translation>Arrête le comptage. Vous pouvez quand même lancer la copie et le tri.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="774" />
+        <location filename="../qml/AppShell.qml" line="788" />
         <source>Putting the exact copies away…</source>
         <translation>Mise de côté des copies exactes…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="775" />
+        <location filename="../qml/AppShell.qml" line="789" />
         <source>Stops here. Copies that are not put away yet stay where they are, and Meridian asks about them again.</source>
         <translation>S'arrête ici. Les copies pas encore rangées restent où elles sont, et Meridian reposera la question.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="777" />
+        <location filename="../qml/AppShell.qml" line="791" />
         <source>Reading your photos… %1 of %2</source>
         <translation>Lecture de vos photos… %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="778" />
+        <location filename="../qml/AppShell.qml" line="792" />
         <source>Looking for photos…</source>
         <translation>Recherche de photos…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="779" />
+        <location filename="../qml/AppShell.qml" line="793" />
         <source>Stops reading. Photos read so far are kept, and the rest is read next time.</source>
         <translation>Arrête la lecture. Les photos déjà lues sont gardées, le reste sera lu la prochaine fois.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="781" />
+        <location filename="../qml/AppShell.qml" line="795" />
         <source>Stops this job. Files already moved stay in their new place.</source>
         <translation>Arrête cette tâche. Les fichiers déjà déplacés restent à leur nouvelle place.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="783" />
+        <location filename="../qml/AppShell.qml" line="797" />
         <source>Combining: %1 %2 of %3</source>
         <comment>%1 is the step, such as Aligning</comment>
         <translation>Combinaison : %1 %2 sur %3</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="785" />
+        <location filename="../qml/AppShell.qml" line="799" />
         <source>Stops combining. No picture is made, and your photos stay as they are.</source>
         <translation>Arrête la combinaison. Aucune image n'est créée et vos photos restent telles quelles.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="786" />
+        <location filename="../qml/AppShell.qml" line="800" />
         <source>Siril is working…</source>
         <translation>Siril travaille…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="801" />
         <source>Stops Siril. No picture is made, and your photos stay as they are.</source>
         <translation>Arrête Siril. Aucune image n'est créée et vos photos restent telles quelles.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="788" />
+        <location filename="../qml/AppShell.qml" line="802" />
         <source>Getting the photos ready for Siril…</source>
         <translation>Préparation des photos pour Siril…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="789" />
+        <location filename="../qml/AppShell.qml" line="803" />
         <source>Stops getting the photos ready, and removes the copies made so far.</source>
         <translation>Arrête la préparation des photos et retire les copies déjà faites.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="791" />
+        <location filename="../qml/AppShell.qml" line="805" />
         <source>Looking for a good photo to compare with… %1 of %2</source>
         <translation>Recherche d'une bonne photo de comparaison… %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="793" />
-        <location filename="../qml/AppShell.qml" line="797" />
+        <location filename="../qml/AppShell.qml" line="807" />
+        <location filename="../qml/AppShell.qml" line="811" />
         <source>Stops checking. No photo is left out.</source>
         <translation>Arrête la vérification. Aucune photo n'est écartée.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="795" />
+        <location filename="../qml/AppShell.qml" line="809" />
         <source>Checking your photos… %1 of %2</source>
         <translation>Vérification de vos photos… %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="798" />
+        <location filename="../qml/AppShell.qml" line="812" />
         <source>Saving the picture…</source>
         <translation>Enregistrement de l'image…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="799" />
+        <location filename="../qml/AppShell.qml" line="813" />
         <source>Stops saving. No half-finished picture is left behind.</source>
         <translation>Arrête l'enregistrement. Aucune image à moitié finie ne reste.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="800" />
+        <location filename="../qml/AppShell.qml" line="814" />
         <source>The update waits until everything is finished</source>
         <translation>La mise à jour attend que tout soit terminé</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="801" />
+        <location filename="../qml/AppShell.qml" line="815" />
         <source>Checking the new version…</source>
         <translation>Vérification de la nouvelle version…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="802" />
+        <location filename="../qml/AppShell.qml" line="816" />
         <source>Getting Meridian %1… %2%</source>
         <translation>Téléchargement de Meridian %1… %2%</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="804" />
+        <location filename="../qml/AppShell.qml" line="818" />
         <source>Stops the update. The version you have keeps working.</source>
         <translation>Arrête la mise à jour. Votre version continue de fonctionner.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="860" />
+        <location filename="../qml/AppShell.qml" line="874" />
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="861" />
+        <location filename="../qml/AppShell.qml" line="875" />
         <source>Goes to the page where this is being done.</source>
         <translation>Va à la page où cela se passe.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="866" />
+        <location filename="../qml/AppShell.qml" line="880" />
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Hides this message. It is also in the Activity log.</source>
         <translation>Masque ce message. Il est aussi dans le Journal.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEG you don't need takes up %2.</source>
         <translation>%1 JPEG dont vous n'avez pas besoin occupe %2.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEGs you don't need take up %2.</source>
         <translation>%1 JPEG dont vous n'avez pas besoin occupent %2.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="909" />
+        <location filename="../qml/AppShell.qml" line="923" />
         <source>Move to the Trash…</source>
         <translation>Mettre à la corbeille…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="910" />
+        <location filename="../qml/AppShell.qml" line="924" />
         <source>Asks first. Only JPEGs that came with your telescope photos are moved.</source>
         <translation>Demande d'abord. Seuls les JPEG venus avec vos photos du télescope sont déplacés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="915" />
+        <location filename="../qml/AppShell.qml" line="929" />
         <source>Not now</source>
         <translation>Pas maintenant</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="916" />
+        <location filename="../qml/AppShell.qml" line="930" />
         <source>The JPEGs stay. Meridian asks again only when there are more.</source>
         <translation>Les JPEG restent. Meridian ne redemande que s'il y en a davantage.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="975" />
+        <location filename="../qml/AppShell.qml" line="990" />
         <source>Move the JPEGs to the Trash?</source>
         <translation>Mettre les JPEG à la corbeille ?</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="980" />
+        <location filename="../qml/AppShell.qml" line="995" />
         <source>%1 JPEG in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>%1 JPEG de vos dossiers sera déplacé. Vous pourrez toujours le récupérer dans la corbeille.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="981" />
+        <location filename="../qml/AppShell.qml" line="996" />
         <source>%1 JPEGs in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>%1 JPEG de vos dossiers seront déplacés. Vous pourrez toujours les récupérer dans la corbeille.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Closes this question. The JPEGs stay where they are.</source>
         <translation>Ferme cette question. Les JPEG restent où ils sont.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="988" />
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1003" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Move to the Trash</source>
         <translation>Mettre à la corbeille</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="990" />
+        <location filename="../qml/AppShell.qml" line="1005" />
         <source>Moves the JPEGs that came with your telescope photos. The photos and all other pictures stay.</source>
         <translation>Déplace les JPEG venus avec vos photos du télescope. Les photos et toutes les autres images restent.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="991" />
+        <location filename="../qml/AppShell.qml" line="1006" />
         <source>Moves every JPEG in your folders to the Trash. Your telescope photos stay.</source>
         <translation>Met à la corbeille tous les JPEG de vos dossiers. Les photos du télescope restent.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="773" />
-        <location filename="../qml/AppShell.qml" line="1001" />
+        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="1016" />
         <source>Moving %1 JPEGs to the Trash…</source>
         <translation>Déplacement de %1 JPEG vers la corbeille…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1014" />
+        <location filename="../qml/AppShell.qml" line="1029" />
         <source>What about the exact copies?</source>
         <translation>Que faire des copies exactes ?</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1022" />
+        <location filename="../qml/AppShell.qml" line="1037" />
         <source>%1 file (%2) is an exact copy of one you have already sorted.</source>
         <translation>%1 fichier (%2) est la copie exacte d'un fichier déjà trié.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1023" />
+        <location filename="../qml/AppShell.qml" line="1038" />
         <source>%1 files (%2) are exact copies of ones you have already sorted.</source>
         <translation>%1 fichiers (%2) sont des copies exactes de fichiers déjà triés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1031" />
+        <location filename="../qml/AppShell.qml" line="1046" />
         <source>They are set aside in %1 and are not counted with your photos. You can still get them back from the Trash.</source>
         <translation>Elles sont mises de côté dans %1 et ne sont pas comptées avec vos photos. Vous pourrez encore les récupérer dans la corbeille.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Moves the copies to the Trash. The photos they are copies of stay sorted.</source>
         <translation>Met les copies à la corbeille. Les photos d'origine restent triées.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keep in a folder</source>
         <translation>Garder dans un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keeps the copies in a folder of their own next to your photos, and does not ask about them again.</source>
         <translation>Garde les copies dans leur propre dossier à côté de vos photos, et ne pose plus la question.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>Decide later</source>
         <translation>Décider plus tard</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>The copies stay set aside. Meridian asks again the next time it opens.</source>
         <translation>Les copies restent de côté. Meridian reposera la question à sa prochaine ouverture.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1052" />
+        <location filename="../qml/AppShell.qml" line="1067" />
         <source>Carry on where you left off?</source>
         <translation>Reprendre là où vous en étiez ?</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1060" />
+        <location filename="../qml/AppShell.qml" line="1075" />
         <source>%1 file</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 fichier</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1061" />
+        <location filename="../qml/AppShell.qml" line="1076" />
         <source>%1 files</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 fichiers</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1062" />
+        <location filename="../qml/AppShell.qml" line="1077" />
         <source>%1 folder</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 dossier</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1063" />
+        <location filename="../qml/AppShell.qml" line="1078" />
         <source>%1 folders</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 dossiers</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1065" />
+        <location filename="../qml/AppShell.qml" line="1080" />
         <source>Meridian remembers %1 in %2, last read %3.</source>
         <translation>Meridian se souvient de %1 dans %2, dernière lecture le %3.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1066" />
+        <location filename="../qml/AppShell.qml" line="1081" />
         <source>Meridian remembers %1 in %2.</source>
         <translation>Meridian se souvient de %1 dans %2.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1072" />
+        <location filename="../qml/AppShell.qml" line="1087" />
         <source>Resume loads them straight away. Start fresh clears the list and begins again. Your files are not touched either way.</source>
         <translation>« Reprendre » les charge tout de suite. « Repartir de zéro » vide la liste et recommence. Dans les deux cas, vos fichiers ne sont pas modifiés.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1078" />
+        <location filename="../qml/AppShell.qml" line="1093" />
         <source>Start fresh</source>
         <translation>Repartir de zéro</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1079" />
+        <location filename="../qml/AppShell.qml" line="1094" />
         <source>Empties the list of folders and photos Meridian remembers. The files stay on your computer.</source>
         <translation>Vide la liste des dossiers et des photos que Meridian retient. Les fichiers restent sur votre ordinateur.</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1088" />
+        <location filename="../qml/AppShell.qml" line="1103" />
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1089" />
+        <location filename="../qml/AppShell.qml" line="1104" />
         <source>Shows the photos from last time straight away.</source>
         <translation>Affiche tout de suite les photos de la dernière fois.</translation>
     </message>
@@ -4584,454 +4584,454 @@
 <context>
     <name>FitsImageViewer</name>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="214" />
+        <location filename="../qml/FitsImageViewer.qml" line="259" />
         <source>Zoom out</source>
         <translation>Dézoomer</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>Makes the photo smaller on the screen.</source>
         <translation>Réduit la photo à l'écran.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>The photo cannot get any smaller.</source>
         <translation>La photo ne peut pas être plus petite.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="222" />
+        <location filename="../qml/FitsImageViewer.qml" line="267" />
         <source>How large the photo is shown. At 100% every dot of the photo is one dot of the screen.</source>
         <translation>La taille d'affichage de la photo. À 100 %, chaque point de la photo est un point de l'écran.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="230" />
+        <location filename="../qml/FitsImageViewer.qml" line="275" />
         <source>Zoom in</source>
         <translation>Zoomer</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>Makes the photo larger on the screen.</source>
         <translation>Agrandit la photo à l'écran.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>The photo cannot get any larger.</source>
         <translation>La photo ne peut pas être plus grande.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="237" />
+        <location filename="../qml/FitsImageViewer.qml" line="282" />
         <source>Fit</source>
         <comment>zoom to fit the window</comment>
         <translation>Ajuster</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="257" />
+        <location filename="../qml/FitsImageViewer.qml" line="302" />
         <source>‹ Prev</source>
         <translation>‹ Préc.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="272" />
+        <location filename="../qml/FitsImageViewer.qml" line="317" />
         <source>Next ›</source>
         <translation>Suivante ›</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="280" />
+        <location filename="../qml/FitsImageViewer.qml" line="325" />
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Undo the finish</source>
         <translation>Annuler la finition</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Finish the picture</source>
         <translation>Finaliser l'image</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="324" />
+        <location filename="../qml/FitsImageViewer.qml" line="405" />
         <source>Trim the edges</source>
         <translation>Rogner les bords</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="334" />
+        <location filename="../qml/FitsImageViewer.qml" line="415" />
         <source>Auto</source>
         <comment>brightness that suits each photo</comment>
         <translation>Automatique</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>Remove sky glow</source>
         <translation>Retirer la lueur</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>Remove green tint</source>
         <translation>Retirer le vert</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>Sky brightness</source>
         <translation>Clarté du ciel</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Trim more</source>
         <translation>Rogner davantage</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="383" />
-        <location filename="../qml/FitsImageViewer.qml" line="398" />
+        <location filename="../qml/FitsImageViewer.qml" line="464" />
+        <location filename="../qml/FitsImageViewer.qml" line="479" />
         <source>Stretch (a)</source>
         <translation>Stretch (a)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="412" />
-        <location filename="../qml/FitsImageViewer.qml" line="427" />
+        <location filename="../qml/FitsImageViewer.qml" line="493" />
+        <location filename="../qml/FitsImageViewer.qml" line="508" />
         <source>Clip (%)</source>
         <translation>Clip (%)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="441" />
-        <location filename="../qml/FitsImageViewer.qml" line="455" />
+        <location filename="../qml/FitsImageViewer.qml" line="522" />
+        <location filename="../qml/FitsImageViewer.qml" line="536" />
         <source>Denoise</source>
         <translation>Réduire le bruit</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="445" />
+        <location filename="../qml/FitsImageViewer.qml" line="526" />
         <source>Off</source>
         <comment>noise reduction</comment>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="468" />
-        <location filename="../qml/FitsImageViewer.qml" line="482" />
+        <location filename="../qml/FitsImageViewer.qml" line="549" />
+        <location filename="../qml/FitsImageViewer.qml" line="563" />
         <source>Brightness</source>
         <translation>Luminosité</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="495" />
-        <location filename="../qml/FitsImageViewer.qml" line="508" />
+        <location filename="../qml/FitsImageViewer.qml" line="576" />
+        <location filename="../qml/FitsImageViewer.qml" line="589" />
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="522" />
-        <location filename="../qml/FitsImageViewer.qml" line="536" />
+        <location filename="../qml/FitsImageViewer.qml" line="603" />
+        <location filename="../qml/FitsImageViewer.qml" line="617" />
         <source>Gamma</source>
         <translation>Gamma</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="549" />
-        <location filename="../qml/FitsImageViewer.qml" line="562" />
+        <location filename="../qml/FitsImageViewer.qml" line="630" />
+        <location filename="../qml/FitsImageViewer.qml" line="643" />
         <source>Saturation</source>
         <translation>Saturation</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="572" />
+        <location filename="../qml/FitsImageViewer.qml" line="653" />
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="588" />
+        <location filename="../qml/FitsImageViewer.qml" line="670" />
         <source>For viewing only. The file is not changed.</source>
         <translation>Pour l'affichage seulement. Le fichier n'est pas modifié.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="610" />
+        <location filename="../qml/FitsImageViewer.qml" line="717" />
         <source>Saving…</source>
         <translation>Enregistrement…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="612" />
+        <location filename="../qml/FitsImageViewer.qml" line="719" />
         <source>Saved to %1</source>
         <translation>Enregistré dans %1</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="628" />
+        <location filename="../qml/FitsImageViewer.qml" line="735" />
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="636" />
+        <location filename="../qml/FitsImageViewer.qml" line="743" />
         <source>Save as a picture…</source>
         <translation>Enregistrer l'image…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use automatic picture</source>
         <translation>Choix automatique</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use as object's picture</source>
         <translation>Choisir pour cet objet</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="659" />
+        <location filename="../qml/FitsImageViewer.qml" line="766" />
         <source>Open in Siril</source>
         <translation>Ouvrir dans Siril</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Unreject</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Reject</source>
         <translation>Écarter</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="681" />
+        <location filename="../qml/FitsImageViewer.qml" line="788" />
         <source>Move rejected (%1)</source>
         <translation>Déplacer les écartées (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="682" />
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="789" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Move rejected</source>
         <translation>Déplacer les écartées</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="692" />
+        <location filename="../qml/FitsImageViewer.qml" line="799" />
         <source>Check photos</source>
         <translation>Vérifier les photos</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="700" />
+        <location filename="../qml/FitsImageViewer.qml" line="807" />
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="238" />
+        <location filename="../qml/FitsImageViewer.qml" line="283" />
         <source>Shows the whole photo, as large as it fits here.</source>
         <translation>Montre la photo entière, aussi grande que possible ici.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="244" />
+        <location filename="../qml/FitsImageViewer.qml" line="289" />
         <source>Shows the photo at its real size: every dot of the photo is one dot of the screen.</source>
         <translation>Montre la photo à sa taille réelle : chaque point de la photo est un point de l'écran.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>Shows the photo before this one. The left arrow key does the same.</source>
         <translation>Montre la photo précédente. La flèche gauche fait de même.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>There is no photo before this one.</source>
         <translation>Il n'y a pas de photo avant celle-ci.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="265" />
+        <location filename="../qml/FitsImageViewer.qml" line="310" />
         <source>Which photo this is, and how many there are in this list.</source>
         <translation>Le numéro de cette photo, et combien il y en a dans cette liste.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>Shows the photo after this one. The right arrow key does the same.</source>
         <translation>Montre la photo suivante. La flèche droite fait de même.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>There is no photo after this one.</source>
         <translation>Il n'y a pas de photo après celle-ci.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="281" />
+        <location filename="../qml/FitsImageViewer.qml" line="326" />
         <source>Closes this photo. What you changed about its look is not kept.</source>
         <translation>Ferme cette photo. Les changements d'aspect ne sont pas gardés.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Open a photo first.</source>
         <translation>Ouvrez d'abord une photo.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Shows the photo as it was before.</source>
         <translation>Montre la photo comme elle était avant.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Removes leftover sky glow and green tint, then brightens the picture so faint detail shows. The file is not changed.</source>
         <translation>Enlève les restes de lueur du ciel et la teinte verte, puis éclaircit l'image pour montrer les détails faibles. Le fichier ne change pas.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
         <source>Cuts off the black, ragged border. The file is not changed.</source>
         <translation>Enlève le bord noir et irrégulier. Le fichier ne change pas.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Finish the picture already chooses the brightness. Undo it to use this.</source>
         <translation>« Finaliser l'image » choisit déjà la luminosité. Annulez la finition pour utiliser ceci.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Shows each photo with the brightness that suits it. Turned off, every photo is shown with the same settings.</source>
         <translation>Montre chaque photo avec la luminosité qui lui convient. Désactivé, toutes s'affichent avec les mêmes réglages.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>How much of the uneven glow from lights and the Moon is taken away.</source>
         <translation>Quelle part de la lueur inégale des éclairages et de la Lune est enlevée.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>How much of the green tint many cameras add is taken away.</source>
         <translation>Quelle part de la teinte verte ajoutée par beaucoup de caméras est enlevée.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>How bright the empty sky looks. Higher shows more faint detail, but also more grain.</source>
         <translation>La luminosité du ciel vide. Plus haut montre plus de détails faibles, mais aussi plus de grain.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Cuts a wider strip off every side.</source>
         <translation>Enlève une bande plus large de chaque côté.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="377" />
-        <location filename="../qml/FitsImageViewer.qml" line="397" />
+        <location filename="../qml/FitsImageViewer.qml" line="458" />
+        <location filename="../qml/FitsImageViewer.qml" line="478" />
         <source>How strongly faint light is brightened. Lower shows more faint detail and more grain, higher looks softer.</source>
         <translation>De combien la lumière faible est éclaircie. Plus bas montre plus de détails faibles et de grain, plus haut est plus doux.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="406" />
-        <location filename="../qml/FitsImageViewer.qml" line="426" />
+        <location filename="../qml/FitsImageViewer.qml" line="487" />
+        <location filename="../qml/FitsImageViewer.qml" line="507" />
         <source>How much of the photo keeps its detail. Lower turns more of the brightest parts plain white and the darkest plain black.</source>
         <translation>Quelle part de la photo garde ses détails. Plus bas rend plus de parties claires toutes blanches et de parties sombres toutes noires.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="435" />
-        <location filename="../qml/FitsImageViewer.qml" line="454" />
+        <location filename="../qml/FitsImageViewer.qml" line="516" />
+        <location filename="../qml/FitsImageViewer.qml" line="535" />
         <source>Smooths away grain. 0 is off. Higher also softens the stars.</source>
         <translation>Adoucit le grain. 0 : désactivé. Plus haut adoucit aussi les étoiles.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="463" />
-        <location filename="../qml/FitsImageViewer.qml" line="481" />
+        <location filename="../qml/FitsImageViewer.qml" line="544" />
+        <location filename="../qml/FitsImageViewer.qml" line="562" />
         <source>Makes everything lighter or darker. 0 leaves it as it is.</source>
         <translation>Éclaircit ou assombrit tout. 0 ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="490" />
-        <location filename="../qml/FitsImageViewer.qml" line="507" />
+        <location filename="../qml/FitsImageViewer.qml" line="571" />
+        <location filename="../qml/FitsImageViewer.qml" line="588" />
         <source>More makes light parts lighter and dark parts darker. 1.00 leaves it as it is.</source>
         <translation>Plus haut éclaircit les parties claires et assombrit les sombres. 1.00 ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="516" />
-        <location filename="../qml/FitsImageViewer.qml" line="535" />
+        <location filename="../qml/FitsImageViewer.qml" line="597" />
+        <location filename="../qml/FitsImageViewer.qml" line="616" />
         <source>Makes only the middle tones lighter or darker. Black and white stay. 1.00 leaves it as it is.</source>
         <translation>Éclaircit ou assombrit seulement les tons moyens. Le blanc et le noir restent. 1.00 ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="544" />
-        <location filename="../qml/FitsImageViewer.qml" line="561" />
+        <location filename="../qml/FitsImageViewer.qml" line="625" />
+        <location filename="../qml/FitsImageViewer.qml" line="642" />
         <source>How strong the colours are. 0 is black and white, 1.00 leaves it as it is.</source>
         <translation>L'intensité des couleurs. 0 donne du noir et blanc, 1.00 ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="573" />
+        <location filename="../qml/FitsImageViewer.qml" line="654" />
         <source>Undoes everything you changed about the look of this picture. Auto stays on or off, as you left it.</source>
         <translation>Annule tous vos changements d'aspect de cette image. « Automatique » reste comme vous l'avez laissé.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="618" />
+        <location filename="../qml/FitsImageViewer.qml" line="725" />
         <source>Click to open the folder it is in.</source>
         <translation>Cliquez pour ouvrir le dossier où elle est.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="624" />
+        <location filename="../qml/FitsImageViewer.qml" line="731" />
         <source>Stops saving. No picture is made.</source>
         <translation>Arrête l'enregistrement. Aucune image n'est créée.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Wait until the picture before this one is saved, or stop it.</source>
         <translation>Attendez que l'image précédente soit enregistrée, ou arrêtez-la.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Saves it as you see it now, as JPEG, PNG or TIFF. The original photo is not changed.</source>
         <translation>L'enregistre telle que vous la voyez, en JPEG, PNG ou TIFF. La photo d'origine ne change pas.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="647" />
+        <location filename="../qml/FitsImageViewer.qml" line="754" />
         <source>This photo is rejected. Take the mark away to use it.</source>
         <translation>Cette photo est écartée. Retirez la marque pour l'utiliser.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="648" />
+        <location filename="../qml/FitsImageViewer.qml" line="755" />
         <source>Lets Meridian pick the picture for %1 again.</source>
         <translation>Laisse Meridian choisir à nouveau l'image de %1.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="649" />
+        <location filename="../qml/FitsImageViewer.qml" line="756" />
         <source>Shows this picture for %1 in My Photos. The file is not changed.</source>
         <translation>Montre cette image pour %1 dans « Mes photos ». Le fichier ne change pas.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Siril is already being started.</source>
         <translation>Siril est déjà en cours de démarrage.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Starts Siril with this photo open. The first time, Meridian may ask where Siril is.</source>
         <translation>Démarre Siril avec cette photo ouverte. La première fois, Meridian peut demander où est Siril.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Takes the rejected mark away, so the photo is used again.</source>
         <translation>Retire la marque « écartée », pour que la photo serve à nouveau.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Marks this photo as not good enough. It stays where it is, but is left out when you combine photos.</source>
         <translation>Marque cette photo comme pas assez bonne. Elle reste où elle est, mais est laissée de côté quand vous combinez.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>No photo is rejected. Press Reject on a weak photo first.</source>
         <translation>Aucune photo n'est écartée. Cliquez d'abord sur « Écarter » pour une photo faible.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>Wait until the other work with files is done.</source>
         <translation>Attendez la fin de l'autre travail sur les fichiers.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="685" />
+        <location filename="../qml/FitsImageViewer.qml" line="792" />
         <source>Moves the photos you rejected into a folder called rejected, near where they are now. Asks first.</source>
         <translation>Déplace les photos écartées dans un dossier nommé rejected, près de leur place actuelle. Demande d'abord.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="693" />
+        <location filename="../qml/FitsImageViewer.qml" line="800" />
         <source>Finds weak photos by comparing them with a good one. Nothing is moved or deleted.</source>
         <translation>Trouve les photos faibles en les comparant à une bonne. Rien n'est déplacé ni supprimé.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="701" />
+        <location filename="../qml/FitsImageViewer.qml" line="808" />
         <source>Moves this file to the Trash. Asks first.</source>
         <translation>Met ce fichier à la corbeille. Demande d'abord.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="783" />
+        <location filename="../qml/FitsImageViewer.qml" line="916" />
         <source>Could not display image</source>
         <translation>Impossible d'afficher l'image</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="788" />
+        <location filename="../qml/FitsImageViewer.qml" line="921" />
         <source>The file may have no pixel data (NAXIS = 0),
 use a compressed or unsupported FITS variant,
 or the data exceeds the 512 MB safety limit.</source>
@@ -5040,100 +5040,110 @@ utilise une variante FITS compressée ou non prise en charge,
 ou dépasse la limite de sécurité de 512 Mo.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="804" />
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>Before</source>
+        <translation>Avant</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>After</source>
+        <translation>Après</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="975" />
         <source>No image open</source>
         <translation>Aucune image ouverte</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="809" />
+        <location filename="../qml/FitsImageViewer.qml" line="980" />
         <source>Open one from My Photos.</source>
         <translation>Ouvrez-en une depuis « Mes photos ».</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Rejected, as the red dot shows. Click to open it.</source>
         <translation>Écartée, comme l'indique le point rouge. Cliquez pour l'ouvrir.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Click to open it.</source>
         <translation>Cliquez pour l'ouvrir.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="917" />
+        <location filename="../qml/FitsImageViewer.qml" line="1088" />
         <source>Where this photo is on your computer.</source>
         <translation>Où est cette photo sur votre ordinateur.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="962" />
+        <location filename="../qml/FitsImageViewer.qml" line="1133" />
         <source>Move Rejected Photos</source>
         <translation>Déplacer les photos écartées</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="969" />
+        <location filename="../qml/FitsImageViewer.qml" line="1140" />
         <source>Move %1 rejected image to the rejected folder?</source>
         <translation>Déplacer %1 image écartée dans le dossier rejected ?</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="970" />
+        <location filename="../qml/FitsImageViewer.qml" line="1141" />
         <source>Move %1 rejected images to the rejected folder?</source>
         <translation>Déplacer %1 images écartées dans le dossier rejected ?</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="975" />
+        <location filename="../qml/FitsImageViewer.qml" line="1146" />
         <source>Each file goes into a folder called rejected, close to where it is now.</source>
         <translation>Chaque fichier ira dans un dossier nommé rejected, près de son emplacement actuel.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
         <source>Leaves every photo where it is.</source>
         <translation>Laisse toutes les photos où elles sont.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Moves them now. Nothing is deleted.</source>
         <translation>Les déplace maintenant. Rien n'est supprimé.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="991" />
+        <location filename="../qml/FitsImageViewer.qml" line="1162" />
         <source>Delete File</source>
         <translation>Supprimer le fichier</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="998" />
+        <location filename="../qml/FitsImageViewer.qml" line="1169" />
         <source>Move to Trash:
 %1</source>
         <translation>Mettre à la corbeille :
 %1</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1007" />
+        <location filename="../qml/FitsImageViewer.qml" line="1178" />
         <source>The file is sent to the system Trash and can be restored.</source>
         <translation>Le fichier va dans la corbeille et peut être restauré.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Keeps the photo.</source>
         <translation>Garde la photo.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Move to the Trash</source>
         <translation>Mettre à la corbeille</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Moves the photo to the Trash of your computer. You can get it back from there.</source>
         <translation>Met la photo à la corbeille de votre ordinateur. Vous pouvez l'y récupérer.</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1023" />
+        <location filename="../qml/FitsImageViewer.qml" line="1194" />
         <source>Could not move file to Trash — check permissions.</source>
         <translation>Impossible de mettre le fichier à la corbeille. Vérifiez les autorisations.</translation>
     </message>
@@ -5141,37 +5151,37 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
 <context>
     <name>FitsScanner</name>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="420" />
+        <location filename="../src/fitsscanner.cpp" line="421" />
         <source>Processing file %1...</source>
         <translation>Traitement du fichier %1...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="640" />
+        <location filename="../src/fitsscanner.cpp" line="641" />
         <source>Select Directory with FITS Files</source>
         <translation>Choisir un dossier contenant des fichiers FITS</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="652" />
+        <location filename="../src/fitsscanner.cpp" line="653" />
         <source>1 folder added. Ready to scan.</source>
         <translation>1 dossier ajouté. Prêt à lire.</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="653" />
+        <location filename="../src/fitsscanner.cpp" line="654" />
         <source>%1 folders added. Ready to scan.</source>
         <translation>%1 dossiers ajoutés. Prêt à lire.</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="784" />
+        <location filename="../src/fitsscanner.cpp" line="785" />
         <source>Scanning files...</source>
         <translation>Lecture des fichiers...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="848" />
+        <location filename="../src/fitsscanner.cpp" line="849" />
         <source>Loading saved session...</source>
         <translation>Chargement de la séance enregistrée...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="855" />
+        <location filename="../src/fitsscanner.cpp" line="856" />
         <source>Loaded %1 file(s) from saved session.</source>
         <translation>%1 fichier(s) chargé(s) depuis la séance enregistrée.</translation>
     </message>
@@ -5179,7 +5189,7 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
 <context>
     <name>FitsViewerManager</name>
     <message>
-        <location filename="../qml/FitsViewerManager.qml" line="183" />
+        <location filename="../qml/FitsViewerManager.qml" line="185" />
         <source>Photo</source>
         <translation>Photo</translation>
     </message>
@@ -5421,416 +5431,1200 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
     </message>
 </context>
 <context>
+    <name>GlowGuide</name>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="14" />
+        <source>At the end, the glow of lamps and the Moon is gone, and your object is as bright as before.</source>
+        <translation>À la fin, la lueur des lampes et de la Lune a disparu, et votre objet est aussi lumineux qu'avant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="19" />
+        <source>Open a photo first</source>
+        <translation>Ouvrez d'abord une photo</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="20" />
+        <source>Light pollution is removed in the Photo viewer. Choose an object in Objects and press Look at the photos. A combined picture shows the most.</source>
+        <translation>La pollution lumineuse se retire dans la Visionneuse. Choisissez un objet dans Objets et cliquez sur « Regarder les photos ». Une image combinée en montre le plus.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="25" />
+        <source>Not with this photo</source>
+        <translation>Pas avec cette photo</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="34" />
+        <source>Take the glow away</source>
+        <translation>Retirer la lueur</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="35" />
+        <source>On the left, under Remove light pollution, choose Automatic. Meridian looks at the picture and chooses Gentle or Strong.</source>
+        <translation>À gauche, sous « Retirer la pollution lumineuse », choisissez « Automatique ». Meridian examine l'image et choisit « Doux » ou « Fort ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="36" />
+        <source>What Meridian chose</source>
+        <translation>Ce que Meridian a choisi</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="37" />
+        <source>This line says what Meridian chose, and why. You can always choose Gentle or Strong yourself.</source>
+        <translation>Cette ligne dit ce que Meridian a choisi, et pourquoi. Vous pouvez toujours choisir « Doux » ou « Fort » vous-même.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="38" />
+        <location filename="../qml/guides/GlowGuide.qml" line="77" />
+        <source>Compare</source>
+        <translation>Comparer</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="39" />
+        <source>Hold Before / after to see the glow again. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>Maintenez « Avant / après » pour revoir la lueur. Reste-t-il de la lueur dans un coin ? Essayez « Fort ». Une partie de votre nébuleuse a disparu ? Choisissez « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="40" />
+        <source>Keep the result</source>
+        <translation>Garder le résultat</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="41" />
+        <source>Save as a picture makes a file to share. Save for Siril makes a new FITS file to go on with in Siril. With Advanced on, you can also set everything by hand.</source>
+        <translation>« Enregistrer l'image » crée un fichier à partager. « Enregistrer pour Siril » crée un nouveau fichier FITS pour continuer dans Siril. Avec « Avancé » activé, vous pouvez aussi tout régler à la main.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="48" />
+        <source>Open the tools</source>
+        <translation>Ouvrir les outils</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="49" />
+        <source>On the left, press Light pollution tools. The tools appear below it.</source>
+        <translation>À gauche, cliquez sur « Outils de pollution lumineuse ». Les outils apparaissent dessous.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="54" />
+        <source>Take the glow away first</source>
+        <translation>Retirer d'abord la lueur</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="55" />
+        <source>The tools change how the glow is removed. On the left, under Remove light pollution, choose Automatic.</source>
+        <translation>Les outils changent la façon de retirer la lueur. À gauche, sous « Retirer la pollution lumineuse », choisissez « Automatique ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Protect your object</source>
+        <translation>Protéger votre objet</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Set the shape</source>
+        <translation>Régler la forme</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="62" />
+        <source>See what is removed</source>
+        <translation>Voir ce qui est retiré</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="63" />
+        <source>Under Show, choose Glow only. You should see smooth light and no shapes. If your galaxy or nebula shows, the next steps protect it.</source>
+        <translation>Sous « Afficher », choisissez « Lueur seule ». Vous devriez voir une lumière douce, sans formes. Si votre galaxie ou nébuleuse apparaît, les étapes suivantes la protègent.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="64" />
+        <source>Draw around your object</source>
+        <translation>Entourer votre objet</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="65" />
+        <source>Meridian already leaves out the objects it knows here. To add one, press Circle or Freehand and draw around it on the picture. Leave some room for its faint edges.</source>
+        <translation>Meridian laisse déjà de côté les objets qu'il connaît ici. Pour en ajouter un, cliquez sur « Cercle » ou « À main levée » et entourez-le sur l'image. Laissez un peu de place pour ses bords faibles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="66" />
+        <source>Press Circle or Freehand and draw around your object on the picture. Leave some room, because its faint edges reach further than you see.</source>
+        <translation>Cliquez sur « Cercle » ou « À main levée » et entourez votre objet sur l'image. Laissez un peu de place, car ses bords faibles vont plus loin que ce que vous voyez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="67" />
+        <source>Look at the measuring points</source>
+        <translation>Regarder les points de mesure</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="68" />
+        <source>The points on the picture show where the sky is measured. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>Les points sur l'image montrent où le ciel est mesuré. Ils doivent être sur du ciel vide. Cliquez sur un point placé sur une nébuleuse pour l'enlever.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="69" />
+        <source>Turn on Show measuring points. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>Activez « Afficher les points de mesure ». Ils doivent être sur du ciel vide. Cliquez sur un point placé sur une nébuleuse pour l'enlever.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="70" />
+        <source>Add a point</source>
+        <translation>Ajouter un point</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="71" />
+        <source>Is there glow in a corner without points? Click there to add one. Undo, on the left, takes it back.</source>
+        <translation>Y a-t-il de la lueur dans un coin sans points ? Cliquez à cet endroit pour en ajouter un. « Annuler », à gauche, l'enlève.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="72" />
+        <source>Turn on Show measuring points first. If there is glow in a corner without points, click there to add one.</source>
+        <translation>Activez d'abord « Afficher les points de mesure ». S'il y a de la lueur dans un coin sans points, cliquez à cet endroit pour en ajouter un.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="73" />
+        <source>Choose the shape</source>
+        <translation>Choisir la forme</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="74" />
+        <source>Under Shape of the glow, try Simple curve first. Choose Flexible only if colour stays in the corners.</source>
+        <translation>Sous « Forme de la lueur », essayez d'abord « Courbe simple ». Choisissez « Souple » seulement si de la couleur reste dans les coins.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="75" />
+        <source>Set the smoothness</source>
+        <translation>Régler le lissage</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="76" />
+        <source>Start with Smoothness high. Lower it slowly until the glow is gone, and stop when shapes appear in Glow only.</source>
+        <translation>Commencez avec un Lissage élevé. Baissez-le lentement jusqu'à ce que la lueur disparaisse, et arrêtez quand des formes apparaissent dans « Lueur seule ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="78" />
+        <source>Under Show, choose Side by side. The sky should be even, and your object just as bright as before.</source>
+        <translation>Sous « Afficher », choisissez « Côte à côte ». Le ciel doit être uniforme, et votre objet aussi lumineux qu'avant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="79" />
+        <source>Kept for this picture</source>
+        <translation>Retenu pour cette image</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="80" />
+        <source>Meridian remembers this for the picture. Back to automatic clears it. Save it as a picture or for Siril when you like it.</source>
+        <translation>Meridian s'en souvient pour cette image. « Revenir à l'automatique » l'efface. Quand le résultat vous plaît, enregistrez-le comme image ou pour Siril.</translation>
+    </message>
+</context>
+<context>
+    <name>GlowOverlay</name>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="24" />
+        <source>Click empty sky to measure there too. With the keyboard, Tab goes from one to the next, the arrow keys move it, Delete removes it, Enter adds a point in the middle and Esc goes back to the controls.</source>
+        <translation>Cliquez sur du ciel vide pour mesurer aussi à cet endroit. Au clavier, Tab passe au suivant, les flèches le déplacent, Suppr l'enlève, Entrée ajoute un point au milieu et Échap revient aux réglages.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="31" />
+        <source>Measuring points and protected areas</source>
+        <translation>Points de mesure et zones protégées</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="207" />
+        <source>Not measured. Drag to move it, pull the edge to resize it, press Delete to remove it.</source>
+        <translation>Non mesurée. Faites-la glisser pour la déplacer, tirez le bord pour changer sa taille, appuyez sur Suppr pour l'enlever.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="216" />
+        <source>Protected area</source>
+        <translation>Zone protégée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="313" />
+        <source>Measures the sky here. Drag to move it. Click or press Delete to remove it.</source>
+        <translation>Mesure le ciel ici. Faites-le glisser pour le déplacer. Cliquez ou appuyez sur Suppr pour l'enlever.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="314" />
+        <source>Not used, because this place is brighter than the sky around it. Click or press Delete to remove it.</source>
+        <translation>Non utilisé, car cet endroit est plus lumineux que le ciel autour. Cliquez ou appuyez sur Suppr pour l'enlever.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point</source>
+        <translation>Point de mesure</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point, not used</source>
+        <translation>Point de mesure, non utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>Entourez votre objet. Échap annule.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>Appuyez au milieu de votre objet et tirez vers l'extérieur. Échap annule.</translation>
+    </message>
+</context>
+<context>
+    <name>GlowPanel</name>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Open a photo first.</source>
+        <translation>Ouvrez d'abord une photo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Click in this window first.</source>
+        <translation>Cliquez d'abord dans cette fenêtre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="24" />
+        <source>Choose Automatic, Gentle or Strong first.</source>
+        <translation>Choisissez d'abord « Automatique », « Doux » ou « Fort ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Remove light pollution</source>
+        <translation>Retirer la pollution lumineuse</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Takes away the glow of lamps and the Moon. The file is not changed.</source>
+        <translation>Enlève la lueur des lampes et de la Lune. Le fichier ne change pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Automatic</source>
+        <translation>Automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Meridian looks at the picture and chooses Gentle or Strong. The line below says which.</source>
+        <translation>Meridian examine l'image et choisit « Doux » ou « Fort ». La ligne dessous dit lequel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Off</source>
+        <comment>light pollution stays in the picture</comment>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Leaves the glow in the picture.</source>
+        <translation>Laisse la lueur dans l'image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Gentle</source>
+        <translation>Doux</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Removes a wide, even glow. Best when a nebula fills most of the picture.</source>
+        <translation>Retire une lueur large et régulière. Idéal quand une nébuleuse remplit presque toute l'image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Strong</source>
+        <translation>Fort</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Also removes coloured corners and patches. It can take faint nebula away, so compare before and after.</source>
+        <translation>Retire aussi les coins et les taches colorés. Peut enlever des nébuleuses faibles : comparez avant et après.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="104" />
+        <source>Looking at the picture…</source>
+        <translation>Examen de l'image…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="119" />
+        <source>Before / after</source>
+        <translation>Avant / après</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Side by side already shows both.</source>
+        <translation>La vue côte à côte montre déjà les deux.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Hold to see the picture with the glow still in it. On the keyboard, hold the space bar.</source>
+        <translation>Maintenez pour voir l'image encore avec la lueur. Au clavier, maintenez la barre d'espace.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="136" />
+        <source>This photo is on the telescope. Nothing is saved there, so choose a folder on this computer.</source>
+        <translation>Cette photo est sur le télescope. Rien n'y est enregistré, alors choisissez un dossier de cet ordinateur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Choose another folder…</source>
+        <translation>Choisir un autre dossier…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Save for Siril</source>
+        <translation>Enregistrer pour Siril</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="144" />
+        <source>Choose Gentle, Strong or Automatic first. There is nothing removed to save yet.</source>
+        <translation>Choisissez d'abord « Doux », « Fort » ou « Automatique ». Rien n'a encore été retiré, il n'y a rien à enregistrer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="145" />
+        <source>Asks where to put the new FITS file and saves it there, with the glow removed. The original stays as it is.</source>
+        <translation>Demande où mettre le nouveau fichier FITS et l'y enregistre, sans la lueur. L'original reste tel quel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="146" />
+        <source>Saves a new FITS file with the glow removed, for more work in Siril. It goes beside the original, which stays as it is.</source>
+        <translation>Enregistre un nouveau fichier FITS sans la lueur, pour continuer dans Siril. Il se place à côté de l'original, qui reste tel quel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="154" />
+        <source>Moves for as long as the file is being saved.</source>
+        <translation>Bouge tant que le fichier est en cours d'enregistrement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="155" />
+        <source>Saving…</source>
+        <translation>Enregistrement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="162" />
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="163" />
+        <source>Stops saving. No file is left behind.</source>
+        <translation>Arrête l'enregistrement. Aucun fichier n'est laissé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>Saved to %1</source>
+        <translation>Enregistré dans %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>The glow: %1</source>
+        <translation>La lueur : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="181" />
+        <location filename="../qml/components/GlowPanel.qml" line="183" />
+        <source>Light pollution tools</source>
+        <translation>Outils de pollution lumineuse</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Hides the tools below. What you set stays.</source>
+        <translation>Cache les outils ci-dessous. Vos réglages restent.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Shows what is removed, where the sky is measured and how the glow is worked out.</source>
+        <translation>Montre ce qui est retiré, où le ciel est mesuré et comment la lueur est calculée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="197" />
+        <source>Guide</source>
+        <comment>button that explains the light pollution tools step by step</comment>
+        <translation>Guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="198" />
+        <source>Leads you through these tools one step at a time. You press every button yourself.</source>
+        <translation>Vous guide dans ces outils, étape par étape. Vous cliquez vous-même sur chaque bouton.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="203" />
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Picture</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Shows the picture with the glow removed.</source>
+        <translation>Montre l'image sans la lueur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Glow only</source>
+        <translation>Lueur seule</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Shows only what is taken away, strengthened. If you can see your nebula in it, too much is removed.</source>
+        <translation>Montre seulement ce qui est enlevé, renforcé. Si vous y voyez votre nébuleuse, trop est retiré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Side by side</source>
+        <translation>Côte à côte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Shows the picture before and after, next to each other.</source>
+        <translation>Montre l'image avant et après, l'une à côté de l'autre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="222" />
+        <source>Show measuring points</source>
+        <translation>Afficher les points de mesure</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="224" />
+        <source>Marks the places where Meridian measures the empty sky, and the areas it leaves out.</source>
+        <translation>Marque les endroits où Meridian mesure le ciel vide, et les zones qu'il laisse de côté.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="230" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>Appuyez au milieu de votre objet et tirez vers l'extérieur. Échap annule.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="231" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>Entourez votre objet. Échap annule.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="232" />
+        <source>Click empty sky to add a point. Click a point to remove it, or drag it.</source>
+        <translation>Cliquez sur du ciel vide pour ajouter un point. Cliquez sur un point pour l'enlever, ou faites-le glisser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="234" />
+        <source>The edges are not trimmed while you work on the points.</source>
+        <translation>Les bords ne sont pas rognés pendant que vous travaillez sur les points.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="239" />
+        <source>Place again</source>
+        <translation>Replacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="240" />
+        <source>Puts the automatic points back. Points you added or moved are lost, but Undo brings them back.</source>
+        <translation>Remet les points automatiques. Les points ajoutés ou déplacés sont perdus, mais « Annuler » les ramène.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="246" />
+        <source>How many points</source>
+        <translation>Nombre de points</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="247" />
+        <source>More points follow uneven glow better. Fewer are safer near nebula.</source>
+        <translation>Plus de points suivent mieux une lueur inégale. Moins de points sont plus sûrs près des nébuleuses.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="256" />
+        <source>Skip bright places</source>
+        <translation>Éviter les zones claires</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="257" />
+        <source>Lower skips more places that may be nebula or stars. Higher uses more of the picture, for very strong glow.</source>
+        <translation>Plus bas évite plus d'endroits qui peuvent être nébuleuse ou étoiles. Plus haut utilise plus de l'image, pour une lueur très forte.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="264" />
+        <source>Protect an area</source>
+        <translation>Protéger une zone</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="273" />
+        <source>Circle</source>
+        <translation>Cercle</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="275" />
+        <source>Draws a circle around something you want to keep. The sky is not measured there. On the keyboard, press Enter to place it.</source>
+        <translation>Trace un cercle autour de ce que vous voulez garder. Le ciel n'y est pas mesuré. Au clavier, appuyez sur Entrée pour le placer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="282" />
+        <source>Freehand</source>
+        <translation>À main levée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="284" />
+        <source>Draw around something you want to keep, in any shape. The sky is not measured there.</source>
+        <translation>Entourez ce que vous voulez garder, de n'importe quelle forme. Le ciel n'y est pas mesuré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="295" />
+        <source>Undo</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>Takes back your last change to points or areas (Ctrl+Z).</source>
+        <translation>Annule votre dernier changement de points ou de zones (Ctrl+Z).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>There is no change to points or areas to take back.</source>
+        <translation>Il n'y a aucun changement de points ou de zones à annuler.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="303" />
+        <source>Redo</source>
+        <translation>Rétablir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>Does it again (Ctrl+Shift+Z).</source>
+        <translation>Le refait (Ctrl+Maj+Z).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>You have not taken anything back.</source>
+        <translation>Vous n'avez rien annulé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="309" />
+        <source>Shape of the glow</source>
+        <translation>Forme de la lueur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>Straight slope</source>
+        <translation>Pente droite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>For glow that gets evenly brighter toward one side.</source>
+        <translation>Pour une lueur qui augmente régulièrement vers un côté.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>Simple curve</source>
+        <translation>Courbe simple</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>For wide glow, such as the Moon or a town far away. This is what Gentle uses.</source>
+        <translation>Pour une lueur large, comme celle de la Lune ou d'une ville lointaine. C'est ce qu'utilise « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Flexible</source>
+        <translation>Souple</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Follows uneven glow and coloured corners. This is what Strong uses.</source>
+        <translation>Suit une lueur inégale et les coins colorés. C'est ce qu'utilise « Fort ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="327" />
+        <source>Smoothness</source>
+        <translation>Lissage</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="328" />
+        <source>Higher removes only wide glow. Lower also removes small patches, and faint nebula more easily.</source>
+        <translation>Plus haut retire seulement la lueur large. Plus bas retire aussi les petites taches, et plus facilement les nébuleuses faibles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="331" />
+        <source>Only for the shape Flexible.</source>
+        <translation>Seulement pour la forme « Souple ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="337" />
+        <source>How much</source>
+        <translation>Quantité</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="338" />
+        <source>How much of the glow is taken away. 100% removes all that was found.</source>
+        <translation>Quelle part de la lueur est enlevée. 100% enlève tout ce qui a été trouvé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>Subtract</source>
+        <translation>Soustraire</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>For light added to the sky, such as lamps and the Moon. Right for nearly every picture.</source>
+        <translation>Pour la lumière ajoutée au ciel, comme celle des lampes et de la Lune. Convient à presque toutes les images.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>Divide</source>
+        <translation>Diviser</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>For corners that are dark because of the telescope. Flats taken with your photos do this better.</source>
+        <translation>Pour les coins assombris par le télescope. Des flats pris avec vos photos le font mieux.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="359" />
+        <source>Same shape for all colours</source>
+        <translation>Même forme pour toutes les couleurs</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="361" />
+        <source>Removes the same pattern from red, green and blue. Safer for the colours of faint nebula, but leaves coloured corners.</source>
+        <translation>Retire le même motif du rouge, du vert et du bleu. Plus sûr pour les couleurs des nébuleuses faibles, mais laisse les coins colorés.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="365" />
+        <source>Settings for this picture</source>
+        <translation>Réglages de cette image</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="370" />
+        <source>Copy settings</source>
+        <translation>Copier les réglages</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="371" />
+        <source>Copies these settings for other pictures. Points and areas are not copied.</source>
+        <translation>Copie ces réglages pour d'autres images. Les points et les zones ne sont pas copiés.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="378" />
+        <source>Use copied settings</source>
+        <translation>Utiliser la copie</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Uses the copied settings here.</source>
+        <translation>Utilise ici les réglages copiés.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Press Copy settings in another picture first.</source>
+        <translation>Cliquez d'abord sur « Copier les réglages » dans une autre image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="386" />
+        <source>Back to automatic</source>
+        <translation>Revenir à l'automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>Clears your points, areas and settings for this picture. Asks first, because this cannot be undone.</source>
+        <translation>Efface vos points, zones et réglages pour cette image. Demande d'abord, car c'est définitif.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>You have not changed anything for this picture.</source>
+        <translation>Vous n'avez rien changé pour cette image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="393" />
+        <source>Also save the glow</source>
+        <translation>Enregistrer aussi la lueur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="395" />
+        <source>Save for Siril then also saves what was removed, as a second FITS file, so you can check it.</source>
+        <translation>« Enregistrer pour Siril » enregistre alors aussi ce qui a été retiré, dans un second fichier FITS, pour que vous puissiez le vérifier.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="409" />
+        <source>Back to automatic?</source>
+        <translation>Revenir à l'automatique ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="414" />
+        <source>This clears your points, areas and settings for this picture. It cannot be undone.</source>
+        <translation>Cela efface vos points, zones et réglages pour cette image. C'est définitif.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Keeps what you set.</source>
+        <translation>Garde vos réglages.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clear them</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clears them now. The photo itself is not changed.</source>
+        <translation>Les efface maintenant. La photo elle-même ne change pas.</translation>
+    </message>
+</context>
+<context>
     <name>HelpPage</name>
     <message>
-        <location filename="../qml/HelpPage.qml" line="29" />
-        <location filename="../qml/HelpPage.qml" line="34" />
-        <location filename="../qml/HelpPage.qml" line="39" />
-        <location filename="../qml/HelpPage.qml" line="44" />
-        <location filename="../qml/HelpPage.qml" line="49" />
-        <location filename="../qml/HelpPage.qml" line="54" />
-        <location filename="../qml/HelpPage.qml" line="60" />
-        <location filename="../qml/HelpPage.qml" line="65" />
-        <location filename="../qml/HelpPage.qml" line="70" />
-        <location filename="../qml/HelpPage.qml" line="75" />
+        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="56" />
+        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="77" />
         <source>Start here</source>
         <translation>Pour commencer</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="30" />
+        <location filename="../qml/HelpPage.qml" line="32" />
         <source>What Meridian does</source>
         <translation>Ce que fait Meridian</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="33" />
         <source>&lt;p&gt;Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Get Ready&lt;/b&gt;: copy your photos and sort them.&lt;/li&gt;&lt;li&gt;&lt;b&gt;My Photos&lt;/b&gt;: everything you have photographed, by object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Create&lt;/b&gt;: combine many photos into one picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tonight&lt;/b&gt;: what is up in the sky.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tools&lt;/b&gt;: reports, and more in Advanced.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Your photos stay on your computer. The internet is only used for weather, your location, comet orbits, descriptions and pictures from Wikipedia, and looking for new versions.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridian copie les photos de votre télescope, les trie pour l'empilement et vous aide à en faire une image nette. Il montre aussi ce qui vaut le coup d'œil cette nuit.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Préparer&lt;/b&gt; : copier et trier vos photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Mes photos&lt;/b&gt; : tout ce que vous avez photographié, par objet.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Créer&lt;/b&gt; : combiner beaucoup de photos en une image.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cette nuit&lt;/b&gt; : ce qui est visible dans le ciel.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Outils&lt;/b&gt; : les rapports, et d'autres en mode Avancé.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Vos photos restent sur votre ordinateur. Internet sert uniquement pour la météo, votre lieu, les orbites des comètes, les descriptions et images de Wikipedia, et la recherche de nouvelles versions.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="35" />
+        <location filename="../qml/HelpPage.qml" line="37" />
         <source>Copy and sort your photos</source>
         <translation>Copier et trier vos photos</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="40" />
+        <location filename="../qml/HelpPage.qml" line="42" />
         <source>Copying by itself</source>
         <translation>Copier automatiquement</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="45" />
+        <location filename="../qml/HelpPage.qml" line="47" />
         <source>Stacking in Siril</source>
         <translation>Empiler dans Siril</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="48" />
         <source>&lt;p&gt;After sorting, your photos are ready for Siril's Seestar script.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Open Siril and press the house button.&lt;/li&gt;&lt;li&gt;Choose the folder of one object, the one that has &lt;b&gt;lights&lt;/b&gt; inside it.&lt;/li&gt;&lt;li&gt;Open the &lt;b&gt;Scripts&lt;/b&gt; menu and pick the Seestar script.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;You can also let Meridian do it: open &lt;b&gt;Create&lt;/b&gt;, pick the object and press the button.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Une fois triées, vos photos sont prêtes pour le script Seestar de Siril.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ouvrez Siril et cliquez sur la maison.&lt;/li&gt;&lt;li&gt;Choisissez le dossier d'un objet, celui qui contient &lt;b&gt;lights&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Ouvrez le menu &lt;b&gt;Scripts&lt;/b&gt; et choisissez le script Seestar.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Meridian peut aussi s'en charger : ouvrez &lt;b&gt;Créer&lt;/b&gt;, choisissez l'objet et cliquez sur le bouton.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="50" />
+        <location filename="../qml/HelpPage.qml" line="52" />
         <source>Finding your way around</source>
         <translation>S'y retrouver</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="53" />
         <source>&lt;p&gt;The menu on the left is always there. Click a heading to open it and its pages appear below it. The two arrows at the top go back and forward.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1 to Ctrl+5 open the five headings.&lt;/li&gt;&lt;li&gt;Ctrl+P lists every object that is up tonight.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt;, at the bottom of the menu, adds more pages and more numbers. Turn it off to hide them again. Nothing is lost.&lt;/li&gt;&lt;li&gt;&lt;b&gt;View ▸ Open This Page in Its Own Window&lt;/b&gt; is handy with two screens.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Le menu de gauche est toujours là. Cliquez sur un titre pour l'ouvrir : ses pages apparaissent en dessous. Les deux flèches du haut permettent de revenir en arrière et d'avancer.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1 à Ctrl+5 ouvrent les cinq titres.&lt;/li&gt;&lt;li&gt;Ctrl+P affiche tous les objets visibles cette nuit.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Avancé&lt;/b&gt;, en bas du menu, ajoute des pages et des chiffres. Désactivez-le pour les masquer. Rien n'est perdu.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Affichage ▸ Ouvrir cette page dans sa propre fenêtre&lt;/b&gt; est pratique avec deux écrans.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="61" />
+        <location filename="../qml/HelpPage.qml" line="63" />
         <source>Folders</source>
         <translation>Dossiers</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="15" />
-        <location filename="../qml/HelpPage.qml" line="71" />
+        <location filename="../qml/HelpPage.qml" line="17" />
+        <location filename="../qml/HelpPage.qml" line="73" />
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="81" />
-        <location filename="../qml/HelpPage.qml" line="86" />
-        <location filename="../qml/HelpPage.qml" line="91" />
-        <location filename="../qml/HelpPage.qml" line="96" />
+        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="89" />
+        <location filename="../qml/HelpPage.qml" line="94" />
+        <location filename="../qml/HelpPage.qml" line="99" />
         <source>My Photos</source>
         <translation>Mes photos</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="82" />
+        <location filename="../qml/HelpPage.qml" line="84" />
         <source>Looking at photos</source>
         <translation>Regarder les photos</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="86" />
         <source>&lt;p&gt;Pick an object and press &lt;b&gt;Look at the photos&lt;/b&gt;. The controls only change how a photo looks on screen. The file is never changed.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The left and right arrow keys step through the photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Reject&lt;/b&gt; marks a weak photo so it is left out of the picture. &lt;b&gt;Move rejected&lt;/b&gt; puts marked photos in a folder called rejected.&lt;/li&gt;&lt;li&gt;Advanced adds &lt;b&gt;Stretch&lt;/b&gt; (lower shows fainter detail), &lt;b&gt;Clip&lt;/b&gt; (how much of the brightest and darkest parts is cut), &lt;b&gt;Denoise&lt;/b&gt; and &lt;b&gt;Gamma&lt;/b&gt;.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Choisissez un objet et cliquez sur &lt;b&gt;Regarder les photos&lt;/b&gt;. Les réglages changent seulement l'aspect d'une photo à l'écran. Le fichier n'est jamais modifié.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Les flèches gauche et droite du clavier font défiler les photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Écarter&lt;/b&gt; marque une photo faible pour la laisser hors de l'image. &lt;b&gt;Déplacer les écartées&lt;/b&gt; range les photos marquées dans un dossier nommé rejected.&lt;/li&gt;&lt;li&gt;Le mode Avancé ajoute &lt;b&gt;Stretch&lt;/b&gt; (plus bas, il montre des détails plus faibles), &lt;b&gt;Clip&lt;/b&gt; (la part coupée dans les tons les plus clairs et les plus sombres), &lt;b&gt;Réduire le bruit&lt;/b&gt; et &lt;b&gt;Gamma&lt;/b&gt;.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="87" />
+        <location filename="../qml/HelpPage.qml" line="90" />
         <source>Calendar</source>
         <translation>Calendrier</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="97" />
+        <location filename="../qml/HelpPage.qml" line="100" />
         <source>All files, Totals, Calibration and Sky paths</source>
         <translation>Tous les fichiers, Totaux, Calibration et Trajets</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="64" />
         <source>&lt;p&gt;&lt;b&gt;Get Ready ▸ Folders&lt;/b&gt; is the list of places Meridian looks for photos. Folders inside them are included, and photos are only read.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Look for new&lt;/b&gt; reads new and changed files only, so it is quick.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove from list&lt;/b&gt; does not delete anything.&lt;/li&gt;&lt;li&gt;You can stop a long read. What was found is kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Préparer ▸ Dossiers&lt;/b&gt; est la liste des endroits où Meridian cherche des photos. Les dossiers qui s'y trouvent sont inclus, et les photos sont seulement lues.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Chercher du nouveau&lt;/b&gt; ne lit que les fichiers nouveaux ou modifiés : c'est donc rapide.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Retirer de la liste&lt;/b&gt; ne supprime rien.&lt;/li&gt;&lt;li&gt;Vous pouvez arrêter une longue lecture. Ce qui a été trouvé est gardé.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="38" />
         <source>&lt;p&gt;Open &lt;b&gt;Get Ready&lt;/b&gt;, answer three questions and press the button.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Where are your photos?&lt;/b&gt; On a Seestar plugged in with its USB cable, or already on this computer.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Where should they go?&lt;/b&gt; Pick any place. Meridian makes a folder called MyWorks there, with one folder for each object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;What about the JPEGs?&lt;/b&gt; Keep them in a separate folder called MyWorks JPEGs, with the same object folders inside, or do without them. Meridian remembers your answer.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Nothing on the telescope is changed or deleted, and nothing on your computer is overwritten. If one folder holds several objects, each gets its own folder. Photos you already have are skipped, so you can do this after every night out. Each object folder ends up with a &lt;b&gt;lights&lt;/b&gt; folder inside it, which is what Siril looks for. A list of every file that was moved is saved as meridian-sort-log.txt.&lt;/p&gt;&lt;p&gt;Photos are normally sorted after everything has been copied. To sort each one as soon as it arrives, turn on &lt;b&gt;Sort photos while they are copied from a Seestar&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ouvrez &lt;b&gt;Préparer&lt;/b&gt;, répondez à trois questions et cliquez sur le bouton.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Où sont vos photos ?&lt;/b&gt; Sur un Seestar branché avec son câble USB, ou déjà sur cet ordinateur.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Où faut-il les mettre ?&lt;/b&gt; Choisissez n'importe quel endroit. Meridian y crée un dossier nommé MyWorks, avec un dossier par objet.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Et les JPEG ?&lt;/b&gt; Gardez-les dans un dossier à part nommé MyWorks JPEGs, avec les mêmes dossiers d'objets, ou passez-vous-en. Meridian retient votre réponse.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Rien n'est modifié ni supprimé sur le télescope, et rien n'est écrasé sur votre ordinateur. Si un dossier contient plusieurs objets, chacun reçoit le sien. Les photos que vous avez déjà sont ignorées : vous pouvez donc recommencer après chaque sortie. Chaque dossier d'objet contient à la fin un dossier &lt;b&gt;lights&lt;/b&gt;, celui que cherche Siril. La liste de tous les fichiers déplacés est enregistrée dans meridian-sort-log.txt.&lt;/p&gt;&lt;p&gt;Normalement, les photos sont triées une fois que tout est copié. Pour trier chacune dès son arrivée, activez &lt;b&gt;Trier les photos pendant leur copie depuis un Seestar&lt;/b&gt; dans les &lt;b&gt;Réglages&lt;/b&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="43" />
         <source>&lt;p&gt;Turn on &lt;b&gt;Copy new photos by themselves while a Seestar is connected&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;, and Meridian looks for new photos every two minutes while the telescope is plugged in.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;New photos are copied and sorted.&lt;/li&gt;&lt;li&gt;JPEGs go into MyWorks JPEGs. If you chose &lt;b&gt;I don't need them&lt;/b&gt; on &lt;b&gt;Copy and sort&lt;/b&gt;, they are not copied. If you still have some on this computer, a line at the bottom of the window offers to move them to the Trash. Nothing is moved until you say yes.&lt;/li&gt;&lt;li&gt;A photo that is still being saved is left for the next round.&lt;/li&gt;&lt;li&gt;Nothing on the telescope is changed or deleted.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt; pauses it until you connect the telescope again.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Activez &lt;b&gt;Copier les nouvelles photos automatiquement quand un Seestar est connecté&lt;/b&gt; dans &lt;b&gt;Réglages&lt;/b&gt;, et Meridian cherche de nouvelles photos toutes les deux minutes tant que le télescope est branché.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Les nouvelles photos sont copiées et triées.&lt;/li&gt;&lt;li&gt;Les JPEG vont dans MyWorks JPEGs. Si vous avez choisi &lt;b&gt;Je n'en ai pas besoin&lt;/b&gt; dans &lt;b&gt;Copier et trier&lt;/b&gt;, ils ne sont pas copiés. S'il en reste sur cet ordinateur, une ligne en bas de la fenêtre propose de les mettre à la corbeille. Rien n'est déplacé sans votre accord.&lt;/li&gt;&lt;li&gt;Une photo en cours d'enregistrement est laissée pour le passage suivant.&lt;/li&gt;&lt;li&gt;Rien n'est modifié ni supprimé sur le télescope.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Arrêter&lt;/b&gt; met en pause jusqu'à ce que vous reconnectiez le télescope.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="66" />
+        <location filename="../qml/HelpPage.qml" line="68" />
         <source>Stopping</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="69" />
         <source>&lt;p&gt;Whatever takes a while shows a &lt;b&gt;Stop&lt;/b&gt; button, on its own page or at the bottom of the window. &lt;b&gt;Ctrl+.&lt;/b&gt; stops everything at once.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Your photos stay safe, and no half-finished file is left behind.&lt;/li&gt;&lt;li&gt;What was already copied, sorted, read or measured is kept, so you can carry on later.&lt;/li&gt;&lt;li&gt;A picture that was being combined or saved is not kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Tout ce qui prend du temps affiche un bouton &lt;b&gt;Arrêter&lt;/b&gt;, sur sa page ou en bas de la fenêtre. &lt;b&gt;Ctrl+.&lt;/b&gt; arrête tout d'un coup.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Vos photos ne risquent rien, et aucun fichier inachevé ne reste.&lt;/li&gt;&lt;li&gt;Ce qui a déjà été copié, trié, lu ou mesuré est gardé : vous pourrez continuer plus tard.&lt;/li&gt;&lt;li&gt;Une image en cours d'assemblage ou d'enregistrement n'est pas gardée.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="74" />
         <source>&lt;p&gt;&lt;b&gt;Settings&lt;/b&gt; is at the bottom of the menu. Changes are kept when you press Save.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The language, and which clock times are shown in. Pick a time zone if you plan for a place far away.&lt;/li&gt;&lt;li&gt;Show advanced tools, or use your desktop's own colours.&lt;/li&gt;&lt;li&gt;Open photos inside Meridian or each in its own window.&lt;/li&gt;&lt;li&gt;Ask before rejecting or deleting a photo.&lt;/li&gt;&lt;li&gt;The photos folder, and whether to open Copy and sort when a Seestar is connected.&lt;/li&gt;&lt;li&gt;Sort photos while they are copied from a Seestar.&lt;/li&gt;&lt;li&gt;What was looked up on the internet: how much space it takes, a button to clear it, and a switch to keep nothing.&lt;/li&gt;&lt;li&gt;Which pictures Best picks shows.&lt;/li&gt;&lt;li&gt;How far the brightness controls go, and how strict the photo check is.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Les &lt;b&gt;Réglages&lt;/b&gt; sont en bas du menu. Les changements sont pris en compte quand vous cliquez sur « Enregistrer ».&lt;/p&gt;&lt;ul&gt;&lt;li&gt;La langue, et l'horloge utilisée pour les heures. Choisissez un fuseau horaire si vous préparez une nuit dans un lieu lointain.&lt;/li&gt;&lt;li&gt;Afficher les outils avancés, ou utiliser les couleurs de votre bureau.&lt;/li&gt;&lt;li&gt;Ouvrir les photos dans Meridian ou chacune dans sa fenêtre.&lt;/li&gt;&lt;li&gt;Demander avant d'écarter ou de supprimer une photo.&lt;/li&gt;&lt;li&gt;Le dossier des photos, et l'ouverture de « Copier et trier » quand un Seestar est connecté.&lt;/li&gt;&lt;li&gt;Trier les photos pendant leur copie depuis un Seestar.&lt;/li&gt;&lt;li&gt;Ce qui a été consulté sur Internet : la place utilisée, un bouton pour l'effacer et une option pour ne rien garder.&lt;/li&gt;&lt;li&gt;Les images affichées dans Meilleurs choix.&lt;/li&gt;&lt;li&gt;L'étendue des réglages de luminosité et l'exigence de la vérification des photos.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="76" />
+        <location filename="../qml/HelpPage.qml" line="78" />
         <source>Updates</source>
         <translation>Mises à jour</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="77" />
+        <location filename="../qml/HelpPage.qml" line="79" />
         <source>&lt;p&gt;Each time it opens, Meridian looks on GitHub for a new version. It always asks before it changes anything.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Update now&lt;/b&gt; gets the new version, checks that it starts on your computer, and then puts it in place of the old one. Your settings and photos stay as they are.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Later&lt;/b&gt; asks again the next time you open Meridian. &lt;b&gt;Skip this version&lt;/b&gt; waits for the one after it.&lt;/li&gt;&lt;li&gt;Meridian is never updated while it is busy with your photos. The update waits until everything is finished.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Settings ▸ Updates&lt;/b&gt; lets you hear only about big updates, or turns this off. &lt;b&gt;Check now&lt;/b&gt; always works.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If this copy of Meridian cannot replace itself, the download page opens instead.&lt;/p&gt;&lt;p&gt;Until the new version has started, the old one is kept in the same folder, with &lt;b&gt;.previous&lt;/b&gt; at the end of its name. If the new version does not open, delete it and take that ending off the old one.&lt;/p&gt;</source>
         <translation>&lt;p&gt;À chaque ouverture, Meridian regarde sur GitHub s'il existe une nouvelle version. Il demande toujours avant de changer quoi que ce soit.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Mettre à jour&lt;/b&gt; télécharge la nouvelle version, vérifie qu'elle démarre sur votre ordinateur, puis la met à la place de l'ancienne. Vos réglages et vos photos ne changent pas.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plus tard&lt;/b&gt; redemande à la prochaine ouverture de Meridian. &lt;b&gt;Ignorer cette version&lt;/b&gt; attend la suivante.&lt;/li&gt;&lt;li&gt;Meridian n'est jamais mis à jour pendant qu'il s'occupe de vos photos. La mise à jour attend que tout soit terminé.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Réglages ▸ Mises à jour&lt;/b&gt; permet de n'être prévenu que des grandes, ou de tout désactiver. &lt;b&gt;Vérifier maintenant&lt;/b&gt; marche toujours.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Si cette copie de Meridian ne peut pas se remplacer elle-même, la page de téléchargement s'ouvre à la place.&lt;/p&gt;&lt;p&gt;Tant que la nouvelle version n'a pas démarré, l'ancienne est gardée dans le même dossier, avec &lt;b&gt;.previous&lt;/b&gt; à la fin de son nom. Si la nouvelle ne s'ouvre pas, supprimez-la et retirez cette fin du nom de l'ancienne.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="78" />
+        <location filename="../qml/HelpPage.qml" line="80" />
         <source>&lt;p&gt;On Windows it works a little differently. When you press &lt;b&gt;Restart now&lt;/b&gt;, Meridian closes, installs the new version and opens again. No old version is kept.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sous Windows, cela se passe un peu autrement. Quand vous appuyez sur &lt;b&gt;Redémarrer&lt;/b&gt;, Meridian se ferme, installe la nouvelle version et s'ouvre à nouveau. L'ancienne version n'est pas gardée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="92" />
+        <location filename="../qml/HelpPage.qml" line="95" />
         <source>Light curves</source>
         <translation>Courbes de lumière</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="93" />
+        <location filename="../qml/HelpPage.qml" line="96" />
         <source>&lt;p&gt;Shows how the brightness of a star changed while your Seestar measured it. The page is in the menu once you have measurements. In Advanced it is always there.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;To measure a star&lt;/b&gt;, open &lt;b&gt;Stargazing&lt;/b&gt; in the Seestar app, choose &lt;b&gt;Photometry&lt;/b&gt;, pick a star and press &lt;b&gt;Start Logging&lt;/b&gt;. Let it run for an hour or more. &lt;b&gt;Copy and sort&lt;/b&gt; then brings the measurements with your photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Brighter is up.&lt;/b&gt; The numbers are magnitudes: the smaller the number, the brighter the star.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Open circles&lt;/b&gt; are less reliable. Rest the mouse on one to see why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;The sentence under the graph&lt;/b&gt; says what changed. No clear change means that the differences are not larger than the measuring error.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt; adds a table, how far the star moved on the photos, error bars and averages, and saving as a picture, for a spreadsheet or for VStar.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Clouds, haze and the comparison stars can look like a change too, also from one night to the next. Measure the star again before you rely on it. Meridian only reads the measurements and never changes them.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Montre comment la luminosité d'une étoile a changé pendant que votre Seestar la mesurait. La page est dans le menu dès que vous avez des mesures. En mode Avancé, elle y est toujours.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Pour mesurer une étoile&lt;/b&gt;, ouvrez &lt;b&gt;Stargazing&lt;/b&gt; dans l'application Seestar, choisissez &lt;b&gt;Photometry&lt;/b&gt;, prenez une étoile et appuyez sur &lt;b&gt;Start Logging&lt;/b&gt;. Laissez tourner une heure ou plus. &lt;b&gt;Copier et trier&lt;/b&gt; apporte ensuite les mesures avec vos photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plus lumineux, c'est plus haut.&lt;/b&gt; Les nombres sont des magnitudes : plus le nombre est petit, plus l'étoile est lumineuse.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Les cercles vides&lt;/b&gt; sont moins fiables. Laissez la souris sur l'un d'eux pour voir pourquoi.&lt;/li&gt;&lt;li&gt;&lt;b&gt;La phrase sous le graphique&lt;/b&gt; dit ce qui a changé. « Pas de changement net » veut dire que les écarts ne dépassent pas l'erreur de mesure.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Avancé&lt;/b&gt; ajoute un tableau, le déplacement de l'étoile sur les photos, des barres d'erreur et des moyennes, et l'enregistrement en image, pour un tableur ou pour VStar.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Les nuages, la brume et les étoiles de comparaison peuvent aussi ressembler à un changement, même d'une nuit à l'autre. Mesurez l'étoile une nouvelle fois avant de vous y fier. Meridian lit seulement les mesures et ne les modifie jamais.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="98" />
+        <location filename="../qml/HelpPage.qml" line="101" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;All files&lt;/b&gt;: every photo with the details stored in it. Click a heading to sort, click a photo to open it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Totals&lt;/b&gt;: time spent on each object, and how many objects you have from each catalog.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt;: the darks, flats and bias frames you have, by camera, exposure and temperature.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky paths&lt;/b&gt;: how the objects you photographed cross your sky.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Ces pages sont en mode Avancé.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Tous les fichiers&lt;/b&gt; : chaque photo avec les informations qu'elle contient. Cliquez sur un titre pour trier, sur une photo pour l'ouvrir.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Totaux&lt;/b&gt; : le temps passé sur chaque objet et le nombre d'objets que vous avez dans chaque catalogue.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Images de calibration&lt;/b&gt; : vos darks, flats et bias, par caméra, pose et température.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trajets dans le ciel&lt;/b&gt; : comment les objets que vous avez photographiés traversent votre ciel.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="101" />
-        <location filename="../qml/HelpPage.qml" line="106" />
-        <location filename="../qml/HelpPage.qml" line="111" />
-        <location filename="../qml/HelpPage.qml" line="116" />
-        <location filename="../qml/HelpPage.qml" line="121" />
-        <location filename="../qml/HelpPage.qml" line="126" />
-        <location filename="../qml/HelpPage.qml" line="131" />
-        <location filename="../qml/HelpPage.qml" line="136" />
+        <location filename="../qml/HelpPage.qml" line="104" />
+        <location filename="../qml/HelpPage.qml" line="109" />
+        <location filename="../qml/HelpPage.qml" line="114" />
+        <location filename="../qml/HelpPage.qml" line="119" />
+        <location filename="../qml/HelpPage.qml" line="124" />
+        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="148" />
         <source>Create</source>
         <translation>Créer</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="102" />
+        <location filename="../qml/HelpPage.qml" line="105" />
         <source>Making a picture</source>
         <translation>Créer une image</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="107" />
+        <location filename="../qml/HelpPage.qml" line="110" />
         <source>Flip through</source>
         <translation>Faire défiler</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="108" />
+        <location filename="../qml/HelpPage.qml" line="111" />
         <source>&lt;p&gt;Plays the photos of one object one after another. Your eye quickly catches clouds, trails and blurry stars.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Space starts and stops, the arrow keys go one photo back or forward.&lt;/li&gt;&lt;li&gt;X marks a photo as rejected, or keeps it again.&lt;/li&gt;&lt;li&gt;Advanced also lets you pick a single night.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Affiche les photos d'un objet l'une après l'autre. L'œil repère vite les nuages, les traînées et les étoiles floues.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Espace démarre et arrête, les flèches avancent ou reculent d'une photo.&lt;/li&gt;&lt;li&gt;X marque une photo comme écartée, ou la garde à nouveau.&lt;/li&gt;&lt;li&gt;Avancé permet aussi de choisir une seule nuit.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="112" />
+        <location filename="../qml/HelpPage.qml" line="115" />
         <source>More ways to combine</source>
         <translation>Autres façons de combiner</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="113" />
+        <location filename="../qml/HelpPage.qml" line="116" />
         <source>&lt;p&gt;These choices are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Drizzle&lt;/b&gt; makes a larger picture with finer detail. Use it with 30 or more photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration masters&lt;/b&gt;: Median copes better with a few bad calibration frames.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Mosaics&lt;/b&gt;: blend the seams, even out the sky background, and place photos that share no stars by where the telescope pointed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Combine with Siril instead&lt;/b&gt; lets the free program Siril do the work and brings the finished picture back.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Ces choix se trouvent dans Avancé.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Drizzle&lt;/b&gt; crée une image plus grande aux détails plus fins. À utiliser avec 30 photos ou plus.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Masters de calibration&lt;/b&gt; : Médiane supporte mieux quelques mauvaises images de calibration.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Mosaïques&lt;/b&gt; : fondre les raccords, uniformiser le fond de ciel et placer les photos sans étoiles communes selon la visée du télescope.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Combiner plutôt avec Siril&lt;/b&gt; confie le travail au logiciel gratuit Siril et rapporte l'image terminée.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="117" />
+        <location filename="../qml/HelpPage.qml" line="120" />
         <source>Finishing and saving</source>
         <translation>Finaliser et enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="118" />
-        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes leftover sky glow and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Une image combinée paraît encore pâle et voilée. Ouvrez-la et cliquez sur &lt;b&gt;Finaliser l'image&lt;/b&gt; : Meridian retire la lueur du ciel et la teinte verte restantes, puis éclaircit l'image pour révéler les détails faibles.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Rogner les bords&lt;/b&gt; supprime la bordure noire et irrégulière.&lt;/li&gt;&lt;li&gt;Avancé affiche un curseur pour chaque étape.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Enregistrer l'image…&lt;/b&gt; la garde telle que vous la voyez. JPEG convient le mieux au partage, PNG ne perd rien, TIFF est destiné aux logiciels de retouche.&lt;/li&gt;&lt;li&gt;Le fichier d'origine n'est jamais modifié.&lt;/li&gt;&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/HelpPage.qml" line="122" />
+        <location filename="../qml/HelpPage.qml" line="134" />
         <source>Best photos and comets</source>
         <translation>Meilleures photos et comètes</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="123" />
+        <location filename="../qml/HelpPage.qml" line="135" />
         <source>&lt;p&gt;Not every photo is equally good. &lt;b&gt;Let the best photos count more&lt;/b&gt; gives sharp, clear photos a bigger say. You can also leave out the weakest ones.&lt;/p&gt;&lt;p&gt;A comet moves between the stars, so it blurs in an ordinary picture. Turn on &lt;b&gt;This is a comet&lt;/b&gt;, press &lt;b&gt;Mark the comet…&lt;/b&gt; and click its bright head in an early and a late photo. Meridian follows it from there. The stars become short lines.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Toutes les photos ne se valent pas. &lt;b&gt;Donner plus de poids aux meilleures photos&lt;/b&gt; fait compter davantage les photos nettes et claires. Vous pouvez aussi écarter les plus faibles.&lt;/p&gt;&lt;p&gt;Une comète se déplace entre les étoiles, elle est donc floue dans une image ordinaire. Activez &lt;b&gt;C'est une comète&lt;/b&gt;, cliquez sur &lt;b&gt;Marquer la comète…&lt;/b&gt;, puis sur sa tête brillante dans une photo du début et une photo de la fin. Meridian la suit ensuite. Les étoiles deviennent de petits traits.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="127" />
+        <location filename="../qml/HelpPage.qml" line="139" />
         <source>Opening photos in Siril</source>
         <translation>Ouvrir des photos dans Siril</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="128" />
+        <location filename="../qml/HelpPage.qml" line="140" />
         <source>&lt;p&gt;&lt;b&gt;Open in Siril&lt;/b&gt; starts Siril with your photos already open. If Meridian cannot find Siril, it asks once where it is and remembers.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;One photo is opened where it is.&lt;/li&gt;&lt;li&gt;Several photos are copied first, so Siril cannot change your originals. The copies are in a folder called process, next to your photos. Delete them when you are done.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Ouvrir dans Siril&lt;/b&gt; lance Siril avec vos photos déjà ouvertes. Si Meridian ne trouve pas Siril, il demande une seule fois où il se trouve et s'en souvient.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Une photo seule est ouverte là où elle est.&lt;/li&gt;&lt;li&gt;Plusieurs photos sont d'abord copiées, pour que Siril ne puisse pas modifier vos originaux. Les copies sont dans un dossier nommé process, à côté de vos photos. Supprimez-les quand vous avez terminé.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="145" />
         <source>&lt;p&gt;Finds weak photos by comparing them with a good one. Choose a good photo or let Meridian recommend one, then each of the others is marked as good, borderline or rejected.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;It looks at the number of stars, their brightness, sharpness (FWHM) and roundness (eccentricity), and at the noise.&lt;/li&gt;&lt;li&gt;Conservative, Balanced and Aggressive set how strict it is. Custom lets you set each limit.&lt;/li&gt;&lt;li&gt;You can change any answer before it is applied.&lt;/li&gt;&lt;li&gt;In a mosaic, each photo is compared with others of the same part of the sky, and none of its parts is left empty.&lt;/li&gt;&lt;li&gt;You can stop at any time. What was measured is remembered.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Repère les photos faibles en les comparant à une bonne. Choisissez une bonne photo ou laissez Meridian en conseiller une ; les autres sont ensuite marquées bonnes, limites ou à écarter.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;L'analyse porte sur le nombre d'étoiles, leur luminosité, leur netteté (FWHM), leur rondeur (excentricité) et sur le bruit.&lt;/li&gt;&lt;li&gt;« Prudent », « Équilibré » et « Strict » fixent le degré d'exigence. « Personnalisé » vous laisse régler chaque limite.&lt;/li&gt;&lt;li&gt;Vous pouvez changer chaque réponse avant de l'appliquer.&lt;/li&gt;&lt;li&gt;Dans une mosaïque, chaque photo est comparée à d'autres de la même partie du ciel, et aucune partie ne reste vide.&lt;/li&gt;&lt;li&gt;Vous pouvez arrêter à tout moment. Les mesures déjà faites sont gardées.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="150" />
         <source>&lt;p&gt;When your photos cover several neighbouring parts of the sky, Meridian offers to join them into one wide picture or to use only the photos near the open one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Every photo gets its own place on the sky, found from its stars, so it does not matter how the telescope moved.&lt;/li&gt;&lt;li&gt;The sky background is matched, and the seams are blended.&lt;/li&gt;&lt;li&gt;A photo whose stars match no others is placed by where the telescope pointed, or left out, and Meridian says so.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Quand vos photos couvrent plusieurs zones voisines du ciel, Meridian propose de les réunir en une grande image ou de n'utiliser que les photos proches de celle qui est ouverte.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Chaque photo reçoit sa propre place sur le ciel, trouvée d'après ses étoiles ; peu importe donc comment le télescope a bougé.&lt;/li&gt;&lt;li&gt;Le fond de ciel est uniformisé et les raccords sont fondus.&lt;/li&gt;&lt;li&gt;Une photo dont les étoiles ne correspondent à aucune autre est placée selon la visée du télescope, ou laissée de côté, et Meridian le signale.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="155" />
         <source>&lt;p&gt;&lt;b&gt;Best picks&lt;/b&gt; is a short list of bright, large objects that suit where you live, month by month. In Advanced you can also go night by night. &lt;b&gt;All objects&lt;/b&gt; is every one of the 13,000 and more in the catalog that is up that night.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Search by name, or show only galaxies, nebulae or star clusters.&lt;/li&gt;&lt;li&gt;Click a heading to sort. The brightest are first to begin with.&lt;/li&gt;&lt;li&gt;Click an object to read about it and see how long to photograph it.&lt;/li&gt;&lt;li&gt;The arrows at the top right change the month on Best picks and the night on the other pages, up to a year ahead.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Meilleurs choix&lt;/b&gt; est une courte liste d'objets grands et brillants, adaptés à l'endroit où vous vivez, mois par mois. En mode Avancé, vous pouvez aussi avancer nuit par nuit. &lt;b&gt;Tous les objets&lt;/b&gt; affiche tous ceux qui sont visibles cette nuit-là, dans un catalogue de plus de 13 000.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cherchez par nom, ou n'affichez que les galaxies, les nébuleuses ou les amas d'étoiles.&lt;/li&gt;&lt;li&gt;Cliquez sur un titre pour trier. Au départ, les plus brillants viennent en premier.&lt;/li&gt;&lt;li&gt;Cliquez sur un objet pour en savoir plus et voir combien de temps le photographier.&lt;/li&gt;&lt;li&gt;Les flèches en haut à droite changent de mois dans Meilleurs choix et de nuit sur les autres pages, jusqu'à un an à l'avance.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="147" />
+        <location filename="../qml/HelpPage.qml" line="159" />
         <source>Pictures on Best picks</source>
         <translation>Images dans Meilleurs choix</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="148" />
+        <location filename="../qml/HelpPage.qml" line="160" />
         <source>&lt;p&gt;If you have already combined photos of an object, Best picks shows your own picture. Otherwise it shows one from Wikipedia, with the name of its maker.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;Settings&lt;/b&gt; you can choose &lt;b&gt;Always Wikipedia&lt;/b&gt; or &lt;b&gt;Drawings only&lt;/b&gt; instead. With Drawings only, no pictures are fetched from the internet.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Si vous avez déjà combiné des photos d'un objet, Meilleurs choix affiche votre propre image. Sinon, il en montre une de Wikipedia, avec le nom de son auteur.&lt;/p&gt;&lt;p&gt;Dans les &lt;b&gt;Réglages&lt;/b&gt;, vous pouvez choisir &lt;b&gt;Toujours Wikipedia&lt;/b&gt; ou &lt;b&gt;Dessins seulement&lt;/b&gt;. Avec Dessins seulement, aucune image n'est téléchargée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="152" />
+        <location filename="../qml/HelpPage.qml" line="164" />
         <source>Planets and comets</source>
         <translation>Planètes et comètes</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="165" />
         <source>&lt;p&gt;This page lists the Moon, the planets and the brighter comets that are up that night, with the best time and the direction to look.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The Moon and the planets are worked out on your computer, so they also work without internet.&lt;/li&gt;&lt;li&gt;Comets need a list of their orbits, which Meridian fetches every few days. Without internet it uses the last list it kept.&lt;/li&gt;&lt;li&gt;How bright a comet will be is an estimate. Comets often surprise.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Cette page présente la Lune, les planètes et les comètes les plus brillantes visibles cette nuit-là, avec la meilleure heure et la direction où regarder.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;La Lune et les planètes sont calculées sur votre ordinateur : cela marche donc aussi sans Internet.&lt;/li&gt;&lt;li&gt;Pour les comètes, il faut une liste de leurs orbites, que Meridian récupère tous les quelques jours. Sans Internet, il utilise la dernière liste gardée.&lt;/li&gt;&lt;li&gt;L'éclat d'une comète n'est qu'une estimation. Les comètes réservent souvent des surprises.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="157" />
+        <location filename="../qml/HelpPage.qml" line="169" />
         <source>Without internet</source>
         <translation>Sans Internet</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="170" />
         <source>&lt;p&gt;Meridian keeps the weather, descriptions, pictures and comet orbits it has looked up, so what you have seen before still works without internet. Old weather is replaced as soon as you are online again.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Settings ▸ From the internet&lt;/b&gt; shows how much space this takes. &lt;b&gt;Clear&lt;/b&gt; deletes it, and turning the switch off keeps nothing at all. Your own photos and stacks are never touched.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridian garde la météo, les descriptions, les images et les orbites de comètes qu'il a consultées : ce que vous avez déjà vu fonctionne donc aussi sans Internet. L'ancienne météo est remplacée dès que vous êtes de nouveau en ligne.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Réglages ▸ Depuis Internet&lt;/b&gt; indique la place utilisée. &lt;b&gt;Effacer&lt;/b&gt; supprime tout cela, et si vous désactivez l'option, rien n'est gardé. Vos propres photos et empilements ne sont jamais touchés.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="175" />
         <source>&lt;p&gt;&lt;b&gt;Add to plan&lt;/b&gt; puts an object on the night you have chosen. &lt;b&gt;Plan ahead&lt;/b&gt; shows the whole calendar with weather and the Moon.&lt;/p&gt;&lt;p&gt;The list under the calendar shows the chosen night. Every object there has a start and an end that you can set to the minute, always between sunset and sunrise at your place.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Ajouter au plan&lt;/b&gt; place un objet dans la nuit choisie. &lt;b&gt;Prévoir&lt;/b&gt; affiche tout le calendrier avec la météo et la Lune.&lt;/p&gt;&lt;p&gt;La liste sous le calendrier montre la nuit choisie. Chaque objet y a un début et une fin que vous pouvez régler à la minute près, toujours entre le coucher et le lever du Soleil à votre lieu.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="322" />
+        <location filename="../qml/HelpPage.qml" line="341" />
         <source>Shows only the topics with this word in them.</source>
         <translation>Ne montre que les sujets contenant ce mot.</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="356" />
+        <location filename="../qml/HelpPage.qml" line="375" />
         <source>Shows this topic on the left.</source>
         <translation>Montre ce sujet à gauche.</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="132" />
+        <location filename="../qml/HelpPage.qml" line="144" />
         <source>Check photos</source>
         <translation>Vérifier les photos</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="55" />
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution by hand</source>
+        <translation>Pollution lumineuse à la main</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution</source>
+        <translation>Pollution lumineuse</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="57" />
         <source>Guides</source>
         <translation>Guides</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="57" />
+        <location filename="../qml/HelpPage.qml" line="59" />
         <source>&lt;p&gt;Every page has a guide that leads you through it one step at a time. It marks the button each step is about, and moves on when you have done the step. It never covers the page and never does anything for you.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Show me how&lt;/b&gt; starts it the first time you open a page. &lt;b&gt;Not now&lt;/b&gt; puts it away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Guide&lt;/b&gt;, at the top of a page, opens it again where you left it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Escape&lt;/b&gt; closes it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Turn off guides&lt;/b&gt; stops them from appearing by themselves.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show guides again&lt;/b&gt;, at the top of this page, starts all of them afresh.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Rest the mouse on anything to see what it does. You can turn that off in Settings.&lt;/p&gt;&lt;p&gt;Choose one here to start it. A tick means that you have finished it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chaque page a un guide qui vous accompagne étape par étape. Il encadre le bouton de chaque étape et avance quand vous l'avez faite. Il ne cache jamais la page et ne fait jamais rien à votre place.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Me guider&lt;/b&gt; le lance la première fois que vous ouvrez une page. &lt;b&gt;Pas maintenant&lt;/b&gt; le range.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Guide&lt;/b&gt;, en haut d'une page, le rouvre là où vous l'avez laissé.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Échap&lt;/b&gt; le ferme.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Désactiver les guides&lt;/b&gt; les empêche d'apparaître tout seuls.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remontrer les guides&lt;/b&gt;, en haut de cette page, les reprend tous depuis le début.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Laissez la souris sur un élément pour voir ce qu'il fait. Vous pouvez désactiver cela dans les Réglages.&lt;/p&gt;&lt;p&gt;Choisissez-en un ici pour le lancer. Une coche indique que vous l'avez terminé.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="88" />
+        <location filename="../qml/HelpPage.qml" line="91" />
         <source>&lt;p&gt;Shows what you photographed each night, with the weather and the Moon. Switch between a month, a week and three days. Click a name to list its files. Photos taken after midnight belong to the evening before.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Montre ce que vous avez photographié chaque nuit, avec la météo et la Lune. Passez d'un mois à une semaine ou à trois jours. Cliquez sur un nom pour voir ses fichiers. Les photos prises après minuit comptent pour la soirée précédente.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="103" />
+        <location filename="../qml/HelpPage.qml" line="106" />
         <source>&lt;p&gt;Pick an object, press &lt;b&gt;Continue to combining&lt;/b&gt;, then &lt;b&gt;Combine the photos&lt;/b&gt;. Meridian lines the photos up on their stars and averages them, so faint detail comes through.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sigma-clipped average&lt;/b&gt; also removes satellite and aeroplane trails. It needs 4 photos or more.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Output&lt;/b&gt; is colour when your camera takes colour photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt; are found by themselves in folders beside your photos. A Seestar does not need them.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The result is a new FITS file. It looks dark in other programs until it is stretched there.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Choisissez un objet, cliquez sur &lt;b&gt;Passer à la combinaison&lt;/b&gt;, puis sur &lt;b&gt;Combiner les photos&lt;/b&gt;. Meridian aligne les photos sur leurs étoiles et en fait la moyenne, pour faire ressortir les détails faibles.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Moyenne avec rejet sigma&lt;/b&gt; retire aussi les traînées de satellites et d'avions. Il faut au moins 4 photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Résultat&lt;/b&gt; est en couleur si votre caméra prend des photos en couleur.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Les images de calibration&lt;/b&gt; sont trouvées toutes seules dans les dossiers voisins de vos photos. Un Seestar n'en a pas besoin.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Le résultat est un nouveau fichier FITS. Il paraît sombre dans d'autres logiciels tant qu'on ne l'y éclaircit pas.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="137" />
+        <location filename="../qml/HelpPage.qml" line="121" />
+        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes light pollution and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Remove light pollution&lt;/b&gt; is then on &lt;b&gt;Automatic&lt;/b&gt;, and the line below it says what Meridian chose. &lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. &lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. &lt;b&gt;Off&lt;/b&gt; leaves the glow in the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save for Siril&lt;/b&gt; makes a new FITS file with the glow removed, for more work in Siril.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;Une image combinée paraît encore pâle et voilée. Ouvrez-la et cliquez sur &lt;b&gt;Finaliser l'image&lt;/b&gt; : Meridian retire la pollution lumineuse et la teinte verte, puis éclaircit l'image pour révéler les détails faibles.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Retirer la pollution lumineuse&lt;/b&gt; passe alors sur &lt;b&gt;Automatique&lt;/b&gt;, et la ligne dessous dit ce que Meridian a choisi. &lt;b&gt;Doux&lt;/b&gt; retire une lueur large et régulière. &lt;b&gt;Fort&lt;/b&gt; retire aussi les coins et les taches colorés. &lt;b&gt;Désactivé&lt;/b&gt; laisse la lueur dans l'image.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Rogner les bords&lt;/b&gt; supprime la bordure noire et irrégulière.&lt;/li&gt;&lt;li&gt;Avancé affiche un curseur pour chaque étape.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Enregistrer l'image…&lt;/b&gt; la garde telle que vous la voyez. JPEG convient le mieux au partage, PNG ne perd rien, TIFF est destiné aux logiciels de retouche.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Enregistrer pour Siril&lt;/b&gt; crée un nouveau fichier FITS sans la lueur, pour continuer dans Siril.&lt;/li&gt;&lt;li&gt;Le fichier d'origine n'est jamais modifié.&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="125" />
+        <source>Removing light pollution</source>
+        <translation>Retirer la pollution lumineuse</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="127" />
+        <source>&lt;p&gt;Lamps, towns and the Moon make the sky brighter. In a picture this shows as a glow, often stronger on one side or coloured in a corner. Meridian measures the empty sky between the objects, works out the glow from it and takes it away. You find this on the left in the Photo viewer.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Automatic&lt;/b&gt; looks at the picture and chooses Gentle or Strong. The line below says which, and why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. It is best when a nebula or a large galaxy fills most of the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. It is best when there is plenty of empty sky. It can take faint nebula away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Before / after&lt;/b&gt; shows the picture with the glow still in it, for as long as you hold it.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;Les lampes, les villes et la Lune éclaircissent le ciel. Sur une image, cela donne une lueur, souvent plus forte d'un côté ou colorée dans un coin. Meridian mesure le ciel vide entre les objets, en déduit la lueur et l'enlève. C'est à gauche dans la Visionneuse.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Automatique&lt;/b&gt; examine l'image et choisit « Doux » ou « Fort ». La ligne dessous dit lequel, et pourquoi.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Doux&lt;/b&gt; retire une lueur large et régulière. Idéal quand une nébuleuse ou une grande galaxie remplit presque toute l'image.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Fort&lt;/b&gt; retire aussi les coins et les taches colorés. Idéal quand il y a beaucoup de ciel vide. Peut enlever des nébuleuses faibles.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Avant / après&lt;/b&gt; montre l'image encore avec la lueur, tant que vous maintenez.&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="128" />
+        <source>&lt;p&gt;&lt;b&gt;Why does a picture full of nebula stay on Gentle?&lt;/b&gt; It has hardly any empty sky to measure. Faint nebula then looks just like glow, and Strong would take it away. Gentle may leave a little glow, but it keeps your nebula.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Pourquoi une image pleine de nébuleuse reste-t-elle sur « Doux » ?&lt;/b&gt; Il n'y a presque pas de ciel vide à mesurer. Une nébuleuse faible ressemble alors à de la lueur, et « Fort » l'enlèverait. « Doux » peut laisser un peu de lueur, mais garde votre nébuleuse.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="129" />
+        <source>&lt;p&gt;&lt;b&gt;Light pollution tools&lt;/b&gt;, in Advanced, let you do it by hand:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Glow only&lt;/b&gt; shows what is taken away. If you can see your object in it, too much is removed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show measuring points&lt;/b&gt; marks where the sky is measured. You can add, move and remove points.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Protect an area&lt;/b&gt; keeps something out of the measuring.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Shape of the glow&lt;/b&gt; and the sliders set how closely the glow is followed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Copy settings&lt;/b&gt; takes your settings to another picture. &lt;b&gt;Back to automatic&lt;/b&gt; clears them.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;Les &lt;b&gt;Outils de pollution lumineuse&lt;/b&gt;, dans « Avancé », permettent de le faire à la main :&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Lueur seule&lt;/b&gt; montre ce qui est enlevé. Si vous y voyez votre objet, trop est retiré.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Afficher les points de mesure&lt;/b&gt; marque où le ciel est mesuré. Vous pouvez ajouter, déplacer et enlever des points.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Protéger une zone&lt;/b&gt; tient quelque chose à l'écart de la mesure.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Forme de la lueur&lt;/b&gt; et les curseurs règlent avec quelle précision la lueur est suivie.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Copier les réglages&lt;/b&gt; emporte vos réglages vers une autre image. &lt;b&gt;Revenir à l'automatique&lt;/b&gt; les efface.&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="130" />
+        <source>&lt;p&gt;&lt;b&gt;Save for Siril&lt;/b&gt; puts a new FITS file beside the original, with &lt;b&gt;_no-glow&lt;/b&gt; at the end of its name. The original is never changed. All of this works on FITS files only, not on JPEGs.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;Enregistrer pour Siril&lt;/b&gt; place un nouveau fichier FITS à côté de l'original, avec &lt;b&gt;_no-glow&lt;/b&gt; à la fin du nom. L'original n'est jamais modifié. Tout cela marche seulement avec des fichiers FITS, pas avec des JPEG.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="149" />
         <source>Mosaics</source>
         <translation>Mosaïques</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="141" />
-        <location filename="../qml/HelpPage.qml" line="146" />
-        <location filename="../qml/HelpPage.qml" line="151" />
-        <location filename="../qml/HelpPage.qml" line="156" />
-        <location filename="../qml/HelpPage.qml" line="161" />
-        <location filename="../qml/HelpPage.qml" line="166" />
-        <location filename="../qml/HelpPage.qml" line="171" />
+        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="183" />
         <source>Tonight</source>
         <translation>Cette nuit</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="142" />
+        <location filename="../qml/HelpPage.qml" line="154" />
         <source>Best picks and All objects</source>
         <translation>Meilleurs choix et Tous les objets</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="162" />
+        <location filename="../qml/HelpPage.qml" line="174" />
         <source>Planning ahead</source>
         <translation>Prévoir vos nuits</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="167" />
+        <location filename="../qml/HelpPage.qml" line="179" />
         <source>Changing a planned time</source>
         <translation>Changer un horaire prévu</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="180" />
         <source>&lt;p&gt;In the list under the calendar, type a time or use the − and + buttons. The up and down keys change it by a minute, Page Up and Page Down by 15.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;3 days&lt;/b&gt; you can also drag a planned time to move it, or drag one of its ends. Times that overlap get a red outline. To remove one, click its × or right-click it and choose &lt;b&gt;Remove this time&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Dans la liste sous le calendrier, tapez une heure ou utilisez les boutons − et +. Les flèches haut et bas la changent d'une minute, Page précédente et Page suivante de 15.&lt;/p&gt;&lt;p&gt;Dans &lt;b&gt;3 jours&lt;/b&gt;, vous pouvez aussi faire glisser un horaire prévu pour le déplacer, ou l'une de ses extrémités. Les horaires qui se chevauchent sont entourés de rouge. Pour en retirer un, cliquez sur son ×, ou faites un clic droit dessus et choisissez &lt;b&gt;Retirer cet horaire&lt;/b&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="172" />
+        <location filename="../qml/HelpPage.qml" line="184" />
         <source>My view and Sky map</source>
         <translation>Ma vue et Carte du ciel</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="185" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;My view&lt;/b&gt;: turn off the directions blocked by trees or buildings, set how low you can see, and see how dark your sky is on the Bortle scale. Meridian estimates it from a satellite picture of the lights around you, and you can correct it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky map&lt;/b&gt;: the whole sky above you. Drag to look around, scroll to zoom, click an object to choose it.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;Ces pages sont en mode Avancé.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ma vue&lt;/b&gt; : désactivez les directions cachées par des arbres ou des bâtiments, indiquez jusqu'où vous voyez vers le bas et voyez la noirceur de votre ciel sur l'échelle de Bortle. Meridian l'estime d'après une image satellite des lumières autour de vous, et vous pouvez la corriger.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Carte du ciel&lt;/b&gt; : tout le ciel au-dessus de vous. Faites glisser pour regarder autour, utilisez la molette pour zoomer, cliquez sur un objet pour le choisir.&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="176" />
-        <location filename="../qml/HelpPage.qml" line="181" />
+        <location filename="../qml/HelpPage.qml" line="188" />
+        <location filename="../qml/HelpPage.qml" line="193" />
         <source>Tools</source>
         <translation>Outils</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="177" />
+        <location filename="../qml/HelpPage.qml" line="189" />
         <source>Reports</source>
         <translation>Rapports</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="190" />
         <source>&lt;p&gt;Save a printable report, or spreadsheets (CSV) of your objects or of every photo.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Enregistrez un rapport à imprimer, ou des tableaux (CSV) de vos objets ou de toutes vos photos.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="182" />
+        <location filename="../qml/HelpPage.qml" line="194" />
         <source>File tools and Activity log</source>
         <translation>Outils de fichiers et Journal</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="183" />
+        <location filename="../qml/HelpPage.qml" line="195" />
         <source>&lt;p&gt;In Advanced. Each tool does one job on every folder in your list.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril Prep&lt;/b&gt;: makes lights, darks, flats and biases folders.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Organize stacked files&lt;/b&gt;: moves finished stacks into a Stacked folder.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Find JPEGs&lt;/b&gt;: lists them, and can move them to the Trash.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove empty folders&lt;/b&gt;: tidies up afterwards.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The Activity log lists what was done.&lt;/p&gt;</source>
         <translation>&lt;p&gt;En mode Avancé. Chaque outil fait une seule tâche dans tous les dossiers de votre liste.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril Prep&lt;/b&gt; : crée les dossiers lights, darks, flats et biases.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ranger les fichiers empilés&lt;/b&gt; : déplace les images empilées dans un dossier Stacked.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trouver les JPEG&lt;/b&gt; : les liste et peut les mettre à la corbeille.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Supprimer les dossiers vides&lt;/b&gt; : fait le ménage ensuite.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Le Journal indique ce qui a été fait.&lt;/p&gt;</translation>
     </message>
     <message>
+        <location filename="../qml/HelpPage.qml" line="254" />
+        <source>Show me</source>
+        <translation>Montrer</translation>
+    </message>
+    <message>
         <location filename="../qml/HelpPage.qml" line="255" />
+        <source>Opens the Photo viewer with a guide that shows you how, one step at a time.</source>
+        <translation>Ouvre la Visionneuse avec un guide qui vous montre comment faire, étape par étape.</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="274" />
         <source>You have finished this guide.</source>
         <translation>Vous avez terminé ce guide.</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="286" />
+        <location filename="../qml/HelpPage.qml" line="305" />
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="288" />
+        <location filename="../qml/HelpPage.qml" line="307" />
         <source>Opens the page with its guide. If you left it halfway, it goes on from there.</source>
         <translation>Ouvre la page avec son guide. Si vous l'avez laissé en route, il reprend là.</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="289" />
+        <location filename="../qml/HelpPage.qml" line="308" />
         <source>Finished</source>
         <translation>Terminé</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="314" />
+        <location filename="../qml/HelpPage.qml" line="333" />
         <source>Help Topics</source>
         <translation>Sujets d'aide</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="321" />
+        <location filename="../qml/HelpPage.qml" line="340" />
         <source>Search help…</source>
         <translation>Chercher dans l'aide…</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="85" />
         <source>&lt;p&gt;&lt;b&gt;Sort&lt;/b&gt; at the top of Objects chooses which objects come first: the newest, those with the most photos or the most disk space, the best ones tonight, the best known or the brightest.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Trier&lt;/b&gt;, en haut de la page Objets, choisit les objets à afficher en premier : les plus récents, ceux qui ont le plus de photos ou prennent le plus de place, les meilleurs ce soir, les plus connus ou les plus lumineux.&lt;/p&gt;</translation>
     </message>
@@ -6457,190 +7251,190 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
         <translation>Signal</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="254" />
+        <location filename="../qml/LightCurvesPage.qml" line="259" />
         <source>Every measurement, one below the other. A circle marks the less reliable ones.</source>
         <translation>Toutes les mesures, l'une sous l'autre. Un cercle signale les moins fiables.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="265" />
+        <location filename="../qml/LightCurvesPage.qml" line="279" />
         <source>Table of the measurements</source>
         <translation>Tableau des mesures</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>Pixels away from its usual place</source>
         <translation>Pixels depuis sa place habituelle</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>brighter</source>
         <translation>plus lumineux</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="323" />
+        <location filename="../qml/LightCurvesPage.qml" line="337" />
         <source>less reliable</source>
         <translation>moins fiable</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="344" />
+        <location filename="../qml/LightCurvesPage.qml" line="358" />
         <source>Graph of the brightness</source>
         <translation>Graphique de la luminosité</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="382" />
+        <location filename="../qml/LightCurvesPage.qml" line="396" />
         <source>%1, %2 pixels away</source>
         <translation>%1, à %2 pixels</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="383" />
+        <location filename="../qml/LightCurvesPage.qml" line="397" />
         <source>%1, magnitude %2</source>
         <translation>%1, magnitude %2</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="384" />
+        <location filename="../qml/LightCurvesPage.qml" line="398" />
         <source>%1, magnitude %2 ± %3</source>
         <translation>%1, magnitude %2 ± %3</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="385" />
+        <location filename="../qml/LightCurvesPage.qml" line="399" />
         <source>Less reliable: the star was hard to see.</source>
         <translation>Moins fiable : l'étoile se voyait mal.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="386" />
+        <location filename="../qml/LightCurvesPage.qml" line="400" />
         <source>Less reliable: large measuring error.</source>
         <translation>Moins fiable : grande erreur de mesure.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="387" />
+        <location filename="../qml/LightCurvesPage.qml" line="401" />
         <source>Less reliable: no measuring error was saved.</source>
         <translation>Moins fiable : aucune erreur de mesure enregistrée.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="418" />
+        <location filename="../qml/LightCurvesPage.qml" line="432" />
         <source>The nights are not equally bright. That can come from the star, but also from the weather or the comparison stars.</source>
         <translation>Les nuits n'ont pas la même luminosité. Cela peut venir de l'étoile, mais aussi de la météo ou des étoiles de comparaison.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="425" />
+        <location filename="../qml/LightCurvesPage.qml" line="439" />
         <source>Magnitude is the measure of brightness: the smaller the number, the brighter the star. Clouds and haze can look like a change too.</source>
         <translation>La magnitude mesure la luminosité : plus le nombre est petit, plus l'étoile est lumineuse. Les nuages et la brume peuvent aussi ressembler à un changement.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="446" />
+        <location filename="../qml/LightCurvesPage.qml" line="460" />
         <source>1 measurement file could not be read. It was left as it is.</source>
         <translation>1 fichier de mesures n'a pas pu être lu. Il est resté tel quel.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="447" />
+        <location filename="../qml/LightCurvesPage.qml" line="461" />
         <source>%1 measurement files could not be read. They were left as they are.</source>
         <translation>%1 fichiers de mesures n'ont pas pu être lus. Ils sont restés tels quels.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Saves the graph as you see it now, for sharing.</source>
         <translation>Enregistre le graphique tel que vous le voyez, pour le partager.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Choose Graph or Movement first. The table can be saved for a spreadsheet.</source>
         <translation>Choisissez d'abord « Graphique » ou « Déplacement ». Le tableau peut être enregistré pour un tableur.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="458" />
+        <location filename="../qml/LightCurvesPage.qml" line="472" />
         <source>Graph as a picture…</source>
         <translation>Graphique en image…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="463" />
+        <location filename="../qml/LightCurvesPage.qml" line="477" />
         <source>Saves every measurement. Spreadsheet programs can open it.</source>
         <translation>Enregistre toutes les mesures. Un tableur peut ouvrir le fichier.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="464" />
+        <location filename="../qml/LightCurvesPage.qml" line="478" />
         <source>Table for a spreadsheet…</source>
         <translation>Tableau pour tableur…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="468" />
+        <location filename="../qml/LightCurvesPage.qml" line="482" />
         <source>Saves time, brightness and error for VStar, a free program for variable stars. Less reliable measurements are left out.</source>
         <translation>Enregistre l'heure, la luminosité et l'erreur pour VStar, un programme gratuit pour les étoiles variables. Les mesures moins fiables sont laissées de côté.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="469" />
+        <location filename="../qml/LightCurvesPage.qml" line="483" />
         <source>File for VStar…</source>
         <translation>Fichier pour VStar…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="487" />
-        <location filename="../qml/LightCurvesPage.qml" line="497" />
+        <location filename="../qml/LightCurvesPage.qml" line="501" />
+        <location filename="../qml/LightCurvesPage.qml" line="511" />
         <source>Line through the measurements</source>
         <translation>Ligne à travers les mesures</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="491" />
+        <location filename="../qml/LightCurvesPage.qml" line="505" />
         <source>Averages make a faint change easier to see. Too long an average hides a short one.</source>
         <translation>Les moyennes aident à voir un faible changement. Une moyenne trop longue cache un changement bref.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>No line, every measurement</source>
         <translation>Pas de ligne, toutes les mesures</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of 1 minute</source>
         <translation>Moyenne sur 1 minute</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of %1 minutes</source>
         <translation>Moyenne sur %1 minutes</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="503" />
+        <location filename="../qml/LightCurvesPage.qml" line="517" />
         <source>Shows how uncertain each value is.</source>
         <translation>Montre l'incertitude de chaque valeur.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="505" />
+        <location filename="../qml/LightCurvesPage.qml" line="519" />
         <source>Error bars</source>
         <translation>Barres d'erreur</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="512" />
+        <location filename="../qml/LightCurvesPage.qml" line="526" />
         <source>Takes the open circles out of the graph. Nothing is deleted.</source>
         <translation>Retire les cercles vides du graphique. Rien n'est supprimé.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="514" />
+        <location filename="../qml/LightCurvesPage.qml" line="528" />
         <source>Hide less reliable measurements</source>
         <translation>Masquer les moins fiables</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="519" />
-        <location filename="../qml/LightCurvesPage.qml" line="528" />
+        <location filename="../qml/LightCurvesPage.qml" line="533" />
+        <location filename="../qml/LightCurvesPage.qml" line="542" />
         <source>Less reliable when the signal is below</source>
         <translation>Moins fiable si le signal est sous</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="523" />
+        <location filename="../qml/LightCurvesPage.qml" line="537" />
         <source>The signal says how well the star stands out from the background. 10 is a good start.</source>
         <translation>Le signal indique à quel point l'étoile ressort du fond. 10 est un bon début.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="532" />
-        <location filename="../qml/LightCurvesPage.qml" line="542" />
+        <location filename="../qml/LightCurvesPage.qml" line="546" />
+        <location filename="../qml/LightCurvesPage.qml" line="556" />
         <source>Less reliable when the error is above</source>
         <translation>Moins fiable si l'erreur dépasse</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="536" />
+        <location filename="../qml/LightCurvesPage.qml" line="550" />
         <source>The error is in magnitudes. These two limits also decide which measurements count for the sentence below the graph.</source>
         <translation>L'erreur est en magnitudes. Ces deux limites décident aussi quelles mesures comptent pour la phrase sous le graphique.</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="539" />
+        <location filename="../qml/LightCurvesPage.qml" line="553" />
         <source>No limit</source>
         <translation>Aucune limite</translation>
     </message>
@@ -6820,292 +7614,292 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
 <context>
     <name>MainMenu</name>
     <message>
-        <location filename="../qml/MainMenu.qml" line="33" />
+        <location filename="../qml/MainMenu.qml" line="36" />
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="34" />
+        <location filename="../qml/MainMenu.qml" line="37" />
         <source>Bring photos in, add folders, stop what is running, settings and closing.</source>
         <translation>Ajouter des photos et des dossiers, arrêter ce qui est en cours, réglages et fermeture.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy and Sort Photos…</source>
         <translation>Copier et trier les photos…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy photos from your telescope, or sort the ones on this computer.</source>
         <translation>Copiez les photos de votre télescope, ou triez celles de cet ordinateur.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Add Folder…</source>
         <translation>Ajouter un dossier…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Choose a folder with photos. Meridian only reads it.</source>
         <translation>Choisissez un dossier avec des photos. Meridian le lit seulement.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="39" />
+        <location filename="../qml/MainMenu.qml" line="42" />
         <source>Look for New Photos</source>
         <translation>Chercher de nouvelles photos</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Add a folder first.</source>
         <translation>Ajoutez d'abord un dossier.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Looks through the folders in your list for photos that were added or removed.</source>
         <translation>Cherche dans les dossiers de votre liste les photos ajoutées ou retirées.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="46" />
+        <location filename="../qml/MainMenu.qml" line="49" />
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Stops everything Meridian is doing. What is already done stays.</source>
         <translation>Arrête tout ce que fait Meridian. Ce qui est déjà fait reste.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Nothing is running now.</source>
         <translation>Rien n'est en cours.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Settings…</source>
         <translation>Réglages…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Language, clock, folders, updates and more.</source>
         <translation>Langue, horloge, dossiers, mises à jour et plus.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Exit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Closes Meridian. Jobs that are running are stopped.</source>
         <translation>Ferme Meridian. Les tâches en cours sont arrêtées.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="59" />
+        <location filename="../qml/MainMenu.qml" line="62" />
         <source>&amp;Go</source>
         <translation>&amp;Aller</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="60" />
+        <location filename="../qml/MainMenu.qml" line="63" />
         <source>Every section, with its keyboard shortcut.</source>
         <translation>Toutes les sections, avec leur raccourci clavier.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Goes back to the page you had open before.</source>
         <translation>Revient à la page que vous aviez ouverte avant.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>There is no earlier page yet.</source>
         <translation>Il n'y a pas encore de page précédente.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Forward</source>
         <translation>Avancer</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Goes to the page you came back from.</source>
         <translation>Va à la page d'où vous êtes revenu.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Works after you have gone back.</source>
         <translation>Fonctionne après un retour en arrière.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="65" />
+        <location filename="../qml/MainMenu.qml" line="68" />
         <source>Get Ready</source>
         <translation>Préparer</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="66" />
+        <location filename="../qml/MainMenu.qml" line="69" />
         <source>My Photos</source>
         <translation>Mes photos</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="67" />
+        <location filename="../qml/MainMenu.qml" line="70" />
         <source>Create</source>
         <translation>Créer</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="68" />
+        <location filename="../qml/MainMenu.qml" line="71" />
         <source>Tonight</source>
         <translation>Cette nuit</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="69" />
+        <location filename="../qml/MainMenu.qml" line="72" />
         <source>Tools</source>
         <translation>Outils</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="71" />
+        <location filename="../qml/MainMenu.qml" line="74" />
         <source>All Objects Tonight</source>
         <translation>Tous les objets de cette nuit</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="72" />
+        <location filename="../qml/MainMenu.qml" line="75" />
         <source>Sky Map</source>
         <translation>Carte du ciel</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="76" />
+        <location filename="../qml/MainMenu.qml" line="79" />
         <source>&amp;View</source>
         <translation>Affic&amp;hage</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="77" />
+        <location filename="../qml/MainMenu.qml" line="80" />
         <source>How much Meridian shows, and pages in their own window.</source>
         <translation>Ce que Meridian montre, et les pages dans leur propre fenêtre.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="80" />
+        <location filename="../qml/MainMenu.qml" line="83" />
         <source>Show Advanced Tools</source>
         <translation>Afficher les outils avancés</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="81" />
+        <location filename="../qml/MainMenu.qml" line="84" />
         <source>Shows or hides the extra pages, choices and numbers. The same as Advanced in the side menu.</source>
         <translation>Affiche ou masque les pages, choix et chiffres en plus. Comme « Avancé » dans le menu latéral.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="91" />
+        <location filename="../qml/MainMenu.qml" line="94" />
         <source>Open This Page in Its Own Window</source>
         <translation>Ouvrir cette page dans sa propre fenêtre</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>Moves this page to a second window. Close that window to bring it back.</source>
         <translation>Place cette page dans une seconde fenêtre. Fermez cette fenêtre pour la ramener.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>The photo pages always stay in this window.</source>
         <translation>Les pages de photos restent toujours dans cette fenêtre.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="98" />
+        <location filename="../qml/MainMenu.qml" line="101" />
         <source>Photo Calendar</source>
         <translation>Calendrier des photos</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="99" />
+        <location filename="../qml/MainMenu.qml" line="102" />
         <source>How many days the photo calendar shows at once.</source>
         <translation>Combien de jours le calendrier des photos montre à la fois.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="102" />
+        <location filename="../qml/MainMenu.qml" line="105" />
         <source>Month</source>
         <translation>Mois</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="103" />
+        <location filename="../qml/MainMenu.qml" line="106" />
         <source>Opens the calendar with a whole month at once.</source>
         <translation>Ouvre le calendrier avec un mois entier à la fois.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="110" />
+        <location filename="../qml/MainMenu.qml" line="113" />
         <source>Week</source>
         <translation>Semaine</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="111" />
+        <location filename="../qml/MainMenu.qml" line="114" />
         <source>Opens the calendar with seven days, and more about each night.</source>
         <translation>Ouvre le calendrier avec sept jours, et plus sur chaque nuit.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="118" />
+        <location filename="../qml/MainMenu.qml" line="121" />
         <source>Three Days</source>
         <translation>Trois jours</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="119" />
+        <location filename="../qml/MainMenu.qml" line="122" />
         <source>Opens the calendar with three days, and everything about each night.</source>
         <translation>Ouvre le calendrier avec trois jours, et tout sur chaque nuit.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="129" />
+        <location filename="../qml/MainMenu.qml" line="132" />
         <source>&amp;Help</source>
         <translation>Ai&amp;de</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="130" />
+        <location filename="../qml/MainMenu.qml" line="133" />
         <source>Explanations, privacy, updates and the version you have.</source>
         <translation>Explications, confidentialité, mises à jour et votre version.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Meridian Help</source>
         <translation>Aide de Meridian</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Explains every page.</source>
         <translation>Explique chaque page.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Welcome Choices…</source>
         <translation>Choix de départ…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>Rouvre la première page, où vous dites ce que vous avez. Vos photos et réglages restent.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Access &amp;&amp; Privacy…</source>
         <translation>Accès &amp;&amp; confidentialité…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>Montre ce que Meridian consulte sur Internet et ce qu'il fait de vos photos.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Check for Updates…</source>
         <translation>Rechercher des mises à jour…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Looks on the internet for a newer version now. Nothing is changed until you say so.</source>
         <translation>Cherche maintenant une version plus récente sur Internet. Rien ne change sans votre accord.</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>About Meridian…</source>
         <translation>À propos de Meridian…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>Montre votre version, qui a créé Meridian et d'où viennent ses données.</translation>
     </message>
@@ -8078,38 +8872,38 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
 <context>
     <name>ObjectOrder</name>
     <message>
-        <location filename="../src/objectorder.cpp" line="295" />
+        <location filename="../src/objectorder.cpp" line="378" />
         <source>%1 of photos</source>
         <comment>%1 is a size on disk, such as 4.2 GB</comment>
         <translation>%1 de photos</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="296" />
+        <location filename="../src/objectorder.cpp" line="379" />
         <source>Size not known</source>
         <translation>Taille inconnue</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Magnitude %1</source>
         <translation>Magnitude %1</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Brightness not known</source>
         <translation>Luminosité inconnue</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not in your view tonight</source>
         <translation>Pas dans votre vue ce soir</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not high enough tonight</source>
         <translation>Pas assez haut ce soir</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="303" />
+        <location filename="../src/objectorder.cpp" line="386" />
         <source>Last on %1</source>
         <translation>Dernière fois le %1</translation>
     </message>
@@ -8319,660 +9113,710 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
         <translation>Plus sur cette page</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="49" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
         <source>Look at its photos</source>
         <translation>Regarder ses photos</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="50" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
         <source>At the bottom, press Look at the photos. They open one by one in the Photo viewer, where you can leave out weak ones.</source>
         <translation>En bas, cliquez sur « Regarder les photos ». Elles s'ouvrent une par une dans la Visionneuse, où vous pouvez écarter les faibles.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
         <source>Turn them into one picture</source>
         <translation>En faire une seule image</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
         <source>At the bottom, press Make one picture. The photos are lined up on their stars and combined, so faint detail comes through.</source>
         <translation>En bas, cliquez sur « Créer une image ». Les photos sont alignées sur leurs étoiles et combinées, et les détails faibles ressortent.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
         <source>The picture on the card</source>
         <translation>L'image sur la carte</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
         <source>Meridian picks a finished picture of the object if there is one. To pick another, open it in the Photo viewer and press Use as object's picture. Automatic picture undoes that.</source>
         <translation>Meridian choisit une image finie, s'il y en a une. Pour en changer, ouvrez-en une dans la Visionneuse et cliquez sur « Choisir pour cet objet ». « Image automatique » annule.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
         <source>Your Seestar is connected</source>
         <translation>Votre Seestar est connecté</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
         <source>Copy and sort brings its new photos to this computer. Show its photos only shows them.</source>
         <translation>« Copier et trier » apporte ses nouvelles photos sur cet ordinateur. « Voir ses photos » les montre seulement.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
         <source>Newer photos</source>
         <translation>Photos plus récentes</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
         <source>At the top, Look for new reads your folders again. Your files are not changed.</source>
         <translation>En haut, « Chercher du nouveau » relit vos dossiers. Vos fichiers ne changent pas.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="61" />
         <source>That is this page</source>
         <translation>Voilà cette page</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="62" />
         <source>You know where your photos are and how to open them. Next, make a picture from them.</source>
         <translation>Vous savez où sont vos photos et comment les ouvrir. Ensuite, créez-en une image.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
         <source>Read the calendar</source>
         <translation>Lire le calendrier</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
         <source>Open a night</source>
         <translation>Ouvrir une nuit</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
         <source>Not everything is shown</source>
         <translation>Tout n'est pas affiché</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="71" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
         <source>The calendar shows only a part of your objects now. At the top, press Show all objects.</source>
         <translation>Le calendrier ne montre qu'une partie de vos objets. En haut, cliquez sur « Afficher tous les objets ».</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>Go through the months</source>
         <translation>Parcourir les mois</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>No photos in this period</source>
         <translation>Pas de photos sur cette période</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
         <source>The arrows beside the date go to earlier and later nights.</source>
         <translation>Les flèches à côté de la date mènent aux nuits précédentes et suivantes.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
         <source>You took no photos on these days. Use the left arrow to go back to earlier nights.</source>
         <translation>Vous n'avez pas pris de photos ces jours-là. Utilisez la flèche gauche pour revenir à des nuits précédentes.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
         <source>Read a day</source>
         <translation>Lire un jour</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
         <source>A coloured frame marks a night with photos. Each bar is one object, with the minutes you spent on it. Photos taken after midnight belong to the evening before.</source>
         <translation>Un cadre coloré signale une nuit avec des photos. Chaque barre est un objet, avec les minutes passées dessus. Les photos prises après minuit comptent pour la veille au soir.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
         <source>Moon and weather</source>
         <translation>Lune et météo</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
         <source>The small Moon shows how full it was. Nights with photos also show the clouds, the temperature and the damp in the air, if Meridian could get the weather.</source>
         <translation>La petite Lune montre si elle était pleine. Les nuits avec des photos montrent aussi les nuages, la température et l'humidité, si Meridian a pu obtenir la météo.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
         <source>See more of each night</source>
         <translation>En voir plus sur chaque nuit</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
         <source>View, at the top right, changes how much you see: Compact a month, Normal a week, Detailed three days.</source>
         <translation>« Affichage », en haut à droite, change ce que vous voyez : « Compact » un mois, « Normal » une semaine, « Détaillé » trois jours.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
         <source>Click the name of an object. All files opens with just the photos of that night. Click a photo there to see it.</source>
         <translation>Cliquez sur le nom d'un objet. « Tous les fichiers » s'ouvre avec les seules photos de cette nuit. Cliquez-y sur une photo pour la voir.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="85" />
         <source>That is the calendar</source>
         <translation>Voilà le calendrier</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="86" />
         <source>You can find any night and its photos here. To see all photos of one object, go to Objects.</source>
         <translation>Vous pouvez trouver ici n'importe quelle nuit et ses photos. Pour voir toutes les photos d'un objet, allez à « Objets ».</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="91" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
         <source>Reading your measurements</source>
         <translation>Lecture de vos mesures</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="92" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
         <source>Meridian is reading the files with your measurements. This does not change them.</source>
         <translation>Meridian lit les fichiers contenant vos mesures. Cela ne les modifie pas.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="95" />
         <source>First, measure a star</source>
         <translation>D'abord, mesurez une étoile</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="96" />
         <source>In the Seestar app, choose Stargazing, then Photometry, and press Start Logging. Afterwards, Copy and sort brings the measurements here with your photos.</source>
         <translation>Dans l'application Seestar, choisissez « Stargazing », puis « Photometry », et appuyez sur « Start Logging ». Ensuite, « Copier et trier » apporte ici les mesures avec vos photos.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>Read the graph</source>
         <translation>Lire le graphique</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>How sure is it?</source>
         <translation>Est-ce bien sûr ?</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>More tools</source>
         <translation>Plus d'outils</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
         <source>Choose a star</source>
         <translation>Choisir une étoile</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="100" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
         <source>On the left are the stars you measured, the newest first. Click one to see its graph.</source>
         <translation>À gauche se trouvent les étoiles mesurées, les plus récentes d'abord. Cliquez sur l'une d'elles pour voir son graphique.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
         <source>All nights or one</source>
         <translation>Toutes les nuits ou une seule</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
         <source>You measured this star on several nights, and each has its own colour. At the top right, choose one night to see it larger.</source>
         <translation>Vous avez mesuré cette étoile plusieurs nuits, chacune a sa couleur. En haut à droite, choisissez une nuit pour la voir en plus grand.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
         <source>Brighter is up</source>
         <translation>Plus lumineux, c'est plus haut</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
         <source>Every dot is one measurement, and time runs from left to right. When the line goes up, the star became brighter. When it goes down, it became fainter.</source>
         <translation>Chaque point est une mesure et le temps va de gauche à droite. Si la ligne monte, l'étoile est devenue plus lumineuse. Si elle descend, l'étoile a faibli.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
         <source>The numbers on the left are magnitudes. A smaller number is a brighter star: 7 is brighter than 8. Rest the mouse on a dot to see its time and magnitude.</source>
         <translation>Les nombres à gauche sont des magnitudes. Plus le nombre est petit, plus l'étoile est lumineuse : 7 l'est plus que 8. Laissez la souris sur un point pour voir son heure et sa magnitude.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
         <source>The same in words</source>
         <translation>La même chose en mots</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
         <source>Under the graph, Meridian says what changed and by how much. It only speaks of a change that is clearly larger than the measuring error.</source>
         <translation>Sous le graphique, Meridian dit ce qui a changé, et de combien. Il ne parle d'un changement que s'il dépasse nettement l'erreur de mesure.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
         <source>Open circles</source>
         <translation>Cercles vides</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
         <source>An open circle is a less reliable measurement. Rest the mouse on it to see why. The line leaves these out.</source>
         <translation>Un cercle vide est une mesure moins fiable. Laissez la souris dessus pour voir pourquoi. La ligne n'en tient pas compte.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="113" />
         <source>Is it really the star?</source>
         <translation>Est-ce vraiment l'étoile ?</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
         <source>Clouds and haze can look like a change. If other stars from the same time dip as well, it was probably the sky. Measure the star again on a clear night.</source>
         <translation>Les nuages et la brume peuvent ressembler à un changement. Si d'autres étoiles faiblissent au même moment, c'était sans doute le ciel. Mesurez l'étoile à nouveau par une nuit claire.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
         <source>Look more closely</source>
         <translation>Regarder de plus près</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="115" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
         <source>This list shows the graph, a table, or how far the star moved on the photos. Adjust, beside it, sets the averages and what counts as less reliable.</source>
         <translation>Cette liste montre le graphique, un tableau ou le déplacement de l'étoile sur les photos. « Régler », à côté, fixe les moyennes et ce qui compte comme moins fiable.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
         <source>Save keeps the graph as a picture, or the numbers for a spreadsheet or for VStar, a free program for variable stars.</source>
         <translation>« Enregistrer » garde le graphique en image, ou les nombres pour un tableur ou pour VStar, un programme gratuit pour les étoiles variables.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="121" />
         <source>That is a light curve</source>
         <translation>Voilà une courbe de lumière</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="120" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="122" />
         <source>When you have measured the star again, Copy and sort adds the new night to its graph.</source>
         <translation>Quand vous aurez mesuré l'étoile à nouveau, « Copier et trier » ajoutera la nouvelle nuit à son graphique.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="127" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="129" />
         <source>Pick an object first</source>
         <translation>Choisissez d'abord un objet</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="128" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="130" />
         <source>The Photo viewer shows the photos of one object. Choose the object in Objects and press Look at the photos.</source>
         <translation>La Visionneuse montre les photos d'un objet. Choisissez l'objet dans « Objets » et cliquez sur « Regarder les photos ».</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Finish it</source>
         <translation>La finaliser</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Look at it</source>
         <translation>La regarder</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="118" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Save it</source>
         <translation>L'enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="134" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
         <source>Leave out weak ones</source>
         <translation>Écarter les faibles</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="136" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
         <source>Step through the photos</source>
         <translation>Parcourir les photos</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="137" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
         <source>At the top right, press Next or Prev, or use the arrow keys.</source>
         <translation>En haut à droite, cliquez sur « Suivante » ou « Préc. », ou utilisez les flèches du clavier.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
         <source>Bring out the faint detail</source>
         <translation>Faire ressortir les détails faibles</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="139" />
-        <source>On the left, press Finish the picture. It removes the glow of the sky and the green tint, and makes faint detail visible.</source>
-        <translation>À gauche, cliquez sur « Finaliser l'image ». Cela enlève la lueur du ciel et la teinte verte, et rend visibles les détails faibles.</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
         <source>Cut off the border</source>
         <translation>Enlever le bord</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
         <source>On the left, turn on Trim the edges. It cuts off the black, uneven border where not all photos overlap. A mosaic nearly always needs it.</source>
         <translation>À gauche, activez « Rogner les bords ». Cela enlève le bord noir et irrégulier où les photos ne se recouvrent pas toutes. Une mosaïque en a presque toujours besoin.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
         <source>Look closer</source>
         <translation>Regarder de plus près</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
         <source>At the top left, plus and minus make the picture larger and smaller. Fit shows all of it again.</source>
         <translation>En haut à gauche, plus et moins agrandissent et réduisent l'image. « Ajuster » la montre à nouveau en entier.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
         <source>At the top left, plus and minus make the photo larger and smaller. Close up, good stars are small and round. Fit shows the whole photo again.</source>
         <translation>En haut à gauche, plus et moins agrandissent et réduisent la photo. De près, les bonnes étoiles sont petites et rondes. « Ajuster » montre à nouveau la photo entière.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
         <source>Bright enough by itself</source>
         <translation>Assez lumineuse toute seule</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
         <source>Photos of the night sky are very dark. Leave Auto, on the left, turned on, and each one gets a brightness that suits it.</source>
         <translation>Les photos du ciel nocturne sont très sombres. Laissez « Automatique », à gauche, activé, et chacune reçoit la luminosité qui lui convient.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
         <source>Adjust how it looks</source>
         <translation>Régler son aspect</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
         <source>On the left, Brightness, Contrast and Saturation change only what you see, not the file. Reset puts them back.</source>
         <translation>À gauche, « Luminosité », « Contraste » et « Saturation » ne changent que l'affichage, pas le fichier. « Réinitialiser » les remet comme avant.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
         <source>Leave out a weak photo</source>
         <translation>Écarter une photo faible</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
         <source>This photo is rejected, so it is left out of the picture. Unreject takes it back in.</source>
         <translation>Cette photo est écartée, elle reste donc hors de l'image. « Reprendre » la remet.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
         <source>Clouds, trails or blurred stars? On the left, press Reject. The photo is left out of the picture, but the file stays where it is.</source>
         <translation>Des nuages, des traînées ou des étoiles floues ? À gauche, cliquez sur « Écarter ». La photo est laissée hors de l'image, mais le fichier reste où il est.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
         <source>Put rejected photos away</source>
         <translation>Ranger les photos écartées</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="165" />
         <source>You can just leave them. Or press Move rejected, on the left, to put them in a folder of their own. Meridian asks first.</source>
         <translation>Vous pouvez les laisser là. Ou cliquez sur « Déplacer les écartées », à gauche, pour les mettre dans leur propre dossier. Meridian demande d'abord.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="166" />
         <source>Save it to share</source>
         <translation>L'enregistrer pour la partager</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="167" />
         <source>On the left, press Save as a picture and choose a name and a folder. JPEG is best for sharing. The original stays as it is.</source>
         <translation>À gauche, cliquez sur « Enregistrer l'image » et choisissez un nom et un dossier. JPEG est le mieux pour partager. L'original ne change pas.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="168" />
         <source>Saving</source>
         <translation>Enregistrement</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="169" />
         <source>The picture is being saved. Stop ends it.</source>
         <translation>L'image est en cours d'enregistrement. « Arrêter » y met fin.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
         <source>Saved</source>
         <translation>Enregistrée</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="171" />
         <source>The green text says where the picture is. Click it to open the folder.</source>
         <translation>Le texte vert dit où est l'image. Cliquez dessus pour ouvrir le dossier.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
         <source>Show it in Objects</source>
         <translation>La montrer dans Objets</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
         <source>On the left, Use as object's picture shows this one on the card of the object. Otherwise Meridian picks one by itself.</source>
         <translation>À gauche, « Choisir pour cet objet » montre celle-ci sur la carte de l'objet. Sinon, Meridian en choisit une lui-même.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Your finished picture</source>
         <translation>Votre image finie</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Next, make a picture</source>
         <translation>Ensuite, créez une image</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
-        <source>You now have a combined picture and can save it as often as you like. Your photos are unchanged. Next, choose another object.</source>
-        <translation>Vous avez maintenant une image combinée, à enregistrer aussi souvent que vous voulez. Vos photos sont intactes. Ensuite, choisissez un autre objet.</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
         <source>One photo shows little. Many photos of the same object together make a clear picture.</source>
         <translation>Une photo montre peu. Beaucoup de photos du même objet donnent ensemble une image nette.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Find a photo</source>
         <translation>Trouver une photo</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Use it</source>
         <translation>L'utiliser</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="186" />
         <source>Only a part is shown</source>
         <translation>Seule une partie est affichée</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="187" />
         <source>The list shows only what is named at the top. At the top of the list, press Show All.</source>
         <translation>La liste ne montre que ce qui est nommé en haut. En haut de la liste, cliquez sur « Tout afficher ».</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="188" />
         <source>Sort and find</source>
         <translation>Trier et trouver</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
         <source>Click a heading at the top of the list to sort by it, and again to turn the order around.</source>
         <translation>Cliquez sur un titre en haut de la liste pour trier selon lui, et à nouveau pour inverser l'ordre.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
         <source>What the numbers mean</source>
         <translation>Ce que veulent dire les chiffres</translation>
     </message>
     <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <source>On the left, press Finish the picture. It removes light pollution and the green tint, and makes faint detail visible.</source>
+        <translation>À gauche, cliquez sur « Finaliser l'image ». Cela enlève la pollution lumineuse et la teinte verte, et rend visibles les détails faibles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <source>Check the light pollution</source>
+        <translation>Vérifier la pollution lumineuse</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <source>On the left, Remove light pollution is off. Choose Automatic to take away the glow of lamps and the Moon.</source>
+        <translation>À gauche, « Retirer la pollution lumineuse » est désactivé. Choisissez « Automatique » pour enlever la lueur des lampes et de la Lune.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <source>On the left, Remove light pollution is on Automatic. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>À gauche, « Retirer la pollution lumineuse » est sur « Automatique ». Maintenez « Avant / après » pour voir l'effet. Reste-t-il de la lueur dans un coin ? Essayez « Fort ». Une partie de votre nébuleuse a disparu ? Choisissez « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <source>On the left, you chose Gentle or Strong yourself. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>À gauche, vous avez choisi « Doux » ou « Fort » vous-même. Maintenez « Avant / après » pour voir l'effet. Reste-t-il de la lueur dans un coin ? Essayez « Fort ». Une partie de votre nébuleuse a disparu ? Choisissez « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <source>Something to look out for</source>
+        <translation>Un point à surveiller</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <source>This line on the left says what may go wrong. Sharp steps often come from a few of the photos. Leave those out and combine again.</source>
+        <translation>Cette ligne à gauche dit ce qui peut mal tourner. Les marches nettes viennent souvent de quelques photos. Laissez-les de côté et combinez à nouveau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <source>Set it by hand</source>
+        <translation>Régler à la main</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <source>If you are not happy with it, press Light pollution tools. There you can protect your object and choose how the glow is removed. The tools have a guide of their own.</source>
+        <translation>Si le résultat ne vous plaît pas, cliquez sur « Outils de pollution lumineuse ». Vous pouvez y protéger votre objet et choisir comment la lueur est retirée. Les outils ont leur propre guide.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <source>Go on in Siril</source>
+        <translation>Continuer dans Siril</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <source>On the left, Save for Siril makes a new FITS file with the glow removed. Skip this if you only want a picture to share.</source>
+        <translation>À gauche, « Enregistrer pour Siril » crée un nouveau fichier FITS sans la lueur. Passez cette étape si vous voulez seulement une image à partager.</translation>
+    </message>
+    <message>
         <location filename="../qml/guides/PhotosGuide.qml" line="177" />
+        <source>You can save it as often as you like. The combined file still has everything in it, so you can finish it in another way later. Next, choose another object.</source>
+        <translation>Vous pouvez l'enregistrer aussi souvent que vous voulez. Le fichier combiné contient encore tout, vous pourrez donc le finaliser autrement plus tard. Ensuite, choisissez un autre objet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
         <source>Every row is one file. Exposure Time s is how many seconds the photo took. Number of Subs is how many photos are combined in it.</source>
         <translation>Chaque ligne est un fichier. « Temps de pose (s) » donne la durée de la photo en secondes. « Nombre de poses » dit combien de photos y sont combinées.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
         <source>Open a photo</source>
         <translation>Ouvrir une photo</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to open the photo in the Photo viewer.</source>
         <translation>Cliquez sur une ligne pour ouvrir la photo dans la Visionneuse.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to choose it, then press Open at the top to see it in the Photo viewer.</source>
         <translation>Cliquez sur une ligne pour la choisir, puis sur « Ouvrir » en haut pour la voir dans la Visionneuse.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="180" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
         <source>Reject and Delete</source>
         <translation>Écarter et Supprimer</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="181" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
         <source>These two buttons at the top are for the chosen row. Reject moves the file to a folder called rejected. Delete moves it to the Trash, where you can get it back.</source>
         <translation>Ces deux boutons concernent la ligne choisie. « Écarter » déplace le fichier dans le dossier rejected. « Supprimer » le met à la corbeille, où vous pouvez le récupérer.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="182" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
         <source>That is every file</source>
         <translation>Voilà tous les fichiers</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="183" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
         <source>You can find any photo here with all its details. Totals adds them up for each object.</source>
         <translation>Vous pouvez trouver ici n'importe quelle photo avec tous ses détails. « Totaux » les additionne pour chaque objet.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="203" />
         <source>Time for each object</source>
         <translation>Temps pour chaque objet</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="204" />
         <source>Total time is how long you photographed an object, all nights together. More time gives a cleaner picture. Click a heading to sort.</source>
         <translation>« Temps total » dit combien de temps vous avez photographié un objet, toutes nuits réunies. Plus de temps donne une image plus propre. Cliquez sur un titre pour trier.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
         <source>Open an object</source>
         <translation>Ouvrir un objet</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
         <source>Click a row to see the photos of that object in All files.</source>
         <translation>Cliquez sur une ligne pour voir les photos de cet objet dans « Tous les fichiers ».</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
         <source>Your collection</source>
         <translation>Votre collection</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
         <source>Catalogs are well-known lists of objects, such as Messier. Each box shows how many of them you have. Click one to see its photos.</source>
         <translation>Les catalogues sont des listes d'objets bien connues, comme Messier. Chaque case montre combien vous en avez. Cliquez sur l'une d'elles pour voir ses photos.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
         <source>Keep or print it</source>
         <translation>Garder ou imprimer</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
         <source>At the top, Save a report goes to Reports, where you can save these numbers as a file.</source>
         <translation>En haut, « Enregistrer un rapport » mène à « Rapports », où vous pouvez enregistrer ces chiffres dans un fichier.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="211" />
         <source>That is what you have</source>
         <translation>Voilà ce que vous avez</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="198" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
         <source>Objects with little time are good ones to photograph again. Best picks shows what is well placed tonight.</source>
         <translation>Les objets avec peu de temps sont bons à photographier à nouveau. « Meilleurs choix » montre ce qui est bien placé cette nuit.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
         <source>What these are</source>
         <translation>Ce que c'est</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
         <source>Darks are taken with the lens covered and remove noise. Flats show an even, bright surface and remove dust marks. Bias frames are the shortest possible darks.</source>
         <translation>Les darks se prennent objectif couvert et enlèvent le bruit. Les flats montrent une surface claire et uniforme et enlèvent les traces de poussière. Les bias sont les darks les plus courts possibles.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
         <source>Which ones fit</source>
         <translation>Lesquelles conviennent</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
         <source>Every row is one kind. Darks should have the same exposure time and gain as your photos, and nearly the same temperature.</source>
         <translation>Chaque ligne est un type. Les darks doivent avoir le même temps de pose et le même gain que vos photos, et presque la même température.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
         <source>How to use them</source>
         <translation>Comment s'en servir</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
         <source>On the Stacking page, turn on Apply calibration frames and press Find matching calibration. Meridian then takes the ones that fit.</source>
         <translation>Sur la page « Empilement », activez « Appliquer les images de calibration » et cliquez sur « Trouver les images de calibration ». Meridian prend alors celles qui conviennent.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
         <source>No calibration frames</source>
         <translation>Pas d'images de calibration</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="213" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="227" />
         <source>Your folders hold no darks, flats or bias frames. A Seestar does not need them. With another telescope, add their folder in Folders and they appear here.</source>
         <translation>Vos dossiers ne contiennent ni darks, ni flats, ni bias. Un Seestar n'en a pas besoin. Avec un autre télescope, ajoutez leur dossier dans « Dossiers » et elles apparaîtront ici.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="233" />
         <source>Read the drawing</source>
         <translation>Lire le dessin</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="234" />
         <source>Each line is one object you photographed and how it crosses your sky tonight. The times are at the bottom, and higher up means higher in the sky.</source>
         <translation>Chaque ligne est un objet que vous avez photographié et son trajet dans votre ciel cette nuit. Les heures sont en bas ; plus c'est haut, plus il est haut dans le ciel.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="235" />
         <source>Good and bad heights</source>
         <translation>Bonnes et mauvaises hauteurs</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="236" />
         <source>Objects above the 30° line give clearer photos, because there is less air in the way. Below 15° most are not worth it.</source>
         <translation>Les objets au-dessus de la ligne des 30° donnent des photos plus nettes, car il y a moins d'air devant. Sous 15°, la plupart n'en valent pas la peine.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="237" />
         <source>Pick out one object</source>
         <translation>Repérer un objet</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="238" />
         <source>Under the drawing, click a name to make its line stand out. Click it again to see them all.</source>
         <translation>Sous le dessin, cliquez sur un nom pour faire ressortir sa ligne. Cliquez à nouveau pour les voir toutes.</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="225" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="239" />
         <source>Photograph one again</source>
         <translation>En photographier un à nouveau</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="240" />
         <source>You can now see which of your objects are well placed. Plan ahead lets you pick a night for one.</source>
         <translation>Vous voyez maintenant lesquels de vos objets sont bien placés. « Prévoir » vous permet de choisir une nuit pour l'un d'eux.</translation>
     </message>
@@ -8995,171 +9839,171 @@ ou dépasse la limite de sécurité de 512 Mo.</translation>
 <context>
     <name>PhotosScreen</name>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="20" />
+        <location filename="../qml/PhotosScreen.qml" line="51" />
         <source>Objects</source>
         <translation>Objets</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="23" />
+        <location filename="../qml/PhotosScreen.qml" line="55" />
         <source>Everything you have photographed, by object</source>
         <translation>Tout ce que vous avez photographié, par objet</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="28" />
+        <location filename="../qml/PhotosScreen.qml" line="83" />
         <source>Look for new</source>
         <translation>Chercher du nouveau</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="29" />
+        <location filename="../qml/PhotosScreen.qml" line="84" />
         <source>Looks through your folders for photos that were added or removed.</source>
         <translation>Cherche dans vos dossiers les photos ajoutées ou retirées.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="36" />
+        <location filename="../qml/PhotosScreen.qml" line="91" />
         <source>Add a folder</source>
         <translation>Ajouter un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Choose another folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>Choisissez un autre dossier avec des photos. Meridian les lit et ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Meridian is reading your photos. You can add a folder when it is finished.</source>
         <translation>Meridian lit vos photos. Vous pourrez ajouter un dossier quand ce sera fini.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="66" />
+        <location filename="../qml/PhotosScreen.qml" line="121" />
         <source>Your Seestar is connected.</source>
         <translation>Votre Seestar est connecté.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="71" />
+        <location filename="../qml/PhotosScreen.qml" line="126" />
         <source>Show its photos</source>
         <translation>Voir ses photos</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
         <source>Reads the photos on the telescope and shows them here. Nothing on it is copied or changed.</source>
         <translation>Lit les photos du télescope et les montre ici. Rien n'y est copié ni changé.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Meridian is reading your photos.</source>
         <translation>Meridian lit vos photos.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="78" />
+        <location filename="../qml/PhotosScreen.qml" line="133" />
         <source>Copy and sort…</source>
         <translation>Copier et trier…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="79" />
+        <location filename="../qml/PhotosScreen.qml" line="134" />
         <source>Goes to the page that copies photos from the telescope to this computer.</source>
         <translation>Va à la page qui copie les photos du télescope sur cet ordinateur.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="91" />
+        <location filename="../qml/PhotosScreen.qml" line="146" />
         <source>Reading your photos…</source>
         <translation>Lecture de vos photos…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="92" />
+        <location filename="../qml/PhotosScreen.qml" line="147" />
         <source>No telescope photos found there</source>
         <translation>Aucune photo de télescope trouvée à cet endroit</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="93" />
+        <location filename="../qml/PhotosScreen.qml" line="148" />
         <source>Your photos will appear here</source>
         <translation>Vos photos apparaîtront ici</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="95" />
+        <location filename="../qml/PhotosScreen.qml" line="150" />
         <source>Meridian reads the FITS files that telescopes save, ending in .fit or .fits. Try a different folder, or the one your telescope's app saves to.</source>
         <translation>Meridian lit les fichiers FITS qu'enregistrent les télescopes, en .fit ou .fits. Essayez un autre dossier, ou celui où l'application de votre télescope enregistre.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="96" />
+        <location filename="../qml/PhotosScreen.qml" line="151" />
         <source>Copy them from your telescope and sort them for stacking, or just show a folder you already have without changing anything in it.</source>
         <translation>Copiez-les depuis votre télescope et triez-les pour l'empilement, ou montrez simplement un dossier que vous avez déjà, sans rien y changer.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="98" />
+        <location filename="../qml/PhotosScreen.qml" line="153" />
         <source>Have a Seestar? Connect it to this computer and Meridian will notice it.</source>
         <translation>Vous avez un Seestar ? Connectez-le à cet ordinateur et Meridian le verra.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="100" />
+        <location filename="../qml/PhotosScreen.qml" line="155" />
         <source>Copy and sort photos</source>
         <translation>Copier et trier les photos</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="101" />
+        <location filename="../qml/PhotosScreen.qml" line="156" />
         <source>Goes to three short questions. Nothing is copied or moved until you press the button there.</source>
         <translation>Mène à trois questions courtes. Rien n'est copié ni déplacé avant que vous cliquiez sur le bouton là-bas.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="106" />
+        <location filename="../qml/PhotosScreen.qml" line="161" />
         <source>Just show a folder</source>
         <translation>Juste montrer un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Choose a folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>Choisissez un dossier avec des photos. Meridian les lit et ne change rien.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="150" />
+        <location filename="../qml/PhotosScreen.qml" line="205" />
         <source>Click to choose this object. Double-click to look at its photos. Photos marked as rejected are counted too.</source>
         <translation>Cliquez pour choisir cet objet. Double-cliquez pour regarder ses photos. Les photos marquées comme écartées sont comptées aussi.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="155" />
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="210" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photos</source>
         <translation>%1 photos</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photo</source>
         <translation>%1 photo</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="186" />
+        <location filename="../qml/PhotosScreen.qml" line="241" />
         <source>%1 in total</source>
         <translation>%1 au total</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="234" />
+        <location filename="../qml/PhotosScreen.qml" line="289" />
         <source>Automatic picture</source>
         <translation>Image automatique</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="235" />
+        <location filename="../qml/PhotosScreen.qml" line="290" />
         <source>Stop using the picture you picked for this object.
 Meridian picks one again.</source>
         <translation>Ne plus utiliser l'image que vous avez choisie pour cet objet.
 Meridian en choisit une à nouveau.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="240" />
+        <location filename="../qml/PhotosScreen.qml" line="295" />
         <source>Look at the photos</source>
         <translation>Regarder les photos</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="241" />
+        <location filename="../qml/PhotosScreen.qml" line="296" />
         <source>Opens the photos of this object one by one in the photo viewer.</source>
         <translation>Ouvre les photos de cet objet une par une dans la visionneuse.</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="246" />
+        <location filename="../qml/PhotosScreen.qml" line="301" />
         <source>Make one picture</source>
         <translation>Créer une image</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="247" />
+        <location filename="../qml/PhotosScreen.qml" line="302" />
         <source>Goes to Make a picture with this object chosen. Nothing is combined yet.</source>
         <translation>Va à « Créer une image » avec cet objet choisi. Rien n'est encore combiné.</translation>
     </message>
@@ -9239,12 +10083,12 @@ Meridian en choisit une à nouveau.</translation>
         <translation>%1 objets</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="65" />
+        <location filename="../qml/PhotosScreen.qml" line="68" />
         <source>Sort: %1</source>
         <translation>Trier : %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="69" />
+        <location filename="../qml/PhotosScreen.qml" line="72" />
         <source>Sort the objects</source>
         <translation>Trier les objets</translation>
     </message>
@@ -10822,120 +11666,120 @@ Meridian en choisit une à nouveau.</translation>
 <context>
     <name>SectionTips</name>
     <message>
-        <location filename="../qml/SectionTips.qml" line="356" />
+        <location filename="../qml/SectionTips.qml" line="361" />
         <source>%1 (%2 of %3)</source>
         <comment>title of a tip, its number, and how many there are</comment>
         <translation>%1 (%2 sur %3)</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="354" />
+        <location filename="../qml/SectionTips.qml" line="359" />
         <source>New here?</source>
         <translation>Première visite ?</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="388" />
+        <location filename="../qml/SectionTips.qml" line="393" />
         <source>Turn off guides</source>
         <translation>Désactiver les guides</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="389" />
+        <location filename="../qml/SectionTips.qml" line="394" />
         <source>Guides no longer open by themselves. Guide, at the top of a page, still opens one.</source>
         <translation>Les guides ne s'ouvrent plus tout seuls. « Guide », en haut d'une page, les ouvre toujours.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="396" />
+        <location filename="../qml/SectionTips.qml" line="401" />
         <source>Back</source>
         <comment>show the previous step</comment>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="397" />
+        <location filename="../qml/SectionTips.qml" line="402" />
         <source>Shows the step before this one. Nothing on the page is undone.</source>
         <translation>Montre l'étape précédente. Rien n'est annulé sur la page.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="403" />
+        <location filename="../qml/SectionTips.qml" line="408" />
         <source>Show me</source>
         <translation>Montrer</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="404" />
+        <location filename="../qml/SectionTips.qml" line="409" />
         <source>Opens the page this step is about.</source>
         <translation>Ouvre la page dont parle cette étape.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Got it</source>
         <translation>Compris</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Next</source>
         <comment>show the next tip</comment>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="412" />
+        <location filename="../qml/SectionTips.qml" line="417" />
         <source>The guide goes on by itself when you have done this step on the page.</source>
         <translation>Le guide continue tout seul quand vous avez fait cette étape sur la page.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="413" />
+        <location filename="../qml/SectionTips.qml" line="418" />
         <source>Shows the next step. It does not press anything for you.</source>
         <translation>Montre l'étape suivante. Ne clique sur rien à votre place.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Puts the guide away for now.</source>
         <translation>Range le guide pour l'instant.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Closes the guide. It gets a tick in the list in Help.</source>
         <translation>Ferme le guide. Il reçoit une coche dans la liste de l'Aide.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="422" />
+        <location filename="../qml/SectionTips.qml" line="427" />
         <source>Close this guide</source>
         <translation>Fermer ce guide</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="423" />
+        <location filename="../qml/SectionTips.qml" line="428" />
         <source>Puts the guide away. Guide, at the top of the page, opens it again at this step. Keyboard: Escape.</source>
         <translation>Range le guide. « Guide », en haut de la page, le rouvre à cette étape. Clavier : Échap.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="429" />
+        <location filename="../qml/SectionTips.qml" line="434" />
         <source>Not now</source>
         <translation>Pas maintenant</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="430" />
+        <location filename="../qml/SectionTips.qml" line="435" />
         <source>Puts the guide away. Guide, at the top of the page, opens it when you want it.</source>
         <translation>Range le guide. « Guide », en haut de la page, l'ouvre quand vous voulez.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="437" />
+        <location filename="../qml/SectionTips.qml" line="442" />
         <source>Show me how</source>
         <translation>Me guider</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="438" />
+        <location filename="../qml/SectionTips.qml" line="443" />
         <source>Leads you through this page one step at a time. You press every button yourself.</source>
         <translation>Vous accompagne sur cette page étape par étape. C'est vous qui cliquez sur chaque bouton.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>There is nothing to do in this part yet.</source>
         <translation>Il n'y a encore rien à faire dans cette partie.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>You are in this part of the guide.</source>
         <translation>Vous êtes dans cette partie du guide.</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>Goes straight to this part of the guide.</source>
         <translation>Va directement à cette partie du guide.</translation>
     </message>
@@ -11976,6 +12820,114 @@ Meridian en choisit une à nouveau.</translation>
     </message>
 </context>
 <context>
+    <name>SkyGlowService</name>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="82" />
+        <source>Open a photo first.</source>
+        <translation>Ouvrez d'abord une photo.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="83" />
+        <source>This is a finished JPEG picture. Light pollution can only be removed from FITS photos.</source>
+        <translation>C'est une image JPEG déjà finie. La pollution lumineuse ne se retire que des photos FITS.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="84" />
+        <source>This photo could not be read.</source>
+        <translation>Cette photo n'a pas pu être lue.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="85" />
+        <source>This photo is too large to open with the memory that is free. Close other programs and try again.</source>
+        <translation>Cette photo est trop grande pour la mémoire disponible. Fermez d'autres logiciels et réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="86" />
+        <source>This picture is too small to find the light pollution in it.</source>
+        <translation>Cette image est trop petite pour y trouver la pollution lumineuse.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="87" />
+        <source>Nothing can be saved on the telescope. Choose a folder on this computer.</source>
+        <translation>Impossible d'enregistrer sur le télescope. Choisissez un dossier de cet ordinateur.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="88" />
+        <source>The photo could not be read again. Check that its drive is connected.</source>
+        <translation>La photo n'a pas pu être relue. Vérifiez que son disque est branché.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="89" />
+        <source>This kind of file cannot be saved with its light pollution removed.</source>
+        <translation>Ce type de fichier ne peut pas être enregistré sans sa pollution lumineuse.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="90" />
+        <source>The file could not be saved. Choose another folder, or check that this one can be written to and has enough free space.</source>
+        <translation>Le fichier n'a pas pu être enregistré. Choisissez un autre dossier, ou vérifiez qu'on peut écrire dans celui-ci et qu'il a assez d'espace libre.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="91" />
+        <source>The photo was saved, but the file with the removed glow could not be saved. Check that there is enough free space.</source>
+        <translation>La photo a été enregistrée, mais pas le fichier avec la lueur retirée. Vérifiez qu'il y a assez d'espace libre.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="92" />
+        <source>Nothing was saved, because no light pollution could be worked out for this photo.</source>
+        <translation>Rien n'a été enregistré, car la pollution lumineuse de cette photo n'a pas pu être calculée.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="93" />
+        <source>Stopped. No file was saved.</source>
+        <translation>Arrêté. Aucun fichier n'a été enregistré.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="128" />
+        <source>The photo does not say where in the sky it was taken, so Meridian chose Gentle to be safe.</source>
+        <translation>La photo ne dit pas où dans le ciel elle a été prise. Par prudence, Meridian a choisi « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="129" />
+        <source>A galaxy fills most of the picture, so Meridian chose Gentle, which keeps its faint light.</source>
+        <translation>Une galaxie remplit presque toute l'image. Meridian a choisi « Doux », qui garde sa lumière faible.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="130" />
+        <source>There seems to be nebula all over the picture, so Meridian chose Gentle, which keeps it.</source>
+        <translation>Il semble y avoir de la nébuleuse sur toute l'image. Meridian a choisi « Doux », qui la garde.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="131" />
+        <source>There is too little empty sky in the picture for Strong, so Meridian chose Gentle.</source>
+        <translation>Il y a trop peu de ciel vide dans l'image pour « Fort ». Meridian a choisi « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="132" />
+        <source>There is enough empty sky in the picture, so Meridian chose Strong.</source>
+        <translation>Il y a assez de ciel vide dans l'image. Meridian a choisi « Fort ».</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="142" />
+        <source>The brightness of this picture changes in sharp steps, for example where photos were joined. Those steps cannot be removed here.</source>
+        <translation>La luminosité de cette image change par marches nettes, par exemple là où des photos ont été assemblées. Ces marches ne peuvent pas être retirées ici.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="143" />
+        <source>Strong may also take away faint light of the galaxy or nebula in this picture. Compare it with Gentle.</source>
+        <translation>« Fort » peut aussi enlever la lumière faible de la galaxie ou de la nébuleuse de cette image. Comparez avec « Doux ».</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="144" />
+        <source>There are too few sky points to work out the light pollution. Add points, or make the protected areas smaller.</source>
+        <translation>Il y a trop peu de points de ciel pour calculer la pollution lumineuse. Ajoutez des points, ou réduisez les zones protégées.</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="670" />
+        <source>Choose where to save the photo</source>
+        <translation>Choisissez où enregistrer la photo</translation>
+    </message>
+</context>
+<context>
     <name>SkyMap</name>
     <message>
         <location filename="../qml/SkyMap.qml" line="118" />
@@ -12299,267 +13251,267 @@ Meridian en choisit une à nouveau.</translation>
 <context>
     <name>StackingService</name>
     <message>
-        <location filename="../src/stackingservice.cpp" line="625" />
+        <location filename="../src/stackingservice.cpp" line="500" />
         <source>Select a folder of calibration frames</source>
         <translation>Choisir un dossier d'images de calibration</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="862" />
+        <location filename="../src/stackingservice.cpp" line="737" />
         <source>At least two frames are needed to stack.</source>
         <translation>Il faut au moins deux photos pour empiler.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="906" />
+        <location filename="../src/stackingservice.cpp" line="781" />
         <source>Preparing</source>
         <translation>Préparation</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="975" />
+        <location filename="../src/stackingservice.cpp" line="850" />
         <source>Could not read the reference frame.</source>
         <translation>Impossible de lire la photo de référence.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="979" />
+        <location filename="../src/stackingservice.cpp" line="854" />
         <source>These frames are not colour (OSC or 3-plane). Choose Mono.</source>
         <translation>Ces photos ne sont pas en couleur (ni OSC, ni 3 plans). Choisissez « Mono ».</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1140" />
+        <location filename="../src/stackingservice.cpp" line="1015" />
         <source>Master dark</source>
         <translation>Master dark</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1839" />
-        <location filename="../src/stackingservice.cpp" line="1860" />
+        <location filename="../src/stackingservice.cpp" line="1714" />
+        <location filename="../src/stackingservice.cpp" line="1735" />
         <source>Canceled.</source>
         <translation>Annulé.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1149" />
+        <location filename="../src/stackingservice.cpp" line="1024" />
         <source>Some darks have a different exposure time than the photos, so noise may remain.</source>
         <translation>Certains darks n'ont pas le même temps de pose que les photos, il peut donc rester du bruit.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="618" />
+        <location filename="../src/stackingservice.cpp" line="493" />
         <source>Stopping</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="950" />
+        <location filename="../src/stackingservice.cpp" line="825" />
         <source>The comet could not be followed, because at least one of the two marked photos has no time in it. Mark the comet in two other photos.</source>
         <translation>La comète n'a pas pu être suivie : au moins une des deux photos marquées n'a pas d'heure. Marquez-la dans deux autres photos.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="955" />
+        <location filename="../src/stackingservice.cpp" line="830" />
         <source>The photos were lined up to another photo, because the one you chose has no time in it.</source>
         <translation>Les photos ont été alignées sur une autre, car celle que vous avez choisie n'a pas d'heure.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="958" />
+        <location filename="../src/stackingservice.cpp" line="833" />
         <source>%1 of %2 photos have no time in them, so the time in the file name was used.</source>
         <translation>%1 photos sur %2 n'ont pas d'heure : celle du nom du fichier a été utilisée.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="960" />
+        <location filename="../src/stackingservice.cpp" line="835" />
         <source>%1 of %2 photos were left out. They have no time in them, so the comet's place is not known.</source>
         <translation>Photos laissées de côté : %1 sur %2. Elles n'ont pas d'heure, la position de la comète est donc inconnue.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1152" />
+        <location filename="../src/stackingservice.cpp" line="1027" />
         <source>Master bias</source>
         <translation>Master bias</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1154" />
+        <location filename="../src/stackingservice.cpp" line="1029" />
         <source>Master flat</source>
         <translation>Master flat</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1039" />
         <source>darks</source>
         <translation>darks</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1165" />
+        <location filename="../src/stackingservice.cpp" line="1040" />
         <source>flats</source>
         <translation>flats</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1166" />
+        <location filename="../src/stackingservice.cpp" line="1041" />
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1168" />
+        <location filename="../src/stackingservice.cpp" line="1043" />
         <source>Some calibration frames didn't match the lights' size and were skipped (%1 used).</source>
         <translation>Certaines images de calibration n'avaient pas la taille des lights et ont été ignorées (%1 utilisées).</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1198" />
+        <location filename="../src/stackingservice.cpp" line="1073" />
         <source>The flats are empty or darker than the bias frames, so they were not used.</source>
         <translation>Les flats sont vides ou plus sombres que les bias, ils n'ont donc pas été utilisés.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1206" />
+        <location filename="../src/stackingservice.cpp" line="1081" />
         <source>The flats were used without bias frames, so the corners of the picture may be too bright.</source>
         <translation>Les flats ont été utilisés sans bias, les coins de l'image peuvent donc être trop clairs.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1208" />
+        <location filename="../src/stackingservice.cpp" line="1083" />
         <source>The flats were used without bias frames, so the corners of the picture may be too dark.</source>
         <translation>Les flats ont été utilisés sans bias, les coins de l'image peuvent donc être trop sombres.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1243" />
-        <location filename="../src/stackingservice.cpp" line="1352" />
+        <location filename="../src/stackingservice.cpp" line="1118" />
+        <location filename="../src/stackingservice.cpp" line="1227" />
         <source>The reference frame has too few stars to align to.</source>
         <translation>La photo de référence a trop peu d'étoiles pour l'alignement.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1304" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
         <source>Aligning</source>
         <translation>Alignement</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1348" />
+        <location filename="../src/stackingservice.cpp" line="1223" />
         <source>Finding the stars</source>
         <translation>Recherche des étoiles</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1357" />
+        <location filename="../src/stackingservice.cpp" line="1232" />
         <source>Placing the photos on the sky</source>
         <translation>Placement des photos sur le ciel</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1370" />
+        <location filename="../src/stackingservice.cpp" line="1245" />
         <source>%1 of %2 photos could not be placed by their stars and were left out.</source>
         <translation>%1 photos sur %2 n'ont pas pu être placées d'après leurs étoiles et ont été laissées de côté.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1374" />
+        <location filename="../src/stackingservice.cpp" line="1249" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. The camera's rotation is not recorded, so they may be turned slightly.</source>
         <translation>Placées selon la visée du télescope : %1 photos sur %2. La rotation de la caméra n'est pas enregistrée, elles peuvent donc être légèrement tournées.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1407" />
+        <location filename="../src/stackingservice.cpp" line="1282" />
         <source>The comet could not be followed, because one of the two marked photos could not be lined up. Mark it in two other photos.</source>
         <translation>La comète n'a pas pu être suivie : une des deux photos marquées n'a pas pu être alignée. Marquez-la dans deux autres photos.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1434" />
+        <location filename="../src/stackingservice.cpp" line="1309" />
         <source>The darks or bias frames are as bright as the photos, or brighter. They may not belong to these photos, and the picture may come out too dark.</source>
         <translation>Les darks ou les bias sont aussi clairs que les photos, ou plus. Ils ne vont peut-être pas avec ces photos, et l'image risque d'être trop sombre.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1779" />
+        <location filename="../src/stackingservice.cpp" line="1654" />
         <source>Auto colour balance was skipped, because at least one colour has no usable brightness.</source>
         <translation>L'équilibre automatique des couleurs n'a pas été appliqué, car au moins une couleur n'a pas de luminosité utilisable.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1841" />
+        <location filename="../src/stackingservice.cpp" line="1716" />
         <source>There is not enough free memory for this picture. Close other programs, turn drizzle off or choose a half-size output.</source>
         <translation>Il n'y a pas assez de mémoire libre pour cette image. Fermez d'autres logiciels, désactivez drizzle ou choisissez un résultat à demi-résolution.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1843" />
+        <location filename="../src/stackingservice.cpp" line="1718" />
         <source>Stacking stopped because of an unexpected problem with one of the photos. Check the photos and try again.</source>
         <translation>L'empilement s'est arrêté à cause d'un problème inattendu avec une des photos. Vérifiez les photos et réessayez.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1362" />
+        <location filename="../src/stackingservice.cpp" line="1237" />
         <source>The mosaic canvas is too large to stack in memory.</source>
         <translation>La mosaïque est trop grande pour être empilée en mémoire.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1366" />
+        <location filename="../src/stackingservice.cpp" line="1241" />
         <source>This mosaic is too large to drizzle in memory. Turn drizzle off or make it smaller.</source>
         <translation>Cette mosaïque est trop grande pour le drizzle en mémoire. Désactivez le drizzle ou réduisez-la.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1381" />
+        <location filename="../src/stackingservice.cpp" line="1256" />
         <source>Measuring the sky</source>
         <translation>Mesure du ciel</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1412" />
+        <location filename="../src/stackingservice.cpp" line="1287" />
         <source>The comet needs to be marked in two photos taken at different times.</source>
         <translation>La comète doit être marquée dans deux photos prises à des heures différentes.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1289" />
-        <location filename="../src/stackingservice.cpp" line="1304" />
-        <location filename="../src/stackingservice.cpp" line="1563" />
+        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
         <source>Measuring</source>
         <translation>Mesure</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1375" />
+        <location filename="../src/stackingservice.cpp" line="1250" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. Stars there may look doubled.</source>
         <translation>Placées d'après la direction du télescope : %1 photos sur %2. Les étoiles peuvent y paraître doubles.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1456" />
+        <location filename="../src/stackingservice.cpp" line="1331" />
         <source>There were too few similar photos to pick the best ones, so all were used.</source>
         <translation>Trop peu de photos semblables pour savoir lesquelles sont les meilleures : aucune n'a été écartée.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1476" />
+        <location filename="../src/stackingservice.cpp" line="1351" />
         <source>This picture needs about %1 GB of free memory, and %2 GB is free. Turn drizzle off, choose a half-size output or close other programs.</source>
         <translation>Cette image demande environ %1 Go de mémoire libre, et il y en a %2 Go. Désactivez drizzle, choisissez un résultat à demi-résolution ou fermez d'autres logiciels.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1563" />
-        <location filename="../src/stackingservice.cpp" line="1607" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
+        <location filename="../src/stackingservice.cpp" line="1482" />
         <source>Combining</source>
         <translation>Combinaison</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1587" />
+        <location filename="../src/stackingservice.cpp" line="1462" />
         <source>Fewer than two frames could be placed into the mosaic.</source>
         <translation>Moins de deux photos ont pu être placées dans la mosaïque.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1588" />
+        <location filename="../src/stackingservice.cpp" line="1463" />
         <source>Fewer than two frames could be aligned to the reference.</source>
         <translation>Moins de deux photos ont pu être alignées sur la référence.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1589" />
+        <location filename="../src/stackingservice.cpp" line="1464" />
         <source>Fewer than two frames could be read.</source>
         <translation>Moins de deux photos ont pu être lues.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1628" />
+        <location filename="../src/stackingservice.cpp" line="1503" />
         <source>With fewer than 4 photos, trails and hot pixels can only be partly removed.</source>
         <translation>Avec moins de 4 photos, les traînées et les pixels chauds ne peuvent être retirés qu'en partie.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1634" />
+        <location filename="../src/stackingservice.cpp" line="1509" />
         <source>%1 of %2 photos could not be used. They may be damaged, have another size, or not line up.</source>
         <translation>%1 photos sur %2 n'ont pas pu être utilisées. Elles sont peut-être endommagées, d'une autre taille ou impossibles à aligner.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1649" />
+        <location filename="../src/stackingservice.cpp" line="1524" />
         <source>Drizzling</source>
         <translation>Drizzle</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1735" />
+        <location filename="../src/stackingservice.cpp" line="1610" />
         <source>Drizzle works best with 15 or more photos. This one had %1.</source>
         <translation>Le drizzle fonctionne mieux avec 15 photos ou plus. Cette fois, il y en avait %1.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1737" />
+        <location filename="../src/stackingservice.cpp" line="1612" />
         <source>%1% of the drizzled picture had no photo data at that size and was filled in from the ordinary picture.</source>
         <translation>%1% de l'image en drizzle n'avait pas de données à cette taille et a été complété avec l'image ordinaire.</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1784" />
+        <location filename="../src/stackingservice.cpp" line="1659" />
         <source>Writing</source>
         <translation>Écriture</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1815" />
+        <location filename="../src/stackingservice.cpp" line="1690" />
         <source>Could not write the stacked FITS file. Check that the drive is connected and has enough free space.</source>
         <translation>Impossible d'écrire le fichier FITS empilé. Vérifiez que le disque est connecté et qu'il a assez de place.</translation>
     </message>
@@ -14914,59 +15866,60 @@ Meridian en choisit une à nouveau.</translation>
 <context>
     <name>UpdateService</name>
     <message>
-        <location filename="../src/updateservice.cpp" line="265" />
+        <location filename="../src/updateservice.cpp" line="274" />
         <source>GitHub could not be reached. Check your internet connection and try again.</source>
         <translation>Impossible de joindre GitHub. Vérifiez votre connexion Internet et réessayez.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="274" />
+        <location filename="../src/updateservice.cpp" line="283" />
         <source>The new version was not installed. You still have Meridian %1.</source>
         <translation>La nouvelle version n'a pas été installée. Vous avez toujours Meridian %1.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="359" />
+        <location filename="../src/updateservice.cpp" line="368" />
         <source>Another Meridian window is already getting this update.</source>
         <translation>Une autre fenêtre de Meridian télécharge déjà cette mise à jour.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="378" />
+        <location filename="../src/updateservice.cpp" line="387" />
         <source>There is not enough free space for the update. It needs %1 MB.</source>
         <translation>Il n'y a pas assez de place pour la mise à jour. Il faut %1 Mo.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="620" />
+        <location filename="../src/updateservice.cpp" line="629" />
         <source>Another Meridian window is still working. Let it finish, then try again.</source>
         <translation>Une autre fenêtre de Meridian travaille encore. Laissez-la terminer, puis réessayez.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="648" />
+        <location filename="../src/updateservice.cpp" line="643" />
+        <location filename="../src/updateservice.cpp" line="661" />
         <source>This computer did not let the new version be installed. Get it from the download page instead.</source>
         <translation>Cet ordinateur n'a pas autorisé l'installation de la nouvelle version. Téléchargez-la plutôt depuis la page de téléchargement.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="360" />
-        <location filename="../src/updateservice.cpp" line="383" />
-        <location filename="../src/updateservice.cpp" line="549" />
+        <location filename="../src/updateservice.cpp" line="369" />
+        <location filename="../src/updateservice.cpp" line="392" />
+        <location filename="../src/updateservice.cpp" line="558" />
         <source>Meridian could not be replaced. Check that its folder is not write-protected.</source>
         <translation>Meridian n'a pas pu être remplacé. Vérifiez que son dossier n'est pas protégé en écriture.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="423" />
-        <location filename="../src/updateservice.cpp" line="450" />
-        <location filename="../src/updateservice.cpp" line="625" />
+        <location filename="../src/updateservice.cpp" line="432" />
+        <location filename="../src/updateservice.cpp" line="459" />
+        <location filename="../src/updateservice.cpp" line="634" />
         <source>The download was damaged, so nothing was changed. Try again later.</source>
         <translation>Le téléchargement était endommagé, rien n'a donc été changé. Réessayez plus tard.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="415" />
         <location filename="../src/updateservice.cpp" line="424" />
-        <location filename="../src/updateservice.cpp" line="460" />
-        <location filename="../src/updateservice.cpp" line="548" />
+        <location filename="../src/updateservice.cpp" line="433" />
+        <location filename="../src/updateservice.cpp" line="469" />
+        <location filename="../src/updateservice.cpp" line="557" />
         <source>The update could not be saved. The drive may be full.</source>
         <translation>La mise à jour n'a pas pu être enregistrée. Le disque est peut-être plein.</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="514" />
+        <location filename="../src/updateservice.cpp" line="523" />
         <source>The new version does not start on this computer, so nothing was changed.</source>
         <translation>La nouvelle version ne démarre pas sur cet ordinateur, rien n'a donc été changé.</translation>
     </message>
@@ -15545,22 +16498,23 @@ Meridian en choisit une à nouveau.</translation>
         <translation>n.d.</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="130" />
+        <location filename="../src/wikiservice.cpp" line="141" />
         <source>Invalid JSON</source>
         <translation>Données JSON non valides</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="138" />
+        <location filename="../src/wikiservice.cpp" line="149" />
         <source>No results</source>
         <translation>Aucun résultat</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="155" />
         <source>No Wikipedia article found</source>
         <translation>Aucun article Wikipedia trouvé</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="110" />
+        <location filename="../src/wikiservice.cpp" line="132" />
         <source>Wikipedia is busy. Try again in a few minutes.</source>
         <translation>Wikipedia est surchargée. Réessayez dans quelques minutes.</translation>
     </message>

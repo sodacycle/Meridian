@@ -11,6 +11,7 @@ T.Button {
     topPadding: 4
     bottomPadding: 4
     font.pixelSize: Theme.textS
+    Accessible.name: text
 
     contentItem: Text {
         textFormat: Text.PlainText

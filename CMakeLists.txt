@@ -8,7 +8,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
         "Or use the provided build.sh script.")
 endif()
 
-project(Meridian VERSION 1.3.1 LANGUAGES CXX)
+project(Meridian VERSION 1.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,7 +16,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Quick QuickControls2 Network Concurrent Positioning Sql)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Widgets Quick QuickControls2 Network Concurrent Positioning Sql)
 find_package(Qt6 QUIET OPTIONAL_COMPONENTS LinguistTools)
 
 # Adopt the modern Qt QML policies to silence the configure-time author warnings:
@@ -48,10 +48,15 @@ qt_add_executable(Meridian WIN32
     src/starfinder.h        src/starfinder.cpp
     src/framecullingservice.h src/framecullingservice.cpp
     src/stackingservice.h     src/stackingservice.cpp
+    src/fitswriter.h          src/fitswriter.cpp
     src/skyplacement.h        src/skyplacement.cpp
     src/skymosaic.h        src/skymosaic.cpp
     src/starmatch.h        src/starmatch.cpp
     src/picturemaker.h     src/picturemaker.cpp
+    src/emptyborder.h
+    src/skyglow.h          src/skyglow.cpp
+    src/skyglowstore.h     src/skyglowstore.cpp
+    src/skyglowservice.h   src/skyglowservice.cpp
     src/pictureservice.h   src/pictureservice.cpp
     src/weatherservice.h    src/weatherservice.cpp
     src/metadatamodel.h     src/metadatamodel.cpp
@@ -170,6 +175,7 @@ qt_add_qml_module(Meridian
         qml/UpdateDialog.qml
         qml/WelcomeView.qml
         qml/guides/CreateGuide.qml
+        qml/guides/GlowGuide.qml
         qml/guides/PhotosGuide.qml
         qml/guides/ReadyGuide.qml
         qml/guides/TonightGuide.qml
@@ -190,6 +196,10 @@ qt_add_qml_module(Meridian
         qml/components/ChoiceCard.qml
         qml/components/EmptyState.qml
         qml/components/FocusRing.qml
+        qml/components/GlowChoice.qml
+        qml/components/GlowOverlay.qml
+        qml/components/GlowPanel.qml
+        qml/components/GlowShare.qml
         qml/components/GlyphIcon.qml
         qml/components/GuideOutline.qml
         qml/components/MoonGlyph.qml
@@ -206,6 +216,7 @@ qt_add_qml_module(Meridian
         qml/components/SirilButton.qml
         qml/components/SkyGlyph.qml
         qml/components/StatusBanner.qml
+        qml/components/SteadyPicture.qml
         qml/components/TargetThumbnail.qml
         qml/components/TipBubble.qml
         qml/components/ToolRow.qml

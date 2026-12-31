@@ -2,7 +2,9 @@
 #include "workers.h"
 #include "fitsimageprovider.h"
 #include "fitsparser.h"
+#include "fitsscanner.h"
 #include "fitspixelreader.h"
+#include "skyglow.h"
 #include "skyplacement.h"
 
 #include <QDateTime>
@@ -28,10 +30,6 @@ namespace PictureMaker {
 
 namespace {
 
-using Surface = std::array<double, 6>;
-
-std::array<double, 6> terms(double u, double v) { return { 1.0, u, v, u * u, u * v, v * v }; }
-
 struct Source {
     QString path;
     QDateTime changed;
@@ -39,28 +37,22 @@ struct Source {
     int width = 0, height = 0, channels = 0;
     bool topFirst = false;
     std::vector<float> plane[3];
-    Surface glow[3] = {};
-    double glowMiddle[3] = {};
+    EmptyBorder border;
     QRect whole;
-    int cell = 0, across = 0, down = 0;
-    std::vector<float> grain[3];
-
-    double grainAt(int c, int x, int y) const
-    {
-        if (grain[c].empty()) return 0.0;
-        const double u = std::clamp((x + 0.5) / cell - 0.5, 0.0, across - 1.0), v = std::clamp((y + 0.5) / cell - 0.5, 0.0, down - 1.0);
-        const int x0 = int(u), y0 = int(v), x1 = std::min(x0 + 1, across - 1), y1 = std::min(y0 + 1, down - 1);
-        const auto at = [&](int gx, int gy) { return double(grain[c][(size_t)gy * across + gx]); };
-        return (at(x0, y0) * (1 - u + x0) + at(x1, y0) * (u - x0)) * (1 - v + y0) + (at(x0, y1) * (1 - u + x0) + at(x1, y1) * (u - x0)) * (v - y0);
-    }
+    std::shared_ptr<const SkyGlow::Cells> cells;
+    mutable QMutex fitting;
+    mutable QList<std::pair<QByteArray, std::shared_ptr<const SkyGlow::Glow>>> fits;
 
     int shownRow(int y) const { return topFirst ? y : height - 1 - y; }
 
-    bool empty(size_t p) const
+    SkyGlow::View view() const
     {
-        for (int c = 0; c < channels; ++c) if (plane[c][p] != 0.0f) return false;
-        return true;
+        SkyGlow::View view { width, height, channels, { nullptr, nullptr, nullptr } };
+        for (int c = 0; c < channels; ++c) view.plane[c] = &plane[c];
+        return view;
     }
+
+    bool empty(size_t p) const { return view().empty(border, int(p % size_t(width)), int(p / size_t(width))); }
 };
 
 bool stopped(const QAtomicInt *state) { return state && state->loadRelaxed() == Stopped; }
@@ -68,6 +60,25 @@ bool stopped(const QAtomicInt *state) { return state && state->loadRelaxed() == 
 QMutex keeping;
 QAtomicInt unwanted { 0 };
 std::shared_ptr<const Source> kept;
+
+QMutex holding;
+QString heldPath;
+std::shared_ptr<const Source> held;
+struct Wanted { int key = 0; QString path; SkyGlow::Settings settings; };
+QList<Wanted> remembered;
+
+bool stillThere(const Source &source, const QFileInfo &info)
+{
+    return source.changed == info.lastModified() && source.size == info.size();
+}
+
+std::shared_ptr<const Source> heldFor(const QString &path)
+{
+    const QMutexLocker lock(&holding);
+    if (!held || held->path != path) return {};
+    const QFileInfo info(path);
+    return !info.exists() || stillThere(*held, info) ? held : nullptr;
+}
 
 void inRows(int height, const QAtomicInt *state, const std::function<void(int, int)> &work)
 {
@@ -85,121 +96,22 @@ float middleOf(std::vector<float> &values)
     return values[values.size() / 2];
 }
 
-bool solve(double a[6][7], Surface &out)
+std::shared_ptr<const Source> keepHeld(const std::shared_ptr<const Source> &source)
 {
-    for (int c = 0; c < 6; ++c) {
-        int best = c;
-        for (int r = c + 1; r < 6; ++r) if (std::abs(a[r][c]) > std::abs(a[best][c])) best = r;
-        if (std::abs(a[best][c]) < 1e-9) return false;
-        if (best != c) std::swap_ranges(a[c], a[c] + 7, a[best]);
-        for (int r = 0; r < 6; ++r) {
-            if (r == c) continue;
-            const double k = a[r][c] / a[c][c];
-            for (int x = c; x < 7; ++x) a[r][x] -= k * a[c][x];
-        }
-    }
-    for (int c = 0; c < 6; ++c) out[(size_t)c] = a[c][6] / a[c][c];
-    return true;
-}
-
-double value(const Surface &s, double u, double v)
-{
-    const auto t = terms(u, v);
-    double sum = 0;
-    for (size_t k = 0; k < 6; ++k) sum += s[k] * t[k];
-    return sum;
-}
-
-void findGlow(Source &s, const QAtomicInt *state)
-{
-    struct Cell { double u, v, level[3]; };
-    const int size = std::max(12, std::max(s.width, s.height) / 48);
-    const int across = s.width / size, down = s.height / size;
-    if (across < 4 || down < 4) return;
-    std::vector<Cell> cells((size_t)across * down);
-    std::vector<char> good(cells.size(), 0);
-    s.cell = size; s.across = across; s.down = down;
-    for (int c = 0; c < s.channels; ++c) s.grain[c].assign(cells.size(), -1.0f);
-    QList<int> rows(down);
-    std::iota(rows.begin(), rows.end(), 0);
-    QtConcurrent::blockingMap(&Workers::parts(), rows, [&](const int &gy) {
-        if (stopped(state)) return;
-        std::vector<float> samples[3];
-        for (int gx = 0; gx < across; ++gx) {
-            for (auto &list : samples) list.clear();
-            int seen = 0;
-            for (int y = gy * size; y < (gy + 1) * size; y += 2)
-                for (int x = gx * size + (y / 2 & 1); x < (gx + 1) * size; x += 2) {
-                    ++seen;
-                    const size_t p = (size_t)y * s.width + x;
-                    if (s.empty(p)) continue;
-                    for (int c = 0; c < s.channels; ++c) samples[c].push_back(s.plane[c][p]);
-                }
-            if (int(samples[0].size()) * 4 < seen * 3 || samples[0].size() < 8) continue;
-            const size_t at = (size_t)gy * across + gx;
-            Cell &cell = cells[at];
-            cell.u = 2.0 * (gx + 0.5) * size / s.width - 1.0;
-            cell.v = 2.0 * (gy + 0.5) * size / s.height - 1.0;
-            for (int c = 0; c < s.channels; ++c) {
-                cell.level[c] = middleOf(samples[c]);
-                for (float &v : samples[c]) v = std::abs(v - float(cell.level[c]));
-                s.grain[c][at] = 1.4826f * middleOf(samples[c]);
-            }
-            good[at] = 1;
-        }
-    });
-    if (stopped(state)) return;
-    for (int c = 0; c < s.channels; ++c) {
-        std::vector<float> known;
-        for (float v : s.grain[c]) if (v >= 0.0f) known.push_back(v);
-        const float usual = known.empty() ? 0.0f : middleOf(known);
-        for (float &v : s.grain[c]) if (v < 0.0f) v = usual;
-    }
-    for (int c = 0; c < s.channels; ++c) {
-        std::vector<const Cell *> used;
-        for (size_t k = 0; k < cells.size(); ++k) if (good[k]) used.push_back(&cells[k]);
-        const size_t all = used.size();
-        Surface surface {};
-        bool found = false;
-        for (int round = 0; round < 12 && used.size() >= 18 && used.size() * 4 >= all; ++round) {
-            double a[6][7] = {};
-            for (const Cell *cell : used) {
-                const auto t = terms(cell->u, cell->v);
-                for (size_t i = 0; i < 6; ++i) {
-                    for (size_t j = 0; j < 6; ++j) a[i][j] += t[i] * t[j];
-                    a[i][6] += t[i] * cell->level[c];
-                }
-            }
-            Surface next;
-            if (!solve(a, next)) break;
-            surface = next;
-            found = true;
-            std::vector<float> off;
-            for (const Cell *cell : used) off.push_back((float)std::abs(cell->level[c] - value(surface, cell->u, cell->v)));
-            const double spread = std::max(1e-9, 1.4826 * middleOf(off));
-            const size_t before = used.size();
-            used.erase(std::remove_if(used.begin(), used.end(), [&](const Cell *cell) {
-                const double miss = cell->level[c] - value(surface, cell->u, cell->v);
-                return miss > 1.6 * spread || miss < -4.0 * spread;
-            }), used.end());
-            if (used.size() == before) break;
-        }
-        if (!found) continue;
-        s.glow[c] = surface;
-        std::vector<float> levels;
-        for (size_t k = 0; k < cells.size(); ++k) if (good[k]) levels.push_back((float)value(surface, cells[k].u, cells[k].v));
-        s.glowMiddle[c] = middleOf(levels);
-    }
+    const QMutexLocker lock(&holding);
+    if (source->path == heldPath) held = source;
+    return source;
 }
 
 std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
 {
+    if (const auto before = heldFor(path)) return before;
     const QFileInfo info(path);
     while (!keeping.tryLock(50))
         if (stopped(state)) return {};
     const std::lock_guard<QMutex> lock(keeping, std::adopt_lock);
     if (stopped(state)) return {};
-    if (kept && kept->path == path && kept->changed == info.lastModified() && kept->size == info.size()) return kept;
+    if (kept && kept->path == path && stillThere(*kept, info)) return keepHeld(kept);
     kept.reset();
     unwanted.storeRelaxed(0);
     FitsColorData d = FitsPixelReader::readColor(path, true, true);
@@ -210,13 +122,15 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     s->size = info.size();
     s->width = d.width;
     s->height = d.height;
-    s->topFirst = SkyPlacement::topRowFirst(FitsParser::parseHeader(path));
+    const QHash<QString, QVariant> header = FitsParser::parseHeader(path);
+    s->topFirst = SkyPlacement::topRowFirst(header);
     s->channels = d.channels == 3 ? 3 : 1;
     if (s->channels == 3) { s->plane[0] = std::move(d.r); s->plane[1] = std::move(d.g); s->plane[2] = std::move(d.b); }
     else s->plane[0] = std::move(d.luma);
     d = {};
     for (int c = 0; c < s->channels; ++c)
         for (float &v : s->plane[c]) if (!std::isfinite(v)) v = 0.0f;
+    s->border = EmptyBorder::find(s->width, s->height, s->channels, s->view());
     QImage covered(s->width, s->height, QImage::Format_Grayscale8);
     if (covered.isNull()) return {};
     uchar *const bits = covered.bits();
@@ -229,10 +143,39 @@ std::shared_ptr<const Source> open(const QString &path, const QAtomicInt *state)
     if (stopped(state)) return {};
     s->whole = wholePart(covered);
     if (stopped(state)) return {};
-    findGlow(*s, state);
+    auto cells = std::make_shared<SkyGlow::Cells>(SkyGlow::measure(s->view(), state, &s->border));
+    cells->topFirst = s->topFirst;
+    cells->sky = SkyPlacement::read(header, s->width, s->height);
+    cells->object = FitsScanner::anyField(header, { "OBJECT" }, "");
+    s->cells = cells;
     if (stopped(state)) return {};
     if (!unwanted.loadRelaxed()) kept = s;
-    return s;
+    return keepHeld(s);
+}
+
+std::shared_ptr<const SkyGlow::Glow> glowOf(const Source &s, const SkyGlow::Settings &settings, const QAtomicInt *state)
+{
+    const QByteArray wanted = settings.signature();
+    while (!s.fitting.tryLock(20))
+        if (stopped(state)) return {};
+    const std::lock_guard<QMutex> lock(s.fitting, std::adopt_lock);
+    for (const auto &[signature, glow] : std::as_const(s.fits)) if (signature == wanted) return glow;
+    const auto glow = SkyGlow::fit(*s.cells, settings, state);
+    if (!glow) return {};
+    if (s.fits.size() >= 6) s.fits.removeFirst();
+    s.fits.append({ wanted, glow });
+    return glow;
+}
+
+SkyGlow::Settings settingsFor(const QString &path, const Look &look)
+{
+    SkyGlow::Settings settings;
+    if (look.glowKey > 0) {
+        const QMutexLocker lock(&holding);
+        for (const Wanted &one : std::as_const(remembered)) if (one.key == look.glowKey && one.path == path) settings = one.settings;
+    }
+    settings.mode = look.evenly == 1 ? SkyGlow::Mode::Automatic : look.evenly == 3 ? SkyGlow::Mode::Strong : SkyGlow::Mode::Gentle;
+    return settings;
 }
 
 double share(double x) { return std::min(1.0, std::max(0.0, x)); }
@@ -318,19 +261,66 @@ QImage plainDeep(const Source &s, const Look &look, const QAtomicInt *state)
         out[c].resize(N);
         inRows(s.height, state, [&](int from, int to) {
             for (size_t p = (size_t)from * s.width; p < (size_t)to * s.width; ++p)
-                out[c][p] = (float)curve(share((s.plane[c][p] - low) / range), levels->knee);
+                out[c][p] = !s.border.isEmpty() && s.empty(p) ? 0.0f : (float)curve(share((s.plane[c][p] - low) / range), levels->knee);
         });
     }
     return draw(s, out, look, true, state);
 }
 
-QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *state)
+QImage evened(const Source &s, const SkyGlow::Glow &glow, const Look &look, bool deep, const QAtomicInt *state)
+{
+    std::vector<float> out[3];
+    for (int c = 0; c < s.channels; ++c) out[c].resize(s.plane[c].size());
+    inRows(s.height, state, [&](int from, int to) {
+        for (int y = from; y < to; ++y)
+            for (int x = 0; x < s.width; ++x) {
+                const size_t p = (size_t)y * s.width + x;
+                const bool empty = s.empty(p);
+                for (int c = 0; c < s.channels; ++c) out[c][p] = empty ? 0.0f : (float)glow.without(s.plane[c][p], c, x, y, look.glow);
+            }
+    });
+    if (stopped(state)) return {};
+    SkyGlow::View view { s.width, s.height, s.channels, { nullptr, nullptr, nullptr } };
+    for (int c = 0; c < s.channels; ++c) view.plane[c] = &out[c];
+    if (!deep) return FitsImageProvider::plain(view, s.topFirst, s.path, look);
+    const Levels levels = FitsImageProvider::levels(view, look);
+    inRows(s.height, state, [&](int from, int to) {
+        for (int c = 0; c < s.channels; ++c)
+            for (size_t p = (size_t)from * s.width; p < (size_t)to * s.width; ++p)
+                out[c][p] = (float)curve(share((out[c][p] - levels.low[c]) / (levels.high[c] - levels.low[c])), levels.knee);
+    });
+    return draw(s, out, look, true, state);
+}
+
+QImage onlyGlow(const Source &s, const SkyGlow::Glow &glow, const QAtomicInt *state)
+{
+    double reach = 0.0;
+    const int step = std::max(1, std::max(s.width, s.height) / 200);
+    for (int c = 0; c < s.channels; ++c) {
+        reach = std::max(reach, 3.0 * s.cells->noise[c]);
+        for (int y = 0; y < s.height; y += step)
+            for (int x = 0; x < s.width; x += step) reach = std::max(reach, std::abs(glow.at(c, x, y) - glow.middle[c]));
+    }
+    std::vector<float> out[3];
+    for (int c = 0; c < s.channels; ++c) out[c].resize(s.plane[c].size());
+    inRows(s.height, state, [&](int from, int to) {
+        for (int y = from; y < to; ++y)
+            for (int x = 0; x < s.width; ++x) {
+                const size_t p = (size_t)y * s.width + x;
+                const bool empty = s.empty(p);
+                for (int c = 0; c < s.channels; ++c) out[c][p] = empty || reach <= 0.0 ? 0.0f : float(share(0.45 + 0.4 * (glow.at(c, x, y) - glow.middle[c]) / reach));
+            }
+    });
+    return stopped(state) ? QImage() : draw(s, out, Look(), false, state);
+}
+
+QImage finished(const Source &s, const SkyGlow::Glow &glow, const Look &look, bool deep, const QAtomicInt *state)
 {
     const int W = s.width, H = s.height, C = s.channels;
     const size_t N = (size_t)W * H;
+    const double amount = look.evenly == 0 ? 0.0 : look.glow;
     const auto lifted = [&](int c, int x, int y) {
-        const double u = 2.0 * (x + 0.5) / W - 1.0, v = 2.0 * (y + 0.5) / H - 1.0;
-        return s.plane[c][(size_t)y * W + x] - look.glow * (value(s.glow[c], u, v) - s.glowMiddle[c]);
+        return glow.without(s.plane[c][(size_t)y * W + x], c, x, y, amount);
     };
     std::vector<std::array<double, 3>> samples;
     std::vector<QPoint> places;
@@ -376,7 +366,7 @@ QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *
         for (int c = 0; c < C; ++c) v[c] = (v[c] - sky[c].middle) * gain[c];
         if (C == 3) {
             const double other = 0.5 * (v[0] + v[2]);
-            if (v[1] > other) v[1] -= look.green * (v[1] - other) * std::clamp((v[1] - other) / (3.0 * std::max(sky[1].spread, s.grainAt(1, x, y)) * gain[1]) - 0.5, 0.0, 1.0);
+            if (v[1] > other) v[1] -= look.green * (v[1] - other) * std::clamp((v[1] - other) / (3.0 * std::max(sky[1].spread, s.cells->grainAt(1, x, y)) * gain[1]) - 0.5, 0.0, 1.0);
         }
         return C == 3 ? (v[0] + v[1] + v[2]) / 3.0 : v[0];
     };
@@ -407,7 +397,7 @@ QImage finished(const Source &s, const Look &look, bool deep, const QAtomicInt *
                 const double shown = table[size_t(at * 65535.0)];
                 if (C == 1) { out[0][p] = (float)shown; continue; }
                 double noise = 0;
-                for (int c = 0; c < 3; ++c) noise += std::pow(s.grainAt(c, x, y) * gain[c], 2);
+                for (int c = 0; c < 3; ++c) noise += std::pow(s.cells->grainAt(c, x, y) * gain[c], 2);
                 noise = std::max(light.spread, std::sqrt(noise) / 3.0);
                 const double over = std::max(0.0, level - light.middle);
                 const double trust = over / (over + 2.0 * noise) * (1.0 - 0.6 * std::pow(shown, 4));
@@ -468,6 +458,9 @@ Look Look::from(const QString &query)
         else if (key == "fs") look.sky        = std::clamp(v, 0.02, 0.4);
         else if (key == "t")  look.trim       = v > 0.0;
         else if (key == "tm") look.trimMore   = std::clamp(v, 0.0, 0.3);
+        else if (key == "gl") look.evenly     = int(std::clamp(v, 0.0, 3.0));
+        else if (key == "gv") look.glowOnly   = v > 0.0;
+        else if (key == "gk") look.glowKey    = int(std::clamp(v, 0.0, 2e9));
     }
     return look;
 }
@@ -476,10 +469,18 @@ QImage make(const QString &path, const Look &look, bool deep, const QAtomicInt *
 {
     if (shown) *shown = QRectF(0, 0, 1, 1);
     const bool photo = path.endsWith(QLatin1String(".jpg"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".jpeg"), Qt::CaseInsensitive);
-    if (photo || (!look.finish && !look.trim && !deep)) return FitsImageProvider::plain(path, look);
+    const bool even = look.evenly > 0, anyGlow = even || look.glowOnly;
+    if (photo || (!look.finish && !look.trim && !deep && !anyGlow)) return FitsImageProvider::plain(path, look);
     const std::shared_ptr<const Source> source = open(path, state);
     if (!source) return {};
-    QImage image = look.finish ? finished(*source, look, deep, state) : deep ? plainDeep(*source, look, state) : FitsImageProvider::plain(path, look);
+    std::shared_ptr<const SkyGlow::Glow> glow;
+    if (look.finish || anyGlow) {
+        glow = glowOf(*source, settingsFor(path, look), state);
+        if (!glow || stopped(state)) return {};
+    }
+    QImage image = look.glowOnly ? onlyGlow(*source, *glow, state)
+                 : look.finish ? finished(*source, *glow, look, deep, state)
+                 : even ? evened(*source, *glow, look, deep, state) : deep ? plainDeep(*source, look, state) : FitsImageProvider::plain(path, look);
     if (stopped(state)) return {};
     if (!look.trim || image.isNull()) return image;
     QRect part = source->whole;
@@ -591,5 +592,49 @@ void forget()
     kept.reset();
     keeping.unlock();
 }
+
+void hold(const QString &path)
+{
+    const QMutexLocker lock(&holding);
+    if (heldPath == path) return;
+    heldPath = path;
+    held.reset();
+}
+
+void remember(int key, const QString &path, const SkyGlow::Settings &settings)
+{
+    const QMutexLocker lock(&holding);
+    while (remembered.size() >= 40) remembered.removeFirst();
+    remembered.append({ key, path, settings });
+}
+
+Sky skyIn(const QString &path, const SkyGlow::Settings &settings, const QAtomicInt *state)
+{
+    const std::shared_ptr<const Source> source = open(path, state);
+    if (!source) return {};
+    return { source->cells, glowOf(*source, settings, state) };
+}
+
+Flat flat(const QString &path, const SkyGlow::Settings &settings, bool onlyGlow, const QAtomicInt *state)
+{
+    const std::shared_ptr<const Source> source = open(path, state);
+    const auto glow = source ? glowOf(*source, settings, state) : nullptr;
+    if (!glow) return {};
+    const Source &s = *source;
+    Flat out { s.width, s.height, s.channels, {} };
+    for (int c = 0; c < s.channels; ++c) out.plane[c].resize(s.plane[c].size());
+    inRows(s.height, state, [&](int from, int to) {
+        for (int y = from; y < to; ++y)
+            for (int x = 0; x < s.width; ++x) {
+                const size_t p = (size_t)y * s.width + x;
+                const bool empty = s.empty(p);
+                for (int c = 0; c < s.channels; ++c)
+                    out.plane[c][p] = empty ? (onlyGlow ? 0.0f : s.plane[c][p]) : onlyGlow ? (float)glow->at(c, x, y) : (float)glow->without(s.plane[c][p], c, x, y, settings.amount);
+            }
+    });
+    return stopped(state) ? Flat() : out;
+}
+
+bool isHeld(const QString &path) { return heldFor(path) != nullptr; }
 
 }

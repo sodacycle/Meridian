@@ -132,14 +132,24 @@ QtObject {
         }
         var saving = pictureService.saving
         var saved = pictureService.savedPath !== "" && !saving
-        var look = combined ? qsTr("Finish it") : qsTr("Look at it"), save = qsTr("Save it")
+        var look = qsTr("Look at it"), finish = combined ? qsTr("Finish it") : look, save = qsTr("Save it")
+        var panel = viewer.glowPanel, removing = combined && panel !== null && panel.on
+        var mode = panel !== null ? panel.glow.mode : "off"
         var sort = combined ? save : qsTr("Leave out weak ones")
         return [
-            { key: "step", part: look, title: qsTr("Step through the photos"), point: "viewerStep", when: !combined && viewer.fileCount > 1,
+            { key: "step", part: finish, title: qsTr("Step through the photos"), point: "viewerStep", when: !combined && viewer.fileCount > 1,
               body: qsTr("At the top right, press Next or Prev, or use the arrow keys.") },
-            { key: "finish", part: look, title: qsTr("Bring out the faint detail"), point: "finishPicture", when: combined, done: viewer.finish,
-              body: qsTr("On the left, press Finish the picture. It removes the glow of the sky and the green tint, and makes faint detail visible.") },
-            { key: "trim", part: look, title: qsTr("Cut off the border"), point: "trimEdges", when: combined,
+            { key: "finish", part: finish, title: qsTr("Bring out the faint detail"), point: "finishPicture", when: combined, done: viewer.finish,
+              body: qsTr("On the left, press Finish the picture. It removes light pollution and the green tint, and makes faint detail visible.") },
+            { key: "check", part: finish, title: qsTr("Check the light pollution"), point: "glowMode", when: combined && panel !== null && panel.available,
+              body: mode === "off" ? qsTr("On the left, Remove light pollution is off. Choose Automatic to take away the glow of lamps and the Moon.")
+                  : mode === "auto" ? qsTr("On the left, Remove light pollution is on Automatic. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.")
+                                    : qsTr("On the left, you chose Gentle or Strong yourself. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.") },
+            { key: "stays", part: finish, title: qsTr("Something to look out for"), point: "glowWarning", when: removing && panel.glow.warning !== "",
+              body: qsTr("This line on the left says what may go wrong. Sharp steps often come from a few of the photos. Leave those out and combine again.") },
+            { key: "tools", part: finish, title: qsTr("Set it by hand"), point: "glowTools", when: combined && panel !== null && panel.available && appSettings.advanced,
+              body: qsTr("If you are not happy with it, press Light pollution tools. There you can protect your object and choose how the glow is removed. The tools have a guide of their own.") },
+            { key: "trim", part: finish, title: qsTr("Cut off the border"), point: "trimEdges", when: combined,
               body: qsTr("On the left, turn on Trim the edges. It cuts off the black, uneven border where not all photos overlap. A mosaic nearly always needs it.") },
             { key: "zoom", part: look, title: qsTr("Look closer"), point: "viewerZoom",
               body: combined ? qsTr("At the top left, plus and minus make the picture larger and smaller. Fit shows all of it again.")
@@ -159,10 +169,12 @@ QtObject {
               body: qsTr("The picture is being saved. Stop ends it.") },
             { key: "saved", part: save, title: qsTr("Saved"), point: "saveNote", arrived: saved, when: saved,
               body: qsTr("The green text says where the picture is. Click it to open the folder.") },
+            { key: "siril", part: save, title: qsTr("Go on in Siril"), point: "glowSave", when: removing,
+              body: qsTr("On the left, Save for Siril makes a new FITS file with the glow removed. Skip this if you only want a picture to share.") },
             { key: "card", part: save, title: qsTr("Show it in Objects"), point: "objectPicture",
               body: qsTr("On the left, Use as object's picture shows this one on the card of the object. Otherwise Meridian picks one by itself.") },
             { key: "end", part: save, title: combined ? qsTr("Your finished picture") : qsTr("Next, make a picture"), next: combined ? "objects" : "picture",
-              body: combined ? qsTr("You now have a combined picture and can save it as often as you like. Your photos are unchanged. Next, choose another object.")
+              body: combined ? qsTr("You can save it as often as you like. The combined file still has everything in it, so you can finish it in another way later. Next, choose another object.")
                              : qsTr("One photo shows little. Many photos of the same object together make a clear picture.") }
         ]
     }

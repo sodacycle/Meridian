@@ -13,7 +13,10 @@ Basic.MenuBar {
     delegate: Basic.MenuBarItem {
         id: heading
         readonly property string tip: menu && menu.tip !== undefined ? menu.tip : ""
+        Accessible.role: Accessible.MenuItem
+        Accessible.name: heading.text.replace(/&(.)/g, "$1")
         Accessible.description: tip
+        Accessible.onPressAction: heading.triggered()
         font.pixelSize: Theme.textS
         padding: 6
         leftPadding: 12

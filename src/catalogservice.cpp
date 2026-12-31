@@ -64,27 +64,23 @@ QVariantList CatalogService::brightStars()
     return m_brightStars;
 }
 
+QString CatalogService::file()
+{
+    for (const QString &p : {
+             QStringLiteral(":/Meridian/src/ngc-ic-messier-catalog.json"),
+             QStringLiteral(":/qt/qml/Meridian/src/ngc-ic-messier-catalog.json"),
+             QStringLiteral(":/src/ngc-ic-messier-catalog.json"),
+             QStringLiteral(":/ngc-ic-messier-catalog.json") })
+        if (QFile::exists(p)) return p;
+    QDirIterator it(QStringLiteral(":/"), QDirIterator::Subdirectories);
+    while (it.hasNext())
+        if (const QString p = it.next(); p.endsWith(QStringLiteral("catalog.json"))) return p;
+    return {};
+}
+
 CatalogService::CatalogService(QObject *parent) : QObject(parent)
 {
-    QFile f;
-    const QString tryPaths[] = {
-        QStringLiteral(":/Meridian/src/ngc-ic-messier-catalog.json"),
-        QStringLiteral(":/qt/qml/Meridian/src/ngc-ic-messier-catalog.json"),
-        QStringLiteral(":/src/ngc-ic-messier-catalog.json"),
-        QStringLiteral(":/ngc-ic-messier-catalog.json"),
-    };
-    for (const QString &p : tryPaths) {
-        if (QFile::exists(p)) { f.setFileName(p); break; }
-    }
-    if (f.fileName().isEmpty()) {
-        QDirIterator it(QStringLiteral(":/"), QDirIterator::Subdirectories);
-        while (it.hasNext()) {
-            const QString p = it.next();
-            if (p.endsWith(QStringLiteral("catalog.json"))) {
-                f.setFileName(p); break;
-            }
-        }
-    }
+    QFile f(file());
     if (f.fileName().isEmpty() || !f.open(QIODevice::ReadOnly))
         return;
 

@@ -533,7 +533,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="55" />
-        <location filename="../qml/AppShell.qml" line="540" />
+        <location filename="../qml/AppShell.qml" line="554" />
         <source>Calendar</source>
         <translation>日历</translation>
     </message>
@@ -544,7 +544,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="57" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Photo viewer</source>
         <translation>照片查看器</translation>
     </message>
@@ -565,7 +565,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="59" />
-        <location filename="../qml/AppShell.qml" line="568" />
+        <location filename="../qml/AppShell.qml" line="582" />
         <source>Totals</source>
         <translation>统计</translation>
     </message>
@@ -576,7 +576,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="60" />
-        <location filename="../qml/AppShell.qml" line="603" />
+        <location filename="../qml/AppShell.qml" line="617" />
         <source>Calibration frames</source>
         <translation>校准帧</translation>
     </message>
@@ -587,7 +587,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="61" />
-        <location filename="../qml/AppShell.qml" line="615" />
+        <location filename="../qml/AppShell.qml" line="629" />
         <source>Sky paths</source>
         <translation>天空轨迹</translation>
     </message>
@@ -618,7 +618,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="64" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Check photos</source>
         <translation>检查照片</translation>
     </message>
@@ -629,7 +629,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="65" />
-        <location filename="../qml/AppShell.qml" line="731" />
+        <location filename="../qml/AppShell.qml" line="745" />
         <source>Stacking</source>
         <translation>叠加</translation>
     </message>
@@ -670,7 +670,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="69" />
-        <location filename="../qml/AppShell.qml" line="635" />
+        <location filename="../qml/AppShell.qml" line="649" />
         <source>Plan ahead</source>
         <translation>提前计划</translation>
     </message>
@@ -691,7 +691,7 @@
     </message>
     <message>
         <location filename="../qml/AppShell.qml" line="71" />
-        <location filename="../qml/AppShell.qml" line="673" />
+        <location filename="../qml/AppShell.qml" line="687" />
         <source>Sky map</source>
         <translation>星图</translation>
     </message>
@@ -766,27 +766,27 @@
         <translation>下次打开各页面时，会再次显示对应指南。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="278" />
+        <location filename="../qml/AppShell.qml" line="291" />
         <source>Guides are off. Press Guide at the top of a page to see its steps.</source>
         <translation>指南已关闭。点击页面顶部的“指南”可查看步骤。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Show guides again</source>
         <translation>重新显示指南</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every page offers its guide once more, and the ticks in Help are cleared. This works at once.</source>
         <translation>重新显示每个页面的指南，并清除“帮助”中的勾选。立即生效。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="709" />
+        <location filename="../qml/AppShell.qml" line="723" />
         <source>Every guide is already waiting to be shown.</source>
         <translation>所有指南都可以再次显示。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="326" />
+        <location filename="../qml/AppShell.qml" line="339" />
         <source>Meridian has already been updated. The new version opens the next time you start Meridian.</source>
         <translation>Meridian 已经更新过了。下次启动 Meridian 时会打开新版本。</translation>
     </message>
@@ -801,705 +801,705 @@
         <translation>你用 Seestar 测量的恒星，亮度是如何变化的。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photo.</source>
         <translation>已读取 %1 张照片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="373" />
+        <location filename="../qml/AppShell.qml" line="386" />
         <source>Read %1 photos.</source>
         <translation>已读取 %1 张照片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="383" />
+        <location filename="../qml/AppShell.qml" line="396" />
         <source>This file could not be read from the disk: %1</source>
         <translation>无法从磁盘读取此文件：%1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="384" />
+        <location filename="../qml/AppShell.qml" line="397" />
         <source>One photo could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>有一张照片无法从磁盘读取。磁盘可能正在老化，请尽快把照片复制到其他地方。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="385" />
+        <location filename="../qml/AppShell.qml" line="398" />
         <source>%1 photos could not be read from the disk. The disk may be wearing out, so copy your photos somewhere else soon.</source>
         <translation>有 %1 张照片无法从磁盘读取。磁盘可能正在老化，请尽快把照片复制到其他地方。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="388" />
-        <location filename="../qml/AppShell.qml" line="389" />
+        <location filename="../qml/AppShell.qml" line="401" />
+        <location filename="../qml/AppShell.qml" line="402" />
         <source>Your photos could not be read: %1</source>
         <translation>无法读取你的照片：%1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="397" />
+        <location filename="../qml/AppShell.qml" line="410" />
         <source>Siril is starting. Its copies of the photos are in %1</source>
         <translation>正在启动 Siril。照片的副本在 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="398" />
+        <location filename="../qml/AppShell.qml" line="411" />
         <source>Siril is starting.</source>
         <translation>正在启动 Siril。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="406" />
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="419" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Saved to %1</source>
         <translation>已保存到 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="412" />
+        <location filename="../qml/AppShell.qml" line="425" />
         <source>Could not write %1</source>
         <translation>无法写入 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="422" />
+        <location filename="../qml/AppShell.qml" line="435" />
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>No JPEGs found.</source>
         <translation>没有找到 JPEG。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEG.</source>
         <translation>找到 %1 张 JPEG。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="430" />
+        <location filename="../qml/AppShell.qml" line="443" />
         <source>Found %1 JPEGs.</source>
         <translation>找到 %1 张 JPEG。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="444" />
+        <location filename="../qml/AppShell.qml" line="457" />
         <source>Stopped. The copies that are left are still in %1</source>
         <translation>已停止。剩下的副本仍在 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="445" />
+        <location filename="../qml/AppShell.qml" line="458" />
         <source>The copies could not be moved. They are still in %1</source>
         <translation>无法移动这些副本。它们仍在 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in the Trash.</source>
         <translation>副本已移到回收站。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="446" />
+        <location filename="../qml/AppShell.qml" line="459" />
         <source>The copies are in %1</source>
         <translation>副本位于 %1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEG in the Trash</source>
         <translation>%1 张 JPEG 已移到回收站</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="452" />
+        <location filename="../qml/AppShell.qml" line="465" />
         <source>%1 JPEGs in the Trash</source>
         <translation>%1 张 JPEG 已移到回收站</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 file could not be moved.</source>
         <translation>%1 个文件无法移动。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="453" />
+        <location filename="../qml/AppShell.qml" line="466" />
         <source>%1 files could not be moved.</source>
         <translation>%1 个文件无法移动。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copy set aside.</source>
         <translation>复制和整理：已将 %1 个完全相同的副本放到一边。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="466" />
+        <location filename="../qml/AppShell.qml" line="479" />
         <source>Copy and sort: %1 exact copies set aside.</source>
         <translation>复制和整理：已将 %1 个完全相同的副本放到一边。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="469" />
+        <location filename="../qml/AppShell.qml" line="482" />
         <source>Copy and sort: %1</source>
         <translation>复制和整理：%1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="472" />
+        <location filename="../qml/AppShell.qml" line="485" />
         <source>Copy and sort: %1 copied, %2 sorted, %3 JPEGs moved, %4 JPEGs in the Trash.</source>
         <translation>复制和整理：复制 %1 个，整理 %2 个，移动 JPEG %3 张，移到回收站的 JPEG %4 张。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="527" />
+        <location filename="../qml/AppShell.qml" line="541" />
         <source>This page is open in its own window</source>
         <translation>此页面已在单独的窗口中打开</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Bring it back here</source>
         <translation>放回这里</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="528" />
+        <location filename="../qml/AppShell.qml" line="542" />
         <source>Closes the other window and shows the page here again.</source>
         <translation>关闭另一个窗口，并在此处重新显示页面。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="541" />
+        <location filename="../qml/AppShell.qml" line="555" />
         <source>What you photographed each night. Click a name to see its files.</source>
         <translation>你每晚拍摄的天体。点击名称可查看文件。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="546" />
+        <location filename="../qml/AppShell.qml" line="560" />
         <source>Show all objects</source>
         <translation>显示所有天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="547" />
+        <location filename="../qml/AppShell.qml" line="561" />
         <source>The calendar shows only what you chose. This shows every object again.</source>
         <translation>日历只显示你选中的天体。此处会重新显示所有天体。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="569" />
+        <location filename="../qml/AppShell.qml" line="583" />
         <source>Time spent on each object, and how much of each catalog you have</source>
         <translation>每个天体的拍摄时长，以及各星表中你拍过多少</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Save a report…</source>
         <translation>保存报告…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="571" />
+        <location filename="../qml/AppShell.qml" line="585" />
         <source>Goes to Reports, where you can save these totals to print or open as a spreadsheet.</source>
         <translation>前往“报告”，保存统计结果以便打印或用表格软件打开。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="604" />
+        <location filename="../qml/AppShell.qml" line="618" />
         <source>Darks, flats and bias frames, which remove dust shadows and sensor noise when stacking</source>
         <translation>暗场、平场和偏置场，叠加时用来去除灰尘阴影和传感器噪点</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="607" />
+        <location filename="../qml/AppShell.qml" line="621" />
         <source>None found in your folders.</source>
         <translation>你的文件夹中没有找到。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="616" />
+        <location filename="../qml/AppShell.qml" line="630" />
         <source>How the objects you have photographed cross your sky</source>
         <translation>你拍过的天体如何划过天空</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="636" />
+        <location filename="../qml/AppShell.qml" line="650" />
         <source>Weather, Moon and the objects you have planned for each night</source>
         <translation>每晚的天气、月亮和你计划拍摄的天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="643" />
+        <location filename="../qml/AppShell.qml" line="657" />
         <source>Where are you looking from?</source>
         <translation>你从哪里观测？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="644" />
+        <location filename="../qml/AppShell.qml" line="658" />
         <source>Meridian needs a place before it can tell when it gets dark.</source>
         <translation>设置位置后，Meridian 才能判断何时天黑。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Set my location</source>
         <translation>设置我的位置</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="645" />
+        <location filename="../qml/AppShell.qml" line="659" />
         <source>Let Meridian find your place, or type it in.</source>
         <translation>让 Meridian 查找你的位置，或手动输入。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="650" />
+        <location filename="../qml/AppShell.qml" line="664" />
         <source>No object chosen</source>
         <translation>尚未选择天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="652" />
+        <location filename="../qml/AppShell.qml" line="666" />
         <source>Give it a time in the list under the calendar.</source>
         <translation>请在日历下方的列表中为它安排时间。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="653" />
+        <location filename="../qml/AppShell.qml" line="667" />
         <source>Choose one from the list to add it to a night.</source>
         <translation>从列表中选一个，添加到某一晚。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Choose an object</source>
         <translation>选择天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="654" />
+        <location filename="../qml/AppShell.qml" line="668" />
         <source>Goes to All objects. Click one there, then come back here to add it to a night.</source>
         <translation>前往“所有天体”。点击一个天体，返回此处将其加入当晚计划。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Remove from %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>从%1移除</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="659" />
+        <location filename="../qml/AppShell.qml" line="673" />
         <source>Add to %1</source>
         <comment>%1 is a night, such as Tonight or Fri 5 Dec</comment>
         <translation>添加到%1</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Takes the object off this night, together with the times you gave it.</source>
         <translation>从当晚计划中移除天体及其已设置的时间。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="660" />
+        <location filename="../qml/AppShell.qml" line="674" />
         <source>Puts the object on this night. You can give it a time in the list under the calendar.</source>
         <translation>将天体添加到当晚。可在日历下方的列表中设置时间。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="674" />
+        <location filename="../qml/AppShell.qml" line="688" />
         <source>Drag to look around, scroll to zoom, click an object to choose it</source>
         <translation>拖动可环顾四周，滚动可缩放，点击可选择天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="706" />
+        <location filename="../qml/AppShell.qml" line="720" />
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="707" />
+        <location filename="../qml/AppShell.qml" line="721" />
         <source>How everything in Meridian works</source>
         <translation>Meridian 的使用方法</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Welcome</source>
         <translation>欢迎</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="710" />
+        <location filename="../qml/AppShell.qml" line="724" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>返回首页，重新选择你拥有的设备。照片和设置会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Privacy</source>
         <translation>隐私</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="711" />
+        <location filename="../qml/AppShell.qml" line="725" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>显示 Meridian 在网上查询的内容，以及它如何处理照片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="712" />
+        <location filename="../qml/AppShell.qml" line="726" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>显示当前版本、Meridian 的作者和数据来源。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="732" />
+        <location filename="../qml/AppShell.qml" line="746" />
         <source>Find weak photos and leave them out of the picture</source>
         <translation>找出效果不好的照片，制作图片时不使用它们</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="733" />
+        <location filename="../qml/AppShell.qml" line="747" />
         <source>Combine many photos into one clear picture</source>
         <translation>把许多照片合成一张清晰的图片</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="734" />
+        <location filename="../qml/AppShell.qml" line="748" />
         <source>Look closely at one photo at a time</source>
         <translation>逐张仔细查看照片</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="737" />
+        <location filename="../qml/AppShell.qml" line="751" />
         <source>Look at the photos</source>
         <translation>查看照片</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="738" />
+        <location filename="../qml/AppShell.qml" line="752" />
         <source>Opens these photos one by one in the photo viewer.</source>
         <translation>在照片查看器中逐张打开这些照片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="743" />
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Choose photos</source>
         <translation>选择照片</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="744" />
+        <location filename="../qml/AppShell.qml" line="758" />
         <source>Goes to Objects, where you can pick another object to look at.</source>
         <translation>前往“天体”，选择另一个要查看的天体。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="757" />
+        <location filename="../qml/AppShell.qml" line="771" />
         <source>Pick an object first</source>
         <translation>请先选择一个天体</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="758" />
+        <location filename="../qml/AppShell.qml" line="772" />
         <source>Choose what you photographed, then its photos open here.</source>
         <translation>选择你拍摄的天体，它的照片就会在这里打开。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="759" />
+        <location filename="../qml/AppShell.qml" line="773" />
         <source>Goes to Objects. Pick one there, then press Look at the photos.</source>
         <translation>前往“天体”并选择一个天体，然后点击“查看照片”。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="766" />
+        <location filename="../qml/AppShell.qml" line="780" />
         <source>Stops this. What is already done stays.</source>
         <translation>停止此操作。已完成的内容会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="769" />
+        <location filename="../qml/AppShell.qml" line="783" />
         <source>Copying and sorting… %1 of %2</source>
         <translation>正在复制和整理… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="770" />
+        <location filename="../qml/AppShell.qml" line="784" />
         <source>Stops copying and sorting. Everything done so far is safe, and you can carry on later.</source>
         <translation>停止复制和整理。已完成的工作会保留，之后可以继续。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="771" />
+        <location filename="../qml/AppShell.qml" line="785" />
         <source>Counting your photos…</source>
         <translation>正在清点你的照片…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="772" />
+        <location filename="../qml/AppShell.qml" line="786" />
         <source>Stops counting. You can still start copying and sorting.</source>
         <translation>停止计数。仍可开始复制和整理。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="774" />
+        <location filename="../qml/AppShell.qml" line="788" />
         <source>Putting the exact copies away…</source>
         <translation>正在把完全相同的副本放到一边…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="775" />
+        <location filename="../qml/AppShell.qml" line="789" />
         <source>Stops here. Copies that are not put away yet stay where they are, and Meridian asks about them again.</source>
         <translation>在此停止。尚未整理的副本会留在原处，Meridian 下次还会询问。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="777" />
+        <location filename="../qml/AppShell.qml" line="791" />
         <source>Reading your photos… %1 of %2</source>
         <translation>正在读取你的照片… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="778" />
+        <location filename="../qml/AppShell.qml" line="792" />
         <source>Looking for photos…</source>
         <translation>正在查找照片…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="779" />
+        <location filename="../qml/AppShell.qml" line="793" />
         <source>Stops reading. Photos read so far are kept, and the rest is read next time.</source>
         <translation>停止读取。已读取的照片会保留，其余照片下次再读取。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="781" />
+        <location filename="../qml/AppShell.qml" line="795" />
         <source>Stops this job. Files already moved stay in their new place.</source>
         <translation>停止此任务。已移动的文件会留在新位置。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="783" />
+        <location filename="../qml/AppShell.qml" line="797" />
         <source>Combining: %1 %2 of %3</source>
         <comment>%1 is the step, such as Aligning</comment>
         <translation>正在合成：%1 %2/%3</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="785" />
+        <location filename="../qml/AppShell.qml" line="799" />
         <source>Stops combining. No picture is made, and your photos stay as they are.</source>
         <translation>停止合成。不会生成图片，照片也保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="786" />
+        <location filename="../qml/AppShell.qml" line="800" />
         <source>Siril is working…</source>
         <translation>Siril 正在处理…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="801" />
         <source>Stops Siril. No picture is made, and your photos stay as they are.</source>
         <translation>停止 Siril。不会生成图片，照片也保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="788" />
+        <location filename="../qml/AppShell.qml" line="802" />
         <source>Getting the photos ready for Siril…</source>
         <translation>正在为 Siril 准备照片…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="789" />
+        <location filename="../qml/AppShell.qml" line="803" />
         <source>Stops getting the photos ready, and removes the copies made so far.</source>
         <translation>停止准备照片，并删除目前生成的副本。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="791" />
+        <location filename="../qml/AppShell.qml" line="805" />
         <source>Looking for a good photo to compare with… %1 of %2</source>
         <translation>正在寻找适合比较的好照片… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="793" />
-        <location filename="../qml/AppShell.qml" line="797" />
+        <location filename="../qml/AppShell.qml" line="807" />
+        <location filename="../qml/AppShell.qml" line="811" />
         <source>Stops checking. No photo is left out.</source>
         <translation>停止检查。不会排除任何照片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="795" />
+        <location filename="../qml/AppShell.qml" line="809" />
         <source>Checking your photos… %1 of %2</source>
         <translation>正在检查你的照片… %1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="798" />
+        <location filename="../qml/AppShell.qml" line="812" />
         <source>Saving the picture…</source>
         <translation>正在保存图片…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="799" />
+        <location filename="../qml/AppShell.qml" line="813" />
         <source>Stops saving. No half-finished picture is left behind.</source>
         <translation>停止保存，不会留下未完成的图片。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="800" />
+        <location filename="../qml/AppShell.qml" line="814" />
         <source>The update waits until everything is finished</source>
         <translation>更新会等到所有任务完成</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="801" />
+        <location filename="../qml/AppShell.qml" line="815" />
         <source>Checking the new version…</source>
         <translation>正在检查新版本…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="802" />
+        <location filename="../qml/AppShell.qml" line="816" />
         <source>Getting Meridian %1… %2%</source>
         <translation>正在下载 Meridian %1… %2%</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="804" />
+        <location filename="../qml/AppShell.qml" line="818" />
         <source>Stops the update. The version you have keeps working.</source>
         <translation>停止更新。当前版本仍可使用。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="860" />
+        <location filename="../qml/AppShell.qml" line="874" />
         <source>Show</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="861" />
+        <location filename="../qml/AppShell.qml" line="875" />
         <source>Goes to the page where this is being done.</source>
         <translation>前往正在执行此操作的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="866" />
+        <location filename="../qml/AppShell.qml" line="880" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="887" />
+        <location filename="../qml/AppShell.qml" line="901" />
         <source>Hides this message. It is also in the Activity log.</source>
         <translation>隐藏此消息。消息也会记录在“操作记录”中。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEG you don't need takes up %2.</source>
         <translation>%1 张你不需要的 JPEG 占用 %2。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="904" />
+        <location filename="../qml/AppShell.qml" line="918" />
         <source>%1 JPEGs you don't need take up %2.</source>
         <translation>%1 张你不需要的 JPEG 占用 %2。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="909" />
+        <location filename="../qml/AppShell.qml" line="923" />
         <source>Move to the Trash…</source>
         <translation>移到回收站…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="910" />
+        <location filename="../qml/AppShell.qml" line="924" />
         <source>Asks first. Only JPEGs that came with your telescope photos are moved.</source>
         <translation>会先询问。只移动随望远镜照片一起保存的 JPEG。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="915" />
+        <location filename="../qml/AppShell.qml" line="929" />
         <source>Not now</source>
         <translation>以后再说</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="916" />
+        <location filename="../qml/AppShell.qml" line="930" />
         <source>The JPEGs stay. Meridian asks again only when there are more.</source>
         <translation>JPEG 会保留。只有数量增加时，Meridian 才会再次询问。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="975" />
+        <location filename="../qml/AppShell.qml" line="990" />
         <source>Move the JPEGs to the Trash?</source>
         <translation>将 JPEG 移到回收站？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="980" />
+        <location filename="../qml/AppShell.qml" line="995" />
         <source>%1 JPEG in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>你文件夹中的 %1 张 JPEG 将被移走。之后仍可从回收站恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="981" />
+        <location filename="../qml/AppShell.qml" line="996" />
         <source>%1 JPEGs in your folders will be moved. You can still get them back from the Trash.</source>
         <translation>你文件夹中的 %1 张 JPEG 将被移走。之后仍可从回收站恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="986" />
+        <location filename="../qml/AppShell.qml" line="1001" />
         <source>Closes this question. The JPEGs stay where they are.</source>
         <translation>关闭此提示。JPEG 会留在原处。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="988" />
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1003" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Move to the Trash</source>
         <translation>移到回收站</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="990" />
+        <location filename="../qml/AppShell.qml" line="1005" />
         <source>Moves the JPEGs that came with your telescope photos. The photos and all other pictures stay.</source>
         <translation>移动随望远镜照片一起保存的 JPEG。照片和其他所有图片都会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="991" />
+        <location filename="../qml/AppShell.qml" line="1006" />
         <source>Moves every JPEG in your folders to the Trash. Your telescope photos stay.</source>
         <translation>将文件夹中的所有 JPEG 移到回收站。望远镜照片会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="773" />
-        <location filename="../qml/AppShell.qml" line="1001" />
+        <location filename="../qml/AppShell.qml" line="787" />
+        <location filename="../qml/AppShell.qml" line="1016" />
         <source>Moving %1 JPEGs to the Trash…</source>
         <translation>正在将 %1 张 JPEG 移到回收站…</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1014" />
+        <location filename="../qml/AppShell.qml" line="1029" />
         <source>What about the exact copies?</source>
         <translation>如何处理完全相同的副本？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1022" />
+        <location filename="../qml/AppShell.qml" line="1037" />
         <source>%1 file (%2) is an exact copy of one you have already sorted.</source>
         <translation>有 %1 个文件（%2）与已整理好的文件完全相同。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1023" />
+        <location filename="../qml/AppShell.qml" line="1038" />
         <source>%1 files (%2) are exact copies of ones you have already sorted.</source>
         <translation>有 %1 个文件（%2）与已整理好的文件完全相同。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1031" />
+        <location filename="../qml/AppShell.qml" line="1046" />
         <source>They are set aside in %1 and are not counted with your photos. You can still get them back from the Trash.</source>
         <translation>它们单独放在 %1，不计入你的照片。移到回收站后仍可以恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1037" />
+        <location filename="../qml/AppShell.qml" line="1052" />
         <source>Moves the copies to the Trash. The photos they are copies of stay sorted.</source>
         <translation>将副本移到回收站。已整理好的原照片会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keep in a folder</source>
         <translation>保留在文件夹中</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1038" />
+        <location filename="../qml/AppShell.qml" line="1053" />
         <source>Keeps the copies in a folder of their own next to your photos, and does not ask about them again.</source>
         <translation>在照片旁创建专用文件夹保存副本，以后不再询问。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>Decide later</source>
         <translation>以后再决定</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1039" />
+        <location filename="../qml/AppShell.qml" line="1054" />
         <source>The copies stay set aside. Meridian asks again the next time it opens.</source>
         <translation>副本仍会单独放置。下次打开 Meridian 时会再次询问。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1052" />
+        <location filename="../qml/AppShell.qml" line="1067" />
         <source>Carry on where you left off?</source>
         <translation>从上次停下的地方继续？</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1060" />
+        <location filename="../qml/AppShell.qml" line="1075" />
         <source>%1 file</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 个文件</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1061" />
+        <location filename="../qml/AppShell.qml" line="1076" />
         <source>%1 files</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 个文件</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1062" />
+        <location filename="../qml/AppShell.qml" line="1077" />
         <source>%1 folder</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 个文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1063" />
+        <location filename="../qml/AppShell.qml" line="1078" />
         <source>%1 folders</source>
         <comment>as in: remembers 5 files in 2 folders</comment>
         <translation>%1 个文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1065" />
+        <location filename="../qml/AppShell.qml" line="1080" />
         <source>Meridian remembers %1 in %2, last read %3.</source>
         <translation>Meridian 记得 %2中的 %1，上次读取时间：%3。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1066" />
+        <location filename="../qml/AppShell.qml" line="1081" />
         <source>Meridian remembers %1 in %2.</source>
         <translation>Meridian 记得 %2中的 %1。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1072" />
+        <location filename="../qml/AppShell.qml" line="1087" />
         <source>Resume loads them straight away. Start fresh clears the list and begins again. Your files are not touched either way.</source>
         <translation>选择“继续”会立即加载它们。选择“重新开始”会清空列表，从头再来。无论选哪个，你的文件都不会改动。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1078" />
+        <location filename="../qml/AppShell.qml" line="1093" />
         <source>Start fresh</source>
         <translation>重新开始</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1079" />
+        <location filename="../qml/AppShell.qml" line="1094" />
         <source>Empties the list of folders and photos Meridian remembers. The files stay on your computer.</source>
         <translation>清空 Meridian 记住的文件夹和照片列表。文件仍保存在电脑上。</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1088" />
+        <location filename="../qml/AppShell.qml" line="1103" />
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../qml/AppShell.qml" line="1089" />
+        <location filename="../qml/AppShell.qml" line="1104" />
         <source>Shows the photos from last time straight away.</source>
         <translation>立即显示上次的照片。</translation>
     </message>
@@ -4584,454 +4584,454 @@
 <context>
     <name>FitsImageViewer</name>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="214" />
+        <location filename="../qml/FitsImageViewer.qml" line="259" />
         <source>Zoom out</source>
         <translation>缩小</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>Makes the photo smaller on the screen.</source>
         <translation>缩小屏幕上的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="216" />
+        <location filename="../qml/FitsImageViewer.qml" line="261" />
         <source>The photo cannot get any smaller.</source>
         <translation>照片无法再缩小。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="222" />
+        <location filename="../qml/FitsImageViewer.qml" line="267" />
         <source>How large the photo is shown. At 100% every dot of the photo is one dot of the screen.</source>
         <translation>照片的显示大小。100% 时，照片的每个像素对应屏幕上的一个像素。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="230" />
+        <location filename="../qml/FitsImageViewer.qml" line="275" />
         <source>Zoom in</source>
         <translation>放大</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>Makes the photo larger on the screen.</source>
         <translation>放大屏幕上的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="232" />
+        <location filename="../qml/FitsImageViewer.qml" line="277" />
         <source>The photo cannot get any larger.</source>
         <translation>照片无法再放大。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="237" />
+        <location filename="../qml/FitsImageViewer.qml" line="282" />
         <source>Fit</source>
         <comment>zoom to fit the window</comment>
         <translation>适合</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="257" />
+        <location filename="../qml/FitsImageViewer.qml" line="302" />
         <source>‹ Prev</source>
         <translation>‹ 上一张</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="272" />
+        <location filename="../qml/FitsImageViewer.qml" line="317" />
         <source>Next ›</source>
         <translation>下一张 ›</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="280" />
+        <location filename="../qml/FitsImageViewer.qml" line="325" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Undo the finish</source>
         <translation>撤销修饰</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="314" />
+        <location filename="../qml/FitsImageViewer.qml" line="377" />
         <source>Finish the picture</source>
         <translation>完成图片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="324" />
+        <location filename="../qml/FitsImageViewer.qml" line="405" />
         <source>Trim the edges</source>
         <translation>裁掉边缘</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="334" />
+        <location filename="../qml/FitsImageViewer.qml" line="415" />
         <source>Auto</source>
         <comment>brightness that suits each photo</comment>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>Remove sky glow</source>
         <translation>去除天空辉光</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>Remove green tint</source>
         <translation>去除偏绿色调</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>Sky brightness</source>
         <translation>天空亮度</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Trim more</source>
         <translation>多裁一些</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="383" />
-        <location filename="../qml/FitsImageViewer.qml" line="398" />
+        <location filename="../qml/FitsImageViewer.qml" line="464" />
+        <location filename="../qml/FitsImageViewer.qml" line="479" />
         <source>Stretch (a)</source>
         <translation>拉伸 (a)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="412" />
-        <location filename="../qml/FitsImageViewer.qml" line="427" />
+        <location filename="../qml/FitsImageViewer.qml" line="493" />
+        <location filename="../qml/FitsImageViewer.qml" line="508" />
         <source>Clip (%)</source>
         <translation>截断 (%)</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="441" />
-        <location filename="../qml/FitsImageViewer.qml" line="455" />
+        <location filename="../qml/FitsImageViewer.qml" line="522" />
+        <location filename="../qml/FitsImageViewer.qml" line="536" />
         <source>Denoise</source>
         <translation>降噪</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="445" />
+        <location filename="../qml/FitsImageViewer.qml" line="526" />
         <source>Off</source>
         <comment>noise reduction</comment>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="468" />
-        <location filename="../qml/FitsImageViewer.qml" line="482" />
+        <location filename="../qml/FitsImageViewer.qml" line="549" />
+        <location filename="../qml/FitsImageViewer.qml" line="563" />
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="495" />
-        <location filename="../qml/FitsImageViewer.qml" line="508" />
+        <location filename="../qml/FitsImageViewer.qml" line="576" />
+        <location filename="../qml/FitsImageViewer.qml" line="589" />
         <source>Contrast</source>
         <translation>对比度</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="522" />
-        <location filename="../qml/FitsImageViewer.qml" line="536" />
+        <location filename="../qml/FitsImageViewer.qml" line="603" />
+        <location filename="../qml/FitsImageViewer.qml" line="617" />
         <source>Gamma</source>
         <translation>伽马</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="549" />
-        <location filename="../qml/FitsImageViewer.qml" line="562" />
+        <location filename="../qml/FitsImageViewer.qml" line="630" />
+        <location filename="../qml/FitsImageViewer.qml" line="643" />
         <source>Saturation</source>
         <translation>饱和度</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="572" />
+        <location filename="../qml/FitsImageViewer.qml" line="653" />
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="588" />
+        <location filename="../qml/FitsImageViewer.qml" line="670" />
         <source>For viewing only. The file is not changed.</source>
         <translation>仅影响显示，文件不会改动。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="610" />
+        <location filename="../qml/FitsImageViewer.qml" line="717" />
         <source>Saving…</source>
         <translation>正在保存…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="612" />
+        <location filename="../qml/FitsImageViewer.qml" line="719" />
         <source>Saved to %1</source>
         <translation>已保存到 %1</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="628" />
+        <location filename="../qml/FitsImageViewer.qml" line="735" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="636" />
+        <location filename="../qml/FitsImageViewer.qml" line="743" />
         <source>Save as a picture…</source>
         <translation>保存为图片…</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use automatic picture</source>
         <translation>使用自动选的图片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="646" />
+        <location filename="../qml/FitsImageViewer.qml" line="753" />
         <source>Use as object's picture</source>
         <translation>用作该天体的图片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="659" />
+        <location filename="../qml/FitsImageViewer.qml" line="766" />
         <source>Open in Siril</source>
         <translation>在 Siril 中打开</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Unreject</source>
         <translation>取消剔除</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="669" />
+        <location filename="../qml/FitsImageViewer.qml" line="776" />
         <source>Reject</source>
         <translation>剔除</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="681" />
+        <location filename="../qml/FitsImageViewer.qml" line="788" />
         <source>Move rejected (%1)</source>
         <translation>移动已剔除的照片（%1）</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="682" />
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="789" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Move rejected</source>
         <translation>移动已剔除的照片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="692" />
+        <location filename="../qml/FitsImageViewer.qml" line="799" />
         <source>Check photos</source>
         <translation>检查照片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="700" />
+        <location filename="../qml/FitsImageViewer.qml" line="807" />
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="238" />
+        <location filename="../qml/FitsImageViewer.qml" line="283" />
         <source>Shows the whole photo, as large as it fits here.</source>
         <translation>以此处可容纳的最大尺寸显示整张照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="244" />
+        <location filename="../qml/FitsImageViewer.qml" line="289" />
         <source>Shows the photo at its real size: every dot of the photo is one dot of the screen.</source>
         <translation>按实际大小显示照片：照片的每个像素对应屏幕上的一个像素。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>Shows the photo before this one. The left arrow key does the same.</source>
         <translation>显示上一张照片。也可以按键盘左箭头键。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="259" />
+        <location filename="../qml/FitsImageViewer.qml" line="304" />
         <source>There is no photo before this one.</source>
         <translation>前面没有照片了。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="265" />
+        <location filename="../qml/FitsImageViewer.qml" line="310" />
         <source>Which photo this is, and how many there are in this list.</source>
         <translation>显示此照片的序号，以及列表中的照片总数。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>Shows the photo after this one. The right arrow key does the same.</source>
         <translation>显示下一张照片。也可以按键盘右箭头键。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="274" />
+        <location filename="../qml/FitsImageViewer.qml" line="319" />
         <source>There is no photo after this one.</source>
         <translation>后面没有照片了。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="281" />
+        <location filename="../qml/FitsImageViewer.qml" line="326" />
         <source>Closes this photo. What you changed about its look is not kept.</source>
         <translation>关闭此照片。对照片外观所做的更改不会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Open a photo first.</source>
         <translation>请先打开一张照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Shows the photo as it was before.</source>
         <translation>显示照片之前的样子。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="316" />
+        <location filename="../qml/FitsImageViewer.qml" line="379" />
         <source>Removes leftover sky glow and green tint, then brightens the picture so faint detail shows. The file is not changed.</source>
         <translation>去除残留的天空泛光和绿色偏色，再提亮图片以显示微弱细节。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="326" />
+        <location filename="../qml/FitsImageViewer.qml" line="407" />
         <source>Cuts off the black, ragged border. The file is not changed.</source>
         <translation>裁掉黑色、不平整的边缘。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Finish the picture already chooses the brightness. Undo it to use this.</source>
         <translation>“完成图片”已选择亮度。撤销该操作后才能使用此项。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="336" />
+        <location filename="../qml/FitsImageViewer.qml" line="417" />
         <source>Shows each photo with the brightness that suits it. Turned off, every photo is shown with the same settings.</source>
         <translation>按适合每张照片的亮度显示。关闭后，所有照片都使用相同设置。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="345" />
+        <location filename="../qml/FitsImageViewer.qml" line="426" />
         <source>How much of the uneven glow from lights and the Moon is taken away.</source>
         <translation>去除灯光和月亮造成的不均匀泛光的程度。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="346" />
+        <location filename="../qml/FitsImageViewer.qml" line="427" />
         <source>How much of the green tint many cameras add is taken away.</source>
         <translation>去除相机常见绿色偏色的程度。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="347" />
+        <location filename="../qml/FitsImageViewer.qml" line="428" />
         <source>How bright the empty sky looks. Higher shows more faint detail, but also more grain.</source>
         <translation>空旷天空看起来有多亮。调高可显示更多微弱细节，但也会增加颗粒感。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="348" />
+        <location filename="../qml/FitsImageViewer.qml" line="429" />
         <source>Cuts a wider strip off every side.</source>
         <translation>从四边裁去更宽的区域。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="377" />
-        <location filename="../qml/FitsImageViewer.qml" line="397" />
+        <location filename="../qml/FitsImageViewer.qml" line="458" />
+        <location filename="../qml/FitsImageViewer.qml" line="478" />
         <source>How strongly faint light is brightened. Lower shows more faint detail and more grain, higher looks softer.</source>
         <translation>提亮微弱光线的程度。调低会显示更多微弱细节和颗粒，调高则画面更柔和。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="406" />
-        <location filename="../qml/FitsImageViewer.qml" line="426" />
+        <location filename="../qml/FitsImageViewer.qml" line="487" />
+        <location filename="../qml/FitsImageViewer.qml" line="507" />
         <source>How much of the photo keeps its detail. Lower turns more of the brightest parts plain white and the darkest plain black.</source>
         <translation>保留照片细节的程度。调低后，较亮部分会变成纯白，较暗部分会变成纯黑。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="435" />
-        <location filename="../qml/FitsImageViewer.qml" line="454" />
+        <location filename="../qml/FitsImageViewer.qml" line="516" />
+        <location filename="../qml/FitsImageViewer.qml" line="535" />
         <source>Smooths away grain. 0 is off. Higher also softens the stars.</source>
         <translation>平滑颗粒感。0 表示关闭。数值越高，星点也会越模糊。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="463" />
-        <location filename="../qml/FitsImageViewer.qml" line="481" />
+        <location filename="../qml/FitsImageViewer.qml" line="544" />
+        <location filename="../qml/FitsImageViewer.qml" line="562" />
         <source>Makes everything lighter or darker. 0 leaves it as it is.</source>
         <translation>调亮或调暗整个画面。0 保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="490" />
-        <location filename="../qml/FitsImageViewer.qml" line="507" />
+        <location filename="../qml/FitsImageViewer.qml" line="571" />
+        <location filename="../qml/FitsImageViewer.qml" line="588" />
         <source>More makes light parts lighter and dark parts darker. 1.00 leaves it as it is.</source>
         <translation>调高后，亮部更亮、暗部更暗。1.00 保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="516" />
-        <location filename="../qml/FitsImageViewer.qml" line="535" />
+        <location filename="../qml/FitsImageViewer.qml" line="597" />
+        <location filename="../qml/FitsImageViewer.qml" line="616" />
         <source>Makes only the middle tones lighter or darker. Black and white stay. 1.00 leaves it as it is.</source>
         <translation>只调亮或调暗中间色调，黑白不变。1.00 保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="544" />
-        <location filename="../qml/FitsImageViewer.qml" line="561" />
+        <location filename="../qml/FitsImageViewer.qml" line="625" />
+        <location filename="../qml/FitsImageViewer.qml" line="642" />
         <source>How strong the colours are. 0 is black and white, 1.00 leaves it as it is.</source>
         <translation>颜色的浓烈程度。0 为黑白，1.00 保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="573" />
+        <location filename="../qml/FitsImageViewer.qml" line="654" />
         <source>Undoes everything you changed about the look of this picture. Auto stays on or off, as you left it.</source>
         <translation>撤销对图片外观所做的所有更改。“自动”保持当前的开关状态。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="618" />
+        <location filename="../qml/FitsImageViewer.qml" line="725" />
         <source>Click to open the folder it is in.</source>
         <translation>点击即可打开它所在的文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="624" />
+        <location filename="../qml/FitsImageViewer.qml" line="731" />
         <source>Stops saving. No picture is made.</source>
         <translation>停止保存，不会生成图片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Wait until the picture before this one is saved, or stop it.</source>
         <translation>请等待上一张图片保存完成，或停止保存。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="637" />
+        <location filename="../qml/FitsImageViewer.qml" line="744" />
         <source>Saves it as you see it now, as JPEG, PNG or TIFF. The original photo is not changed.</source>
         <translation>将当前画面另存为 JPEG、PNG 或 TIFF。不会更改原始照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="647" />
+        <location filename="../qml/FitsImageViewer.qml" line="754" />
         <source>This photo is rejected. Take the mark away to use it.</source>
         <translation>此照片已剔除。取消标记即可使用。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="648" />
+        <location filename="../qml/FitsImageViewer.qml" line="755" />
         <source>Lets Meridian pick the picture for %1 again.</source>
         <translation>让 Meridian 重新为 %1 选择图片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="649" />
+        <location filename="../qml/FitsImageViewer.qml" line="756" />
         <source>Shows this picture for %1 in My Photos. The file is not changed.</source>
         <translation>在“我的照片”中为 %1 显示此图片。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Siril is already being started.</source>
         <translation>Siril 已在启动。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="660" />
+        <location filename="../qml/FitsImageViewer.qml" line="767" />
         <source>Starts Siril with this photo open. The first time, Meridian may ask where Siril is.</source>
         <translation>打开此照片并启动 Siril。首次使用时，Meridian 可能会询问 Siril 的位置。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Takes the rejected mark away, so the photo is used again.</source>
         <translation>取消剔除标记，让照片重新参与处理。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="671" />
+        <location filename="../qml/FitsImageViewer.qml" line="778" />
         <source>Marks this photo as not good enough. It stays where it is, but is left out when you combine photos.</source>
         <translation>将此照片标记为效果不佳。照片仍留在原处，但合成时会跳过。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>No photo is rejected. Press Reject on a weak photo first.</source>
         <translation>没有已剔除的照片。请先在效果较弱的照片上按“剔除”。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="684" />
+        <location filename="../qml/FitsImageViewer.qml" line="791" />
         <source>Wait until the other work with files is done.</source>
         <translation>请等待其他文件操作完成。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="685" />
+        <location filename="../qml/FitsImageViewer.qml" line="792" />
         <source>Moves the photos you rejected into a folder called rejected, near where they are now. Asks first.</source>
         <translation>将已剔除的照片移到附近名为“rejected”的文件夹。操作前会询问。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="693" />
+        <location filename="../qml/FitsImageViewer.qml" line="800" />
         <source>Finds weak photos by comparing them with a good one. Nothing is moved or deleted.</source>
         <translation>将照片与效果好的照片比较，找出效果较弱的照片。不会移动或删除任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="701" />
+        <location filename="../qml/FitsImageViewer.qml" line="808" />
         <source>Moves this file to the Trash. Asks first.</source>
         <translation>将此文件移到回收站。操作前会询问。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="783" />
+        <location filename="../qml/FitsImageViewer.qml" line="916" />
         <source>Could not display image</source>
         <translation>无法显示图像</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="788" />
+        <location filename="../qml/FitsImageViewer.qml" line="921" />
         <source>The file may have no pixel data (NAXIS = 0),
 use a compressed or unsupported FITS variant,
 or the data exceeds the 512 MB safety limit.</source>
@@ -5040,100 +5040,110 @@ or the data exceeds the 512 MB safety limit.</source>
 或数据超过 512 MB 的安全上限。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="804" />
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>Before</source>
+        <translation>处理前</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="954" />
+        <source>After</source>
+        <translation>处理后</translation>
+    </message>
+    <message>
+        <location filename="../qml/FitsImageViewer.qml" line="975" />
         <source>No image open</source>
         <translation>没有打开图像</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="809" />
+        <location filename="../qml/FitsImageViewer.qml" line="980" />
         <source>Open one from My Photos.</source>
         <translation>请从“我的照片”中打开一张。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Rejected, as the red dot shows. Click to open it.</source>
         <translation>已剔除，如红点所示。点击即可打开。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="852" />
+        <location filename="../qml/FitsImageViewer.qml" line="1023" />
         <source>Click to open it.</source>
         <translation>点击即可打开。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="917" />
+        <location filename="../qml/FitsImageViewer.qml" line="1088" />
         <source>Where this photo is on your computer.</source>
         <translation>显示此照片在电脑上的位置。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="962" />
+        <location filename="../qml/FitsImageViewer.qml" line="1133" />
         <source>Move Rejected Photos</source>
         <translation>移动已剔除的照片</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="969" />
+        <location filename="../qml/FitsImageViewer.qml" line="1140" />
         <source>Move %1 rejected image to the rejected folder?</source>
         <translation>将 %1 张已剔除的图像移到 rejected 文件夹？</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="970" />
+        <location filename="../qml/FitsImageViewer.qml" line="1141" />
         <source>Move %1 rejected images to the rejected folder?</source>
         <translation>将 %1 张已剔除的图像移到 rejected 文件夹？</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="975" />
+        <location filename="../qml/FitsImageViewer.qml" line="1146" />
         <source>Each file goes into a folder called rejected, close to where it is now.</source>
         <translation>每个文件会放进名为 rejected 的文件夹，就在它现在的位置附近。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="981" />
+        <location filename="../qml/FitsImageViewer.qml" line="1152" />
         <source>Leaves every photo where it is.</source>
         <translation>让所有照片留在原处。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="982" />
+        <location filename="../qml/FitsImageViewer.qml" line="1153" />
         <source>Moves them now. Nothing is deleted.</source>
         <translation>立即移动，不会删除任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="991" />
+        <location filename="../qml/FitsImageViewer.qml" line="1162" />
         <source>Delete File</source>
         <translation>删除文件</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="998" />
+        <location filename="../qml/FitsImageViewer.qml" line="1169" />
         <source>Move to Trash:
 %1</source>
         <translation>移到回收站：
 %1</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1007" />
+        <location filename="../qml/FitsImageViewer.qml" line="1178" />
         <source>The file is sent to the system Trash and can be restored.</source>
         <translation>文件会移到系统回收站，可以恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1013" />
+        <location filename="../qml/FitsImageViewer.qml" line="1184" />
         <source>Keeps the photo.</source>
         <translation>保留照片。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Move to the Trash</source>
         <translation>移到回收站</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1014" />
+        <location filename="../qml/FitsImageViewer.qml" line="1185" />
         <source>Moves the photo to the Trash of your computer. You can get it back from there.</source>
         <translation>将照片移到电脑的回收站。之后可以恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/FitsImageViewer.qml" line="1023" />
+        <location filename="../qml/FitsImageViewer.qml" line="1194" />
         <source>Could not move file to Trash — check permissions.</source>
         <translation>无法将文件移到回收站，请检查权限。</translation>
     </message>
@@ -5141,37 +5151,37 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>FitsScanner</name>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="420" />
+        <location filename="../src/fitsscanner.cpp" line="421" />
         <source>Processing file %1...</source>
         <translation>正在处理文件 %1...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="640" />
+        <location filename="../src/fitsscanner.cpp" line="641" />
         <source>Select Directory with FITS Files</source>
         <translation>选择包含 FITS 文件的文件夹</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="652" />
+        <location filename="../src/fitsscanner.cpp" line="653" />
         <source>1 folder added. Ready to scan.</source>
         <translation>已添加 1 个文件夹，可以开始读取。</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="653" />
+        <location filename="../src/fitsscanner.cpp" line="654" />
         <source>%1 folders added. Ready to scan.</source>
         <translation>已添加 %1 个文件夹，可以开始读取。</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="784" />
+        <location filename="../src/fitsscanner.cpp" line="785" />
         <source>Scanning files...</source>
         <translation>正在读取文件...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="848" />
+        <location filename="../src/fitsscanner.cpp" line="849" />
         <source>Loading saved session...</source>
         <translation>正在加载上次保存的内容...</translation>
     </message>
     <message>
-        <location filename="../src/fitsscanner.cpp" line="855" />
+        <location filename="../src/fitsscanner.cpp" line="856" />
         <source>Loaded %1 file(s) from saved session.</source>
         <translation>已从上次保存的内容中加载 %1 个文件。</translation>
     </message>
@@ -5179,7 +5189,7 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>FitsViewerManager</name>
     <message>
-        <location filename="../qml/FitsViewerManager.qml" line="183" />
+        <location filename="../qml/FitsViewerManager.qml" line="185" />
         <source>Photo</source>
         <translation>照片</translation>
     </message>
@@ -5421,416 +5431,1200 @@ or the data exceeds the 512 MB safety limit.</source>
     </message>
 </context>
 <context>
+    <name>GlowGuide</name>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="14" />
+        <source>At the end, the glow of lamps and the Moon is gone, and your object is as bright as before.</source>
+        <translation>完成后，灯光和月亮造成的辉光会消失，天体的亮度和之前一样。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="19" />
+        <source>Open a photo first</source>
+        <translation>请先打开一张照片</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="20" />
+        <source>Light pollution is removed in the Photo viewer. Choose an object in Objects and press Look at the photos. A combined picture shows the most.</source>
+        <translation>在照片查看器中去除光污染。在“天体”中选择一个天体，然后点击“查看照片”。合成图片显示的内容最多。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="25" />
+        <source>Not with this photo</source>
+        <translation>这张照片不适用</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="34" />
+        <source>Take the glow away</source>
+        <translation>去除辉光</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="35" />
+        <source>On the left, under Remove light pollution, choose Automatic. Meridian looks at the picture and chooses Gentle or Strong.</source>
+        <translation>在左侧的“去除光污染”下选择“自动”。Meridian 会查看图片，并选择“温和”或“强力”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="36" />
+        <source>What Meridian chose</source>
+        <translation>Meridian 的选择</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="37" />
+        <source>This line says what Meridian chose, and why. You can always choose Gentle or Strong yourself.</source>
+        <translation>这一行说明 Meridian 选择了什么以及原因。你随时可以自己选择“温和”或“强力”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="38" />
+        <location filename="../qml/guides/GlowGuide.qml" line="77" />
+        <source>Compare</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="39" />
+        <source>Hold Before / after to see the glow again. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>按住“处理前 / 处理后”可再次看到辉光。角落里还有辉光吗？试试“强力”。星云少了一部分吗？选择“温和”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="40" />
+        <source>Keep the result</source>
+        <translation>保留结果</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="41" />
+        <source>Save as a picture makes a file to share. Save for Siril makes a new FITS file to go on with in Siril. With Advanced on, you can also set everything by hand.</source>
+        <translation>“保存为图片”会生成用于分享的文件。“为 Siril 保存”会生成新的 FITS 文件，供你在 Siril 中继续处理。开启“高级”后，还可以手动设置一切。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="48" />
+        <source>Open the tools</source>
+        <translation>打开工具</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="49" />
+        <source>On the left, press Light pollution tools. The tools appear below it.</source>
+        <translation>点击左侧的“光污染工具”。工具会显示在下方。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="54" />
+        <source>Take the glow away first</source>
+        <translation>先去除辉光</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="55" />
+        <source>The tools change how the glow is removed. On the left, under Remove light pollution, choose Automatic.</source>
+        <translation>这些工具用来改变去除辉光的方式。在左侧的“去除光污染”下选择“自动”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Protect your object</source>
+        <translation>保护你的天体</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="60" />
+        <source>Set the shape</source>
+        <translation>设置形状</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="62" />
+        <source>See what is removed</source>
+        <translation>查看去除了什么</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="63" />
+        <source>Under Show, choose Glow only. You should see smooth light and no shapes. If your galaxy or nebula shows, the next steps protect it.</source>
+        <translation>在“显示”下选择“仅辉光”。你应该只看到柔和的光，没有形状。如果看到你的星系或星云，接下来的步骤会保护它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="64" />
+        <source>Draw around your object</source>
+        <translation>圈出你的天体</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="65" />
+        <source>Meridian already leaves out the objects it knows here. To add one, press Circle or Freehand and draw around it on the picture. Leave some room for its faint edges.</source>
+        <translation>Meridian 已经排除了它在这里认识的天体。要添加一个，请点击“圆形”或“手绘”，然后在图片上圈出它。给暗淡的边缘留一些空间。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="66" />
+        <source>Press Circle or Freehand and draw around your object on the picture. Leave some room, because its faint edges reach further than you see.</source>
+        <translation>点击“圆形”或“手绘”，然后在图片上圈出你的天体。留一些空间，因为暗淡的边缘比你看到的更远。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="67" />
+        <source>Look at the measuring points</source>
+        <translation>查看测量点</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="68" />
+        <source>The points on the picture show where the sky is measured. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>图片上的点表示测量天空的位置。它们应该位于空白天空。点击落在星云上的点即可删除它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="69" />
+        <source>Turn on Show measuring points. They should lie on empty sky. Click one that sits on nebula to remove it.</source>
+        <translation>开启“显示测量点”。这些点应该位于空白天空。点击落在星云上的点即可删除它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="70" />
+        <source>Add a point</source>
+        <translation>添加一个点</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="71" />
+        <source>Is there glow in a corner without points? Click there to add one. Undo, on the left, takes it back.</source>
+        <translation>没有点的角落里有辉光吗？点击那里添加一个点。左侧的“撤销”可以撤回。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="72" />
+        <source>Turn on Show measuring points first. If there is glow in a corner without points, click there to add one.</source>
+        <translation>先开启“显示测量点”。如果没有点的角落里有辉光，点击那里添加一个点。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="73" />
+        <source>Choose the shape</source>
+        <translation>选择形状</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="74" />
+        <source>Under Shape of the glow, try Simple curve first. Choose Flexible only if colour stays in the corners.</source>
+        <translation>在“辉光的形状”下，先试试“简单曲线”。只有角落里仍有颜色时，才选择“灵活”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="75" />
+        <source>Set the smoothness</source>
+        <translation>设置平滑度</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="76" />
+        <source>Start with Smoothness high. Lower it slowly until the glow is gone, and stop when shapes appear in Glow only.</source>
+        <translation>先把“平滑度”调高，再慢慢降低，直到辉光消失。“仅辉光”中出现形状时就停下。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="78" />
+        <source>Under Show, choose Side by side. The sky should be even, and your object just as bright as before.</source>
+        <translation>在“显示”下选择“并排显示”。天空应该均匀，天体的亮度应该和之前一样。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="79" />
+        <source>Kept for this picture</source>
+        <translation>已为这张图片记住</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/GlowGuide.qml" line="80" />
+        <source>Meridian remembers this for the picture. Back to automatic clears it. Save it as a picture or for Siril when you like it.</source>
+        <translation>Meridian 会为这张图片记住这些设置。“恢复自动”会清除它们。满意后，可以保存为图片或为 Siril 保存。</translation>
+    </message>
+</context>
+<context>
+    <name>GlowOverlay</name>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="24" />
+        <source>Click empty sky to measure there too. With the keyboard, Tab goes from one to the next, the arrow keys move it, Delete removes it, Enter adds a point in the middle and Esc goes back to the controls.</source>
+        <translation>点击空白天空，也在那里测量。使用键盘时，Tab 切换到下一个，方向键移动，Delete 删除，Enter 在中间添加一个点，Esc 返回控件。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="31" />
+        <source>Measuring points and protected areas</source>
+        <translation>测量点和受保护区域</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="207" />
+        <source>Not measured. Drag to move it, pull the edge to resize it, press Delete to remove it.</source>
+        <translation>不测量此处。拖动可移动，拉动边缘可调整大小，按 Delete 删除。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="216" />
+        <source>Protected area</source>
+        <translation>受保护区域</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="313" />
+        <source>Measures the sky here. Drag to move it. Click or press Delete to remove it.</source>
+        <translation>在此处测量天空。拖动可移动。点击或按 Delete 删除。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="314" />
+        <source>Not used, because this place is brighter than the sky around it. Click or press Delete to remove it.</source>
+        <translation>未使用，因为此处比周围的天空更亮。点击或按 Delete 删除。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point</source>
+        <translation>测量点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="321" />
+        <source>Measuring point, not used</source>
+        <translation>测量点，未使用</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>圈出你的天体。按 Esc 取消。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowOverlay.qml" line="389" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>在天体中间按下，然后向外拖动。按 Esc 取消。</translation>
+    </message>
+</context>
+<context>
+    <name>GlowPanel</name>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Open a photo first.</source>
+        <translation>请先打开一张照片。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="22" />
+        <source>Click in this window first.</source>
+        <translation>请先点击此窗口。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="24" />
+        <source>Choose Automatic, Gentle or Strong first.</source>
+        <translation>请先选择“自动”、“温和”或“强力”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Remove light pollution</source>
+        <translation>去除光污染</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="84" />
+        <source>Takes away the glow of lamps and the Moon. The file is not changed.</source>
+        <translation>去除灯光和月亮造成的辉光。不会更改文件。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="92" />
+        <source>Meridian looks at the picture and chooses Gentle or Strong. The line below says which.</source>
+        <translation>Meridian 会查看图片，并选择“温和”或“强力”。下面一行会说明是哪一个。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Off</source>
+        <comment>light pollution stays in the picture</comment>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="93" />
+        <source>Leaves the glow in the picture.</source>
+        <translation>在图片中保留辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Gentle</source>
+        <translation>温和</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="94" />
+        <source>Removes a wide, even glow. Best when a nebula fills most of the picture.</source>
+        <translation>去除大范围的均匀辉光。最适合星云占据大部分画面的情况。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Strong</source>
+        <translation>强力</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="95" />
+        <source>Also removes coloured corners and patches. It can take faint nebula away, so compare before and after.</source>
+        <translation>还会去除有颜色的角落和斑块。可能会去掉暗淡的星云，请对比处理前后。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="104" />
+        <source>Looking at the picture…</source>
+        <translation>正在查看图片…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="119" />
+        <source>Before / after</source>
+        <translation>处理前 / 处理后</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Side by side already shows both.</source>
+        <translation>并排显示已经同时显示两者。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="120" />
+        <source>Hold to see the picture with the glow still in it. On the keyboard, hold the space bar.</source>
+        <translation>按住可查看仍有辉光的图片。使用键盘时，按住空格键。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="136" />
+        <source>This photo is on the telescope. Nothing is saved there, so choose a folder on this computer.</source>
+        <translation>这张照片在望远镜上。不会在那里保存任何内容，请选择这台电脑上的文件夹。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Choose another folder…</source>
+        <translation>选择其他文件夹…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="143" />
+        <source>Save for Siril</source>
+        <translation>为 Siril 保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="144" />
+        <source>Choose Gentle, Strong or Automatic first. There is nothing removed to save yet.</source>
+        <translation>请先选择“温和”、“强力”或“自动”。还没有去除任何内容，无法保存。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="145" />
+        <source>Asks where to put the new FITS file and saves it there, with the glow removed. The original stays as it is.</source>
+        <translation>询问新 FITS 文件的保存位置，去除辉光后保存到那里。原始文件保持不变。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="146" />
+        <source>Saves a new FITS file with the glow removed, for more work in Siril. It goes beside the original, which stays as it is.</source>
+        <translation>保存去除辉光后的新 FITS 文件，供你在 Siril 中继续处理。它放在原始文件旁边，原始文件保持不变。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="154" />
+        <source>Moves for as long as the file is being saved.</source>
+        <translation>保存文件期间会一直移动。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="155" />
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="162" />
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="163" />
+        <source>Stops saving. No file is left behind.</source>
+        <translation>停止保存。不会留下任何文件。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>Saved to %1</source>
+        <translation>已保存到 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="171" />
+        <source>The glow: %1</source>
+        <translation>辉光：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="181" />
+        <location filename="../qml/components/GlowPanel.qml" line="183" />
+        <source>Light pollution tools</source>
+        <translation>光污染工具</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Hides the tools below. What you set stays.</source>
+        <translation>隐藏下方的工具。你的设置会保留。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="182" />
+        <source>Shows what is removed, where the sky is measured and how the glow is worked out.</source>
+        <translation>显示去除了什么、在哪里测量天空，以及如何计算辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="197" />
+        <source>Guide</source>
+        <comment>button that explains the light pollution tools step by step</comment>
+        <translation>指南</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="198" />
+        <source>Leads you through these tools one step at a time. You press every button yourself.</source>
+        <translation>一步一步带你了解这些工具。每个按钮都由你自己点击。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="203" />
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Picture</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="211" />
+        <source>Shows the picture with the glow removed.</source>
+        <translation>显示去除辉光后的图片。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Glow only</source>
+        <translation>仅辉光</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="212" />
+        <source>Shows only what is taken away, strengthened. If you can see your nebula in it, too much is removed.</source>
+        <translation>只显示被去除的内容，并加以增强。如果能看到你的星云，说明去除得太多。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Side by side</source>
+        <translation>并排显示</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="213" />
+        <source>Shows the picture before and after, next to each other.</source>
+        <translation>并排显示处理前和处理后的图片。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="222" />
+        <source>Show measuring points</source>
+        <translation>显示测量点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="224" />
+        <source>Marks the places where Meridian measures the empty sky, and the areas it leaves out.</source>
+        <translation>标出 Meridian 测量空白天空的位置，以及它排除的区域。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="230" />
+        <source>Press in the middle of your object and drag outward. Esc stops.</source>
+        <translation>在天体中间按下，然后向外拖动。按 Esc 取消。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="231" />
+        <source>Draw around your object. Esc stops.</source>
+        <translation>圈出你的天体。按 Esc 取消。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="232" />
+        <source>Click empty sky to add a point. Click a point to remove it, or drag it.</source>
+        <translation>点击空白天空可添加点。点击某个点可删除它，也可以拖动它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="234" />
+        <source>The edges are not trimmed while you work on the points.</source>
+        <translation>编辑测量点时不会裁掉边缘。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="239" />
+        <source>Place again</source>
+        <translation>重新放置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="240" />
+        <source>Puts the automatic points back. Points you added or moved are lost, but Undo brings them back.</source>
+        <translation>恢复自动放置的点。你添加或移动的点会丢失，但“撤销”可以找回。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="246" />
+        <source>How many points</source>
+        <translation>点的数量</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="247" />
+        <source>More points follow uneven glow better. Fewer are safer near nebula.</source>
+        <translation>点越多，越能贴合不均匀的辉光。点越少，在星云附近越安全。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="256" />
+        <source>Skip bright places</source>
+        <translation>跳过明亮位置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="257" />
+        <source>Lower skips more places that may be nebula or stars. Higher uses more of the picture, for very strong glow.</source>
+        <translation>调低会跳过更多可能是星云或恒星的位置。调高会使用更多画面，适合很强的辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="264" />
+        <source>Protect an area</source>
+        <translation>保护一个区域</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="273" />
+        <source>Circle</source>
+        <translation>圆形</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="275" />
+        <source>Draws a circle around something you want to keep. The sky is not measured there. On the keyboard, press Enter to place it.</source>
+        <translation>在你想保留的内容周围画一个圆。不会在那里测量天空。使用键盘时，按 Enter 放置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="282" />
+        <source>Freehand</source>
+        <translation>手绘</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="284" />
+        <source>Draw around something you want to keep, in any shape. The sky is not measured there.</source>
+        <translation>用任意形状圈出你想保留的内容。不会在那里测量天空。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="295" />
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>Takes back your last change to points or areas (Ctrl+Z).</source>
+        <translation>撤销你对点或区域的上一次更改（Ctrl+Z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="296" />
+        <source>There is no change to points or areas to take back.</source>
+        <translation>没有可以撤销的点或区域更改。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="303" />
+        <source>Redo</source>
+        <translation>重做</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>Does it again (Ctrl+Shift+Z).</source>
+        <translation>再次执行（Ctrl+Shift+Z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="304" />
+        <source>You have not taken anything back.</source>
+        <translation>你还没有撤销任何操作。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="309" />
+        <source>Shape of the glow</source>
+        <translation>辉光的形状</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>Straight slope</source>
+        <translation>直线渐变</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="318" />
+        <source>For glow that gets evenly brighter toward one side.</source>
+        <translation>适合向一侧均匀变亮的辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>Simple curve</source>
+        <translation>简单曲线</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="319" />
+        <source>For wide glow, such as the Moon or a town far away. This is what Gentle uses.</source>
+        <translation>适合大范围的辉光，例如月亮或远处城镇造成的辉光。“温和”使用的就是它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Flexible</source>
+        <translation>灵活</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="320" />
+        <source>Follows uneven glow and coloured corners. This is what Strong uses.</source>
+        <translation>贴合不均匀的辉光和有颜色的角落。“强力”使用的就是它。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="327" />
+        <source>Smoothness</source>
+        <translation>平滑度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="328" />
+        <source>Higher removes only wide glow. Lower also removes small patches, and faint nebula more easily.</source>
+        <translation>调高只去除大范围的辉光。调低还会去除小斑块，也更容易去掉暗淡的星云。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="331" />
+        <source>Only for the shape Flexible.</source>
+        <translation>仅用于“灵活”形状。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="337" />
+        <source>How much</source>
+        <translation>去除多少</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="338" />
+        <source>How much of the glow is taken away. 100% removes all that was found.</source>
+        <translation>去除多少辉光。100% 会去除找到的全部辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>Subtract</source>
+        <translation>相减</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="351" />
+        <source>For light added to the sky, such as lamps and the Moon. Right for nearly every picture.</source>
+        <translation>适合叠加在天空上的光，例如灯光和月光。几乎每张图片都适用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>Divide</source>
+        <translation>相除</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="352" />
+        <source>For corners that are dark because of the telescope. Flats taken with your photos do this better.</source>
+        <translation>适合因望远镜而变暗的角落。和照片一起拍摄的平场效果更好。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="359" />
+        <source>Same shape for all colours</source>
+        <translation>所有颜色使用同一形状</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="361" />
+        <source>Removes the same pattern from red, green and blue. Safer for the colours of faint nebula, but leaves coloured corners.</source>
+        <translation>从红、绿、蓝中去除相同的图案。对暗淡星云的颜色更安全，但会留下有颜色的角落。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="365" />
+        <source>Settings for this picture</source>
+        <translation>这张图片的设置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="370" />
+        <source>Copy settings</source>
+        <translation>复制设置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="371" />
+        <source>Copies these settings for other pictures. Points and areas are not copied.</source>
+        <translation>复制这些设置，用于其他图片。不会复制点和区域。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="378" />
+        <source>Use copied settings</source>
+        <translation>使用复制的设置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Uses the copied settings here.</source>
+        <translation>在这里使用复制的设置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="379" />
+        <source>Press Copy settings in another picture first.</source>
+        <translation>请先在另一张图片中点击“复制设置”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="386" />
+        <source>Back to automatic</source>
+        <translation>恢复自动</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>Clears your points, areas and settings for this picture. Asks first, because this cannot be undone.</source>
+        <translation>清除这张图片的点、区域和设置。由于无法撤销，会先询问你。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="387" />
+        <source>You have not changed anything for this picture.</source>
+        <translation>你没有更改这张图片的任何设置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="393" />
+        <source>Also save the glow</source>
+        <translation>同时保存辉光</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="395" />
+        <source>Save for Siril then also saves what was removed, as a second FITS file, so you can check it.</source>
+        <translation>“为 Siril 保存”还会把去除的内容保存为第二个 FITS 文件，方便你检查。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="409" />
+        <source>Back to automatic?</source>
+        <translation>恢复自动？</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="414" />
+        <source>This clears your points, areas and settings for this picture. It cannot be undone.</source>
+        <translation>这会清除这张图片的点、区域和设置。此操作无法撤销。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="420" />
+        <source>Keeps what you set.</source>
+        <translation>保留你的设置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clear them</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/GlowPanel.qml" line="421" />
+        <source>Clears them now. The photo itself is not changed.</source>
+        <translation>立即清除。照片本身不会更改。</translation>
+    </message>
+</context>
+<context>
     <name>HelpPage</name>
     <message>
-        <location filename="../qml/HelpPage.qml" line="29" />
-        <location filename="../qml/HelpPage.qml" line="34" />
-        <location filename="../qml/HelpPage.qml" line="39" />
-        <location filename="../qml/HelpPage.qml" line="44" />
-        <location filename="../qml/HelpPage.qml" line="49" />
-        <location filename="../qml/HelpPage.qml" line="54" />
-        <location filename="../qml/HelpPage.qml" line="60" />
-        <location filename="../qml/HelpPage.qml" line="65" />
-        <location filename="../qml/HelpPage.qml" line="70" />
-        <location filename="../qml/HelpPage.qml" line="75" />
+        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="56" />
+        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="77" />
         <source>Start here</source>
         <translation>从这里开始</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="30" />
+        <location filename="../qml/HelpPage.qml" line="32" />
         <source>What Meridian does</source>
         <translation>Meridian 能做什么</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="35" />
+        <location filename="../qml/HelpPage.qml" line="37" />
         <source>Copy and sort your photos</source>
         <translation>复制和整理你的照片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="40" />
+        <location filename="../qml/HelpPage.qml" line="42" />
         <source>Copying by itself</source>
         <translation>自动复制</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="45" />
+        <location filename="../qml/HelpPage.qml" line="47" />
         <source>Stacking in Siril</source>
         <translation>在 Siril 中叠加</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="46" />
+        <location filename="../qml/HelpPage.qml" line="48" />
         <source>&lt;p&gt;After sorting, your photos are ready for Siril's Seestar script.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Open Siril and press the house button.&lt;/li&gt;&lt;li&gt;Choose the folder of one object, the one that has &lt;b&gt;lights&lt;/b&gt; inside it.&lt;/li&gt;&lt;li&gt;Open the &lt;b&gt;Scripts&lt;/b&gt; menu and pick the Seestar script.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;You can also let Meridian do it: open &lt;b&gt;Create&lt;/b&gt;, pick the object and press the button.&lt;/p&gt;</source>
         <translation>&lt;p&gt;整理后，你的照片就可以用 Siril 的 Seestar 脚本处理了。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;打开 Siril，按下小房子按钮。&lt;/li&gt;&lt;li&gt;选择一个天体的文件夹，也就是里面有 &lt;b&gt;lights&lt;/b&gt; 的那个。&lt;/li&gt;&lt;li&gt;打开 &lt;b&gt;Scripts&lt;/b&gt;（脚本）菜单，选择 Seestar 脚本。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;也可以让 Meridian 来做：打开&lt;b&gt;制作&lt;/b&gt;，选择天体，然后按下按钮。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="50" />
+        <location filename="../qml/HelpPage.qml" line="52" />
         <source>Finding your way around</source>
         <translation>熟悉界面</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="51" />
+        <location filename="../qml/HelpPage.qml" line="53" />
         <source>&lt;p&gt;The menu on the left is always there. Click a heading to open it and its pages appear below it. The two arrows at the top go back and forward.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1 to Ctrl+5 open the five headings.&lt;/li&gt;&lt;li&gt;Ctrl+P lists every object that is up tonight.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt;, at the bottom of the menu, adds more pages and more numbers. Turn it off to hide them again. Nothing is lost.&lt;/li&gt;&lt;li&gt;&lt;b&gt;View ▸ Open This Page in Its Own Window&lt;/b&gt; is handy with two screens.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;左侧的菜单始终都在。点击一个标题即可打开，它的页面会显示在下方。顶部的两个箭头用来后退和前进。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ctrl+1 到 Ctrl+5 打开五个标题。&lt;/li&gt;&lt;li&gt;Ctrl+P 列出今晚可见的所有天体。&lt;/li&gt;&lt;li&gt;菜单底部的&lt;b&gt;高级&lt;/b&gt;会增加更多页面和数据。关闭后它们会重新隐藏，不会丢失任何内容。&lt;/li&gt;&lt;li&gt;有两个屏幕时，&lt;b&gt;视图 ▸ 在单独的窗口中打开此页面&lt;/b&gt;很方便。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="61" />
+        <location filename="../qml/HelpPage.qml" line="63" />
         <source>Folders</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="15" />
-        <location filename="../qml/HelpPage.qml" line="71" />
+        <location filename="../qml/HelpPage.qml" line="17" />
+        <location filename="../qml/HelpPage.qml" line="73" />
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="81" />
-        <location filename="../qml/HelpPage.qml" line="86" />
-        <location filename="../qml/HelpPage.qml" line="91" />
-        <location filename="../qml/HelpPage.qml" line="96" />
+        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="89" />
+        <location filename="../qml/HelpPage.qml" line="94" />
+        <location filename="../qml/HelpPage.qml" line="99" />
         <source>My Photos</source>
         <translation>我的照片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="82" />
+        <location filename="../qml/HelpPage.qml" line="84" />
         <source>Looking at photos</source>
         <translation>浏览照片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="86" />
         <source>&lt;p&gt;Pick an object and press &lt;b&gt;Look at the photos&lt;/b&gt;. The controls only change how a photo looks on screen. The file is never changed.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The left and right arrow keys step through the photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Reject&lt;/b&gt; marks a weak photo so it is left out of the picture. &lt;b&gt;Move rejected&lt;/b&gt; puts marked photos in a folder called rejected.&lt;/li&gt;&lt;li&gt;Advanced adds &lt;b&gt;Stretch&lt;/b&gt; (lower shows fainter detail), &lt;b&gt;Clip&lt;/b&gt; (how much of the brightest and darkest parts is cut), &lt;b&gt;Denoise&lt;/b&gt; and &lt;b&gt;Gamma&lt;/b&gt;.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;选择一个天体，然后按&lt;b&gt;查看照片&lt;/b&gt;。这些控件只改变照片在屏幕上的样子，文件绝不会改动。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;用左右方向键逐张浏览照片。&lt;/li&gt;&lt;li&gt;&lt;b&gt;剔除&lt;/b&gt;会标记效果不好的照片，制作图片时不使用它。&lt;b&gt;移动已剔除的照片&lt;/b&gt;会把标记过的照片放进名为 rejected 的文件夹。&lt;/li&gt;&lt;li&gt;“高级”会增加&lt;b&gt;拉伸&lt;/b&gt;（越低，暗淡细节越明显）、&lt;b&gt;截断&lt;/b&gt;（最亮和最暗的部分截去多少）、&lt;b&gt;降噪&lt;/b&gt;和&lt;b&gt;伽马&lt;/b&gt;。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="87" />
+        <location filename="../qml/HelpPage.qml" line="90" />
         <source>Calendar</source>
         <translation>日历</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="97" />
+        <location filename="../qml/HelpPage.qml" line="100" />
         <source>All files, Totals, Calibration and Sky paths</source>
         <translation>所有文件、统计、校准帧和天空轨迹</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="62" />
+        <location filename="../qml/HelpPage.qml" line="64" />
         <source>&lt;p&gt;&lt;b&gt;Get Ready ▸ Folders&lt;/b&gt; is the list of places Meridian looks for photos. Folders inside them are included, and photos are only read.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Look for new&lt;/b&gt; reads new and changed files only, so it is quick.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove from list&lt;/b&gt; does not delete anything.&lt;/li&gt;&lt;li&gt;You can stop a long read. What was found is kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;准备 ▸ 文件夹&lt;/b&gt;列出了 Meridian 查找照片的位置，包括其中的子文件夹。照片只会被读取。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;查找新照片&lt;/b&gt;只读取新增和有变化的文件，所以很快。&lt;/li&gt;&lt;li&gt;&lt;b&gt;从列表移除&lt;/b&gt;不会删除任何内容。&lt;/li&gt;&lt;li&gt;可以停止耗时的读取。已找到的内容会保留。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="31" />
+        <location filename="../qml/HelpPage.qml" line="33" />
         <source>&lt;p&gt;Meridian copies the photos from your telescope, sorts them so they can be stacked, and helps you turn them into one clear picture. It also shows what is worth looking at tonight.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Get Ready&lt;/b&gt;: copy your photos and sort them.&lt;/li&gt;&lt;li&gt;&lt;b&gt;My Photos&lt;/b&gt;: everything you have photographed, by object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Create&lt;/b&gt;: combine many photos into one picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tonight&lt;/b&gt;: what is up in the sky.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tools&lt;/b&gt;: reports, and more in Advanced.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Your photos stay on your computer. The internet is only used for weather, your location, comet orbits, descriptions and pictures from Wikipedia, and looking for new versions.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridian 从你的望远镜复制照片，整理好以便叠加，并帮你把它们变成一张清晰的图片。它还会告诉你今晚有什么值得看。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;准备&lt;/b&gt;：复制并整理照片。&lt;/li&gt;&lt;li&gt;&lt;b&gt;我的照片&lt;/b&gt;：你拍过的一切，按天体排列。&lt;/li&gt;&lt;li&gt;&lt;b&gt;制作&lt;/b&gt;：把许多照片合成一张图片。&lt;/li&gt;&lt;li&gt;&lt;b&gt;今晚&lt;/b&gt;：天上有什么。&lt;/li&gt;&lt;li&gt;&lt;b&gt;工具&lt;/b&gt;：报告，开启“高级”后还有更多。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;你的照片始终留在你的电脑上。只有查询天气、你的位置、彗星轨道、Wikipedia 上的介绍和图片，以及新版本时才会使用互联网。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="36" />
+        <location filename="../qml/HelpPage.qml" line="38" />
         <source>&lt;p&gt;Open &lt;b&gt;Get Ready&lt;/b&gt;, answer three questions and press the button.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Where are your photos?&lt;/b&gt; On a Seestar plugged in with its USB cable, or already on this computer.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Where should they go?&lt;/b&gt; Pick any place. Meridian makes a folder called MyWorks there, with one folder for each object.&lt;/li&gt;&lt;li&gt;&lt;b&gt;What about the JPEGs?&lt;/b&gt; Keep them in a separate folder called MyWorks JPEGs, with the same object folders inside, or do without them. Meridian remembers your answer.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Nothing on the telescope is changed or deleted, and nothing on your computer is overwritten. If one folder holds several objects, each gets its own folder. Photos you already have are skipped, so you can do this after every night out. Each object folder ends up with a &lt;b&gt;lights&lt;/b&gt; folder inside it, which is what Siril looks for. A list of every file that was moved is saved as meridian-sort-log.txt.&lt;/p&gt;&lt;p&gt;Photos are normally sorted after everything has been copied. To sort each one as soon as it arrives, turn on &lt;b&gt;Sort photos while they are copied from a Seestar&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;打开&lt;b&gt;准备&lt;/b&gt;，回答三个问题，然后按下按钮。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;你的照片在哪里？&lt;/b&gt;在用 USB 线连接的 Seestar 上，或者已经在这台电脑上。&lt;/li&gt;&lt;li&gt;&lt;b&gt;要放到哪里？&lt;/b&gt;任选一个位置。Meridian 会在那里新建名为 MyWorks 的文件夹，每个天体一个子文件夹。&lt;/li&gt;&lt;li&gt;&lt;b&gt;JPEG 怎么处理？&lt;/b&gt;可以保留在单独的 MyWorks JPEGs 文件夹中，里面有同样的天体文件夹，也可以不要。Meridian 会记住你的选择。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;望远镜上的内容不会被更改或删除，电脑上的内容也不会被覆盖。如果一个文件夹里有多个天体，它们会各自分到单独的文件夹。已有的照片会跳过，所以每次拍摄回来都可以这样做。每个天体文件夹里都会有一个 &lt;b&gt;lights&lt;/b&gt; 文件夹，这正是 Siril 需要的。所有移动过的文件会记录在 meridian-sort-log.txt 中。&lt;/p&gt;&lt;p&gt;通常会在全部复制完后再整理照片。如果想让每张照片一到就整理，请在&lt;b&gt;设置&lt;/b&gt;中开启&lt;b&gt;从 Seestar 复制时就整理照片&lt;/b&gt;。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="41" />
+        <location filename="../qml/HelpPage.qml" line="43" />
         <source>&lt;p&gt;Turn on &lt;b&gt;Copy new photos by themselves while a Seestar is connected&lt;/b&gt; in &lt;b&gt;Settings&lt;/b&gt;, and Meridian looks for new photos every two minutes while the telescope is plugged in.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;New photos are copied and sorted.&lt;/li&gt;&lt;li&gt;JPEGs go into MyWorks JPEGs. If you chose &lt;b&gt;I don't need them&lt;/b&gt; on &lt;b&gt;Copy and sort&lt;/b&gt;, they are not copied. If you still have some on this computer, a line at the bottom of the window offers to move them to the Trash. Nothing is moved until you say yes.&lt;/li&gt;&lt;li&gt;A photo that is still being saved is left for the next round.&lt;/li&gt;&lt;li&gt;Nothing on the telescope is changed or deleted.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt; pauses it until you connect the telescope again.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;在&lt;b&gt;设置&lt;/b&gt;中打开&lt;b&gt;连接 Seestar 时自动复制新照片&lt;/b&gt;，望远镜连接期间，Meridian 会每两分钟查找一次新照片。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;新照片会被复制并整理。&lt;/li&gt;&lt;li&gt;JPEG 放进 MyWorks JPEGs。如果你在&lt;b&gt;复制和整理&lt;/b&gt;中选择了&lt;b&gt;我不需要它们&lt;/b&gt;，就不会复制。如果这台电脑上还有一些，窗口底部会有一行提示，可以把它们移到回收站。在你同意之前，什么都不会移动。&lt;/li&gt;&lt;li&gt;还在保存中的照片会留到下一次。&lt;/li&gt;&lt;li&gt;望远镜上的内容不会被更改或删除。&lt;/li&gt;&lt;li&gt;&lt;b&gt;停止&lt;/b&gt;会暂停，直到你再次连接望远镜。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="66" />
+        <location filename="../qml/HelpPage.qml" line="68" />
         <source>Stopping</source>
         <translation>停止任务</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="67" />
+        <location filename="../qml/HelpPage.qml" line="69" />
         <source>&lt;p&gt;Whatever takes a while shows a &lt;b&gt;Stop&lt;/b&gt; button, on its own page or at the bottom of the window. &lt;b&gt;Ctrl+.&lt;/b&gt; stops everything at once.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Your photos stay safe, and no half-finished file is left behind.&lt;/li&gt;&lt;li&gt;What was already copied, sorted, read or measured is kept, so you can carry on later.&lt;/li&gt;&lt;li&gt;A picture that was being combined or saved is not kept.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;耗时的任务都有&lt;b&gt;停止&lt;/b&gt;按钮，在它自己的页面上或窗口底部。按 &lt;b&gt;Ctrl+.&lt;/b&gt; 可以一次停止全部任务。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;你的照片是安全的，也不会留下未完成的文件。&lt;/li&gt;&lt;li&gt;已经复制、整理、读取或测量的内容会保留，之后可以继续。&lt;/li&gt;&lt;li&gt;正在合成或保存的图片不会保留。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="72" />
+        <location filename="../qml/HelpPage.qml" line="74" />
         <source>&lt;p&gt;&lt;b&gt;Settings&lt;/b&gt; is at the bottom of the menu. Changes are kept when you press Save.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The language, and which clock times are shown in. Pick a time zone if you plan for a place far away.&lt;/li&gt;&lt;li&gt;Show advanced tools, or use your desktop's own colours.&lt;/li&gt;&lt;li&gt;Open photos inside Meridian or each in its own window.&lt;/li&gt;&lt;li&gt;Ask before rejecting or deleting a photo.&lt;/li&gt;&lt;li&gt;The photos folder, and whether to open Copy and sort when a Seestar is connected.&lt;/li&gt;&lt;li&gt;Sort photos while they are copied from a Seestar.&lt;/li&gt;&lt;li&gt;What was looked up on the internet: how much space it takes, a button to clear it, and a switch to keep nothing.&lt;/li&gt;&lt;li&gt;Which pictures Best picks shows.&lt;/li&gt;&lt;li&gt;How far the brightness controls go, and how strict the photo check is.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;设置&lt;/b&gt;在菜单底部。按“保存”后更改才会生效。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;语言，以及用哪个时钟显示时间。如果为很远的地方做计划，请选择时区。&lt;/li&gt;&lt;li&gt;显示高级工具，或使用桌面自己的颜色。&lt;/li&gt;&lt;li&gt;在 Meridian 内打开照片，或每张在单独的窗口中打开。&lt;/li&gt;&lt;li&gt;剔除或删除照片前先询问。&lt;/li&gt;&lt;li&gt;照片文件夹，以及连接 Seestar 时是否打开“复制和整理”。&lt;/li&gt;&lt;li&gt;从 Seestar 复制时就整理照片。&lt;/li&gt;&lt;li&gt;从互联网查询过的内容：占用多少空间、清除按钮，以及什么都不保存的开关。&lt;/li&gt;&lt;li&gt;精选推荐显示哪些图片。&lt;/li&gt;&lt;li&gt;亮度控件的调节范围，以及照片检查的严格程度。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="76" />
+        <location filename="../qml/HelpPage.qml" line="78" />
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="77" />
+        <location filename="../qml/HelpPage.qml" line="79" />
         <source>&lt;p&gt;Each time it opens, Meridian looks on GitHub for a new version. It always asks before it changes anything.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Update now&lt;/b&gt; gets the new version, checks that it starts on your computer, and then puts it in place of the old one. Your settings and photos stay as they are.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Later&lt;/b&gt; asks again the next time you open Meridian. &lt;b&gt;Skip this version&lt;/b&gt; waits for the one after it.&lt;/li&gt;&lt;li&gt;Meridian is never updated while it is busy with your photos. The update waits until everything is finished.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Settings ▸ Updates&lt;/b&gt; lets you hear only about big updates, or turns this off. &lt;b&gt;Check now&lt;/b&gt; always works.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If this copy of Meridian cannot replace itself, the download page opens instead.&lt;/p&gt;&lt;p&gt;Until the new version has started, the old one is kept in the same folder, with &lt;b&gt;.previous&lt;/b&gt; at the end of its name. If the new version does not open, delete it and take that ending off the old one.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridian 每次打开时都会在 GitHub 上查看是否有新版本。做任何改动前都会先问你。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;立即更新&lt;/b&gt;会下载新版本，确认它能在你的电脑上启动，然后替换旧版本。你的设置和照片保持不变。&lt;/li&gt;&lt;li&gt;&lt;b&gt;以后再说&lt;/b&gt;会在你下次打开 Meridian 时再次询问。&lt;b&gt;跳过此版本&lt;/b&gt;会等到再下一个版本。&lt;/li&gt;&lt;li&gt;Meridian 在处理你的照片时绝不会更新。更新会等到所有任务完成。&lt;/li&gt;&lt;li&gt;在&lt;b&gt;设置 ▸ 更新&lt;/b&gt;中，你可以只接收大更新的提醒，或将其关闭。&lt;b&gt;立即检查&lt;/b&gt;始终可用。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;如果这份 Meridian 无法自行替换，则会打开下载页面。&lt;/p&gt;&lt;p&gt;在新版本启动之前，旧版本会保留在同一文件夹中，文件名末尾带有 &lt;b&gt;.previous&lt;/b&gt;。如果新版本打不开，请删除它，并去掉旧版本文件名末尾的这部分。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="78" />
+        <location filename="../qml/HelpPage.qml" line="80" />
         <source>&lt;p&gt;On Windows it works a little differently. When you press &lt;b&gt;Restart now&lt;/b&gt;, Meridian closes, installs the new version and opens again. No old version is kept.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在 Windows 上略有不同。按下&lt;b&gt;立即重新启动&lt;/b&gt;后，Meridian 会关闭、安装新版本，然后重新打开。旧版本不会保留。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="92" />
+        <location filename="../qml/HelpPage.qml" line="95" />
         <source>Light curves</source>
         <translation>光变曲线</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="93" />
+        <location filename="../qml/HelpPage.qml" line="96" />
         <source>&lt;p&gt;Shows how the brightness of a star changed while your Seestar measured it. The page is in the menu once you have measurements. In Advanced it is always there.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;To measure a star&lt;/b&gt;, open &lt;b&gt;Stargazing&lt;/b&gt; in the Seestar app, choose &lt;b&gt;Photometry&lt;/b&gt;, pick a star and press &lt;b&gt;Start Logging&lt;/b&gt;. Let it run for an hour or more. &lt;b&gt;Copy and sort&lt;/b&gt; then brings the measurements with your photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Brighter is up.&lt;/b&gt; The numbers are magnitudes: the smaller the number, the brighter the star.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Open circles&lt;/b&gt; are less reliable. Rest the mouse on one to see why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;The sentence under the graph&lt;/b&gt; says what changed. No clear change means that the differences are not larger than the measuring error.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Advanced&lt;/b&gt; adds a table, how far the star moved on the photos, error bars and averages, and saving as a picture, for a spreadsheet or for VStar.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Clouds, haze and the comparison stars can look like a change too, also from one night to the next. Measure the star again before you rely on it. Meridian only reads the measurements and never changes them.&lt;/p&gt;</source>
         <translation>&lt;p&gt;显示 Seestar 测量期间恒星亮度的变化。有了测量数据后，此页面就会出现在菜单中。在“高级”模式下始终显示。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;要测量恒星&lt;/b&gt;，请在 Seestar 应用中打开 &lt;b&gt;Stargazing&lt;/b&gt;，选择 &lt;b&gt;Photometry&lt;/b&gt;，选一颗恒星，然后按 &lt;b&gt;Start Logging&lt;/b&gt;。让它运行一小时以上。之后，&lt;b&gt;复制和整理&lt;/b&gt;会把测量数据连同照片一起带过来。&lt;/li&gt;&lt;li&gt;&lt;b&gt;越靠上越亮。&lt;/b&gt;数字是星等：数字越小，恒星越亮。&lt;/li&gt;&lt;li&gt;&lt;b&gt;空心圆&lt;/b&gt;表示不太可靠。将鼠标停在上面即可查看原因。&lt;/li&gt;&lt;li&gt;&lt;b&gt;图表下方的句子&lt;/b&gt;说明发生了什么变化。“没有明显变化”表示差异不大于测量误差。&lt;/li&gt;&lt;li&gt;&lt;b&gt;高级&lt;/b&gt;模式还提供表格、恒星在照片上的移动、误差棒和平均值，并可保存为图片、表格文件或 VStar 文件。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;云、薄雾和比较星也可能看起来像变化，不同夜晚之间也是如此。在相信结果之前，请再测量一次。Meridian 只读取测量数据，绝不会更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="98" />
+        <location filename="../qml/HelpPage.qml" line="101" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;All files&lt;/b&gt;: every photo with the details stored in it. Click a heading to sort, click a photo to open it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Totals&lt;/b&gt;: time spent on each object, and how many objects you have from each catalog.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt;: the darks, flats and bias frames you have, by camera, exposure and temperature.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky paths&lt;/b&gt;: how the objects you photographed cross your sky.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;这些页面在“高级”中。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;所有文件&lt;/b&gt;：所有照片及其中保存的信息。点击标题可排序，点击照片可打开。&lt;/li&gt;&lt;li&gt;&lt;b&gt;统计&lt;/b&gt;：每个天体的拍摄时长，以及各星表中你拍过多少天体。&lt;/li&gt;&lt;li&gt;&lt;b&gt;校准帧&lt;/b&gt;：你拥有的暗场、平场和偏置场，按相机、曝光和温度排列。&lt;/li&gt;&lt;li&gt;&lt;b&gt;天空轨迹&lt;/b&gt;：你拍过的天体如何划过天空。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="101" />
-        <location filename="../qml/HelpPage.qml" line="106" />
-        <location filename="../qml/HelpPage.qml" line="111" />
-        <location filename="../qml/HelpPage.qml" line="116" />
-        <location filename="../qml/HelpPage.qml" line="121" />
-        <location filename="../qml/HelpPage.qml" line="126" />
-        <location filename="../qml/HelpPage.qml" line="131" />
-        <location filename="../qml/HelpPage.qml" line="136" />
+        <location filename="../qml/HelpPage.qml" line="104" />
+        <location filename="../qml/HelpPage.qml" line="109" />
+        <location filename="../qml/HelpPage.qml" line="114" />
+        <location filename="../qml/HelpPage.qml" line="119" />
+        <location filename="../qml/HelpPage.qml" line="124" />
+        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="148" />
         <source>Create</source>
         <translation>制作</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="102" />
+        <location filename="../qml/HelpPage.qml" line="105" />
         <source>Making a picture</source>
         <translation>制作一张图片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="107" />
+        <location filename="../qml/HelpPage.qml" line="110" />
         <source>Flip through</source>
         <translation>快速翻看</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="108" />
+        <location filename="../qml/HelpPage.qml" line="111" />
         <source>&lt;p&gt;Plays the photos of one object one after another. Your eye quickly catches clouds, trails and blurry stars.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Space starts and stops, the arrow keys go one photo back or forward.&lt;/li&gt;&lt;li&gt;X marks a photo as rejected, or keeps it again.&lt;/li&gt;&lt;li&gt;Advanced also lets you pick a single night.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;一张接一张地播放同一个天体的照片。云、光迹和模糊的星点很快就能看出来。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;空格键开始和停止，方向键前进或后退一张。&lt;/li&gt;&lt;li&gt;X 键剔除一张照片，或重新保留它。&lt;/li&gt;&lt;li&gt;在“高级”中还可以只选某一个夜晚。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="112" />
+        <location filename="../qml/HelpPage.qml" line="115" />
         <source>More ways to combine</source>
         <translation>更多合成方式</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="113" />
+        <location filename="../qml/HelpPage.qml" line="116" />
         <source>&lt;p&gt;These choices are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Drizzle&lt;/b&gt; makes a larger picture with finer detail. Use it with 30 or more photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration masters&lt;/b&gt;: Median copes better with a few bad calibration frames.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Mosaics&lt;/b&gt;: blend the seams, even out the sky background, and place photos that share no stars by where the telescope pointed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Combine with Siril instead&lt;/b&gt; lets the free program Siril do the work and brings the finished picture back.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;这些选项在“高级”中。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Drizzle&lt;/b&gt; 生成更大、细节更精细的图片。适合有 30 张以上照片时使用。&lt;/li&gt;&lt;li&gt;&lt;b&gt;校准主帧&lt;/b&gt;：混有少量不好的校准帧时，“中位数”的效果更稳定。&lt;/li&gt;&lt;li&gt;&lt;b&gt;马赛克拼接&lt;/b&gt;：柔化接缝，均匀天空背景，并按望远镜的指向放置没有共同星点的照片。&lt;/li&gt;&lt;li&gt;&lt;b&gt;改用 Siril 合成&lt;/b&gt;让免费程序 Siril 来完成，再取回完成的图片。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="117" />
+        <location filename="../qml/HelpPage.qml" line="120" />
         <source>Finishing and saving</source>
         <translation>完成与保存</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="118" />
-        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes leftover sky glow and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;刚合成的图片看起来仍然发白、朦胧。打开它并按&lt;b&gt;完成图片&lt;/b&gt;：Meridian 会去除残留的天空辉光和偏绿色调，再提亮图片，让暗弱细节显现出来。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;裁掉边缘&lt;/b&gt;会裁掉黑色、不整齐的边框。&lt;/li&gt;&lt;li&gt;高级模式会为每个步骤显示一个滑块。&lt;/li&gt;&lt;li&gt;&lt;b&gt;保存为图片…&lt;/b&gt;按你看到的样子保存。JPEG 最适合分享，PNG 没有损失，TIFF 适合照片编辑软件。&lt;/li&gt;&lt;li&gt;原始文件永远不会改变。&lt;/li&gt;&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/HelpPage.qml" line="122" />
+        <location filename="../qml/HelpPage.qml" line="134" />
         <source>Best photos and comets</source>
         <translation>最好的照片与彗星</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="123" />
+        <location filename="../qml/HelpPage.qml" line="135" />
         <source>&lt;p&gt;Not every photo is equally good. &lt;b&gt;Let the best photos count more&lt;/b&gt; gives sharp, clear photos a bigger say. You can also leave out the weakest ones.&lt;/p&gt;&lt;p&gt;A comet moves between the stars, so it blurs in an ordinary picture. Turn on &lt;b&gt;This is a comet&lt;/b&gt;, press &lt;b&gt;Mark the comet…&lt;/b&gt; and click its bright head in an early and a late photo. Meridian follows it from there. The stars become short lines.&lt;/p&gt;</source>
         <translation>&lt;p&gt;照片的质量并不都一样。&lt;b&gt;让最好的照片占更大比重&lt;/b&gt;会让清晰通透的照片影响更大。你也可以去掉最差的照片。&lt;/p&gt;&lt;p&gt;彗星会在恒星之间移动，所以在普通合成中会变模糊。打开&lt;b&gt;这是彗星&lt;/b&gt;，按&lt;b&gt;标记彗星…&lt;/b&gt;，然后在一张较早和一张较晚的照片中点击它明亮的头部。之后 Meridian 会跟踪它。恒星会变成短线。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="127" />
+        <location filename="../qml/HelpPage.qml" line="139" />
         <source>Opening photos in Siril</source>
         <translation>在 Siril 中打开照片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="128" />
+        <location filename="../qml/HelpPage.qml" line="140" />
         <source>&lt;p&gt;&lt;b&gt;Open in Siril&lt;/b&gt; starts Siril with your photos already open. If Meridian cannot find Siril, it asks once where it is and remembers.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;One photo is opened where it is.&lt;/li&gt;&lt;li&gt;Several photos are copied first, so Siril cannot change your originals. The copies are in a folder called process, next to your photos. Delete them when you are done.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;在 Siril 中打开&lt;/b&gt;会启动 Siril 并打开你的照片。如果 Meridian 找不到 Siril，它会询问一次位置并记住。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;单张照片会在原位置打开。&lt;/li&gt;&lt;li&gt;多张照片会先复制，这样 Siril 就不会改动你的原始照片。副本放在照片旁边名为 process 的文件夹里。用完后可以删除。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="133" />
+        <location filename="../qml/HelpPage.qml" line="145" />
         <source>&lt;p&gt;Finds weak photos by comparing them with a good one. Choose a good photo or let Meridian recommend one, then each of the others is marked as good, borderline or rejected.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;It looks at the number of stars, their brightness, sharpness (FWHM) and roundness (eccentricity), and at the noise.&lt;/li&gt;&lt;li&gt;Conservative, Balanced and Aggressive set how strict it is. Custom lets you set each limit.&lt;/li&gt;&lt;li&gt;You can change any answer before it is applied.&lt;/li&gt;&lt;li&gt;In a mosaic, each photo is compared with others of the same part of the sky, and none of its parts is left empty.&lt;/li&gt;&lt;li&gt;You can stop at any time. What was measured is remembered.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;与一张好照片比较，找出效果不好的照片。你可以自己选一张好照片，也可以让 Meridian 推荐，然后其他每张都会标记为 “合格”“待定”或“剔除”。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;它会检查星点的数量、亮度、清晰度（FWHM）和圆度（偏心率），以及噪点。&lt;/li&gt;&lt;li&gt;“宽松”“均衡”和“严格”决定检查有多严。“自定义”可以逐项设定限值。&lt;/li&gt;&lt;li&gt;应用之前，任何判定都可以更改。&lt;/li&gt;&lt;li&gt;对于马赛克拼接，每张照片会与同一片天空的其他照片比较，不会有哪个部分变空。&lt;/li&gt;&lt;li&gt;随时可以停止。测量过的结果会保留。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="138" />
+        <location filename="../qml/HelpPage.qml" line="150" />
         <source>&lt;p&gt;When your photos cover several neighbouring parts of the sky, Meridian offers to join them into one wide picture or to use only the photos near the open one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Every photo gets its own place on the sky, found from its stars, so it does not matter how the telescope moved.&lt;/li&gt;&lt;li&gt;The sky background is matched, and the seams are blended.&lt;/li&gt;&lt;li&gt;A photo whose stars match no others is placed by where the telescope pointed, or left out, and Meridian says so.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;当照片覆盖天空中几个相邻的区域时，Meridian 会询问是把它们拼成一张宽幅图片，还是只使用打开的照片附近的照片。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;每张照片都根据其中的星点找到自己在天空中的位置，因此望远镜如何移动都没有关系。&lt;/li&gt;&lt;li&gt;会统一天空背景，并柔化接缝。&lt;/li&gt;&lt;li&gt;如果某张照片的星点与其他照片都不匹配，就按望远镜的指向放置或略过，Meridian 会加以说明。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="143" />
+        <location filename="../qml/HelpPage.qml" line="155" />
         <source>&lt;p&gt;&lt;b&gt;Best picks&lt;/b&gt; is a short list of bright, large objects that suit where you live, month by month. In Advanced you can also go night by night. &lt;b&gt;All objects&lt;/b&gt; is every one of the 13,000 and more in the catalog that is up that night.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Search by name, or show only galaxies, nebulae or star clusters.&lt;/li&gt;&lt;li&gt;Click a heading to sort. The brightest are first to begin with.&lt;/li&gt;&lt;li&gt;Click an object to read about it and see how long to photograph it.&lt;/li&gt;&lt;li&gt;The arrows at the top right change the month on Best picks and the night on the other pages, up to a year ahead.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;精选推荐&lt;/b&gt;是一份简短的列表，列出适合你所在地的明亮、较大的天体，按月显示。在“高级”中还可以逐晚查看。&lt;b&gt;所有天体&lt;/b&gt;则包括星表中 13,000 多个天体里当晚可见的每一个。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;按名称搜索，或只显示星系、星云或星团。&lt;/li&gt;&lt;li&gt;点击标题可排序。一开始最亮的排在最前。&lt;/li&gt;&lt;li&gt;点击天体可阅读介绍，并查看建议拍摄多久。&lt;/li&gt;&lt;li&gt;右上角的箭头在精选推荐中更换月份，在其他页面中更换夜晚，最多提前一年。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="147" />
+        <location filename="../qml/HelpPage.qml" line="159" />
         <source>Pictures on Best picks</source>
         <translation>精选推荐中的图片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="148" />
+        <location filename="../qml/HelpPage.qml" line="160" />
         <source>&lt;p&gt;If you have already combined photos of an object, Best picks shows your own picture. Otherwise it shows one from Wikipedia, with the name of its maker.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;Settings&lt;/b&gt; you can choose &lt;b&gt;Always Wikipedia&lt;/b&gt; or &lt;b&gt;Drawings only&lt;/b&gt; instead. With Drawings only, no pictures are fetched from the internet.&lt;/p&gt;</source>
         <translation>&lt;p&gt;如果你已经合成过某个天体的照片，精选推荐会显示你自己的图片。否则会显示 Wikipedia 上的图片，并注明作者。&lt;/p&gt;&lt;p&gt;在&lt;b&gt;设置&lt;/b&gt;中，你可以改选&lt;b&gt;始终使用 Wikipedia&lt;/b&gt;或&lt;b&gt;仅插图&lt;/b&gt;。选择“仅插图”时，不会从互联网获取任何图片。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="152" />
+        <location filename="../qml/HelpPage.qml" line="164" />
         <source>Planets and comets</source>
         <translation>行星与彗星</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="165" />
         <source>&lt;p&gt;This page lists the Moon, the planets and the brighter comets that are up that night, with the best time and the direction to look.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The Moon and the planets are worked out on your computer, so they also work without internet.&lt;/li&gt;&lt;li&gt;Comets need a list of their orbits, which Meridian fetches every few days. Without internet it uses the last list it kept.&lt;/li&gt;&lt;li&gt;How bright a comet will be is an estimate. Comets often surprise.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;此页面列出当晚可见的月亮、行星和较亮的彗星，以及最佳时间和观看方向。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;月亮和行星的位置在你的电脑上计算，所以没有互联网也能使用。&lt;/li&gt;&lt;li&gt;彗星需要一份轨道列表，Meridian 每隔几天获取一次。没有互联网时，会使用上次保存的列表。&lt;/li&gt;&lt;li&gt;彗星的亮度只是估计。彗星常常出人意料。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="157" />
+        <location filename="../qml/HelpPage.qml" line="169" />
         <source>Without internet</source>
         <translation>没有互联网时</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="170" />
         <source>&lt;p&gt;Meridian keeps the weather, descriptions, pictures and comet orbits it has looked up, so what you have seen before still works without internet. Old weather is replaced as soon as you are online again.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Settings ▸ From the internet&lt;/b&gt; shows how much space this takes. &lt;b&gt;Clear&lt;/b&gt; deletes it, and turning the switch off keeps nothing at all. Your own photos and stacks are never touched.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Meridian 会保存查询过的天气、介绍、图片和彗星轨道，所以你看过的内容在没有互联网时仍可使用。重新联网后，旧的天气会马上更新。&lt;/p&gt;&lt;p&gt;&lt;b&gt;设置 ▸ 来自互联网&lt;/b&gt;显示这些内容占用多少空间。按&lt;b&gt;清除&lt;/b&gt;可将其删除；关闭开关后则什么都不保存。你自己的照片和叠加图片绝不会受影响。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="175" />
         <source>&lt;p&gt;&lt;b&gt;Add to plan&lt;/b&gt; puts an object on the night you have chosen. &lt;b&gt;Plan ahead&lt;/b&gt; shows the whole calendar with weather and the Moon.&lt;/p&gt;&lt;p&gt;The list under the calendar shows the chosen night. Every object there has a start and an end that you can set to the minute, always between sunset and sunrise at your place.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;加入计划&lt;/b&gt;会把天体放到你选择的那一晚。&lt;b&gt;提前计划&lt;/b&gt;显示整个日历，以及天气和月亮。&lt;/p&gt;&lt;p&gt;日历下方的列表显示所选的那一晚。其中每个天体都有开始和结束时间，可以精确到分钟，但始终在你所在地的日落与日出之间。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="322" />
+        <location filename="../qml/HelpPage.qml" line="341" />
         <source>Shows only the topics with this word in them.</source>
         <translation>只显示包含此词的主题。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="356" />
+        <location filename="../qml/HelpPage.qml" line="375" />
         <source>Shows this topic on the left.</source>
         <translation>在左侧显示此主题。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="132" />
+        <location filename="../qml/HelpPage.qml" line="144" />
         <source>Check photos</source>
         <translation>检查照片</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="55" />
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution by hand</source>
+        <translation>手动去除光污染</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="16" />
+        <source>Light pollution</source>
+        <translation>光污染</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="57" />
         <source>Guides</source>
         <translation>指南</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="57" />
+        <location filename="../qml/HelpPage.qml" line="59" />
         <source>&lt;p&gt;Every page has a guide that leads you through it one step at a time. It marks the button each step is about, and moves on when you have done the step. It never covers the page and never does anything for you.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Show me how&lt;/b&gt; starts it the first time you open a page. &lt;b&gt;Not now&lt;/b&gt; puts it away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Guide&lt;/b&gt;, at the top of a page, opens it again where you left it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Escape&lt;/b&gt; closes it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Turn off guides&lt;/b&gt; stops them from appearing by themselves.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show guides again&lt;/b&gt;, at the top of this page, starts all of them afresh.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Rest the mouse on anything to see what it does. You can turn that off in Settings.&lt;/p&gt;&lt;p&gt;Choose one here to start it. A tick means that you have finished it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;每个页面都有分步指南，引导你逐步操作。指南会标出当前步骤对应的按钮，并在你完成后继续下一步。它不会遮挡页面，也不会代替你操作。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;教我怎么做&lt;/b&gt;会在你首次打开页面时启动指南。按&lt;b&gt;暂时不看&lt;/b&gt;可将其收起。&lt;/li&gt;&lt;li&gt;页面顶部的&lt;b&gt;指南&lt;/b&gt;可从上次停下的位置重新打开。&lt;/li&gt;&lt;li&gt;按&lt;b&gt;Esc&lt;/b&gt;可关闭指南。&lt;/li&gt;&lt;li&gt;&lt;b&gt;关闭指南&lt;/b&gt;可阻止指南自动显示。&lt;/li&gt;&lt;li&gt;点击此页面顶部的&lt;b&gt;重新显示指南&lt;/b&gt;，可从头开始所有指南。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;将鼠标停在任意项目上即可查看说明。可以在“设置”中关闭此功能。&lt;/p&gt;&lt;p&gt;在这里选择一个指南并开始。勾号表示已完成。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="88" />
+        <location filename="../qml/HelpPage.qml" line="91" />
         <source>&lt;p&gt;Shows what you photographed each night, with the weather and the Moon. Switch between a month, a week and three days. Click a name to list its files. Photos taken after midnight belong to the evening before.&lt;/p&gt;</source>
         <translation>&lt;p&gt;显示你每晚拍摄的内容，以及天气和月亮。可在一个月、一周和三天之间切换。点击名称可列出其文件。午夜之后拍摄的照片算在前一晚。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="103" />
+        <location filename="../qml/HelpPage.qml" line="106" />
         <source>&lt;p&gt;Pick an object, press &lt;b&gt;Continue to combining&lt;/b&gt;, then &lt;b&gt;Combine the photos&lt;/b&gt;. Meridian lines the photos up on their stars and averages them, so faint detail comes through.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sigma-clipped average&lt;/b&gt; also removes satellite and aeroplane trails. It needs 4 photos or more.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Output&lt;/b&gt; is colour when your camera takes colour photos.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Calibration frames&lt;/b&gt; are found by themselves in folders beside your photos. A Seestar does not need them.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The result is a new FITS file. It looks dark in other programs until it is stretched there.&lt;/p&gt;</source>
         <translation>&lt;p&gt;选择一个天体，按&lt;b&gt;继续合成&lt;/b&gt;，再按&lt;b&gt;合成照片&lt;/b&gt;。Meridian 会按星点对齐照片并取平均，让暗淡的细节显现。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sigma 裁剪平均&lt;/b&gt;还能去除卫星和飞机的轨迹。至少需要 4 张照片。&lt;/li&gt;&lt;li&gt;如果你的相机拍彩色照片，&lt;b&gt;输出&lt;/b&gt;就是彩色。&lt;/li&gt;&lt;li&gt;&lt;b&gt;校准帧&lt;/b&gt;会自动在照片旁边的文件夹中查找。Seestar 不需要它们。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;结果是一个新的 FITS 文件。在其他软件中，拉伸之前它看起来会很暗。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="137" />
+        <location filename="../qml/HelpPage.qml" line="121" />
+        <source>&lt;p&gt;A combined picture still looks pale and hazy. Open it and press &lt;b&gt;Finish the picture&lt;/b&gt;: Meridian removes light pollution and green tint, then brightens the picture so faint detail shows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Remove light pollution&lt;/b&gt; is then on &lt;b&gt;Automatic&lt;/b&gt;, and the line below it says what Meridian chose. &lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. &lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. &lt;b&gt;Off&lt;/b&gt; leaves the glow in the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trim the edges&lt;/b&gt; cuts off the black, ragged border.&lt;/li&gt;&lt;li&gt;Advanced shows a slider for each step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save as a picture…&lt;/b&gt; keeps it as you see it. JPEG is best for sharing, PNG loses nothing, TIFF is for photo editors.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Save for Siril&lt;/b&gt; makes a new FITS file with the glow removed, for more work in Siril.&lt;/li&gt;&lt;li&gt;The original file is never changed.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;刚合成的图片看起来仍然发白、朦胧。打开它并按&lt;b&gt;完成图片&lt;/b&gt;：Meridian 会去除光污染和偏绿色调，再提亮图片，让暗弱细节显现出来。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;此时&lt;b&gt;去除光污染&lt;/b&gt;会设为&lt;b&gt;自动&lt;/b&gt;，下面一行说明 Meridian 选择了什么。&lt;b&gt;温和&lt;/b&gt;去除大范围的均匀辉光。&lt;b&gt;强力&lt;/b&gt;还会去除有颜色的角落和斑块。&lt;b&gt;关闭&lt;/b&gt;会在图片中保留辉光。&lt;/li&gt;&lt;li&gt;&lt;b&gt;裁掉边缘&lt;/b&gt;会裁掉黑色、不整齐的边框。&lt;/li&gt;&lt;li&gt;高级模式会为每个步骤显示一个滑块。&lt;/li&gt;&lt;li&gt;&lt;b&gt;保存为图片…&lt;/b&gt;按你看到的样子保存。JPEG 最适合分享，PNG 没有损失，TIFF 适合照片编辑软件。&lt;/li&gt;&lt;li&gt;&lt;b&gt;为 Siril 保存&lt;/b&gt;会生成去除辉光后的新 FITS 文件，供你在 Siril 中继续处理。&lt;/li&gt;&lt;li&gt;原始文件永远不会改变。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="125" />
+        <source>Removing light pollution</source>
+        <translation>如何去除光污染</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="127" />
+        <source>&lt;p&gt;Lamps, towns and the Moon make the sky brighter. In a picture this shows as a glow, often stronger on one side or coloured in a corner. Meridian measures the empty sky between the objects, works out the glow from it and takes it away. You find this on the left in the Photo viewer.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Automatic&lt;/b&gt; looks at the picture and chooses Gentle or Strong. The line below says which, and why.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Gentle&lt;/b&gt; removes a wide, even glow. It is best when a nebula or a large galaxy fills most of the picture.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Strong&lt;/b&gt; also removes coloured corners and patches. It is best when there is plenty of empty sky. It can take faint nebula away.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Before / after&lt;/b&gt; shows the picture with the glow still in it, for as long as you hold it.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;灯光、城镇和月亮会让天空变亮。在图片中，这表现为一片辉光，往往一侧更强，或在角落里带有颜色。Meridian 测量天体之间的空白天空，由此计算出辉光并将其去除。它位于照片查看器的左侧。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;自动&lt;/b&gt;会查看图片，并选择“温和”或“强力”。下面一行会说明是哪一个以及原因。&lt;/li&gt;&lt;li&gt;&lt;b&gt;温和&lt;/b&gt;去除大范围的均匀辉光。最适合星云或大型星系占据大部分画面的情况。&lt;/li&gt;&lt;li&gt;&lt;b&gt;强力&lt;/b&gt;还会去除有颜色的角落和斑块。最适合空白天空充足的情况。它可能会去掉暗淡的星云。&lt;/li&gt;&lt;li&gt;按住&lt;b&gt;处理前 / 处理后&lt;/b&gt;时，会显示仍有辉光的图片。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="128" />
+        <source>&lt;p&gt;&lt;b&gt;Why does a picture full of nebula stay on Gentle?&lt;/b&gt; It has hardly any empty sky to measure. Faint nebula then looks just like glow, and Strong would take it away. Gentle may leave a little glow, but it keeps your nebula.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;为什么布满星云的图片会保持“温和”？&lt;/b&gt;因为几乎没有空白天空可以测量。这时暗淡的星云看起来和辉光一样，“强力”会把它去掉。“温和”可能会留下一点辉光，但会保留你的星云。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="129" />
+        <source>&lt;p&gt;&lt;b&gt;Light pollution tools&lt;/b&gt;, in Advanced, let you do it by hand:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Glow only&lt;/b&gt; shows what is taken away. If you can see your object in it, too much is removed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Show measuring points&lt;/b&gt; marks where the sky is measured. You can add, move and remove points.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Protect an area&lt;/b&gt; keeps something out of the measuring.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Shape of the glow&lt;/b&gt; and the sliders set how closely the glow is followed.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Copy settings&lt;/b&gt; takes your settings to another picture. &lt;b&gt;Back to automatic&lt;/b&gt; clears them.&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation>&lt;p&gt;使用高级模式中的&lt;b&gt;光污染工具&lt;/b&gt;，可以手动处理：&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;仅辉光&lt;/b&gt;显示被去除的内容。如果能看到你的天体，说明去除得太多。&lt;/li&gt;&lt;li&gt;&lt;b&gt;显示测量点&lt;/b&gt;标出测量天空的位置。你可以添加、移动和删除点。&lt;/li&gt;&lt;li&gt;&lt;b&gt;保护一个区域&lt;/b&gt;让某个部分不参与测量。&lt;/li&gt;&lt;li&gt;&lt;b&gt;辉光的形状&lt;/b&gt;和滑块决定贴合辉光的精细程度。&lt;/li&gt;&lt;li&gt;&lt;b&gt;复制设置&lt;/b&gt;可把你的设置用于另一张图片。&lt;b&gt;恢复自动&lt;/b&gt;会清除它们。&lt;/li&gt;&lt;/ul&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="130" />
+        <source>&lt;p&gt;&lt;b&gt;Save for Siril&lt;/b&gt; puts a new FITS file beside the original, with &lt;b&gt;_no-glow&lt;/b&gt; at the end of its name. The original is never changed. All of this works on FITS files only, not on JPEGs.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;为 Siril 保存&lt;/b&gt;会在原始文件旁边放一个新的 FITS 文件，文件名末尾带有 &lt;b&gt;_no-glow&lt;/b&gt;。原始文件永远不会改变。这些功能只适用于 FITS 文件，不适用于 JPEG。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="149" />
         <source>Mosaics</source>
         <translation>马赛克拼接</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="141" />
-        <location filename="../qml/HelpPage.qml" line="146" />
-        <location filename="../qml/HelpPage.qml" line="151" />
-        <location filename="../qml/HelpPage.qml" line="156" />
-        <location filename="../qml/HelpPage.qml" line="161" />
-        <location filename="../qml/HelpPage.qml" line="166" />
-        <location filename="../qml/HelpPage.qml" line="171" />
+        <location filename="../qml/HelpPage.qml" line="153" />
+        <location filename="../qml/HelpPage.qml" line="158" />
+        <location filename="../qml/HelpPage.qml" line="163" />
+        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="183" />
         <source>Tonight</source>
         <translation>今晚</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="142" />
+        <location filename="../qml/HelpPage.qml" line="154" />
         <source>Best picks and All objects</source>
         <translation>精选推荐和所有天体</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="162" />
+        <location filename="../qml/HelpPage.qml" line="174" />
         <source>Planning ahead</source>
         <translation>提前做计划</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="167" />
+        <location filename="../qml/HelpPage.qml" line="179" />
         <source>Changing a planned time</source>
         <translation>更改计划的时间</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="168" />
+        <location filename="../qml/HelpPage.qml" line="180" />
         <source>&lt;p&gt;In the list under the calendar, type a time or use the − and + buttons. The up and down keys change it by a minute, Page Up and Page Down by 15.&lt;/p&gt;&lt;p&gt;In &lt;b&gt;3 days&lt;/b&gt; you can also drag a planned time to move it, or drag one of its ends. Times that overlap get a red outline. To remove one, click its × or right-click it and choose &lt;b&gt;Remove this time&lt;/b&gt;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在日历下方的列表中，输入时间，或使用 − 和 + 按钮。上下方向键每次改变 1 分钟，Page Up 和 Page Down 每次改变 15 分钟。&lt;/p&gt;&lt;p&gt;在&lt;b&gt;3 天&lt;/b&gt;中，还可以拖动计划的时间段来移动它，或拖动它的一端。重叠的时间段会显示红色边框。要移除某个时间段，点击它的 ×，或右键点击并选择&lt;b&gt;移除这个时间段&lt;/b&gt;。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="172" />
+        <location filename="../qml/HelpPage.qml" line="184" />
         <source>My view and Sky map</source>
         <translation>我的视野和星图</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="173" />
+        <location filename="../qml/HelpPage.qml" line="185" />
         <source>&lt;p&gt;These pages are in Advanced.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;My view&lt;/b&gt;: turn off the directions blocked by trees or buildings, set how low you can see, and see how dark your sky is on the Bortle scale. Meridian estimates it from a satellite picture of the lights around you, and you can correct it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sky map&lt;/b&gt;: the whole sky above you. Drag to look around, scroll to zoom, click an object to choose it.&lt;/li&gt;&lt;/ul&gt;</source>
         <translation>&lt;p&gt;这些页面在“高级”中。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;我的视野&lt;/b&gt;：关闭被树木或建筑物挡住的方向，设置你能看到多低，并按波特尔等级查看你那里的天空有多暗。Meridian 会根据周围灯光的卫星图像估算，你也可以更正。&lt;/li&gt;&lt;li&gt;&lt;b&gt;星图&lt;/b&gt;：你头顶的整个天空。拖动可环顾四周，滚动可缩放，点击可选择天体。&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="176" />
-        <location filename="../qml/HelpPage.qml" line="181" />
+        <location filename="../qml/HelpPage.qml" line="188" />
+        <location filename="../qml/HelpPage.qml" line="193" />
         <source>Tools</source>
         <translation>工具</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="177" />
+        <location filename="../qml/HelpPage.qml" line="189" />
         <source>Reports</source>
         <translation>报告</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="178" />
+        <location filename="../qml/HelpPage.qml" line="190" />
         <source>&lt;p&gt;Save a printable report, or spreadsheets (CSV) of your objects or of every photo.&lt;/p&gt;</source>
         <translation>&lt;p&gt;保存可打印的报告，或列出天体、所有照片的表格（CSV）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="182" />
+        <location filename="../qml/HelpPage.qml" line="194" />
         <source>File tools and Activity log</source>
         <translation>文件工具和操作记录</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="183" />
+        <location filename="../qml/HelpPage.qml" line="195" />
         <source>&lt;p&gt;In Advanced. Each tool does one job on every folder in your list.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril Prep&lt;/b&gt;: makes lights, darks, flats and biases folders.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Organize stacked files&lt;/b&gt;: moves finished stacks into a Stacked folder.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Find JPEGs&lt;/b&gt;: lists them, and can move them to the Trash.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove empty folders&lt;/b&gt;: tidies up afterwards.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The Activity log lists what was done.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在“高级”中。每个工具对列表中的所有文件夹做一件事。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Siril 准备&lt;/b&gt;：建立 lights、darks、flats 和 biases 文件夹。&lt;/li&gt;&lt;li&gt;&lt;b&gt;整理叠加后的文件&lt;/b&gt;：把叠加好的图片移到 Stacked 文件夹。&lt;/li&gt;&lt;li&gt;&lt;b&gt;查找 JPEG&lt;/b&gt;：列出它们，并可移到回收站。&lt;/li&gt;&lt;li&gt;&lt;b&gt;删除空文件夹&lt;/b&gt;：最后清理一下。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;“操作记录”会列出做过的事。&lt;/p&gt;</translation>
     </message>
     <message>
+        <location filename="../qml/HelpPage.qml" line="254" />
+        <source>Show me</source>
+        <translation>带我去看</translation>
+    </message>
+    <message>
         <location filename="../qml/HelpPage.qml" line="255" />
+        <source>Opens the Photo viewer with a guide that shows you how, one step at a time.</source>
+        <translation>打开照片查看器，并用指南一步一步教你操作。</translation>
+    </message>
+    <message>
+        <location filename="../qml/HelpPage.qml" line="274" />
         <source>You have finished this guide.</source>
         <translation>你已完成此指南。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="286" />
+        <location filename="../qml/HelpPage.qml" line="305" />
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="288" />
+        <location filename="../qml/HelpPage.qml" line="307" />
         <source>Opens the page with its guide. If you left it halfway, it goes on from there.</source>
         <translation>打开带指南的页面。如果上次看到一半，会从那里继续。</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="289" />
+        <location filename="../qml/HelpPage.qml" line="308" />
         <source>Finished</source>
         <translation>已完成</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="314" />
+        <location filename="../qml/HelpPage.qml" line="333" />
         <source>Help Topics</source>
         <translation>帮助主题</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="321" />
+        <location filename="../qml/HelpPage.qml" line="340" />
         <source>Search help…</source>
         <translation>搜索帮助…</translation>
     </message>
     <message>
-        <location filename="../qml/HelpPage.qml" line="83" />
+        <location filename="../qml/HelpPage.qml" line="85" />
         <source>&lt;p&gt;&lt;b&gt;Sort&lt;/b&gt; at the top of Objects chooses which objects come first: the newest, those with the most photos or the most disk space, the best ones tonight, the best known or the brightest.&lt;/p&gt;</source>
         <translation>&lt;p&gt;“天体”页面顶部的&lt;b&gt;排序&lt;/b&gt;决定哪些天体排在前面：最新的、照片最多的、占用空间最大的、今晚最适合的、最有名的或最亮的。&lt;/p&gt;</translation>
     </message>
@@ -6457,190 +7251,190 @@ or the data exceeds the 512 MB safety limit.</source>
         <translation>信号</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="254" />
+        <location filename="../qml/LightCurvesPage.qml" line="259" />
         <source>Every measurement, one below the other. A circle marks the less reliable ones.</source>
         <translation>逐行列出所有测量。圆圈标出不太可靠的测量。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="265" />
+        <location filename="../qml/LightCurvesPage.qml" line="279" />
         <source>Table of the measurements</source>
         <translation>测量表格</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>Pixels away from its usual place</source>
         <translation>与平常位置相差的像素</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="315" />
+        <location filename="../qml/LightCurvesPage.qml" line="329" />
         <source>brighter</source>
         <translation>更亮</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="323" />
+        <location filename="../qml/LightCurvesPage.qml" line="337" />
         <source>less reliable</source>
         <translation>不太可靠</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="344" />
+        <location filename="../qml/LightCurvesPage.qml" line="358" />
         <source>Graph of the brightness</source>
         <translation>亮度图表</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="382" />
+        <location filename="../qml/LightCurvesPage.qml" line="396" />
         <source>%1, %2 pixels away</source>
         <translation>%1，偏离 %2 像素</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="383" />
+        <location filename="../qml/LightCurvesPage.qml" line="397" />
         <source>%1, magnitude %2</source>
         <translation>%1，星等 %2</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="384" />
+        <location filename="../qml/LightCurvesPage.qml" line="398" />
         <source>%1, magnitude %2 ± %3</source>
         <translation>%1，星等 %2 ± %3</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="385" />
+        <location filename="../qml/LightCurvesPage.qml" line="399" />
         <source>Less reliable: the star was hard to see.</source>
         <translation>不太可靠：恒星很难看清。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="386" />
+        <location filename="../qml/LightCurvesPage.qml" line="400" />
         <source>Less reliable: large measuring error.</source>
         <translation>不太可靠：测量误差较大。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="387" />
+        <location filename="../qml/LightCurvesPage.qml" line="401" />
         <source>Less reliable: no measuring error was saved.</source>
         <translation>不太可靠：没有保存测量误差。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="418" />
+        <location filename="../qml/LightCurvesPage.qml" line="432" />
         <source>The nights are not equally bright. That can come from the star, but also from the weather or the comparison stars.</source>
         <translation>各个夜晚的亮度不同。可能是恒星本身的变化，也可能来自天气或比较星。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="425" />
+        <location filename="../qml/LightCurvesPage.qml" line="439" />
         <source>Magnitude is the measure of brightness: the smaller the number, the brighter the star. Clouds and haze can look like a change too.</source>
         <translation>星等是亮度的量度：数字越小，恒星越亮。云和薄雾也可能看起来像变化。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="446" />
+        <location filename="../qml/LightCurvesPage.qml" line="460" />
         <source>1 measurement file could not be read. It was left as it is.</source>
         <translation>有 1 个测量文件无法读取。文件保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="447" />
+        <location filename="../qml/LightCurvesPage.qml" line="461" />
         <source>%1 measurement files could not be read. They were left as they are.</source>
         <translation>有 %1 个测量文件无法读取。文件保持原样。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Saves the graph as you see it now, for sharing.</source>
         <translation>按当前显示的样子保存图表，便于分享。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="457" />
+        <location filename="../qml/LightCurvesPage.qml" line="471" />
         <source>Choose Graph or Movement first. The table can be saved for a spreadsheet.</source>
         <translation>请先选择“图表”或“移动”。表格可以保存为电子表格。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="458" />
+        <location filename="../qml/LightCurvesPage.qml" line="472" />
         <source>Graph as a picture…</source>
         <translation>图表存为图片…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="463" />
+        <location filename="../qml/LightCurvesPage.qml" line="477" />
         <source>Saves every measurement. Spreadsheet programs can open it.</source>
         <translation>保存所有测量。可以用表格软件打开。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="464" />
+        <location filename="../qml/LightCurvesPage.qml" line="478" />
         <source>Table for a spreadsheet…</source>
         <translation>电子表格…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="468" />
+        <location filename="../qml/LightCurvesPage.qml" line="482" />
         <source>Saves time, brightness and error for VStar, a free program for variable stars. Less reliable measurements are left out.</source>
         <translation>为 VStar 保存时间、亮度和误差。VStar 是一款用于变星的免费软件。不太可靠的测量不会包含在内。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="469" />
+        <location filename="../qml/LightCurvesPage.qml" line="483" />
         <source>File for VStar…</source>
         <translation>VStar 文件…</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="487" />
-        <location filename="../qml/LightCurvesPage.qml" line="497" />
+        <location filename="../qml/LightCurvesPage.qml" line="501" />
+        <location filename="../qml/LightCurvesPage.qml" line="511" />
         <source>Line through the measurements</source>
         <translation>穿过测量点的线</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="491" />
+        <location filename="../qml/LightCurvesPage.qml" line="505" />
         <source>Averages make a faint change easier to see. Too long an average hides a short one.</source>
         <translation>平均值让微弱的变化更容易看清。平均时间太长会掩盖短暂的变化。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>No line, every measurement</source>
         <translation>不画线，显示所有测量</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of 1 minute</source>
         <translation>1 分钟平均</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="494" />
+        <location filename="../qml/LightCurvesPage.qml" line="508" />
         <source>Average of %1 minutes</source>
         <translation>%1 分钟平均</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="503" />
+        <location filename="../qml/LightCurvesPage.qml" line="517" />
         <source>Shows how uncertain each value is.</source>
         <translation>显示每个数值有多不确定。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="505" />
+        <location filename="../qml/LightCurvesPage.qml" line="519" />
         <source>Error bars</source>
         <translation>误差棒</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="512" />
+        <location filename="../qml/LightCurvesPage.qml" line="526" />
         <source>Takes the open circles out of the graph. Nothing is deleted.</source>
         <translation>从图表中去掉空心圆。不会删除任何数据。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="514" />
+        <location filename="../qml/LightCurvesPage.qml" line="528" />
         <source>Hide less reliable measurements</source>
         <translation>隐藏不太可靠的测量</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="519" />
-        <location filename="../qml/LightCurvesPage.qml" line="528" />
+        <location filename="../qml/LightCurvesPage.qml" line="533" />
+        <location filename="../qml/LightCurvesPage.qml" line="542" />
         <source>Less reliable when the signal is below</source>
         <translation>信号低于此值时不太可靠</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="523" />
+        <location filename="../qml/LightCurvesPage.qml" line="537" />
         <source>The signal says how well the star stands out from the background. 10 is a good start.</source>
         <translation>信号表示恒星在背景中有多突出。可以先用 10。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="532" />
-        <location filename="../qml/LightCurvesPage.qml" line="542" />
+        <location filename="../qml/LightCurvesPage.qml" line="546" />
+        <location filename="../qml/LightCurvesPage.qml" line="556" />
         <source>Less reliable when the error is above</source>
         <translation>误差高于此值时不太可靠</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="536" />
+        <location filename="../qml/LightCurvesPage.qml" line="550" />
         <source>The error is in magnitudes. These two limits also decide which measurements count for the sentence below the graph.</source>
         <translation>误差以星等为单位。这两个限值也决定图表下方的句子采用哪些测量。</translation>
     </message>
     <message>
-        <location filename="../qml/LightCurvesPage.qml" line="539" />
+        <location filename="../qml/LightCurvesPage.qml" line="553" />
         <source>No limit</source>
         <translation>无限制</translation>
     </message>
@@ -6820,292 +7614,292 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>MainMenu</name>
     <message>
-        <location filename="../qml/MainMenu.qml" line="33" />
+        <location filename="../qml/MainMenu.qml" line="36" />
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="34" />
+        <location filename="../qml/MainMenu.qml" line="37" />
         <source>Bring photos in, add folders, stop what is running, settings and closing.</source>
         <translation>导入照片、添加文件夹、停止正在运行的任务、调整设置或退出。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy and Sort Photos…</source>
         <translation>复制和整理照片…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="36" />
+        <location filename="../qml/MainMenu.qml" line="39" />
         <source>Copy photos from your telescope, or sort the ones on this computer.</source>
         <translation>从望远镜复制照片，或整理电脑上的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Add Folder…</source>
         <translation>添加文件夹…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="37" />
+        <location filename="../qml/MainMenu.qml" line="40" />
         <source>Choose a folder with photos. Meridian only reads it.</source>
         <translation>选择一个存有照片的文件夹。Meridian 只会读取它。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="39" />
+        <location filename="../qml/MainMenu.qml" line="42" />
         <source>Look for New Photos</source>
         <translation>查找新照片</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Add a folder first.</source>
         <translation>请先添加文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="40" />
+        <location filename="../qml/MainMenu.qml" line="43" />
         <source>Looks through the folders in your list for photos that were added or removed.</source>
         <translation>检查列表中的文件夹，查找新增或移除的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="46" />
+        <location filename="../qml/MainMenu.qml" line="49" />
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Stops everything Meridian is doing. What is already done stays.</source>
         <translation>停止 Meridian 正在进行的所有操作。已完成的内容会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="47" />
+        <location filename="../qml/MainMenu.qml" line="50" />
         <source>Nothing is running now.</source>
         <translation>当前没有正在运行的任务。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Settings…</source>
         <translation>设置…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="54" />
+        <location filename="../qml/MainMenu.qml" line="57" />
         <source>Language, clock, folders, updates and more.</source>
         <translation>设置语言、时钟、文件夹、更新等内容。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Exit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="55" />
+        <location filename="../qml/MainMenu.qml" line="58" />
         <source>Closes Meridian. Jobs that are running are stopped.</source>
         <translation>退出 Meridian。正在运行的任务会停止。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="59" />
+        <location filename="../qml/MainMenu.qml" line="62" />
         <source>&amp;Go</source>
         <translation>前往(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="60" />
+        <location filename="../qml/MainMenu.qml" line="63" />
         <source>Every section, with its keyboard shortcut.</source>
         <translation>显示所有版块及其键盘快捷键。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Back</source>
         <translation>后退</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>Goes back to the page you had open before.</source>
         <translation>返回之前打开的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="62" />
+        <location filename="../qml/MainMenu.qml" line="65" />
         <source>There is no earlier page yet.</source>
         <translation>还没有更早的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Forward</source>
         <translation>前进</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Goes to the page you came back from.</source>
         <translation>返回你离开前所在的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="63" />
+        <location filename="../qml/MainMenu.qml" line="66" />
         <source>Works after you have gone back.</source>
         <translation>返回上一页后即可使用。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="65" />
+        <location filename="../qml/MainMenu.qml" line="68" />
         <source>Get Ready</source>
         <translation>准备</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="66" />
+        <location filename="../qml/MainMenu.qml" line="69" />
         <source>My Photos</source>
         <translation>我的照片</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="67" />
+        <location filename="../qml/MainMenu.qml" line="70" />
         <source>Create</source>
         <translation>制作</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="68" />
+        <location filename="../qml/MainMenu.qml" line="71" />
         <source>Tonight</source>
         <translation>今晚</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="69" />
+        <location filename="../qml/MainMenu.qml" line="72" />
         <source>Tools</source>
         <translation>工具</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="71" />
+        <location filename="../qml/MainMenu.qml" line="74" />
         <source>All Objects Tonight</source>
         <translation>今晚的所有天体</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="72" />
+        <location filename="../qml/MainMenu.qml" line="75" />
         <source>Sky Map</source>
         <translation>星图</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="76" />
+        <location filename="../qml/MainMenu.qml" line="79" />
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="77" />
+        <location filename="../qml/MainMenu.qml" line="80" />
         <source>How much Meridian shows, and pages in their own window.</source>
         <translation>设置 Meridian 的显示内容，以及哪些页面在独立窗口中打开。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="80" />
+        <location filename="../qml/MainMenu.qml" line="83" />
         <source>Show Advanced Tools</source>
         <translation>显示高级工具</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="81" />
+        <location filename="../qml/MainMenu.qml" line="84" />
         <source>Shows or hides the extra pages, choices and numbers. The same as Advanced in the side menu.</source>
         <translation>显示或隐藏额外页面、选项和数值。与侧边菜单中的“高级”相同。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="91" />
+        <location filename="../qml/MainMenu.qml" line="94" />
         <source>Open This Page in Its Own Window</source>
         <translation>在单独的窗口中打开此页面</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>Moves this page to a second window. Close that window to bring it back.</source>
         <translation>将此页面移到另一个窗口。关闭该窗口即可移回来。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="92" />
+        <location filename="../qml/MainMenu.qml" line="95" />
         <source>The photo pages always stay in this window.</source>
         <translation>照片页面始终在此窗口中打开。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="98" />
+        <location filename="../qml/MainMenu.qml" line="101" />
         <source>Photo Calendar</source>
         <translation>照片日历</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="99" />
+        <location filename="../qml/MainMenu.qml" line="102" />
         <source>How many days the photo calendar shows at once.</source>
         <translation>照片日历一次显示多少天。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="102" />
+        <location filename="../qml/MainMenu.qml" line="105" />
         <source>Month</source>
         <translation>月</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="103" />
+        <location filename="../qml/MainMenu.qml" line="106" />
         <source>Opens the calendar with a whole month at once.</source>
         <translation>打开按整月显示的日历。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="110" />
+        <location filename="../qml/MainMenu.qml" line="113" />
         <source>Week</source>
         <translation>周</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="111" />
+        <location filename="../qml/MainMenu.qml" line="114" />
         <source>Opens the calendar with seven days, and more about each night.</source>
         <translation>打开按七天显示的日历，并显示每晚的更多信息。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="118" />
+        <location filename="../qml/MainMenu.qml" line="121" />
         <source>Three Days</source>
         <translation>三天</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="119" />
+        <location filename="../qml/MainMenu.qml" line="122" />
         <source>Opens the calendar with three days, and everything about each night.</source>
         <translation>打开按三天显示的日历，并显示每晚的全部信息。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="129" />
+        <location filename="../qml/MainMenu.qml" line="132" />
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="130" />
+        <location filename="../qml/MainMenu.qml" line="133" />
         <source>Explanations, privacy, updates and the version you have.</source>
         <translation>说明、隐私、更新和当前版本信息。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Meridian Help</source>
         <translation>Meridian 帮助</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="132" />
+        <location filename="../qml/MainMenu.qml" line="135" />
         <source>Explains every page.</source>
         <translation>说明每个页面。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Welcome Choices…</source>
         <translation>欢迎选项…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="133" />
+        <location filename="../qml/MainMenu.qml" line="136" />
         <source>Opens the first page again, where you say what you have. Your photos and settings stay.</source>
         <translation>返回首页，重新选择你拥有的设备。照片和设置会保留。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Access &amp;&amp; Privacy…</source>
         <translation>访问权限与隐私…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="134" />
+        <location filename="../qml/MainMenu.qml" line="137" />
         <source>Shows what Meridian looks up on the internet, and what it does with your photos.</source>
         <translation>显示 Meridian 在网上查询的内容，以及它如何处理照片。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Check for Updates…</source>
         <translation>检查更新…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="136" />
+        <location filename="../qml/MainMenu.qml" line="139" />
         <source>Looks on the internet for a newer version now. Nothing is changed until you say so.</source>
         <translation>立即联网检查是否有新版本。你确认之前不会进行任何更改。</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>About Meridian…</source>
         <translation>关于 Meridian…</translation>
     </message>
     <message>
-        <location filename="../qml/MainMenu.qml" line="137" />
+        <location filename="../qml/MainMenu.qml" line="140" />
         <source>Shows the version you have, who made Meridian, and where its data comes from.</source>
         <translation>显示当前版本、Meridian 的作者和数据来源。</translation>
     </message>
@@ -8078,38 +8872,38 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>ObjectOrder</name>
     <message>
-        <location filename="../src/objectorder.cpp" line="295" />
+        <location filename="../src/objectorder.cpp" line="378" />
         <source>%1 of photos</source>
         <comment>%1 is a size on disk, such as 4.2 GB</comment>
         <translation>照片共 %1</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="296" />
+        <location filename="../src/objectorder.cpp" line="379" />
         <source>Size not known</source>
         <translation>大小未知</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Magnitude %1</source>
         <translation>星等 %1</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="298" />
+        <location filename="../src/objectorder.cpp" line="381" />
         <source>Brightness not known</source>
         <translation>亮度未知</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not in your view tonight</source>
         <translation>今晚不在你的视野内</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="301" />
+        <location filename="../src/objectorder.cpp" line="384" />
         <source>Not high enough tonight</source>
         <translation>今晚高度不够</translation>
     </message>
     <message>
-        <location filename="../src/objectorder.cpp" line="303" />
+        <location filename="../src/objectorder.cpp" line="386" />
         <source>Last on %1</source>
         <translation>上次拍摄：%1</translation>
     </message>
@@ -8319,660 +9113,710 @@ or the data exceeds the 512 MB safety limit.</source>
         <translation>本页更多内容</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="49" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
         <source>Look at its photos</source>
         <translation>查看它的照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="50" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
         <source>At the bottom, press Look at the photos. They open one by one in the Photo viewer, where you can leave out weak ones.</source>
         <translation>在底部按“查看照片”。照片会在“照片查看器”中逐张打开，你可以剔除效果较弱的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="51" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
         <source>Turn them into one picture</source>
         <translation>把它们合成一张图片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="52" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
         <source>At the bottom, press Make one picture. The photos are lined up on their stars and combined, so faint detail comes through.</source>
         <translation>在底部按“合成一张图片”。照片会按星点对齐并合成，让微弱细节显现出来。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="53" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
         <source>The picture on the card</source>
         <translation>卡片上的图片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="54" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
         <source>Meridian picks a finished picture of the object if there is one. To pick another, open it in the Photo viewer and press Use as object's picture. Automatic picture undoes that.</source>
         <translation>如果有该天体的成品图，Meridian会自动选用。要换一张，请在照片查看器中打开它，然后点击“用作该天体的图片”。点击“自动选的图片”可恢复自动选择。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="55" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
         <source>Your Seestar is connected</source>
         <translation>Seestar 已连接</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="56" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
         <source>Copy and sort brings its new photos to this computer. Show its photos only shows them.</source>
         <translation>“复制和整理”会把新照片复制到这台电脑。“显示它的照片”只会显示照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="57" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
         <source>Newer photos</source>
         <translation>较新的照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="58" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
         <source>At the top, Look for new reads your folders again. Your files are not changed.</source>
         <translation>点击顶部的“查找新照片”重新读取文件夹。不会更改你的文件。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="59" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="61" />
         <source>That is this page</source>
         <translation>这就是本页</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="60" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="62" />
         <source>You know where your photos are and how to open them. Next, make a picture from them.</source>
         <translation>你已经知道照片的位置和打开方法。接下来用它们制作图片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
         <source>Read the calendar</source>
         <translation>查看日历</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="68" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
         <source>Open a night</source>
         <translation>打开一个夜晚</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="70" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
         <source>Not everything is shown</source>
         <translation>未显示全部内容</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="71" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
         <source>The calendar shows only a part of your objects now. At the top, press Show all objects.</source>
         <translation>日历目前只显示部分天体。点击顶部的“显示所有天体”。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>Go through the months</source>
         <translation>逐月浏览</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="72" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
         <source>No photos in this period</source>
         <translation>这段时间没有照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="73" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
         <source>The arrows beside the date go to earlier and later nights.</source>
         <translation>点击日期旁的箭头可切换到前一晚或后一晚。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="74" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
         <source>You took no photos on these days. Use the left arrow to go back to earlier nights.</source>
         <translation>这些日期没有拍摄照片。点击左箭头可查看更早的夜晚。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="75" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
         <source>Read a day</source>
         <translation>查看一天</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="76" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
         <source>A coloured frame marks a night with photos. Each bar is one object, with the minutes you spent on it. Photos taken after midnight belong to the evening before.</source>
         <translation>彩色边框表示有照片的夜晚。每条横线代表一个天体，并显示拍摄分钟数。午夜后拍摄的照片算在前一晚。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="77" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
         <source>Moon and weather</source>
         <translation>月亮和天气</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="78" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
         <source>The small Moon shows how full it was. Nights with photos also show the clouds, the temperature and the damp in the air, if Meridian could get the weather.</source>
         <translation>小月亮图标表示当晚的月相。有照片的夜晚还会显示云量、气温和湿度，前提是Meridian能获取天气信息。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="79" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="81" />
         <source>See more of each night</source>
         <translation>查看更多每晚信息</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="80" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
         <source>View, at the top right, changes how much you see: Compact a month, Normal a week, Detailed three days.</source>
         <translation>点击右上角的“视图”可调整显示范围：“紧凑”显示一个月，“标准”显示一周，“详细”显示三天。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="82" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
         <source>Click the name of an object. All files opens with just the photos of that night. Click a photo there to see it.</source>
         <translation>点击天体名称，只查看那一晚的照片。再点击一张照片即可查看。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="83" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="85" />
         <source>That is the calendar</source>
         <translation>这就是日历</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="84" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="86" />
         <source>You can find any night and its photos here. To see all photos of one object, go to Objects.</source>
         <translation>你可以在这里查找任意夜晚及其照片。要查看某个天体的全部照片，请前往“天体”。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="91" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
         <source>Reading your measurements</source>
         <translation>正在读取测量数据</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="92" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
         <source>Meridian is reading the files with your measurements. This does not change them.</source>
         <translation>Meridian 正在读取你的测量文件。这不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="93" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="95" />
         <source>First, measure a star</source>
         <translation>先测量一颗恒星</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="94" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="96" />
         <source>In the Seestar app, choose Stargazing, then Photometry, and press Start Logging. Afterwards, Copy and sort brings the measurements here with your photos.</source>
         <translation>在 Seestar 应用中依次选择“Stargazing”和“Photometry”，然后按“Start Logging”。之后，“复制和整理”会把测量数据连同照片带到这里。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>Read the graph</source>
         <translation>看懂图表</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>How sure is it?</source>
         <translation>有多可信？</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="97" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
         <source>More tools</source>
         <translation>更多工具</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="99" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
         <source>Choose a star</source>
         <translation>选择一颗恒星</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="100" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
         <source>On the left are the stars you measured, the newest first. Click one to see its graph.</source>
         <translation>左侧是你测量过的恒星，最新的排在最前。点击一颗即可查看它的图表。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="101" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
         <source>All nights or one</source>
         <translation>所有夜晚或一晚</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="102" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
         <source>You measured this star on several nights, and each has its own colour. At the top right, choose one night to see it larger.</source>
         <translation>你在多个夜晚测量了这颗恒星，每晚有各自的颜色。在右上角选择一晚，可以放大查看。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="103" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
         <source>Brighter is up</source>
         <translation>越靠上越亮</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="104" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
         <source>Every dot is one measurement, and time runs from left to right. When the line goes up, the star became brighter. When it goes down, it became fainter.</source>
         <translation>每个点是一次测量，时间从左向右。线条上升表示恒星变亮，下降表示变暗。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="106" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
         <source>The numbers on the left are magnitudes. A smaller number is a brighter star: 7 is brighter than 8. Rest the mouse on a dot to see its time and magnitude.</source>
         <translation>左侧的数字是星等。数字越小，恒星越亮：7 等比 8 等亮。将鼠标停在点上即可查看时间和星等。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
         <source>The same in words</source>
         <translation>用文字说明</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="108" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
         <source>Under the graph, Meridian says what changed and by how much. It only speaks of a change that is clearly larger than the measuring error.</source>
         <translation>在图表下方，Meridian 会说明发生了什么变化、变化了多少。只有明显大于测量误差时，才会说有变化。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="109" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
         <source>Open circles</source>
         <translation>空心圆</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="110" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
         <source>An open circle is a less reliable measurement. Rest the mouse on it to see why. The line leaves these out.</source>
         <translation>空心圆是不太可靠的测量。将鼠标停在上面即可查看原因。线条不包含这些测量。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="111" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="113" />
         <source>Is it really the star?</source>
         <translation>真的是恒星在变吗？</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="112" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
         <source>Clouds and haze can look like a change. If other stars from the same time dip as well, it was probably the sky. Measure the star again on a clear night.</source>
         <translation>云和薄雾可能看起来像变化。如果其他恒星在同一时间也变暗，多半是天空的原因。请在晴朗的夜晚再测量一次。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="114" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
         <source>Look more closely</source>
         <translation>看得更仔细</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="115" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
         <source>This list shows the graph, a table, or how far the star moved on the photos. Adjust, beside it, sets the averages and what counts as less reliable.</source>
         <translation>此列表可显示图表、表格，或恒星在照片上移动了多少。旁边的“调整”用来设置平均值，以及哪些算作不太可靠。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="117" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
         <source>Save keeps the graph as a picture, or the numbers for a spreadsheet or for VStar, a free program for variable stars.</source>
         <translation>“保存”可将图表存为图片，或将数字保存为电子表格或 VStar 文件。VStar 是一款用于变星的免费软件。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="119" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="121" />
         <source>That is a light curve</source>
         <translation>这就是光变曲线</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="120" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="122" />
         <source>When you have measured the star again, Copy and sort adds the new night to its graph.</source>
         <translation>再次测量这颗恒星后，“复制和整理”会把新的夜晚加到它的图表中。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="127" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="129" />
         <source>Pick an object first</source>
         <translation>请先选择一个天体</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="128" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="130" />
         <source>The Photo viewer shows the photos of one object. Choose the object in Objects and press Look at the photos.</source>
         <translation>照片查看器会显示一个天体的照片。在“天体”中选中天体，然后点击“查看照片”。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Finish it</source>
         <translation>完成处理</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Look at it</source>
         <translation>查看照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="116" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="133" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="118" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="135" />
         <source>Save it</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="134" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
         <source>Leave out weak ones</source>
         <translation>剔除质量差的照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="136" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
         <source>Step through the photos</source>
         <translation>逐张浏览照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="137" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
         <source>At the top right, press Next or Prev, or use the arrow keys.</source>
         <translation>点击右上角的“下一张”或“上一张”，也可以使用箭头键。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="138" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
         <source>Bring out the faint detail</source>
         <translation>呈现微弱细节</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="139" />
-        <source>On the left, press Finish the picture. It removes the glow of the sky and the green tint, and makes faint detail visible.</source>
-        <translation>点击左侧的“完成图片”。它会去除天空辉光和绿色色调，让微弱细节显现出来。</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="140" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
         <source>Cut off the border</source>
         <translation>裁掉边缘</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="141" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
         <source>On the left, turn on Trim the edges. It cuts off the black, uneven border where not all photos overlap. A mosaic nearly always needs it.</source>
         <translation>在左侧开启“裁掉边缘”。它会裁去照片未重叠区域黑色、不平整的边缘。拼接图通常都需要裁边。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="142" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
         <source>Look closer</source>
         <translation>放大查看</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
         <source>At the top left, plus and minus make the picture larger and smaller. Fit shows all of it again.</source>
         <translation>左上角的加号和减号可放大或缩小图片。按“适合”可重新显示全部内容。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
         <source>At the top left, plus and minus make the photo larger and smaller. Close up, good stars are small and round. Fit shows the whole photo again.</source>
         <translation>左上角的加号和减号可放大或缩小照片。放大后，效果好的星点应该小而圆。按“适合”可重新显示整张照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
         <source>Bright enough by itself</source>
         <translation>单张照片本身就足够亮</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
         <source>Photos of the night sky are very dark. Leave Auto, on the left, turned on, and each one gets a brightness that suits it.</source>
         <translation>夜空照片都很暗。保持左侧的“自动”开启，系统会为每张照片设置合适的亮度。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
         <source>Adjust how it looks</source>
         <translation>调整显示效果</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
         <source>On the left, Brightness, Contrast and Saturation change only what you see, not the file. Reset puts them back.</source>
         <translation>左侧的“亮度”“对比度”和“饱和度”只改变显示效果，不会更改文件。点击“重置”可恢复原样。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
         <source>Leave out a weak photo</source>
         <translation>剔除较差的照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
         <source>This photo is rejected, so it is left out of the picture. Unreject takes it back in.</source>
         <translation>这张照片已剔除，因此不会参与合成。点击“取消剔除”可恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
         <source>Clouds, trails or blurred stars? On the left, press Reject. The photo is left out of the picture, but the file stays where it is.</source>
         <translation>照片有云、星轨或星点模糊？点击左侧的“剔除”。照片不会参与合成，但文件仍留在原处。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="152" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
         <source>Put rejected photos away</source>
         <translation>收起已剔除的照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="153" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="165" />
         <source>You can just leave them. Or press Move rejected, on the left, to put them in a folder of their own. Meridian asks first.</source>
         <translation>可以不处理这些照片。也可以点击左侧的“移动已剔除的照片”，把它们放进专用文件夹。Meridian会先征求确认。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="154" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="166" />
         <source>Save it to share</source>
         <translation>保存以供分享</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="155" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="167" />
         <source>On the left, press Save as a picture and choose a name and a folder. JPEG is best for sharing. The original stays as it is.</source>
         <translation>点击左侧的“保存为图片”，再选择名称和文件夹。JPEG适合分享，原始照片不会改变。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="156" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="168" />
         <source>Saving</source>
         <translation>正在保存</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="157" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="169" />
         <source>The picture is being saved. Stop ends it.</source>
         <translation>正在保存图片。点击“停止”可中止。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="158" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
         <source>Saved</source>
         <translation>已保存</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="159" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="171" />
         <source>The green text says where the picture is. Click it to open the folder.</source>
         <translation>绿色文字显示图片的位置。点击它即可打开文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="160" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
         <source>Show it in Objects</source>
         <translation>在“天体”中显示</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="161" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
         <source>On the left, Use as object's picture shows this one on the card of the object. Otherwise Meridian picks one by itself.</source>
         <translation>点击左侧的“用作该天体的图片”，这张图就会显示在天体卡片上。否则由Meridian自动选择。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Your finished picture</source>
         <translation>处理完成的图片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="162" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
         <source>Next, make a picture</source>
         <translation>接下来，制作图片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="163" />
-        <source>You now have a combined picture and can save it as often as you like. Your photos are unchanged. Next, choose another object.</source>
-        <translation>合成图片已完成，可以随时保存。原始照片没有改变。接下来选择另一个天体。</translation>
-    </message>
-    <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="164" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
         <source>One photo shows little. Many photos of the same object together make a clear picture.</source>
         <translation>一张照片能看到的内容很少。合并同一天体的多张照片，就能得到清晰的图片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Find a photo</source>
         <translation>查找照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="170" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="184" />
         <source>Use it</source>
         <translation>使用</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="186" />
         <source>Only a part is shown</source>
         <translation>仅显示部分内容</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="187" />
         <source>The list shows only what is named at the top. At the top of the list, press Show All.</source>
         <translation>列表只显示顶部指定的内容。点击列表顶部的“全部显示”。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="174" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="188" />
         <source>Sort and find</source>
         <translation>整理和查找</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="175" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
         <source>Click a heading at the top of the list to sort by it, and again to turn the order around.</source>
         <translation>点击列表顶部的标题可按该项排序，再点一次可反转顺序。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="105" />
-        <location filename="../qml/guides/PhotosGuide.qml" line="176" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="107" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
         <source>What the numbers mean</source>
         <translation>数字的含义</translation>
     </message>
     <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="143" />
+        <source>On the left, press Finish the picture. It removes light pollution and the green tint, and makes faint detail visible.</source>
+        <translation>点击左侧的“完成图片”。它会去除光污染和绿色色调，让微弱细节显现出来。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="144" />
+        <source>Check the light pollution</source>
+        <translation>检查光污染</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="145" />
+        <source>On the left, Remove light pollution is off. Choose Automatic to take away the glow of lamps and the Moon.</source>
+        <translation>左侧的“去除光污染”已关闭。选择“自动”可去除灯光和月亮造成的辉光。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="146" />
+        <source>On the left, Remove light pollution is on Automatic. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>左侧的“去除光污染”已设为“自动”。按住“处理前 / 处理后”查看效果。角落里还有辉光吗？试试“强力”。星云少了一部分吗？选择“温和”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="147" />
+        <source>On the left, you chose Gentle or Strong yourself. Hold Before / after to see what it did. Is there glow left in a corner? Try Strong. Is part of your nebula gone? Choose Gentle.</source>
+        <translation>你在左侧自己选择了“温和”或“强力”。按住“处理前 / 处理后”查看效果。角落里还有辉光吗？试试“强力”。星云少了一部分吗？选择“温和”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="148" />
+        <source>Something to look out for</source>
+        <translation>需要留意的地方</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="149" />
+        <source>This line on the left says what may go wrong. Sharp steps often come from a few of the photos. Leave those out and combine again.</source>
+        <translation>左侧这一行说明可能出现的问题。明显的亮度台阶往往来自其中几张照片。请排除这些照片，然后重新合成。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="150" />
+        <source>Set it by hand</source>
+        <translation>手动设置</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="151" />
+        <source>If you are not happy with it, press Light pollution tools. There you can protect your object and choose how the glow is removed. The tools have a guide of their own.</source>
+        <translation>如果不满意，请点击“光污染工具”。你可以在那里保护天体，并选择去除辉光的方式。这些工具有自己的指南。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="172" />
+        <source>Go on in Siril</source>
+        <translation>在 Siril 中继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="173" />
+        <source>On the left, Save for Siril makes a new FITS file with the glow removed. Skip this if you only want a picture to share.</source>
+        <translation>左侧的“为 Siril 保存”会生成去除辉光后的新 FITS 文件。如果只想要一张用于分享的图片，可以跳过这一步。</translation>
+    </message>
+    <message>
         <location filename="../qml/guides/PhotosGuide.qml" line="177" />
+        <source>You can save it as often as you like. The combined file still has everything in it, so you can finish it in another way later. Next, choose another object.</source>
+        <translation>你可以随时多次保存。合成文件仍保留全部内容，以后可以用其他方式完成它。接下来选择另一个天体。</translation>
+    </message>
+    <message>
+        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
         <source>Every row is one file. Exposure Time s is how many seconds the photo took. Number of Subs is how many photos are combined in it.</source>
         <translation>每行代表一个文件。“曝光时间（秒）”是拍摄所用的秒数，“单帧数量”是其中合成的照片数。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="178" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
         <source>Open a photo</source>
         <translation>打开一张照片</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to open the photo in the Photo viewer.</source>
         <translation>点击一行即可在“照片查看器”中打开照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="179" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
         <source>Click a row to choose it, then press Open at the top to see it in the Photo viewer.</source>
         <translation>点击一行将其选中，再按顶部的“打开”即可在“照片查看器”中查看。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="180" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
         <source>Reject and Delete</source>
         <translation>剔除和删除</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="181" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
         <source>These two buttons at the top are for the chosen row. Reject moves the file to a folder called rejected. Delete moves it to the Trash, where you can get it back.</source>
         <translation>顶部的两个按钮用于所选行。“剔除”会将文件移到名为 rejected 的文件夹；“删除”会将它移到回收站，之后还能恢复。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="182" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
         <source>That is every file</source>
         <translation>全部文件都在这里</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="183" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
         <source>You can find any photo here with all its details. Totals adds them up for each object.</source>
         <translation>你可以在这里查看任意照片及其详细信息。“统计”会汇总每个天体的数据。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="189" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="203" />
         <source>Time for each object</source>
         <translation>每个天体的拍摄时长</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="190" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="204" />
         <source>Total time is how long you photographed an object, all nights together. More time gives a cleaner picture. Click a heading to sort.</source>
         <translation>总时长是所有夜晚拍摄某个天体的时间总和。时间越长，图片越清晰。点击标题可排序。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="191" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
         <source>Open an object</source>
         <translation>打开一个天体</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="192" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
         <source>Click a row to see the photos of that object in All files.</source>
         <translation>点击一行，可在“所有文件”中查看该天体的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="193" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
         <source>Your collection</source>
         <translation>你的照片集</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="194" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
         <source>Catalogs are well-known lists of objects, such as Messier. Each box shows how many of them you have. Click one to see its photos.</source>
         <translation>梅西耶等知名天体列表称为星表。每个方框会显示其中有多少个天体。点击方框即可查看相关照片。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="195" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
         <source>Keep or print it</source>
         <translation>保存或打印</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="196" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
         <source>At the top, Save a report goes to Reports, where you can save these numbers as a file.</source>
         <translation>点击顶部的“保存报告”前往“报告”，即可将这些数值保存为文件。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="197" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="211" />
         <source>That is what you have</source>
         <translation>你的照片内容</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="198" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
         <source>Objects with little time are good ones to photograph again. Best picks shows what is well placed tonight.</source>
         <translation>拍摄时间较短的天体适合再次拍摄。“精选推荐”会显示今晚位置较好的天体。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="205" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
         <source>What these are</source>
         <translation>这些是什么</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="206" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
         <source>Darks are taken with the lens covered and remove noise. Flats show an even, bright surface and remove dust marks. Bias frames are the shortest possible darks.</source>
         <translation>暗场是在盖住镜头时拍摄的，用来去除噪点。平场拍摄均匀明亮的表面，用来去除灰尘痕迹。偏置场是曝光时间最短的暗场。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="207" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
         <source>Which ones fit</source>
         <translation>哪些适用</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="208" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
         <source>Every row is one kind. Darks should have the same exposure time and gain as your photos, and nearly the same temperature.</source>
         <translation>每行代表一种帧。暗场的曝光时间和增益应与照片相同，温度也应尽量接近。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="209" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
         <source>How to use them</source>
         <translation>如何使用</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="210" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
         <source>On the Stacking page, turn on Apply calibration frames and press Find matching calibration. Meridian then takes the ones that fit.</source>
         <translation>在“叠加”页面中开启“应用校准帧”，然后点击“查找匹配的校准帧”。Meridian会选出合适的帧。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="212" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
         <source>No calibration frames</source>
         <translation>没有校准帧</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="213" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="227" />
         <source>Your folders hold no darks, flats or bias frames. A Seestar does not need them. With another telescope, add their folder in Folders and they appear here.</source>
         <translation>你的文件夹中没有暗场、平场或偏置场。Seestar不需要这些帧。使用其他望远镜时，在“文件夹”中添加它们所在的文件夹，这里就会显示。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="219" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="233" />
         <source>Read the drawing</source>
         <translation>读懂图示</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="220" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="234" />
         <source>Each line is one object you photographed and how it crosses your sky tonight. The times are at the bottom, and higher up means higher in the sky.</source>
         <translation>每条线表示一个拍过的天体，以及它今晚在天空中的轨迹。时间在底部，越往上表示天体在天空中越高。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="221" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="235" />
         <source>Good and bad heights</source>
         <translation>高度好坏</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="222" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="236" />
         <source>Objects above the 30° line give clearer photos, because there is less air in the way. Below 15° most are not worth it.</source>
         <translation>高度超过30°的天体成像更清晰，因为受大气影响较小。低于15°时，大多数天体都不值得拍。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="223" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="237" />
         <source>Pick out one object</source>
         <translation>选出一个天体</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="224" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="238" />
         <source>Under the drawing, click a name to make its line stand out. Click it again to see them all.</source>
         <translation>点击图下的名称可突出显示对应轨迹。再次点击可显示全部轨迹。</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="225" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="239" />
         <source>Photograph one again</source>
         <translation>重新拍摄</translation>
     </message>
     <message>
-        <location filename="../qml/guides/PhotosGuide.qml" line="226" />
+        <location filename="../qml/guides/PhotosGuide.qml" line="240" />
         <source>You can now see which of your objects are well placed. Plan ahead lets you pick a night for one.</source>
         <translation>现在可以看到哪些天体的位置适合观测。“提前计划”可为某个天体选择拍摄日期。</translation>
     </message>
@@ -8995,171 +9839,171 @@ or the data exceeds the 512 MB safety limit.</source>
 <context>
     <name>PhotosScreen</name>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="20" />
+        <location filename="../qml/PhotosScreen.qml" line="51" />
         <source>Objects</source>
         <translation>天体</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="23" />
+        <location filename="../qml/PhotosScreen.qml" line="55" />
         <source>Everything you have photographed, by object</source>
         <translation>你拍过的一切，按天体排列</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="28" />
+        <location filename="../qml/PhotosScreen.qml" line="83" />
         <source>Look for new</source>
         <translation>查找新照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="29" />
+        <location filename="../qml/PhotosScreen.qml" line="84" />
         <source>Looks through your folders for photos that were added or removed.</source>
         <translation>扫描文件夹，查找新增或已删除的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="36" />
+        <location filename="../qml/PhotosScreen.qml" line="91" />
         <source>Add a folder</source>
         <translation>添加文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Choose another folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>选择另一个包含照片的文件夹。Meridian只读取照片，不会更改内容。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="37" />
+        <location filename="../qml/PhotosScreen.qml" line="92" />
         <source>Meridian is reading your photos. You can add a folder when it is finished.</source>
         <translation>Meridian 正在读取照片。完成后即可添加文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="66" />
+        <location filename="../qml/PhotosScreen.qml" line="121" />
         <source>Your Seestar is connected.</source>
         <translation>你的 Seestar 已连接。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="71" />
+        <location filename="../qml/PhotosScreen.qml" line="126" />
         <source>Show its photos</source>
         <translation>显示它的照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
         <source>Reads the photos on the telescope and shows them here. Nothing on it is copied or changed.</source>
         <translation>读取望远镜中的照片并在此显示。不会复制或更改望远镜中的内容。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="72" />
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="127" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Meridian is reading your photos.</source>
         <translation>Meridian正在读取照片。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="78" />
+        <location filename="../qml/PhotosScreen.qml" line="133" />
         <source>Copy and sort…</source>
         <translation>复制和整理…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="79" />
+        <location filename="../qml/PhotosScreen.qml" line="134" />
         <source>Goes to the page that copies photos from the telescope to this computer.</source>
         <translation>打开将照片从望远镜复制到电脑的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="91" />
+        <location filename="../qml/PhotosScreen.qml" line="146" />
         <source>Reading your photos…</source>
         <translation>正在读取你的照片…</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="92" />
+        <location filename="../qml/PhotosScreen.qml" line="147" />
         <source>No telescope photos found there</source>
         <translation>那里没有找到望远镜照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="93" />
+        <location filename="../qml/PhotosScreen.qml" line="148" />
         <source>Your photos will appear here</source>
         <translation>你的照片会显示在这里</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="95" />
+        <location filename="../qml/PhotosScreen.qml" line="150" />
         <source>Meridian reads the FITS files that telescopes save, ending in .fit or .fits. Try a different folder, or the one your telescope's app saves to.</source>
         <translation>Meridian 读取望远镜保存的 FITS 文件，扩展名为 .fit 或 .fits。请试试其他文件夹，或望远镜应用保存照片的文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="96" />
+        <location filename="../qml/PhotosScreen.qml" line="151" />
         <source>Copy them from your telescope and sort them for stacking, or just show a folder you already have without changing anything in it.</source>
         <translation>从望远镜复制照片并整理好以便叠加，或者只显示已有的文件夹，不改动其中任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="98" />
+        <location filename="../qml/PhotosScreen.qml" line="153" />
         <source>Have a Seestar? Connect it to this computer and Meridian will notice it.</source>
         <translation>有 Seestar 吗？把它连接到这台电脑，Meridian 会自动发现。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="100" />
+        <location filename="../qml/PhotosScreen.qml" line="155" />
         <source>Copy and sort photos</source>
         <translation>复制和整理照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="101" />
+        <location filename="../qml/PhotosScreen.qml" line="156" />
         <source>Goes to three short questions. Nothing is copied or moved until you press the button there.</source>
         <translation>将进入三个简短问题。点击那里的按钮之前，不会复制或移动任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="106" />
+        <location filename="../qml/PhotosScreen.qml" line="161" />
         <source>Just show a folder</source>
         <translation>只显示文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="107" />
+        <location filename="../qml/PhotosScreen.qml" line="162" />
         <source>Choose a folder with photos. Meridian reads them, and changes nothing.</source>
         <translation>选择一个存有照片的文件夹。Meridian 只读取，不会做任何更改。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="150" />
+        <location filename="../qml/PhotosScreen.qml" line="205" />
         <source>Click to choose this object. Double-click to look at its photos. Photos marked as rejected are counted too.</source>
         <translation>点击以选择此天体。双击可查看它的照片。已剔除的照片也会计入数量。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="155" />
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="210" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photos</source>
         <translation>%1 张照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="185" />
+        <location filename="../qml/PhotosScreen.qml" line="240" />
         <source>%1 photo</source>
         <translation>%1 张照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="186" />
+        <location filename="../qml/PhotosScreen.qml" line="241" />
         <source>%1 in total</source>
         <translation>共 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="234" />
+        <location filename="../qml/PhotosScreen.qml" line="289" />
         <source>Automatic picture</source>
         <translation>自动选的图片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="235" />
+        <location filename="../qml/PhotosScreen.qml" line="290" />
         <source>Stop using the picture you picked for this object.
 Meridian picks one again.</source>
         <translation>不再使用你为这个天体选的图片。
 由 Meridian 重新选择。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="240" />
+        <location filename="../qml/PhotosScreen.qml" line="295" />
         <source>Look at the photos</source>
         <translation>查看照片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="241" />
+        <location filename="../qml/PhotosScreen.qml" line="296" />
         <source>Opens the photos of this object one by one in the photo viewer.</source>
         <translation>在照片查看器中逐张打开这个天体的照片。</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="246" />
+        <location filename="../qml/PhotosScreen.qml" line="301" />
         <source>Make one picture</source>
         <translation>合成一张图片</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="247" />
+        <location filename="../qml/PhotosScreen.qml" line="302" />
         <source>Goes to Make a picture with this object chosen. Nothing is combined yet.</source>
         <translation>前往已选中此天体的“制作图片”页面。尚未开始合成。</translation>
     </message>
@@ -9239,12 +10083,12 @@ Meridian picks one again.</source>
         <translation>%1 个天体</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="65" />
+        <location filename="../qml/PhotosScreen.qml" line="68" />
         <source>Sort: %1</source>
         <translation>排序：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PhotosScreen.qml" line="69" />
+        <location filename="../qml/PhotosScreen.qml" line="72" />
         <source>Sort the objects</source>
         <translation>排列天体</translation>
     </message>
@@ -10822,120 +11666,120 @@ Meridian picks one again.</source>
 <context>
     <name>SectionTips</name>
     <message>
-        <location filename="../qml/SectionTips.qml" line="356" />
+        <location filename="../qml/SectionTips.qml" line="361" />
         <source>%1 (%2 of %3)</source>
         <comment>title of a tip, its number, and how many there are</comment>
         <translation>%1（%2/%3）</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="354" />
+        <location filename="../qml/SectionTips.qml" line="359" />
         <source>New here?</source>
         <translation>刚开始使用？</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="388" />
+        <location filename="../qml/SectionTips.qml" line="393" />
         <source>Turn off guides</source>
         <translation>关闭指南</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="389" />
+        <location filename="../qml/SectionTips.qml" line="394" />
         <source>Guides no longer open by themselves. Guide, at the top of a page, still opens one.</source>
         <translation>指南不再自动打开。页面顶部的“指南”仍可打开指南。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="396" />
+        <location filename="../qml/SectionTips.qml" line="401" />
         <source>Back</source>
         <comment>show the previous step</comment>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="397" />
+        <location filename="../qml/SectionTips.qml" line="402" />
         <source>Shows the step before this one. Nothing on the page is undone.</source>
         <translation>显示上一步。页面上的操作不会撤销。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="403" />
+        <location filename="../qml/SectionTips.qml" line="408" />
         <source>Show me</source>
         <translation>带我去看</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="404" />
+        <location filename="../qml/SectionTips.qml" line="409" />
         <source>Opens the page this step is about.</source>
         <translation>打开此步骤所讲的页面。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Got it</source>
         <translation>知道了</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="411" />
+        <location filename="../qml/SectionTips.qml" line="416" />
         <source>Next</source>
         <comment>show the next tip</comment>
         <translation>下一条</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="412" />
+        <location filename="../qml/SectionTips.qml" line="417" />
         <source>The guide goes on by itself when you have done this step on the page.</source>
         <translation>你在页面上完成此步骤后，指南会自动继续。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="413" />
+        <location filename="../qml/SectionTips.qml" line="418" />
         <source>Shows the next step. It does not press anything for you.</source>
         <translation>显示下一步，不会替你执行操作。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Puts the guide away for now.</source>
         <translation>暂时收起指南。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="414" />
+        <location filename="../qml/SectionTips.qml" line="419" />
         <source>Closes the guide. It gets a tick in the list in Help.</source>
         <translation>关闭指南。它会在“帮助”列表中标记为已完成。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="422" />
+        <location filename="../qml/SectionTips.qml" line="427" />
         <source>Close this guide</source>
         <translation>关闭此指南</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="423" />
+        <location filename="../qml/SectionTips.qml" line="428" />
         <source>Puts the guide away. Guide, at the top of the page, opens it again at this step. Keyboard: Escape.</source>
         <translation>收起指南。页面顶部的“指南”可从此步骤重新打开。也可按 Esc 键。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="429" />
+        <location filename="../qml/SectionTips.qml" line="434" />
         <source>Not now</source>
         <translation>暂时不看</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="430" />
+        <location filename="../qml/SectionTips.qml" line="435" />
         <source>Puts the guide away. Guide, at the top of the page, opens it when you want it.</source>
         <translation>收起指南。需要时可从页面顶部的“指南”打开。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="437" />
+        <location filename="../qml/SectionTips.qml" line="442" />
         <source>Show me how</source>
         <translation>教我怎么做</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="438" />
+        <location filename="../qml/SectionTips.qml" line="443" />
         <source>Leads you through this page one step at a time. You press every button yourself.</source>
         <translation>逐步引导你操作此页面。每个按钮都由你自己按下。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>There is nothing to do in this part yet.</source>
         <translation>这部分目前无事可做。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>You are in this part of the guide.</source>
         <translation>你正在查看指南的这一部分。</translation>
     </message>
     <message>
-        <location filename="../qml/SectionTips.qml" line="465" />
+        <location filename="../qml/SectionTips.qml" line="470" />
         <source>Goes straight to this part of the guide.</source>
         <translation>直接跳到指南的这一部分。</translation>
     </message>
@@ -11976,6 +12820,114 @@ Meridian picks one again.</source>
     </message>
 </context>
 <context>
+    <name>SkyGlowService</name>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="82" />
+        <source>Open a photo first.</source>
+        <translation>请先打开一张照片。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="83" />
+        <source>This is a finished JPEG picture. Light pollution can only be removed from FITS photos.</source>
+        <translation>这是一张已完成的 JPEG 图片。只能从 FITS 照片中去除光污染。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="84" />
+        <source>This photo could not be read.</source>
+        <translation>无法读取这张照片。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="85" />
+        <source>This photo is too large to open with the memory that is free. Close other programs and try again.</source>
+        <translation>这张照片太大，可用内存不足以打开。请关闭其他程序后重试。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="86" />
+        <source>This picture is too small to find the light pollution in it.</source>
+        <translation>这张图片太小，无法从中找出光污染。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="87" />
+        <source>Nothing can be saved on the telescope. Choose a folder on this computer.</source>
+        <translation>无法在望远镜上保存任何内容。请选择这台电脑上的文件夹。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="88" />
+        <source>The photo could not be read again. Check that its drive is connected.</source>
+        <translation>无法再次读取这张照片。请检查它所在的驱动器是否已连接。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="89" />
+        <source>This kind of file cannot be saved with its light pollution removed.</source>
+        <translation>这种文件无法在去除光污染后保存。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="90" />
+        <source>The file could not be saved. Choose another folder, or check that this one can be written to and has enough free space.</source>
+        <translation>无法保存文件。请选择其他文件夹，或检查此文件夹是否可以写入、可用空间是否足够。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="91" />
+        <source>The photo was saved, but the file with the removed glow could not be saved. Check that there is enough free space.</source>
+        <translation>照片已保存，但无法保存含有已去除辉光的文件。请检查可用空间是否足够。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="92" />
+        <source>Nothing was saved, because no light pollution could be worked out for this photo.</source>
+        <translation>没有保存任何内容，因为无法计算这张照片的光污染。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="93" />
+        <source>Stopped. No file was saved.</source>
+        <translation>已停止。没有保存任何文件。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="128" />
+        <source>The photo does not say where in the sky it was taken, so Meridian chose Gentle to be safe.</source>
+        <translation>照片没有说明拍摄的是天空的哪个位置，因此为稳妥起见，Meridian 选择了“温和”。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="129" />
+        <source>A galaxy fills most of the picture, so Meridian chose Gentle, which keeps its faint light.</source>
+        <translation>星系占据了大部分画面，因此 Meridian 选择了“温和”，以保留它的微弱光芒。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="130" />
+        <source>There seems to be nebula all over the picture, so Meridian chose Gentle, which keeps it.</source>
+        <translation>整张图片似乎都有星云，因此 Meridian 选择了“温和”，以保留星云。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="131" />
+        <source>There is too little empty sky in the picture for Strong, so Meridian chose Gentle.</source>
+        <translation>图片中的空白天空太少，不适合“强力”，因此 Meridian 选择了“温和”。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="132" />
+        <source>There is enough empty sky in the picture, so Meridian chose Strong.</source>
+        <translation>图片中有足够的空白天空，因此 Meridian 选择了“强力”。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="142" />
+        <source>The brightness of this picture changes in sharp steps, for example where photos were joined. Those steps cannot be removed here.</source>
+        <translation>这张图片的亮度有明显的台阶，例如在照片拼接处。这里无法去除这些台阶。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="143" />
+        <source>Strong may also take away faint light of the galaxy or nebula in this picture. Compare it with Gentle.</source>
+        <translation>“强力”也可能去掉这张图片中星系或星云的微弱光芒。请与“温和”对比。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="144" />
+        <source>There are too few sky points to work out the light pollution. Add points, or make the protected areas smaller.</source>
+        <translation>天空测量点太少，无法计算光污染。请添加点，或缩小受保护区域。</translation>
+    </message>
+    <message>
+        <location filename="../src/skyglowservice.cpp" line="670" />
+        <source>Choose where to save the photo</source>
+        <translation>选择照片的保存位置</translation>
+    </message>
+</context>
+<context>
     <name>SkyMap</name>
     <message>
         <location filename="../qml/SkyMap.qml" line="118" />
@@ -12299,267 +13251,267 @@ Meridian picks one again.</source>
 <context>
     <name>StackingService</name>
     <message>
-        <location filename="../src/stackingservice.cpp" line="625" />
+        <location filename="../src/stackingservice.cpp" line="500" />
         <source>Select a folder of calibration frames</source>
         <translation>选择校准帧文件夹</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="862" />
+        <location filename="../src/stackingservice.cpp" line="737" />
         <source>At least two frames are needed to stack.</source>
         <translation>至少需要两帧才能叠加。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="906" />
+        <location filename="../src/stackingservice.cpp" line="781" />
         <source>Preparing</source>
         <translation>正在准备</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="975" />
+        <location filename="../src/stackingservice.cpp" line="850" />
         <source>Could not read the reference frame.</source>
         <translation>无法读取参考帧。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="979" />
+        <location filename="../src/stackingservice.cpp" line="854" />
         <source>These frames are not colour (OSC or 3-plane). Choose Mono.</source>
         <translation>这些帧不是彩色的（OSC 或三平面）。请选择“单色”。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1140" />
+        <location filename="../src/stackingservice.cpp" line="1015" />
         <source>Master dark</source>
         <translation>主暗场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1839" />
-        <location filename="../src/stackingservice.cpp" line="1860" />
+        <location filename="../src/stackingservice.cpp" line="1714" />
+        <location filename="../src/stackingservice.cpp" line="1735" />
         <source>Canceled.</source>
         <translation>已取消。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1149" />
+        <location filename="../src/stackingservice.cpp" line="1024" />
         <source>Some darks have a different exposure time than the photos, so noise may remain.</source>
         <translation>有些暗场的曝光时间与照片不同，可能会残留噪点。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="618" />
+        <location filename="../src/stackingservice.cpp" line="493" />
         <source>Stopping</source>
         <translation>停止任务</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="950" />
+        <location filename="../src/stackingservice.cpp" line="825" />
         <source>The comet could not be followed, because at least one of the two marked photos has no time in it. Mark the comet in two other photos.</source>
         <translation>无法跟踪彗星，因为标记的两张照片中至少有一张没有时间信息。请在另外两张照片中标记。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="955" />
+        <location filename="../src/stackingservice.cpp" line="830" />
         <source>The photos were lined up to another photo, because the one you chose has no time in it.</source>
         <translation>你选的照片没有时间信息，因此所有照片改为对齐到另一张照片。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="958" />
+        <location filename="../src/stackingservice.cpp" line="833" />
         <source>%1 of %2 photos have no time in them, so the time in the file name was used.</source>
         <translation>%2 张照片中有 %1 张没有时间信息，因此使用了文件名中的时间。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="960" />
+        <location filename="../src/stackingservice.cpp" line="835" />
         <source>%1 of %2 photos were left out. They have no time in them, so the comet's place is not known.</source>
         <translation>%2 张照片中有 %1 张没有使用。它们没有时间信息，无法知道彗星的位置。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1152" />
+        <location filename="../src/stackingservice.cpp" line="1027" />
         <source>Master bias</source>
         <translation>主偏置场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1154" />
+        <location filename="../src/stackingservice.cpp" line="1029" />
         <source>Master flat</source>
         <translation>主平场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1039" />
         <source>darks</source>
         <translation>暗场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1165" />
+        <location filename="../src/stackingservice.cpp" line="1040" />
         <source>flats</source>
         <translation>平场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1166" />
+        <location filename="../src/stackingservice.cpp" line="1041" />
         <source>bias</source>
         <translation>偏置场</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1168" />
+        <location filename="../src/stackingservice.cpp" line="1043" />
         <source>Some calibration frames didn't match the lights' size and were skipped (%1 used).</source>
         <translation>部分校准帧的尺寸与亮场不符，已跳过（使用了 %1 帧）。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1198" />
+        <location filename="../src/stackingservice.cpp" line="1073" />
         <source>The flats are empty or darker than the bias frames, so they were not used.</source>
         <translation>平场为空或比偏置场更暗，因此没有使用。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1206" />
+        <location filename="../src/stackingservice.cpp" line="1081" />
         <source>The flats were used without bias frames, so the corners of the picture may be too bright.</source>
         <translation>使用平场时没有偏置场，因此图片的四角可能过亮。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1208" />
+        <location filename="../src/stackingservice.cpp" line="1083" />
         <source>The flats were used without bias frames, so the corners of the picture may be too dark.</source>
         <translation>使用平场时没有偏置场，因此图片的四角可能过暗。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1243" />
-        <location filename="../src/stackingservice.cpp" line="1352" />
+        <location filename="../src/stackingservice.cpp" line="1118" />
+        <location filename="../src/stackingservice.cpp" line="1227" />
         <source>The reference frame has too few stars to align to.</source>
         <translation>参考帧的星点太少，无法对齐。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1304" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
         <source>Aligning</source>
         <translation>正在对齐</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1348" />
+        <location filename="../src/stackingservice.cpp" line="1223" />
         <source>Finding the stars</source>
         <translation>正在查找星点</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1357" />
+        <location filename="../src/stackingservice.cpp" line="1232" />
         <source>Placing the photos on the sky</source>
         <translation>正在把照片放到天空中的位置</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1370" />
+        <location filename="../src/stackingservice.cpp" line="1245" />
         <source>%1 of %2 photos could not be placed by their stars and were left out.</source>
         <translation>%2 张照片中有 %1 张无法根据星点确定位置，已略过。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1374" />
+        <location filename="../src/stackingservice.cpp" line="1249" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. The camera's rotation is not recorded, so they may be turned slightly.</source>
         <translation>按望远镜指向放置的照片：%2 张中的 %1 张。相机的旋转角度没有记录，因此可能略有偏转。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1407" />
+        <location filename="../src/stackingservice.cpp" line="1282" />
         <source>The comet could not be followed, because one of the two marked photos could not be lined up. Mark it in two other photos.</source>
         <translation>无法跟踪彗星，因为标记的两张照片中有一张无法对齐。请在另外两张照片中标记。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1434" />
+        <location filename="../src/stackingservice.cpp" line="1309" />
         <source>The darks or bias frames are as bright as the photos, or brighter. They may not belong to these photos, and the picture may come out too dark.</source>
         <translation>暗场或偏置场与照片一样亮，甚至更亮。它们可能不属于这些照片，图片可能会过暗。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1779" />
+        <location filename="../src/stackingservice.cpp" line="1654" />
         <source>Auto colour balance was skipped, because at least one colour has no usable brightness.</source>
         <translation>至少有一种颜色没有可用的亮度，因此跳过了自动色彩平衡。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1841" />
+        <location filename="../src/stackingservice.cpp" line="1716" />
         <source>There is not enough free memory for this picture. Close other programs, turn drizzle off or choose a half-size output.</source>
         <translation>可用内存不足以生成这张图像。请关闭其他程序、关闭 drizzle 或选择一半大小的输出。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1843" />
+        <location filename="../src/stackingservice.cpp" line="1718" />
         <source>Stacking stopped because of an unexpected problem with one of the photos. Check the photos and try again.</source>
         <translation>其中一张照片出现意外问题，叠加已停止。请检查照片后重试。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1362" />
+        <location filename="../src/stackingservice.cpp" line="1237" />
         <source>The mosaic canvas is too large to stack in memory.</source>
         <translation>拼接画布太大，内存中无法叠加。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1366" />
+        <location filename="../src/stackingservice.cpp" line="1241" />
         <source>This mosaic is too large to drizzle in memory. Turn drizzle off or make it smaller.</source>
         <translation>这个马赛克拼接太大，内存中无法进行 Drizzle。请关闭 Drizzle 或缩小拼接。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1381" />
+        <location filename="../src/stackingservice.cpp" line="1256" />
         <source>Measuring the sky</source>
         <translation>正在测量天空背景</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1412" />
+        <location filename="../src/stackingservice.cpp" line="1287" />
         <source>The comet needs to be marked in two photos taken at different times.</source>
         <translation>需要在两张不同时间拍摄的照片中标记彗星。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1289" />
-        <location filename="../src/stackingservice.cpp" line="1304" />
-        <location filename="../src/stackingservice.cpp" line="1563" />
+        <location filename="../src/stackingservice.cpp" line="1164" />
+        <location filename="../src/stackingservice.cpp" line="1179" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
         <source>Measuring</source>
         <translation>正在测量</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1375" />
+        <location filename="../src/stackingservice.cpp" line="1250" />
         <source>Placed by where the telescope pointed: %1 of %2 photos. Stars there may look doubled.</source>
         <translation>按望远镜指向放置：%2 张中的 %1 张。那里的星点可能出现重影。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1456" />
+        <location filename="../src/stackingservice.cpp" line="1331" />
         <source>There were too few similar photos to pick the best ones, so all were used.</source>
         <translation>相似的照片太少，无法判断哪些最好，因此没有去掉任何照片。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1476" />
+        <location filename="../src/stackingservice.cpp" line="1351" />
         <source>This picture needs about %1 GB of free memory, and %2 GB is free. Turn drizzle off, choose a half-size output or close other programs.</source>
         <translation>这张图像大约需要 %1 GB 可用内存，目前只有 %2 GB。请关闭 drizzle、选择一半大小的输出或关闭其他程序。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1563" />
-        <location filename="../src/stackingservice.cpp" line="1607" />
+        <location filename="../src/stackingservice.cpp" line="1438" />
+        <location filename="../src/stackingservice.cpp" line="1482" />
         <source>Combining</source>
         <translation>正在合成</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1587" />
+        <location filename="../src/stackingservice.cpp" line="1462" />
         <source>Fewer than two frames could be placed into the mosaic.</source>
         <translation>能放入拼接图的帧不足两帧。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1588" />
+        <location filename="../src/stackingservice.cpp" line="1463" />
         <source>Fewer than two frames could be aligned to the reference.</source>
         <translation>能与参考帧对齐的帧不足两帧。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1589" />
+        <location filename="../src/stackingservice.cpp" line="1464" />
         <source>Fewer than two frames could be read.</source>
         <translation>能读取的帧不足两帧。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1628" />
+        <location filename="../src/stackingservice.cpp" line="1503" />
         <source>With fewer than 4 photos, trails and hot pixels can only be partly removed.</source>
         <translation>少于 4 张照片时，轨迹和热像素只能部分去除。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1634" />
+        <location filename="../src/stackingservice.cpp" line="1509" />
         <source>%1 of %2 photos could not be used. They may be damaged, have another size, or not line up.</source>
         <translation>%2 张照片中有 %1 张无法使用。它们可能已损坏、尺寸不同或无法对齐。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1649" />
+        <location filename="../src/stackingservice.cpp" line="1524" />
         <source>Drizzling</source>
         <translation>正在进行 Drizzle</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1735" />
+        <location filename="../src/stackingservice.cpp" line="1610" />
         <source>Drizzle works best with 15 or more photos. This one had %1.</source>
         <translation>Drizzle 在有 15 张以上照片时效果更好。这次有 %1 张。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1737" />
+        <location filename="../src/stackingservice.cpp" line="1612" />
         <source>%1% of the drizzled picture had no photo data at that size and was filled in from the ordinary picture.</source>
         <translation>Drizzle 图片中有 %1% 在该尺寸下没有照片数据，已用普通图片补上。</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1784" />
+        <location filename="../src/stackingservice.cpp" line="1659" />
         <source>Writing</source>
         <translation>正在写入</translation>
     </message>
     <message>
-        <location filename="../src/stackingservice.cpp" line="1815" />
+        <location filename="../src/stackingservice.cpp" line="1690" />
         <source>Could not write the stacked FITS file. Check that the drive is connected and has enough free space.</source>
         <translation>无法写入叠加后的 FITS 文件。请检查磁盘是否已连接并有足够的可用空间。</translation>
     </message>
@@ -14914,59 +15866,60 @@ Meridian picks one again.</source>
 <context>
     <name>UpdateService</name>
     <message>
-        <location filename="../src/updateservice.cpp" line="265" />
+        <location filename="../src/updateservice.cpp" line="274" />
         <source>GitHub could not be reached. Check your internet connection and try again.</source>
         <translation>无法连接 GitHub。请检查互联网连接，然后重试。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="274" />
+        <location filename="../src/updateservice.cpp" line="283" />
         <source>The new version was not installed. You still have Meridian %1.</source>
         <translation>新版本未安装。你使用的仍是 Meridian %1。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="359" />
+        <location filename="../src/updateservice.cpp" line="368" />
         <source>Another Meridian window is already getting this update.</source>
         <translation>另一个 Meridian 窗口已经在下载此更新。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="378" />
+        <location filename="../src/updateservice.cpp" line="387" />
         <source>There is not enough free space for the update. It needs %1 MB.</source>
         <translation>可用空间不足，无法更新。需要 %1 MB。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="620" />
+        <location filename="../src/updateservice.cpp" line="629" />
         <source>Another Meridian window is still working. Let it finish, then try again.</source>
         <translation>另一个 Meridian 窗口仍在工作。请等它完成后再试。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="648" />
+        <location filename="../src/updateservice.cpp" line="643" />
+        <location filename="../src/updateservice.cpp" line="661" />
         <source>This computer did not let the new version be installed. Get it from the download page instead.</source>
         <translation>这台电脑不允许安装新版本。请改从下载页面获取。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="360" />
-        <location filename="../src/updateservice.cpp" line="383" />
-        <location filename="../src/updateservice.cpp" line="549" />
+        <location filename="../src/updateservice.cpp" line="369" />
+        <location filename="../src/updateservice.cpp" line="392" />
+        <location filename="../src/updateservice.cpp" line="558" />
         <source>Meridian could not be replaced. Check that its folder is not write-protected.</source>
         <translation>无法替换 Meridian。请检查它所在的文件夹是否有写保护。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="423" />
-        <location filename="../src/updateservice.cpp" line="450" />
-        <location filename="../src/updateservice.cpp" line="625" />
+        <location filename="../src/updateservice.cpp" line="432" />
+        <location filename="../src/updateservice.cpp" line="459" />
+        <location filename="../src/updateservice.cpp" line="634" />
         <source>The download was damaged, so nothing was changed. Try again later.</source>
         <translation>下载的文件已损坏，因此没有做任何改动。请稍后再试。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="415" />
         <location filename="../src/updateservice.cpp" line="424" />
-        <location filename="../src/updateservice.cpp" line="460" />
-        <location filename="../src/updateservice.cpp" line="548" />
+        <location filename="../src/updateservice.cpp" line="433" />
+        <location filename="../src/updateservice.cpp" line="469" />
+        <location filename="../src/updateservice.cpp" line="557" />
         <source>The update could not be saved. The drive may be full.</source>
         <translation>无法保存更新。驱动器可能已满。</translation>
     </message>
     <message>
-        <location filename="../src/updateservice.cpp" line="514" />
+        <location filename="../src/updateservice.cpp" line="523" />
         <source>The new version does not start on this computer, so nothing was changed.</source>
         <translation>新版本无法在这台电脑上启动，因此没有做任何改动。</translation>
     </message>
@@ -15545,22 +16498,23 @@ Meridian picks one again.</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="130" />
+        <location filename="../src/wikiservice.cpp" line="141" />
         <source>Invalid JSON</source>
         <translation>JSON 数据无效</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="138" />
+        <location filename="../src/wikiservice.cpp" line="149" />
         <source>No results</source>
         <translation>没有结果</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="155" />
         <source>No Wikipedia article found</source>
         <translation>没有找到 Wikipedia 条目</translation>
     </message>
     <message>
-        <location filename="../src/wikiservice.cpp" line="144" />
+        <location filename="../src/wikiservice.cpp" line="110" />
+        <location filename="../src/wikiservice.cpp" line="132" />
         <source>Wikipedia is busy. Try again in a few minutes.</source>
         <translation>Wikipedia 正忙。请过几分钟再试。</translation>
     </message>

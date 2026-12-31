@@ -35,6 +35,7 @@ class CatalogService : public QObject
 
 public:
     explicit CatalogService(QObject *parent = nullptr);
+    static QString file();
 
     bool ready() const { return m_ready; }
     const QList<CatalogEntry> &entries() const { return m_entries; }

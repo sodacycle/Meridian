@@ -14,6 +14,7 @@ Rectangle {
 
     signal sectionRequested(int section)
     signal closeRequested()
+    signal glowGuideWanted()
 
     property string filePath: ""
     property int    fileIndex: -1
@@ -44,11 +45,52 @@ Rectangle {
     property bool trim:     false
     property real trimMore: 0.0
 
-    readonly property string look:
-        (autoStretch ? "auto=1" : "a=" + stretchA.toFixed(3) + "&p=" + stretchP.toFixed(2)) + "&d=" + denoiseRadius
-        + "&b=" + brightness.toFixed(3) + "&c=" + contrast.toFixed(3) + "&g=" + gamma.toFixed(3) + "&s=" + saturation.toFixed(3)
-        + (finish ? "&f=1&fg=" + glow.toFixed(2) + "&fn=" + green.toFixed(2) + "&fs=" + skyLevel.toFixed(3) : "")
-        + (trim ? "&t=1&tm=" + trimMore.toFixed(3) : "")
+    readonly property var  glowService: typeof skyGlow === "undefined" ? null : skyGlow
+    readonly property bool glowHere: glowService !== null && filePath !== "" && glowService.path === filePath
+    readonly property var  glowNow: glowHere ? { look: glowService.look, amount: glowService.settings.amount, available: glowService.available } : null
+    property var    glowKept: null
+    property bool   modeChosen: false
+    readonly property string glowPiece: {
+        var kept = glowKept
+        if (kept === null || !kept.available) return ""
+        return kept.look !== "" ? kept.look.replace(/^&/, "") : finish ? "gl=0" : ""
+    }
+    readonly property bool pointing:   glowPanel !== null && glowPanel.editing
+    readonly property bool undoable:   glowPanel !== null && glowPanel.on && advanced && glowPanel.open && activeSection === 0
+    readonly property bool sideBySide: glowPanel !== null && glowPanel.view === "both"
+    readonly property var  glowPanel:  glowLoader.item
+
+    readonly property string look:       address(glowPiece, trim)
+    readonly property string shownLook:  address(glowPiece, trim && !pointing) + (glowPanel !== null && glowPanel.view === "glow" ? "&gv=1" : "")
+    readonly property string lookBefore: address(finish ? "gl=0" : "", trim && !pointing)
+
+    function address(piece, trimmed) {
+        var amount = glowKept !== null && glowKept.amount !== undefined ? glowKept.amount : glow
+        return (autoStretch ? "auto=1" : "a=" + stretchA.toFixed(3) + "&p=" + stretchP.toFixed(2)) + "&d=" + denoiseRadius
+            + "&b=" + brightness.toFixed(3) + "&c=" + contrast.toFixed(3) + "&g=" + gamma.toFixed(3) + "&s=" + saturation.toFixed(3)
+            + (finish ? "&f=1&fg=" + amount.toFixed(2) + "&fn=" + green.toFixed(2) + "&fs=" + skyLevel.toFixed(3) : piece !== "" ? "&fg=" + amount.toFixed(2) : "")
+            + (piece !== "" ? "&" + piece : "")
+            + (trimmed ? "&t=1&tm=" + trimMore.toFixed(3) : "")
+    }
+    function pictureAddress(look) { return filePath === "" ? "" : "image://fitsprovider/" + encodeURIComponent(filePath) + "?" + look }
+    function claimGlow() {
+        if (glowService === null || !visible || activeSection !== 0 || glowService.path === filePath) return
+        glowService.path = filePath
+        if (finish && !modeChosen) glowService.useAutomaticForFinish(true)
+    }
+    function leaveGlow() {
+        if (glowHere && finish) glowService.useAutomaticForFinish(false)
+        modeChosen = false
+        glowKept = null
+    }
+
+    onGlowNowChanged: if (glowNow !== null) glowKept = glowNow
+    onActiveSectionChanged: claimGlow()
+    Window.onActiveChanged: if (Window.active) claimGlow()
+    onFinishChanged: {
+        modeChosen = false
+        if (glowHere) glowService.useAutomaticForFinish(finish)
+    }
 
     onVisibleChanged: if (!visible) pictureService.forget()
 
@@ -84,8 +126,8 @@ Rectangle {
     property var fitsFilePaths: []
     readonly property bool onScreen: visible
     property int revision: 0
-    onOnScreenChanged: if (onScreen) relist()
-    onFilePathChanged: relist()
+    onOnScreenChanged: if (onScreen) { relist(); claimGlow() }
+    onFilePathChanged: { relist(); claimGlow() }
     function relist() {
         var known = metadataModel.hasPhoto(filePath)
         if (known && revision === metadataModel.revision && compatiblePaths.indexOf(filePath) >= 0) return
@@ -150,6 +192,7 @@ Rectangle {
 
     function loadFile(path) {
         if (path !== viewer.filePath) {
+            viewer.leaveGlow()
             viewer.finish = false
             viewer.trim = false
             if (viewer.byHand) viewer.standardStretch()
@@ -177,13 +220,15 @@ Rectangle {
         return p.endsWith(".jpg") || p.endsWith(".jpeg")
     }
 
+    Shortcut { sequence: "Ctrl+Z"; enabled: viewer.undoable; onActivated: if (viewer.glowService.canUndo) viewer.glowService.undo() }
+    Shortcut { sequences: ["Ctrl+Shift+Z", "Ctrl+Y"]; enabled: viewer.undoable; onActivated: if (viewer.glowService.canRedo) viewer.glowService.redo() }
     Shortcut { sequence: "Left";  onActivated: { if (viewer.visible && viewer.activeSection === 0 && viewer.fileIndex > 0) viewer.requestPrevious() } }
     Shortcut { sequence: "Right"; onActivated: { if (viewer.visible && viewer.activeSection === 0 && viewer.fileIndex < viewer.fileCount - 1) viewer.requestNext() } }
 
     function fitImage() {
         if (imageItem.sourceSize.width <= 0 || imageItem.sourceSize.height <= 0) return
-        var sw = (imageArea.width  - 4) / imageItem.sourceSize.width
-        var sh = (imageArea.height - 4) / imageItem.sourceSize.height
+        var sw = (flickable.width  - 4) / imageItem.sourceSize.width
+        var sh = (flickable.height - 4) / imageItem.sourceSize.height
         zoomLevel = Math.min(sw, sh)
     }
 
@@ -294,12 +339,30 @@ Rectangle {
                 width: 210
                 color: Theme.surface
 
+                readonly property bool scrolling: viewer.advanced && !viewer.isJpg && viewer.glowPanel !== null && viewer.glowPanel.open
+
+                function follow(item) {
+                    if (!scrolling || !item || item.focusReason !== Qt.TabFocusReason && item.focusReason !== Qt.BacktabFocusReason) return
+                    var view = controlsScroll.contentItem, at = item
+                    while (at && at !== view.contentItem) at = at.parent
+                    if (!at) return
+                    var top = item.mapToItem(view.contentItem, 0, 0).y - 8, most = Math.max(0, view.contentHeight - view.height)
+                    if (top < view.contentY) view.contentY = Math.max(0, top)
+                    else if (top + item.height + 16 > view.contentY + view.height) view.contentY = Math.min(most, top + item.height + 16 - view.height)
+                }
+
+                Connections {
+                    target: sidePanel.Window.window
+                    function onActiveFocusItemChanged() { sidePanel.follow(sidePanel.Window.window.activeFocusItem) }
+                }
+
                 ScrollView {
                     id: controlsScroll
+                    objectName: "viewerControls"
                     anchors.top: parent.top; anchors.topMargin: 14
                     anchors.left: parent.left; anchors.leftMargin: 10
                     anchors.right: parent.right; anchors.rightMargin: 10
-                    anchors.bottom: actionCol.top; anchors.bottomMargin: 10
+                    anchors.bottom: actionDock.top; anchors.bottomMargin: sidePanel.scrolling ? 0 : 10
                     clip: true
                     visible: !viewer.isJpg
                     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
@@ -318,6 +381,24 @@ Rectangle {
                         property string tip: viewer.filePath === "" ? qsTr("Open a photo first.") : viewer.finish ? qsTr("Shows the photo as it was before.") : qsTr("Removes leftover sky glow and green tint, then brightens the picture so faint detail shows. The file is not changed.")
                         Accessible.description: tip
                         onClicked: viewer.finish = !viewer.finish
+                    }
+                    Loader {
+                        id: glowLoader
+                        width: parent.width
+                        active: viewer.glowService !== null
+                        visible: active
+                        sourceComponent: GlowPanel {
+                            width: glowLoader.width
+                            glow: viewer.glowService
+                            here: viewer.glowHere
+                            advanced: viewer.advanced
+                            photo: viewer.filePath
+                            trimmed: viewer.trim
+                            guided: !viewer.standalone
+                            onGuideWanted: viewer.glowGuideWanted()
+                            onModeChosen: function(mode) { viewer.modeChosen = true; viewer.glowService.mode = mode }
+                            onViewChanged: Qt.callLater(viewer.fitImage)
+                        }
                     }
                     CheckBox {
                         objectName: "trimEdges"
@@ -344,7 +425,7 @@ Rectangle {
                     }
                     Repeater {
                         model: [
-                            { key: "glow",     on: viewer.finish, label: qsTr("Remove sky glow"),   from: 0,    to: 1,    tip: qsTr("How much of the uneven glow from lights and the Moon is taken away.") },
+                            { key: "glow",     on: viewer.finish && viewer.glowService === null, label: qsTr("Remove sky glow"),   from: 0,    to: 1,    tip: qsTr("How much of the uneven glow from lights and the Moon is taken away.") },
                             { key: "green",    on: viewer.finish, label: qsTr("Remove green tint"), from: 0,    to: 1,    tip: qsTr("How much of the green tint many cameras add is taken away.") },
                             { key: "skyLevel", on: viewer.finish, label: qsTr("Sky brightness"),    from: 0.04, to: 0.3,  tip: qsTr("How bright the empty sky looks. Higher shows more faint detail, but also more grain.") },
                             { key: "trimMore", on: viewer.trim,   label: qsTr("Trim more"),         from: 0,    to: 0.25, tip: qsTr("Cuts a wider strip off every side.") }
@@ -586,6 +667,7 @@ Rectangle {
                             viewer.brightness = 0.0; viewer.contrast = 1.0
                             viewer.gamma = 1.0; viewer.saturation = 1.0
                             viewer.finish = false; viewer.trim = false
+                            if (viewer.glowHere) { viewer.glowService.mode = "off"; viewer.glowService.set("amount", 1.0) }
                             viewer.glow = 1.0; viewer.green = 1.0; viewer.skyLevel = 0.12; viewer.trimMore = 0.0
                         }
                     }
@@ -599,15 +681,40 @@ Rectangle {
                         wrapMode: Text.WordWrap
                         lineHeight: 1.3
                     }
+                    Item {
+                        id: actionSlot
+                        width: parent.width
+                        height: actionCol.height + 6
+                        visible: sidePanel.scrolling
+                    }
                     }
                 }
 
-                Column {
-                    id: actionCol
+                Loader {
+                    anchors { top: parent.top; topMargin: 14; left: parent.left; leftMargin: 10; right: parent.right; rightMargin: 10 }
+                    active: viewer.isJpg && viewer.glowService !== null
+                    visible: active
+                    sourceComponent: GlowPanel {
+                        glow: viewer.glowService
+                        here: viewer.glowHere
+                        photo: viewer.filePath
+                    }
+                }
+
+                Item {
+                    id: actionDock
                     anchors.bottom: parent.bottom; anchors.bottomMargin: 12
                     anchors.left: parent.left; anchors.leftMargin: 10
                     anchors.right: parent.right; anchors.rightMargin: 10
-                    spacing: 6
+                    height: sidePanel.scrolling ? 0 : actionCol.height
+
+                Column {
+                    id: actionCol
+                    objectName: "viewerActions"
+                    parent: sidePanel.scrolling ? actionSlot : actionDock
+                    width: parent.width
+                    readonly property int high: sidePanel.height < 480 ? 26 : 32
+                    spacing: high < 32 ? 4 : 6
 
                     Rectangle { width: parent.width; height: 1; color: Theme.line }
                     Item { width: 1; height: 2 }
@@ -633,14 +740,14 @@ Rectangle {
                         objectName: "stopSaving"
                         property string tip: qsTr("Stops saving. No picture is made.")
                         Accessible.description: tip
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: pictureService.saving
                         text: qsTr("Stop")
                         onClicked: pictureService.cancel()
                     }
                     Button {
                         objectName: "savePicture"
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: !viewer.isJpg
                         enabled: viewer.filePath !== "" && !pictureService.saving
                         text: qsTr("Save as a picture…")
@@ -650,7 +757,7 @@ Rectangle {
                     }
                     Button {
                         objectName: "objectPicture"
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: viewer.pictureObject !== ""
                         enabled: viewer.isObjectPicture || !viewer.isRejected
                         text: viewer.isObjectPicture ? qsTr("Use automatic picture") : qsTr("Use as object's picture")
@@ -663,7 +770,7 @@ Rectangle {
                     }
                     Button {
                         objectName: "viewerSiril"
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: !viewer.isJpg
                         enabled: viewer.filePath !== "" && !sirilService.opening
                         text: qsTr("Open in Siril")
@@ -674,7 +781,7 @@ Rectangle {
 
                     Button {
                         objectName: "viewerReject"
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: !viewer.isJpg
                         text: viewer.isRejected ? qsTr("Unreject") : qsTr("Reject")
                         highlighted: viewer.isRejected
@@ -685,7 +792,7 @@ Rectangle {
 
                     Button {
                         objectName: "moveRejected"
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         visible: !viewer.isJpg && (viewer.advanced || viewer.rejectedCount > 0)
                         text: viewer.rejectedCount > 0
                               ? qsTr("Move rejected (%1)").arg(viewer.rejectedCount)
@@ -698,7 +805,7 @@ Rectangle {
                     }
 
                     Button {
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         text: qsTr("Check photos")
                         property string tip: qsTr("Finds weak photos by comparing them with a good one. Nothing is moved or deleted.")
                         Accessible.description: tip
@@ -706,12 +813,13 @@ Rectangle {
                     }
 
                     Button {
-                        width: parent.width; implicitHeight: 32
+                        width: parent.width; implicitHeight: actionCol.high
                         text: qsTr("Delete")
                         property string tip: qsTr("Moves this file to the Trash. Asks first.")
                         Accessible.description: tip
                         onClicked: { footerError.text = ""; deleteDialog.open() }
                     }
+                }
                 }
             }
 
@@ -724,10 +832,14 @@ Rectangle {
 
                 Flickable {
                     id: flickable
-                    anchors.fill: parent
+                    objectName: "viewerPicture"
+                    anchors { top: parent.top; bottom: parent.bottom; right: parent.right }
+                    width: viewer.sideBySide ? Math.floor((parent.width - 2) / 2) : parent.width
                     clip: true
                     contentWidth:  Math.max(width,  imgWrap.width)
                     contentHeight: Math.max(height, imgWrap.height)
+                    onContentXChanged: if (viewer.sideBySide && beforeSide.contentX !== contentX) beforeSide.contentX = contentX
+                    onContentYChanged: if (viewer.sideBySide && beforeSide.contentY !== contentY) beforeSide.contentY = contentY
 
                     Item {
                         id: imgWrap
@@ -736,25 +848,31 @@ Rectangle {
                         x: Math.max(0, (flickable.width  - width)  / 2)
                         y: Math.max(0, (flickable.height - height) / 2)
 
-                        Image {
+                        SteadyPicture {
                             id: imageItem
+                            property string fittedFile: ""
+                            property size   fittedSize
+                            objectName: "viewerImage"
                             width:  Math.max(1, sourceSize.width  * viewer.zoomLevel)
                             height: Math.max(1, sourceSize.height * viewer.zoomLevel)
-                            fillMode: Image.Stretch
                             smooth: viewer.zoomLevel < 1.5
-                            mipmap: viewer.zoomLevel < 0.75
-                            asynchronous: true
-                            cache: false
-                            source: viewer.filePath !== ""
-                                    ? "image://fitsprovider/" + encodeURIComponent(viewer.filePath)
-                                      + "?" + viewer.look
-                                    : ""
+                            file: viewer.filePath
+                            source: viewer.pictureAddress(viewer.shownLook)
 
-                            onStatusChanged: {
-                                if (status !== Image.Ready) return
-                                viewer.fitImage()
+                            onArrived: {
+                                if (fittedFile !== file || fittedSize !== sourceSize) viewer.fitImage()
+                                fittedFile = file
+                                fittedSize = sourceSize
                                 if (viewer.autoStretch) viewer.suitedA = pictureService.suitedStretch(viewer.filePath) || 0.1
                             }
+                        }
+                        SteadyPicture {
+                            objectName: "viewerBefore"
+                            anchors.fill: imageItem
+                            visible: viewer.glowPanel !== null && viewer.glowPanel.holding && ready
+                            smooth: imageItem.smooth
+                            file: viewer.filePath
+                            source: viewer.glowPanel !== null && viewer.glowPanel.wantsBefore ? viewer.pictureAddress(viewer.lookBefore) : ""
                         }
 
                         Canvas {
@@ -781,13 +899,28 @@ Rectangle {
                         BusyIndicator {
                             anchors.centerIn: parent
                             width: 56; height: 56
-                            running: imageItem.status === Image.Loading
+                            running: imageItem.loading
+                        }
+
+                        Loader {
+                            id: glowOverlay
+                            anchors.fill: imageItem
+                            active: viewer.pointing && imageItem.ready
+                            sourceComponent: GlowOverlay {
+                                objectName: "glowOverlay"
+                                glow: viewer.glowService
+                                protecting: viewer.glowPanel ? viewer.glowPanel.protecting : ""
+                                middle: Qt.point((flickable.contentX + flickable.width / 2 - imgWrap.x) / Math.max(1, imgWrap.width),
+                                                 (flickable.contentY + flickable.height / 2 - imgWrap.y) / Math.max(1, imgWrap.height))
+                                onFinished: viewer.glowPanel.protecting = ""
+                                onLeaving: viewer.glowPanel.focusPoints()
+                            }
                         }
 
                         Column {
                             anchors.centerIn: parent
                             spacing: 8
-                            visible: imageItem.status === Image.Error
+                            visible: imageItem.failed
 
                             Text {
                                 text: qsTr("Could not display image")
@@ -801,6 +934,44 @@ Rectangle {
                                 anchors.horizontalCenter: parent.horizontalCenter
                             }
                         }
+                    }
+                }
+
+                Flickable {
+                    id: beforeSide
+                    objectName: "viewerBeforeSide"
+                    anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
+                    width: flickable.width
+                    visible: viewer.sideBySide
+                    clip: true
+                    contentWidth:  flickable.contentWidth
+                    contentHeight: flickable.contentHeight
+                    onVisibleChanged: if (visible) { contentX = flickable.contentX; contentY = flickable.contentY }
+                    onContentXChanged: if (visible && flickable.contentX !== contentX) flickable.contentX = contentX
+                    onContentYChanged: if (visible && flickable.contentY !== contentY) flickable.contentY = contentY
+
+                    SteadyPicture {
+                        x: imgWrap.x
+                        y: imgWrap.y
+                        width: imgWrap.width
+                        height: imgWrap.height
+                        smooth: imageItem.smooth
+                        file: viewer.filePath
+                        source: viewer.sideBySide ? viewer.pictureAddress(viewer.lookBefore) : ""
+                    }
+                }
+                Repeater {
+                    model: viewer.sideBySide ? [qsTr("Before"), qsTr("After")] : []
+                    Rectangle {
+                        required property string modelData
+                        required property int index
+                        x: (index === 0 ? 0 : flickable.x) + 8
+                        y: 8
+                        width: sideName.implicitWidth + 16
+                        height: 24
+                        radius: 4
+                        color: "#b0000000"
+                        Text { textFormat: Text.PlainText; id: sideName; anchors.centerIn: parent; text: parent.modelData; color: "#eef2f4"; font.pixelSize: 13 }
                     }
                 }
 

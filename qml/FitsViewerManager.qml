@@ -15,6 +15,7 @@ Item {
 
     signal sectionRequested(int section)
     signal closeRequested()
+    signal glowGuideWanted()
 
     signal removeRowRequested(string path)
 
@@ -48,6 +49,7 @@ Item {
             manager.reusedViewer = viewerComponent.createObject(manager.host)
             manager.reusedViewer.sectionRequested.connect(manager.sectionRequested)
             manager.reusedViewer.closeRequested.connect(manager.closeRequested)
+            manager.reusedViewer.glowGuideWanted.connect(manager.glowGuideWanted)
         }
         return manager.reusedViewer
     }

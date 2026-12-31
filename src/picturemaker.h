@@ -3,9 +3,11 @@
 #include <QImage>
 #include <QRect>
 #include <QString>
+#include <memory>
 #include <vector>
 
 class QFileDevice;
+namespace SkyGlow { struct Cells; struct Glow; struct Settings; }
 
 namespace PictureMaker {
 
@@ -18,6 +20,9 @@ struct Look {
     double glow = 1.0, green = 1.0, sky = 0.12;
     bool   trim = false;
     double trimMore = 0.0;
+    int    evenly = -1;
+    bool   glowOnly = false;
+    int    glowKey = 0;
 
     static Look from(const QString &query);
 };
@@ -36,6 +41,16 @@ QImage make(const QString &path, const Look &look, bool deep = false, const QAto
 QRect  wholePart(const QImage &covered);
 bool   writeTiff(QFileDevice &file, const QImage &picture, const QAtomicInt *state = nullptr);
 void   forget();
+void   hold(const QString &path);
+void   remember(int key, const QString &path, const SkyGlow::Settings &settings);
+
+struct Sky { std::shared_ptr<const SkyGlow::Cells> cells; std::shared_ptr<const SkyGlow::Glow> glow; };
+Sky    skyIn(const QString &path, const SkyGlow::Settings &settings, const QAtomicInt *state = nullptr);
+
+struct Flat { int width = 0, height = 0, channels = 0; std::vector<float> plane[3]; };
+Flat   flat(const QString &path, const SkyGlow::Settings &settings, bool onlyGlow, const QAtomicInt *state = nullptr);
+bool   isHeld(const QString &path);
+
 Level  skyOf(std::vector<float> values);
 double kneeFor(double x, double wanted);
 

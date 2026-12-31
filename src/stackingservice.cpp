@@ -5,12 +5,12 @@
 #include "starfinder.h"
 #include "fitsparser.h"
 #include "fitsscanner.h"
+#include "fitswriter.h"
 #include "skyplacement.h"
 #include "skymosaic.h"
 #include "starmatch.h"
 #include "workers.h"
 
-#include <QSaveFile>
 #include <QFile>
 #include <QFileInfo>
 #include <QFileInfoList>
@@ -27,8 +27,6 @@
 #include <QThreadPool>
 #include <QtConcurrentMap>
 #include <QtConcurrentRun>
-#include <QtEndian>
-#include <QElapsedTimer>
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -36,16 +34,14 @@
 #include <numeric>
 #include <limits>
 #include <vector>
-#ifdef Q_OS_WIN
-#include <io.h>
-#else
-#include <unistd.h>
-#endif
 
 namespace {
 
 struct Stopped {};
-using Check = std::function<void()>;
+using FitsWriter::Check;
+using FitsWriter::fitsNumber;
+using FitsWriter::fitsString;
+using FitsWriter::writeFloatFits;
 
 constexpr float kMissing = std::numeric_limits<float>::quiet_NaN();
 
@@ -403,55 +399,6 @@ void settleOnHead(const FitsPixelData &d, double &x, double &y)
     x = cx; y = cy;
 }
 
-QByteArray fitsCard(const QString &text)
-{
-    QByteArray b = text.toLatin1();
-    b.truncate(80);
-    while (b.size() < 80) b.append(' ');
-    return b;
-}
-
-QByteArray fitsKeyword(const QString &key, const QString &valueField)
-{
-    return fitsCard(QString("%1= %2").arg(key, -8).arg(valueField, 20));
-}
-
-QString plainLetters(const QString &text)
-{
-    static const QHash<QChar, QString> greek {
-        { u'\u03b1', "alpha" }, { u'\u03b2', "beta" }, { u'\u03b3', "gamma" }, { u'\u03b4', "delta" }, { u'\u03b5', "epsilon" },
-        { u'\u03b6', "zeta" }, { u'\u03b7', "eta" }, { u'\u03b8', "theta" }, { u'\u03b9', "iota" }, { u'\u03ba', "kappa" },
-        { u'\u03bb', "lambda" }, { u'\u03bc', "mu" }, { u'\u03bd', "nu" }, { u'\u03be', "xi" }, { u'\u03bf', "omicron" },
-        { u'\u03c0', "pi" }, { u'\u03c1', "rho" }, { u'\u03c3', "sigma" }, { u'\u03c2', "sigma" }, { u'\u03c4', "tau" },
-        { u'\u03c5', "upsilon" }, { u'\u03c6', "phi" }, { u'\u03c7', "chi" }, { u'\u03c8', "psi" }, { u'\u03c9', "omega" } };
-    QString plain;
-    for (const QChar c : text.simplified().normalized(QString::NormalizationForm_KD)) {
-        if (c.unicode() >= 32 && c.unicode() < 127) { plain += c; continue; }
-        if (c.isMark()) continue;
-        const QString name = greek.value(c.toLower());
-        if (name.isEmpty()) plain += QLatin1Char('?');
-        else plain += c.isUpper() ? name.at(0).toUpper() + name.mid(1) : name;
-    }
-    return plain;
-}
-
-QByteArray fitsString(const QString &key, const QString &value)
-{
-    QString v;
-    for (const QChar c : plainLetters(value)) {
-        const QString next = c == QLatin1Char('\'') ? QStringLiteral("\'\'") : QString(c);
-        if (v.size() + next.size() > 68) break;
-        v += next;
-    }
-    if (v.size() < 8) v = v.leftJustified(8, ' ');
-    return fitsCard(QString("%1= '").arg(key, -8) + v + QLatin1Char('\''));
-}
-
-QByteArray fitsNumber(const QString &key, double value)
-{
-    return fitsKeyword(key, QString::number(value, 'g', 12).toUpper());
-}
-
 QByteArray describePhotos(const QStringList &used, const QString &reference, double pixelScale, bool ordinary, const Check &check)
 {
     QByteArray cards;
@@ -493,78 +440,6 @@ QByteArray describePhotos(const QStringList &used, const QString &reference, dou
                                     { "TELESCOP", FitsScanner::anyField(header, { "TELESCOP", "TELESCOPE" }, "") } }) != topFirst)
         cards += fitsString("ROWORDER", topFirst ? "TOP-DOWN" : "BOTTOM-UP");
     return cards;
-}
-
-void reachDisk(QFileDevice &file)
-{
-#if defined(Q_OS_WIN)
-    _commit(file.handle());
-#elif defined(Q_OS_MACOS)
-    fsync(file.handle());
-#else
-    fdatasync(file.handle());
-#endif
-}
-
-bool writeFloatFits(const QString &path, int W, int H, int channels,
-                    const std::vector<float> &pixels,
-                    const QString &object, int stackCount, const QByteArray &photoCards,
-                    const Check &check)
-{
-    QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly))
-        return false;
-
-    QByteArray header;
-    header += fitsKeyword("SIMPLE", "T");
-    header += fitsKeyword("BITPIX", "-32");
-    header += fitsKeyword("NAXIS", channels >= 3 ? "3" : "2");
-    header += fitsKeyword("NAXIS1", QString::number(W));
-    header += fitsKeyword("NAXIS2", QString::number(H));
-    if (channels >= 3)
-        header += fitsKeyword("NAXIS3", "3");
-    header += fitsKeyword("BZERO", "0.0");
-    header += fitsKeyword("BSCALE", "1.0");
-    if (const QString name = plainLetters(object); std::any_of(name.begin(), name.end(), [](QChar c) { return c.isLetterOrNumber(); }))
-        header += fitsString("OBJECT", object);
-    header += fitsKeyword("STACKCNT", QString::number(stackCount));
-    header += photoCards;
-    header += fitsString("CREATOR", "Meridian");
-    header += fitsString("DATE", QDateTime::currentDateTimeUtc().toString("yyyy-MM-dd"));
-    header += fitsCard("END");
-
-    while (header.size() % 2880 != 0)
-        header += fitsCard("");
-    if (file.write(header) != header.size())
-        return false;
-
-    size_t part = 1024 * 1024;
-    QByteArray block;
-    QElapsedTimer clock;
-    for (size_t at = 0; at < pixels.size();) {
-        check();
-        clock.start();
-        const size_t count = std::min(part, pixels.size() - at);
-        block.resize(qsizetype(count * sizeof(float)));
-        qToBigEndian<float>(pixels.data() + at, qsizetype(count), block.data());
-        if (file.write(block) != block.size() || !file.flush())
-            return false;
-        reachDisk(file);
-        at += count;
-        if (clock.elapsed() < 60) part = std::min<size_t>(part * 2, 16 * 1024 * 1024);
-        else if (clock.elapsed() > 200) part = std::max<size_t>(part / 2, 64 * 1024);
-    }
-
-    const qint64 dataBytes = (qint64)pixels.size() * 4;
-    qint64 pad = (2880 - (dataBytes % 2880)) % 2880;
-    if (pad > 0) {
-        QByteArray zeros(pad, '\0');
-        if (file.write(zeros) != zeros.size())
-            return false;
-    }
-
-    check();
-    return file.commit();
 }
 
 } // namespace

@@ -13,14 +13,16 @@ Item {
 
     signal pageWanted(string page)
     signal turnedOff()
+    signal closed()
 
     property var    reached: ({})
     property var    begun: ({})
     property string again: ""
     property string hidden: ""
 
-    property var guides: [ready, photos, create, tonight, tools]
+    property var guides: [ready, photos, glow, create, tonight, tools]
     readonly property var guide: guideFor(page)
+    readonly property string home: guide && guide.home ? guide.home : page
     readonly property bool started: begun[page] === true
     readonly property bool wanted: guide !== null
                                    && (started || (hidden !== page && !isSeen("guides-off") && !isSeen("guide-" + page)))
@@ -57,12 +59,13 @@ Item {
 
     ReadyGuide   { id: ready;   shell: tips.shell }
     PhotosGuide  { id: photos;  shell: tips.shell }
+    GlowGuide    { id: glow;    shell: tips.shell }
     CreateGuide  { id: create;  shell: tips.shell }
     TonightGuide { id: tonight; shell: tips.shell }
     ToolsGuide   { id: tools;   shell: tips.shell }
 
     function guideFor(page) {
-        for (var i = 0; i < guides.length; i++) if (guides[i].pages.indexOf(page) >= 0) return guides[i]
+        for (var i = 0; i < guides.length; i++) if (guides[i].pages.concat(guides[i].topics || []).indexOf(page) >= 0) return guides[i]
         return null
     }
     function has(page) { return guideFor(page) !== null }
@@ -112,6 +115,7 @@ Item {
         }
         setBegun(false)
         forget()
+        closed()
     }
     function pause() {
         if (step && step.lead) hidden = page
@@ -119,6 +123,7 @@ Item {
         setBegun(false)
         outline.target = null
         known = { page: "", busy: {}, done: {} }
+        closed()
     }
     function begin() {
         setBegun(true)
@@ -198,7 +203,7 @@ Item {
     function slot() {
         for (var i = 0; i < host.children.length; i++) {
             var child = host.children[i]
-            if (child.guidePage === page && child.visible) return child
+            if (child.guidePage === home && child.visible) return child
         }
         return null
     }
@@ -249,7 +254,7 @@ Item {
         for (var view = item.parent; view && view !== host; view = view.parent) {
             if (view.contentItem === undefined || view.contentY === undefined || view.contentHeight <= view.height) continue
             var top = item.mapToItem(view.contentItem, 0, 0).y
-            var room = Math.min(70, Math.max(8, (view.height - item.height) / 2))
+            var room = Math.min(70, Math.max(0, (view.height - item.height) / 2))
             if (top - 8 >= view.contentY && top + item.height + 8 <= view.contentY + view.height) continue
             var y = item.height + 16 > view.height || top - 8 < view.contentY ? top - room : top + item.height + room - view.height
             view.contentY = Math.max(0, Math.min(view.contentHeight - view.height, y))
@@ -335,7 +340,7 @@ Item {
                 return sum
             }
             readonly property real together: others + buttons.spacing + offButton.implicitWidth
-            readonly property bool narrow: board.width - together < 420
+            readonly property bool narrow: board.width - together < 460
             readonly property bool parted: narrow && partRow.visible && title.implicitWidth + columnSpacing + together > width
             readonly property bool stacked: narrow && (parted ? others + columnSpacing + 220 > width : title.implicitWidth + columnSpacing + together > width)
             anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter

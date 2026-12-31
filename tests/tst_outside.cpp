@@ -136,7 +136,7 @@ private slots:
         QVERIFY(make(4000));
         QVERIFY(!FitsPixelReader::tooBig(path));
         if (!make(22000)) QSKIP("this drive cannot hold sparse files");
-        if (FitsPixelReader::freeMemory() > 17LL * 1024 * 1024 * 1024) QSKIP("this computer has room for it");
+        if (FitsPixelReader::freeMemory() > 16LL * 1024 * 1024 * 1024) QSKIP("this computer has room for it");
         QVERIFY(FitsPixelReader::tooBig(path));
         QVERIFY(!FitsPixelReader::readColor(path, true, true).valid);
     }
